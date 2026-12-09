@@ -1,0 +1,3 @@
+[submodule "private"]
+	path = private
+	url = ../kworld-private.git
