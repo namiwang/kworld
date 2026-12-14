@@ -256,6 +256,8 @@ export default definePack({
       teacher: { on: ["Person"], value: "ref:Person", many: true },
       friend: { on: ["Person"], value: "ref:Person", many: true },
       adoptiveParent: { on: ["Person"], value: "ref:Person", many: true, summary: "义父 or 养父." },
+      relative: { on: ["Person"], value: "ref:Person", many: true, summary: "Kin other than parent, sibling or spouse. Qualifier `kind` names the relation (叔, 族弟)." },
+      captiveOf: { on: ["Person"], value: "ref", summary: "Held prisoner by." },
       weapon: { on: ["Person"], value: "string", many: true },
       title: { on: ["Person"], value: "string", many: true, summary: "封号 or a self-given title." },
     },

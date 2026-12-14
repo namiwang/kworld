@@ -1,0 +1,267 @@
+kworld: "0.1"
+source:
+  id: sanguoyanyi/003
+  kind: chapter
+  title: 第三回 议温明董卓叱丁原 馈金珠李肃说吕布
+  work: sanguoyanyi
+  position: 3
+  text: sources/sanguoyanyi/003.txt
+  wasAttributedTo: Claude (agent), skill ingest-chapter
+  generatedAt: "2026-12-14"
+
+entities:
+  - { key: 曹操, type: Person, names: [孟德], summary: 谏何进勿召外兵，与袁绍斩关入宫诛宦官。 }
+  - { key: 何进, type: Person, summary: 大将军，不听众谏召外兵入京，被张让等诱杀于宫中。 }
+  - { key: 董卓, type: Person, summary: 前将军、斄乡侯、西凉刺史，统西州大军二十万，奉诏入洛阳，欲废帝立陈留王。 }
+  - { key: 牛辅, type: Person, summary: 董卓之婿，中郎将，留守陕西。 }
+  - { key: 李傕, type: Person, summary: 董卓部将。 }
+  - { key: 郭汜, type: Person, summary: 董卓部将。 }
+  - { key: 张济, type: Person, summary: 董卓部将。 }
+  - { key: 樊稠, type: Person, summary: 董卓部将。 }
+  - { key: 李儒, type: Person, summary: 董卓之婿，谋士。 }
+  - { key: 郑泰, type: Person, summary: 侍御史，谏何进勿引董卓入京。 }
+  - { key: 卢植, type: Person, summary: 谏阻召董卓不从而弃官，宫变时救何太后，后抗言反对废立。 }
+  - { key: 张让, type: Person, summary: 宦官之首，诱杀何进，劫帝出奔，投河而死。 }
+  - { key: 段珪, type: Person, names: [段圭], summary: 宦官，与张让劫帝出奔，为闵贡所杀。 }
+  - { key: 赵忠, type: Person, summary: 宦官，宫变中被杀。 }
+  - { key: 程旷, type: Person, summary: 宦官，宫变中被杀。 }
+  - { key: 夏恽, type: Person, summary: 宦官，宫变中被杀。 }
+  - { key: 郭胜, type: Person, summary: 宦官，宫变中被杀。 }
+  - { key: 曹节, type: Person, summary: 宦官，与张让劫太后及帝。 }
+  - { key: 侯览, type: Person, summary: 宦官，与张让劫太后及帝。 }
+  - { key: 何太后, type: Person, names: [何后], summary: 少帝之母，何进之妹。 }
+  - { key: 陈琳, type: Person, summary: 主簿，谏何进勿入宫。 }
+  - { key: 袁绍, type: Person, summary: 引兵入宫尽诛宦官，后为中军校尉，拔剑抗董卓废立之议。 }
+  - { key: 袁术, type: Person, summary: 袁绍之弟，引兵突入宫庭杀宦官。 }
+  - { key: 吴匡, type: Person, summary: 何进部将，于青琐门外放火，杀何苗。 }
+  - { key: 何苗, type: Person, summary: 何进之弟，被指同谋害兄。 }
+  - { key: 汉少帝, type: Person, names: [少帝], summary: 当今皇帝，遭十常侍之乱被劫出宫，逃难北邙。 }
+  - { key: 汉献帝, type: Person, names: [陈留王], summary: 皇弟陈留王，与少帝一同逃难，言语应对无失。 }
+  - { key: 闵贡, type: Person, summary: 河南中部掾吏，追宦官，杀段珪，寻得少帝。 }
+  - { key: 崔毅, type: Person, summary: 先朝司徒崔烈之弟，隐于庄中，收留少帝与陈留王。 }
+  - { key: 王允, type: Person, summary: 司徒。 }
+  - { key: 杨彪, type: Person, summary: 太尉。 }
+  - { key: 淳于琼, type: Person, summary: 左军校尉。 }
+  - { key: 赵萌, type: Person, summary: 右军校尉。 }
+  - { key: 鲍信, type: Person, summary: 后军校尉，劝除董卓不从，引兵投泰山。 }
+  - { key: 丁原, type: Person, names: [建阳, 丁建阳], summary: 荆州刺史，吕布义父，斥董卓废立之议，为吕布所杀。 }
+  - { key: 吕布, type: Person, names: [奉先], summary: 丁原义儿，手执方天画戟，勇而无谋，见利忘义。 }
+  - { key: 彭伯, type: Person, summary: 议郎，谏董卓勿杀卢植。 }
+  - { key: 李肃, type: Person, summary: 虎贲中郎将，吕布同乡，为董卓说降吕布。 }
+  - { key: 董旻, type: Person, summary: 董卓之弟。 }
+  - { key: 袁隗, type: Person, summary: 太傅。 }
+  - { key: 十常侍, type: Organization, summary: 张让等宦官集团。 }
+  - { key: 洛阳, type: Place, summary: 京师。 }
+  - { key: 西凉, type: Place, names: [西州] }
+  - { key: 北邙山, type: Place, names: [北邙] }
+  - { key: 泰山, type: Place }
+  - { key: 温明园, type: Place, summary: 董卓召集百官议废立之处。 }
+  - { key: 赤兔, type: Thing, names: [赤兔马], summary: 董卓的名马，日行千里，浑身火炭般赤。 }
+  - { key: 方天画戟, type: Thing, summary: 吕布所执兵器。 }
+  - { key: 传国玉玺, type: Thing }
+
+claims:
+  - { subject: 董卓, prop: title, value: 斄乡侯, quote: 前将军斄乡侯西凉刺史董卓 }
+  - { subject: 董卓, prop: description, value: 统西州大军二十万，常有不臣之心, quote: 统西州大军二十万，常有不臣之心 }
+  - { subject: 牛辅, prop: description, value: 董卓之婿, quote: 使其婿中郎将牛辅 }
+  - { subject: 李儒, prop: description, value: 董卓之婿，谋士, quote: 卓婿谋士李儒曰 }
+  - { subject: 郑泰, prop: office, value: 侍御史, quote: 侍御史郑泰谏曰 }
+  - { subject: 袁术, prop: sibling, ref: 袁绍, quote: 命袁绍之弟袁术领之 }
+  - { subject: 吴匡, prop: allegiance, ref: 何进, quote: 何进部将吴匡 }
+  - { subject: 闵贡, prop: office, value: 河南中部掾吏, quote: 何南中部掾吏闵贡 }
+  - { subject: 崔毅, prop: description, value: 先朝司徒崔烈之弟，因十常侍卖官嫉贤而隐居, quote: 臣先朝司徒崔烈之弟崔毅也 }
+  - { subject: 丁原, prop: office, value: 荆州刺史, quote: 乃荆州刺史丁原也 }
+  - { subject: 吕布, prop: courtesyName, value: 奉先, quote: 姓吕，名布，字奉先者也 }
+  - { subject: 吕布, prop: adoptiveParent, ref: 丁原, quote: 此丁原义儿 }
+  - { subject: 吕布, prop: allegiance, ref: 丁原, quote: 此丁原义儿 }
+  - { subject: 吕布, prop: weapon, value: 方天画戟, quote: 手执方天画戟 }
+  - { subject: 方天画戟, prop: owner, ref: 吕布, quote: 手执方天画戟 }
+  - { subject: 吕布, prop: description, value: 勇而无谋，见利忘义, quote: 知其勇而无谋，见利忘义 }
+  - { subject: 彭伯, prop: office, value: 议郎, quote: 议郎彭伯谏曰 }
+  - { subject: 李肃, prop: description, value: 与吕布同乡, quote: 某与吕布同乡 }
+  - { subject: 董旻, prop: sibling, ref: 董卓, quote: 封弟董旻为左将军鄠侯 }
+  - { subject: 赤兔, prop: owner, ref: 董卓, quote: 某闻主公有名马一匹 }
+
+events:
+  - id: e1
+    type: plot
+    title: 曹操谏勿召外兵，何进不听，暗差使命赍密诏往各镇
+    participants: [曹操, 何进]
+    quote: 进乃暗差使命赍密诏，星夜往各镇去
+  - id: e2
+    type: campaign
+    title: 董卓得诏，留牛辅守陕西，自提兵望洛阳进发，上表请除张让等
+    participants: [董卓, 牛辅, 李傕, 郭汜, 张济, 樊稠, 李儒]
+    effects:
+      - { subject: 董卓, prop: office, value: 前将军、西凉刺史 }
+      - { subject: 西凉, prop: holder, ref: 董卓 }
+      - { subject: 牛辅, prop: office, value: 中郎将 }
+      - { subject: 牛辅, prop: allegiance, ref: 董卓 }
+      - { subject: 李傕, prop: allegiance, ref: 董卓 }
+      - { subject: 郭汜, prop: allegiance, ref: 董卓 }
+      - { subject: 张济, prop: allegiance, ref: 董卓 }
+      - { subject: 樊稠, prop: allegiance, ref: 董卓 }
+      - { subject: 李儒, prop: allegiance, ref: 董卓 }
+    quote: 是时得诏大喜，点起军马，陆续便行
+  - id: e3
+    type: event
+    title: 郑泰、卢植谏阻引董卓入京，何进不听，二人弃官而去
+    participants: [何进, 郑泰, 卢植]
+    effects:
+      - { subject: 郑泰, prop: office, op: end }
+      - { subject: 卢植, prop: office, op: end }
+    quote: 进不听，郑泰、卢植皆弃官而去
+  - id: e4
+    type: murder
+    title: 张让等伏刀斧手于嘉德门，假太后诏诱何进入宫杀之
+    participants: [张让, 段珪, 何太后, 陈琳, 袁绍, 曹操, 袁术, { who: 何进, role: victim }]
+    place: 洛阳
+    effects:
+      - { subject: 何进, prop: alive, value: false }
+    quote: 伏甲齐出，将何进砍为两段
+  - id: e5
+    type: attack
+    title: 袁绍、曹操、袁术、吴匡引兵入宫尽杀宦官，赵忠、程旷、夏恽、郭胜被杀
+    participants:
+      - 袁绍
+      - 曹操
+      - 袁术
+      - 吴匡
+      - { who: 赵忠, role: victim }
+      - { who: 程旷, role: victim }
+      - { who: 夏恽, role: victim }
+      - { who: 郭胜, role: victim }
+      - { who: 何进, role: mentioned }
+    place: 洛阳
+    effects:
+      - { subject: 赵忠, prop: alive, value: false }
+      - { subject: 程旷, prop: alive, value: false }
+      - { subject: 夏恽, prop: alive, value: false }
+      - { subject: 郭胜, prop: alive, value: false }
+    quote: 被赶至翠花楼前，剁为肉泥
+  - id: e6
+    type: event
+    title: 张让、段珪、曹节、侯览劫太后、少帝及陈留王走北宫，卢植救下何太后
+    participants: [张让, 段珪, 曹节, 侯览, 卢植, 何太后, 汉少帝, 汉献帝]
+    place: 洛阳
+    quote: 太后从窗中跳出，植急救得免
+  - id: e7
+    type: murder
+    title: 吴匡指何苗同谋害兄，众人杀何苗
+    participants: [吴匡, { who: 何苗, role: victim }]
+    place: 洛阳
+    effects:
+      - { subject: 何苗, prop: alive, value: false }
+    quote: 苗欲走，四面围定，砍为齑粉
+  - id: e8
+    type: escape
+    title: 张让、段珪劫少帝及陈留王奔北邙山，闵贡追至，张让投河而死
+    participants: [张让, 段珪, 汉少帝, 汉献帝, 闵贡]
+    place: 北邙山
+    effects:
+      - { subject: 张让, prop: alive, value: false }
+    quote: 张让见事急，遂投河而死
+  - id: e9
+    type: event
+    title: 少帝与陈留王随萤火夜行，至崔毅庄，崔毅扶帝入庄
+    participants: [汉少帝, 汉献帝, 崔毅]
+    quote: 遂扶帝入庄，跪进酒食
+  - id: e10
+    type: execution
+    title: 闵贡拿住段珪，问天子所在不得，杀之
+    participants: [闵贡, { who: 段珪, role: victim }]
+    effects:
+      - { subject: 段珪, prop: alive, value: false }
+    quote: 贡遂杀段圭，悬头于马项下
+  - id: e11
+    type: meeting
+    title: 闵贡于崔毅庄寻得少帝，王允、杨彪、袁绍等迎驾还京
+    participants: [闵贡, 崔毅, 汉少帝, 汉献帝, 王允, 杨彪, 淳于琼, 赵萌, 鲍信, 袁绍]
+    effects:
+      - { subject: 王允, prop: office, value: 司徒 }
+      - { subject: 杨彪, prop: office, value: 太尉 }
+      - { subject: 淳于琼, prop: office, value: 左军校尉 }
+      - { subject: 赵萌, prop: office, value: 右军校尉 }
+      - { subject: 鲍信, prop: office, value: 后军校尉 }
+      - { subject: 袁绍, prop: office, value: 中军校尉 }
+    quote: 接著车驾，君臣皆哭
+  - id: e12
+    type: meeting
+    title: 董卓引军迎驾，陈留王叱之下马，董卓暗奇之，已怀废立之意
+    participants: [董卓, 汉少帝, 汉献帝, 袁绍]
+    quote: 卓暗奇之，已怀废立之意
+  - id: e13
+    type: event
+    title: 帝还宫见何太后，检点宫中，不见了传国玉玺
+    participants: [汉少帝, 汉献帝, 何太后, { who: 传国玉玺, role: topic }]
+    place: 洛阳
+    quote: 检点宫中，不见了传国玉玺
+  - id: e14
+    type: event
+    title: 董卓屯兵城外，每日带铁甲马军入城横行；鲍信劝袁绍、王允除之不从，引兵投泰山
+    participants: [董卓, 鲍信, 袁绍, 王允]
+    place: 洛阳
+    effects:
+      - { subject: 董卓, prop: location, ref: 洛阳 }
+      - { subject: 鲍信, prop: location, ref: 泰山 }
+    quote: 信自引本部军兵，投泰山去了
+  - id: e15
+    type: meeting
+    title: 董卓于温明园会百官议废帝立陈留王，丁原、卢植抗言反对
+    participants: [董卓, 李儒, 丁原, 吕布, 卢植, 彭伯, 王允]
+    place: 温明园
+    effects:
+      - { subject: 丁原, prop: hostileTo, ref: 董卓 }
+    quote: 吾欲废帝，立陈留王，诸大臣以为何如
+  - id: e16
+    type: battle
+    title: 丁原引军城外搦战，吕布飞马冲阵，董卓大败退三十馀里
+    participants: [丁原, 吕布, 李儒, { who: 董卓, role: defeated }]
+    quote: 卓兵大败，退三十馀里下寨
+  - id: e17
+    type: gift
+    title: 李肃献计，赍赤兔马、金珠、玉带往说吕布，吕布约降
+    participants: [李肃, 董卓, 李儒, 吕布]
+    effects:
+      - { subject: 李肃, prop: office, value: 虎贲中郎将 }
+      - { subject: 李肃, prop: allegiance, ref: 董卓 }
+      - { subject: 赤兔, prop: owner, ref: 吕布 }
+    quote: 赤兔马亦董公所赠也
+  - id: e18
+    type: murder
+    title: 吕布夜入丁原帐中，杀丁原
+    participants: [吕布, { who: 丁原, role: victim }]
+    effects:
+      - { subject: 丁原, prop: alive, value: false }
+      - { subject: 吕布, prop: adoptiveParent, ref: 丁原, op: end }
+      - { subject: 吕布, prop: allegiance, op: end }
+    quote: 布向前一刀砍下丁原首级
+  - id: e19
+    type: defection
+    title: 吕布持丁原首级降董卓，拜董卓为义父
+    participants: [吕布, 李肃, 董卓, { who: 丁原, role: mentioned }]
+    effects:
+      - { subject: 吕布, prop: allegiance, ref: 董卓 }
+      - { subject: 吕布, prop: adoptiveParent, ref: 董卓 }
+    quote: 公若不弃，布请拜为义父
+  - id: e20
+    type: appointment
+    title: 董卓威势越大，自领前将军事，封董旻为左将军鄠侯，吕布为骑都尉中郎将都亭侯
+    participants: [董卓, 董旻, 吕布]
+    place: 洛阳
+    effects:
+      - { subject: 洛阳, prop: holder, ref: 董卓 }
+      - { subject: 董旻, prop: office, value: 左将军 }
+      - { subject: 董旻, prop: title, value: 鄠侯 }
+      - { subject: 董旻, prop: allegiance, ref: 董卓 }
+      - { subject: 吕布, prop: office, value: 骑都尉中郎将 }
+      - { subject: 吕布, prop: title, value: 都亭侯 }
+    quote: 卓自是威势越大，自领前将军事
+  - id: e21
+    type: meeting
+    title: 董卓于省中设宴再议废立，袁绍挺身反对，二人拔剑相向
+    participants: [董卓, 李儒, 吕布, 袁隗, 袁绍]
+    place: 洛阳
+    effects:
+      - { subject: 袁隗, prop: office, value: 太傅 }
+    quote: 汝剑利，吾剑未尝不利

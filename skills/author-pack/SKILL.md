@@ -1,6 +1,6 @@
 ---
 name: author-pack
-description: Write or change a kworld pack: vocabulary, calendars, rules, actions, resolvers, hooks, processes and agent policies in TypeScript. Use when a world needs its own rules or mechanics, or when a repeated problem should become a code rule.
+description: Write or change a kworld pack (vocabulary, calendars, rules, actions, resolvers, hooks, processes and agent policies in TypeScript). Use when a world needs its own rules or mechanics, or when a repeated problem should become a code rule.
 ---
 
 # Write a pack

@@ -1,6 +1,6 @@
 ---
 name: new-world
-description: Start a new kworld world: directory, world.yaml, calendars, packs and first sources. Use when asked to create or set up a world.
+description: Start a new kworld world with its directory, world.yaml, calendars, packs and first sources. Use when asked to create or set up a world.
 ---
 
 # Start a new world
