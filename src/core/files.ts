@@ -1,0 +1,231 @@
+// File formats: world.yaml and claims files. Schemas are zod objects, so the same
+// definitions validate files and are published as JSON Schema (`kworld schema`).
+
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { LineCounter, isMap, isSeq, parseDocument } from "yaml";
+import { z } from "zod";
+import type { Changeset, Diagnostic } from "./types.ts";
+
+export const FORMAT_VERSION = "0.1";
+
+const value = z.union([z.string(), z.number(), z.boolean(), z.object({ ref: z.string() })]);
+const time = z.union([z.string(), z.object({ text: z.string(), calendar: z.string().optional() })]);
+const quote = z.union([
+  z.string(),
+  z.object({ exact: z.string(), prefix: z.string().optional(), suffix: z.string().optional() }),
+]);
+const rank = z.enum(["preferred", "normal", "deprecated"]);
+
+const entityDraft = z.strictObject({
+  key: z.string().describe("Name used for this entity inside this file."),
+  id: z.string().optional().describe("Stable world-wide id. Give it when the name alone is ambiguous."),
+  type: z.string(),
+  names: z.array(z.string()).optional().describe("Other names: courtesy names, titles, nicknames."),
+  summary: z.string().optional(),
+  payload: z.record(z.string(), z.record(z.string(), z.unknown())).optional(),
+});
+
+const claimDraft = z.strictObject({
+  id: z.string().optional(),
+  subject: z.string(),
+  prop: z.string(),
+  value: value.optional(),
+  ref: z.string().optional().describe("Shorthand for value: { ref }."),
+  qualifiers: z.record(z.string(), value).optional(),
+  from: time.optional(),
+  to: time.optional(),
+  rank: rank.optional(),
+  quote: quote.optional().describe("Words copied from the source text that support the claim."),
+  knowers: z.array(z.string()).optional(),
+  soft: z.boolean().optional(),
+});
+
+const effectDraft = z.strictObject({
+  subject: z.string(),
+  prop: z.string(),
+  value: value.optional(),
+  ref: z.string().optional(),
+  qualifiers: z.record(z.string(), value).optional(),
+  op: z.enum(["set", "add", "end"]).optional(),
+});
+
+const eventDraft = z.strictObject({
+  id: z.string().optional().describe("Id local to this file, e.g. e1."),
+  type: z.string(),
+  title: z.string(),
+  summary: z.string().optional(),
+  time: time.optional().describe("The date as written in the source. Leave out when the source gives none."),
+  after: z.array(z.string()).optional(),
+  parent: z.string().optional(),
+  participants: z.array(z.union([z.string(), z.strictObject({ who: z.string(), role: z.string().optional() })])).optional(),
+  place: z.string().optional(),
+  about: z.string().optional(),
+  effects: z.array(effectDraft).optional().describe("Facts that start or stop holding because of this event."),
+  quote: quote.optional(),
+});
+
+const sourceMeta = z.strictObject({
+  id: z.string(),
+  kind: z.enum(["chapter", "wiki", "authored", "run"]),
+  title: z.string().optional(),
+  work: z.string().optional(),
+  position: z.number().optional(),
+  text: z.string().optional().describe("Path of the raw text, relative to the world directory."),
+  url: z.string().optional(),
+  license: z.string().optional(),
+  revision: z.string().optional(),
+  wasAttributedTo: z.string().optional(),
+  wasGeneratedBy: z.string().optional(),
+  generatedAt: z.string().optional(),
+});
+
+export const claimsFileSchema = z.strictObject({
+  kworld: z.string(),
+  source: sourceMeta,
+  entities: z.array(entityDraft).optional(),
+  claims: z.array(claimDraft).optional(),
+  events: z.array(eventDraft).optional(),
+});
+
+const ruleSetting = z.union([
+  z.boolean(),
+  z.strictObject({
+    enabled: z.boolean().optional(),
+    severity: z.enum(["error", "warning", "info"]).optional(),
+    params: z.record(z.string(), z.unknown()).optional(),
+  }),
+]);
+
+export const worldFileSchema = z.strictObject({
+  kworld: z.string(),
+  id: z.string(),
+  name: z.string(),
+  summary: z.string().optional(),
+  language: z.string().optional(),
+  license: z.string().optional(),
+  packs: z.array(z.string()).describe("Pack ids (built in) or paths to pack directories, in load order."),
+  trust: z.array(z.string()).optional().describe("Local packs whose code this world allows to run."),
+  time: z
+    .strictObject({
+      calendars: z.array(z.string()).describe("Calendars tried, in order, when a date names none."),
+      display: z.string().optional(),
+      calendarDefs: z.array(z.record(z.string(), z.unknown())).optional(),
+    })
+    .optional(),
+  sources: z
+    .strictObject({
+      ranking: z.array(z.string()).optional().describe("Works or source ids, most trusted first."),
+    })
+    .optional(),
+  rules: z.record(z.string(), ruleSetting).optional(),
+  models: z.record(z.string(), z.string()).optional().describe("Model per role, e.g. ingest, agent, judge."),
+  run: z
+    .strictObject({
+      start: z.string().optional(),
+      step: z.number().optional(),
+      policy: z.string().optional(),
+      agents: z.strictObject({ provider: z.string() }).optional(),
+      budget: z.strictObject({ maxSteps: z.number().optional(), maxModelCalls: z.number().optional() }).optional(),
+    })
+    .optional(),
+});
+
+export type WorldConfig = z.infer<typeof worldFileSchema>;
+export type ClaimsFile = z.infer<typeof claimsFileSchema>;
+
+export const jsonSchemas = () => ({
+  "world.yaml": z.toJSONSchema(worldFileSchema),
+  "claims file": z.toJSONSchema(claimsFileSchema),
+});
+
+interface Parsed<T> {
+  data?: T;
+  diagnostics: Diagnostic[];
+  /** Line of each item in the top-level lists, by list name and index. */
+  lines: Record<string, number[]>;
+}
+
+/** Parses YAML and checks it against a schema. Problems come back as diagnostics with file and line. */
+export function parseYaml<T>(text: string, schema: z.ZodType<T>, file: string): Parsed<T> {
+  const diagnostics: Diagnostic[] = [];
+  const lineCounter = new LineCounter();
+  const doc = parseDocument(text, { lineCounter });
+  const lines: Record<string, number[]> = {};
+  for (const e of doc.errors) {
+    diagnostics.push({ code: "file.syntax", severity: "error", message: e.message.split("\n")[0], file, line: e.linePos?.[0]?.line });
+  }
+  if (doc.errors.length) return { diagnostics, lines };
+
+  const lineAt = (path: PropertyKey[]): number | undefined => {
+    for (let n = path.length; n >= 0; n--) {
+      const node = doc.getIn(path.slice(0, n) as (string | number)[], true) as { range?: [number, number, number] } | undefined;
+      if (node?.range) return lineCounter.linePos(node.range[0]).line;
+    }
+    return undefined;
+  };
+  if (isMap(doc.contents)) {
+    for (const pair of doc.contents.items) {
+      const key = String((pair.key as { value?: unknown })?.value);
+      if (isSeq(pair.value)) {
+        lines[key] = pair.value.items.map((item) => {
+          const r = (item as { range?: [number, number, number] }).range;
+          return r ? lineCounter.linePos(r[0]).line : 0;
+        });
+      }
+    }
+  }
+
+  const result = schema.safeParse(doc.toJS());
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      diagnostics.push({
+        code: "file.shape",
+        severity: "error",
+        message: `${issue.path.join(".") || "(top level)"}: ${issue.message}`,
+        file,
+        line: lineAt(issue.path),
+        fix: "Run `kworld schema` to see the file format.",
+      });
+    }
+    return { diagnostics, lines };
+  }
+  return { data: result.data, diagnostics, lines };
+}
+
+export function listFiles(dir: string, ext: string): string[] {
+  const out: string[] = [];
+  const walk = (d: string) => {
+    for (const name of readdirSync(d).sort()) {
+      const p = join(d, name);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (name.endsWith(ext)) out.push(p);
+    }
+  };
+  try {
+    walk(dir);
+  } catch {
+    /* directory does not exist: no files */
+  }
+  return out;
+}
+
+/** Reads one claims file into a changeset. */
+export function readClaimsFile(worldDir: string, path: string): { changeset?: Changeset; diagnostics: Diagnostic[] } {
+  const file = relative(worldDir, path);
+  const parsed = parseYaml(readFileSync(path, "utf8"), claimsFileSchema, file);
+  if (!parsed.data) return { diagnostics: parsed.diagnostics };
+  const d = parsed.data;
+  const withLines = <T extends object>(items: T[] | undefined, key: string): (T & { line?: number })[] =>
+    (items ?? []).map((item, i) => ({ ...item, line: parsed.lines[key]?.[i] }));
+  return {
+    diagnostics: parsed.diagnostics,
+    changeset: {
+      source: { ...d.source, file },
+      status: d.source.kind === "authored" ? "authored" : d.source.kind === "run" ? "generated" : "source",
+      entities: withLines(d.entities, "entities"),
+      claims: withLines(d.claims, "claims"),
+      events: withLines(d.events, "events"),
+    },
+  };
+}

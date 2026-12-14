@@ -1,0 +1,258 @@
+// The checker. Schema-level checks come from the declarations in packs; code rules
+// are pack constraints. Every change, from any origin, is checked here before it is
+// committed.
+
+import type { CheckContext, ConstraintDef, Finding, PropDef, Trigger } from "./pack.ts";
+import { isRef, type Changeset, type Claim, type Diagnostic, type Severity, type Value, type WorldEvent } from "./types.ts";
+import type { Staged, World } from "./world.ts";
+
+/** What each diagnostic code means and how to fix it. Printed by `kworld explain`. */
+export const DIAGNOSTIC_DOCS: Record<string, string> = {
+  "file.syntax": "The file is not valid YAML. Fix the syntax at the given line.",
+  "file.shape": "The file does not follow the format. `kworld schema` prints the format as JSON Schema.",
+  "pack.untrusted": "A local pack is code. It is loaded only when world.yaml lists it under `trust:`.",
+  "pack.load_failed": "The pack's pack.ts could not be imported. The message carries the import error.",
+  "source.duplicate": "Two claims files declare the same source id. Each source needs its own id.",
+  "merge.ambiguous_name": "A name in a claims file matches several entities of the same type. Add `id:` to the entity in that file.",
+  "merge.type_mismatch": "A file declares an entity with a type that differs from the type the entity already has.",
+  "ref.unresolved": "A name does not match any entity. Declare the entity in the same file or use an existing id.",
+  "ref.ambiguous": "A name matches several entities. Use the id.",
+  "ref.dangling": "A soft claim points at something that is not in the world yet. Ingesting that page or chapter resolves it.",
+  "claim.no_value": "A claim needs `value:` or `ref:`.",
+  "schema.unknown_type": "The entity type is not declared by any loaded pack. Use a declared type or add it to a pack schema.",
+  "schema.unknown_prop": "The property is not declared by any loaded pack. Use a declared one (`kworld schema`) or add it to a pack schema.",
+  "schema.unknown_event_type": "The event type is not declared by any loaded pack.",
+  "schema.prop_domain": "The property is declared for other entity types than the one it is used on.",
+  "schema.value_type": "The value has the wrong kind for the property (string, number, boolean or ref).",
+  "schema.ref_type": "The property expects a reference to another type of entity.",
+  "quote.not_found": "The quoted words do not occur in the source text. Copy them exactly from the source.",
+  "time.unparsed": "No calendar of the world could read the date text, so the event was placed by its neighbours. Give a date only when the source states one.",
+  "conflict.values": "Sources give different values for a property that holds one value at a time. Both are kept; the higher-ranked source wins when the value is read.",
+  "rule.failed": "A pack rule threw an error while running.",
+  "judge.skipped": "Rules judged by a language model did not run because no model is configured.",
+};
+
+const ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 };
+
+export const hasErrors = (ds: Diagnostic[]) => ds.some((d) => d.severity === "error");
+
+export function sortDiagnostics(ds: Diagnostic[]): Diagnostic[] {
+  return [...ds].sort(
+    (a, b) => ORDER[a.severity] - ORDER[b.severity] || (a.file ?? "").localeCompare(b.file ?? "") || (a.line ?? 0) - (b.line ?? 0),
+  );
+}
+
+export interface RuleSetting {
+  enabled: boolean;
+  severity: Severity;
+  params: Record<string, unknown>;
+}
+
+/** A rule's setting for this world: the pack's default, changed by `rules:` in world.yaml. */
+export function ruleSetting(world: World, rule: Pick<ConstraintDef, "id" | "severity" | "params">): RuleSetting {
+  const base: RuleSetting = { enabled: true, severity: rule.severity ?? "error", params: { ...rule.params } };
+  const s = world.config.rules?.[rule.id];
+  if (s === undefined) return base;
+  if (typeof s === "boolean") return { ...base, enabled: s };
+  return { enabled: s.enabled ?? true, severity: s.severity ?? base.severity, params: { ...base.params, ...s.params } };
+}
+
+const kindOf = (v: Value) => (isRef(v) ? "ref" : typeof v);
+
+function checkClaimSchema(world: World, c: Claim, out: Diagnostic[]) {
+  const at = { file: c.file, line: c.line, subject: c.subject, evidence: [c.id] };
+  const def: (PropDef & { pack: string }) | undefined = world.registry.props.get(c.prop);
+  if (!def) {
+    out.push({ code: "schema.unknown_prop", severity: "warning", message: `unknown property "${c.prop}"`, ...at, fix: "Use a declared property (`kworld schema`) or add this one to a pack schema." });
+    return;
+  }
+  const subject = world.entities.get(c.subject);
+  if (subject && def.on !== "*" && !def.on.includes(subject.type)) {
+    out.push({ code: "schema.prop_domain", severity: "warning", message: `"${c.prop}" is for ${def.on.join(", ")}, but ${c.subject} is a ${subject.type}`, ...at });
+  }
+  const want = def.value.startsWith("ref") ? "ref" : def.value;
+  const got = kindOf(c.value);
+  if (want === "ref" && got === "string") {
+    out.push({ code: "ref.dangling", severity: "info", message: `${c.subject} ${c.prop} points at "${c.value}", which is not in the world yet`, ...at });
+  } else if (want !== got) {
+    out.push({ code: "schema.value_type", severity: "error", message: `"${c.prop}" takes a ${want}, got a ${got}`, ...at });
+  } else if (isRef(c.value) && def.value.includes(":")) {
+    const wantType = def.value.split(":")[1];
+    const target = world.entities.get(c.value.ref);
+    if (target && target.type !== wantType) {
+      out.push({ code: "schema.ref_type", severity: "warning", message: `"${c.prop}" points at a ${wantType}, but ${target.id} is a ${target.type}`, ...at });
+    }
+  }
+}
+
+function checkQuote(world: World, item: { quote?: { exact: string }; source: string; file?: string; line?: number; id: string }, out: Diagnostic[]) {
+  if (!item.quote) return;
+  const text = world.sourceText(item.source);
+  if (text === null || text.includes(item.quote.exact)) return;
+  out.push({
+    code: "quote.not_found",
+    severity: "warning",
+    message: `quote not found in the source text: "${item.quote.exact.slice(0, 40)}"`,
+    file: item.file,
+    line: item.line,
+    evidence: [item.id],
+    fix: "Copy the words exactly as they appear in the source.",
+  });
+}
+
+function checkEventSchema(world: World, e: WorldEvent, out: Diagnostic[]) {
+  if (!world.registry.eventTypes.has(e.type)) {
+    out.push({ code: "schema.unknown_event_type", severity: "info", message: `unknown event type "${e.type}"`, file: e.file, line: e.line, evidence: [e.id] });
+  }
+  if (e.time.text && (!e.time.span || e.time.inferred)) {
+    out.push({ code: "time.unparsed", severity: "info", message: `no calendar could read the date "${e.time.text}"`, file: e.file, line: e.line, evidence: [e.id] });
+  }
+}
+
+function matches(trigger: Trigger, kind: "world" | "event" | "claim", name?: string) {
+  if (trigger === kind) return true;
+  const [k, n] = trigger.split(":");
+  return k === kind && n === name;
+}
+
+function runConstraints(world: World, kind: "world" | "event" | "claim", item: WorldEvent | Claim | undefined, out: Diagnostic[]) {
+  const name = kind === "event" ? (item as WorldEvent).type : kind === "claim" ? (item as Claim).prop : undefined;
+  for (const rule of world.registry.constraints.values()) {
+    if (!rule.on.some((t) => matches(t, kind, name))) continue;
+    const setting = ruleSetting(world, rule);
+    if (!setting.enabled) continue;
+    const order = kind === "event" && (item as WorldEvent).order >= 0 ? (item as WorldEvent).order : undefined;
+    const ctx: CheckContext = {
+      world,
+      state: world.state(order ?? Number.POSITIVE_INFINITY, kind === "event" ? (item as WorldEvent).key : undefined),
+      event: kind === "event" ? (item as WorldEvent) : undefined,
+      claim: kind === "claim" ? (item as Claim) : undefined,
+      params: setting.params,
+    };
+    let findings: Finding[] = [];
+    try {
+      const r = rule.check(ctx);
+      findings = r ? (Array.isArray(r) ? r : [r]) : [];
+    } catch (e) {
+      out.push({ code: "rule.failed", severity: "warning", rule: rule.id, message: `rule ${rule.id} threw: ${(e as Error).message}` });
+    }
+    for (const f of findings) {
+      out.push({
+        code: rule.id,
+        rule: rule.id,
+        severity: f.severity ?? setting.severity,
+        message: f.message,
+        file: item?.file,
+        line: item?.line,
+        subject: f.subject,
+        evidence: f.evidence,
+        fix: f.fix,
+      });
+    }
+  }
+}
+
+/** Values given for a single-valued property by claims that no event started. */
+function findConflicts(world: World, out: Diagnostic[]) {
+  const groups = new Map<string, Claim[]>();
+  for (const c of world.claims) {
+    if (c.startedBy || c.rank === "deprecated") continue;
+    const def = world.registry.props.get(c.prop);
+    if (!def || def.many) continue;
+    const key = `${c.subject}\u0000${c.prop}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(c);
+  }
+  const show = (v: Value) => (isRef(v) ? v.ref : String(v));
+  for (const claims of groups.values()) {
+    const timeless = claims.filter((c) => !c.from?.span && !c.to?.span);
+    const values = [...new Set(timeless.map((c) => show(c.value)))];
+    if (values.length < 2) continue;
+    const c = timeless[0];
+    const winner = world.state().value(c.subject, c.prop);
+    out.push({
+      code: "conflict.values",
+      severity: "warning",
+      message: `${c.subject} has ${values.length} values for "${c.prop}": ${timeless.map((x) => `${show(x.value)} (${x.source})`).join("; ")}. Reads return ${winner === undefined ? "none" : show(winner)}.`,
+      subject: c.subject,
+      file: c.file,
+      line: c.line,
+      evidence: timeless.map((x) => x.id),
+      fix: "Rank the sources under `sources.ranking` in world.yaml, mark one claim `rank: deprecated`, or give the claims dates if both were true at different times.",
+    });
+  }
+}
+
+/** Checks the whole world. */
+export function checkWorld(world: World): Diagnostic[] {
+  const out: Diagnostic[] = [...world.loadDiagnostics];
+  for (const e of world.entities.values()) {
+    if (!world.registry.types.has(e.type)) {
+      const src = world.sources.get(e.sources[0]);
+      out.push({ code: "schema.unknown_type", severity: "error", message: `${e.id} has unknown type "${e.type}"`, subject: e.id, file: src?.file, fix: "Use a declared type (`kworld schema`) or add this one to a pack schema." });
+    }
+  }
+  for (const c of world.claims) {
+    checkClaimSchema(world, c, out);
+    if (!c.startedBy) checkQuote(world, c, out);
+    runConstraints(world, "claim", c, out);
+  }
+  for (const e of world.events) {
+    checkEventSchema(world, e, out);
+    checkQuote(world, e, out);
+    runConstraints(world, "event", e, out);
+  }
+  findConflicts(world, out);
+  runConstraints(world, "world", undefined, out);
+  if (world.registry.judges.size) {
+    out.push({ code: "judge.skipped", severity: "info", message: `${world.registry.judges.size} rule(s) judged by a language model did not run: no model is configured` });
+  }
+  return sortDiagnostics(out);
+}
+
+/** Checks events and claims that are staged but not yet committed. */
+export function checkStaged(world: World, staged: Staged): Diagnostic[] {
+  const out: Diagnostic[] = [...staged.diagnostics];
+  for (const c of staged.claims) {
+    checkClaimSchema(world, c, out);
+    runConstraints(world, "claim", c, out);
+  }
+  for (const e of staged.events) {
+    checkEventSchema(world, e, out);
+    runConstraints(world, "event", e, out);
+    for (const fx of e.effects) {
+      if (fx.value === undefined) continue;
+      const probe: Claim = { id: `${e.id}/effect`, subject: fx.subject, prop: fx.prop, value: fx.value, source: e.source, status: e.status, rank: "normal" };
+      checkClaimSchema(world, probe, out);
+    }
+  }
+  return sortDiagnostics(out);
+}
+
+export interface ApplyResult {
+  ok: boolean;
+  diagnostics: Diagnostic[];
+  events: WorldEvent[];
+}
+
+/**
+ * The one write path: stage the change, check it, run hooks, then commit or reject.
+ * A change with any error-level diagnostic is rejected and leaves the world as it was.
+ */
+export function applyChangeset(world: World, cs: Changeset, now: number): ApplyResult {
+  const staged = world.stage(cs, now);
+  const diagnostics = checkStaged(world, staged);
+  const hooks = [...world.registry.hooks.values()];
+  for (const hook of hooks.filter((h) => h.on === "beforeCommit")) {
+    for (const event of staged.events) {
+      const f = hook.run({ world, state: world.state(Number.POSITIVE_INFINITY, now), event });
+      if (f) diagnostics.push({ code: hook.id, rule: hook.id, severity: f.severity ?? "error", message: f.message, subject: f.subject, evidence: f.evidence, fix: f.fix });
+    }
+  }
+  if (hasErrors(diagnostics)) return { ok: false, diagnostics, events: [] };
+  world.commit(staged);
+  for (const hook of hooks.filter((h) => h.on === "afterCommit")) {
+    for (const event of staged.events) hook.run({ world, state: world.state(Number.POSITIVE_INFINITY, now), event });
+  }
+  return { ok: true, diagnostics, events: staged.events };
+}
