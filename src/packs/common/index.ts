@@ -22,10 +22,16 @@ import { isRef, type Value } from "../../core/types.ts";
 export const refOf = (v: Value | undefined): string | undefined => (isRef(v) ? v.ref : undefined);
 export const numberOf = (v: Value | undefined, fallback = 0): number => (typeof v === "number" ? v : fallback);
 
-/** The side an actor acts for: the organisation it leads, else its allegiance, else itself. */
+/**
+ * The side an actor acts for. In order: itself when it holds land of its own; the
+ * organisation it leads when that organisation holds land; whoever it serves; any
+ * organisation it leads; itself.
+ */
 export function sideOf(state: StateView, actor: string): string {
-  const led = state.referrers("leader", actor).find((id) => state.entity(id)?.type === "Organization");
-  return led ?? refOf(state.value(actor, "allegiance")) ?? actor;
+  if (state.referrers("holder", actor).length) return actor;
+  const led = state.referrers("leader", actor).filter((id) => state.entity(id)?.type === "Organization");
+  const landed = led.find((id) => state.referrers("holder", id).length);
+  return landed ?? refOf(state.value(actor, "allegiance")) ?? led[0] ?? actor;
 }
 
 export const placesHeldBy = (state: StateView, side: string): string[] => state.referrers("holder", side);

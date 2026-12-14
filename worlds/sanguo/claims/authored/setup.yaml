@@ -1,0 +1,133 @@
+# Written by hand. The novel gives no map and no comparable troop numbers, so the run
+# needs these: which places are next to each other, and a rough strength for each lord
+# as of 初平四年. Strength is an abstract number (about one per thousand men).
+kworld: "0.1"
+source:
+  id: authored/setup
+  kind: authored
+  title: Map adjacency and starting strengths for runs
+  wasAttributedTo: Claude (agent), written by hand, not taken from the novel
+  generatedAt: "2026-12-15"
+
+entities:
+  - { key: 西凉, type: Place }
+  - { key: 长安, type: Place }
+  - { key: 弘农, type: Place }
+  - { key: 洛阳, type: Place }
+  - { key: 河内, type: Place }
+  - { key: 陈留, type: Place }
+  - { key: 南阳, type: Place }
+  - { key: 上党, type: Place }
+  - { key: 冀州, type: Place }
+  - { key: 渤海, type: Place }
+  - { key: 平原, type: Place }
+  - { key: 幽州, type: Place }
+  - { key: 东郡, type: Place }
+  - { key: 北平, type: Place }
+  - { key: 青州, type: Place }
+  - { key: 北海, type: Place }
+  - { key: 徐州, type: Place }
+  - { key: 兖州, type: Place }
+  - { key: 山阳, type: Place }
+  - { key: 豫州, type: Place }
+  - { key: 淮南, type: Place }
+  - { key: 广陵, type: Place }
+  - { key: 江东, type: Place }
+  - { key: 荆州, type: Place }
+  - { key: 江夏, type: Place }
+  - { key: 长沙, type: Place }
+  - { key: 曹操, type: Person }
+  - { key: 袁绍, type: Person }
+  - { key: 公孙瓒, type: Person }
+  - { key: 袁术, type: Person }
+  - { key: 刘表, type: Person }
+  - { key: 陶谦, type: Person }
+  - { key: 李傕, type: Person }
+  - { key: 马腾, type: Person }
+  - { key: 刘备, type: Person }
+  - { key: 孔融, type: Person }
+  - { key: 张邈, type: Person }
+  - { key: 刘虞, type: Person }
+  - { key: 孔伷, type: Person }
+  - { key: 王匡, type: Person }
+  - { key: 袁遗, type: Person }
+  - { key: 张超, type: Person }
+  - { key: 张杨, type: Person }
+  - { key: 张济, type: Person }
+  - { key: 孙策, type: Person }
+  - { key: 吕布, type: Person }
+
+claims:
+  - { subject: 西凉, prop: adjacentTo, ref: 长安 }
+  - { subject: 长安, prop: adjacentTo, ref: 弘农 }
+  - { subject: 弘农, prop: adjacentTo, ref: 洛阳 }
+  - { subject: 洛阳, prop: adjacentTo, ref: 河内 }
+  - { subject: 洛阳, prop: adjacentTo, ref: 陈留 }
+  - { subject: 洛阳, prop: adjacentTo, ref: 南阳 }
+  - { subject: 河内, prop: adjacentTo, ref: 上党 }
+  - { subject: 河内, prop: adjacentTo, ref: 冀州 }
+  - { subject: 上党, prop: adjacentTo, ref: 冀州 }
+  - { subject: 冀州, prop: adjacentTo, ref: 渤海 }
+  - { subject: 冀州, prop: adjacentTo, ref: 平原 }
+  - { subject: 冀州, prop: adjacentTo, ref: 幽州 }
+  - { subject: 冀州, prop: adjacentTo, ref: 东郡 }
+  - { subject: 渤海, prop: adjacentTo, ref: 平原 }
+  - { subject: 渤海, prop: adjacentTo, ref: 幽州 }
+  - { subject: 幽州, prop: adjacentTo, ref: 北平 }
+  - { subject: 平原, prop: adjacentTo, ref: 青州 }
+  - { subject: 平原, prop: adjacentTo, ref: 东郡 }
+  - { subject: 青州, prop: adjacentTo, ref: 北海 }
+  - { subject: 北海, prop: adjacentTo, ref: 徐州 }
+  - { subject: 东郡, prop: adjacentTo, ref: 兖州 }
+  - { subject: 东郡, prop: adjacentTo, ref: 陈留 }
+  - { subject: 兖州, prop: adjacentTo, ref: 陈留 }
+  - { subject: 兖州, prop: adjacentTo, ref: 山阳 }
+  - { subject: 兖州, prop: adjacentTo, ref: 徐州 }
+  - { subject: 山阳, prop: adjacentTo, ref: 徐州 }
+  - { subject: 山阳, prop: adjacentTo, ref: 豫州 }
+  - { subject: 陈留, prop: adjacentTo, ref: 豫州 }
+  - { subject: 豫州, prop: adjacentTo, ref: 南阳 }
+  - { subject: 豫州, prop: adjacentTo, ref: 淮南 }
+  - { subject: 徐州, prop: adjacentTo, ref: 广陵 }
+  - { subject: 广陵, prop: adjacentTo, ref: 江东 }
+  - { subject: 广陵, prop: adjacentTo, ref: 淮南 }
+  - { subject: 淮南, prop: adjacentTo, ref: 江东 }
+  - { subject: 南阳, prop: adjacentTo, ref: 荆州 }
+  - { subject: 荆州, prop: adjacentTo, ref: 江夏 }
+  - { subject: 江夏, prop: adjacentTo, ref: 江东 }
+  - { subject: 荆州, prop: adjacentTo, ref: 长沙 }
+  - { subject: 曹操, prop: strength, value: 30 }
+  - { subject: 袁绍, prop: strength, value: 45 }
+  - { subject: 公孙瓒, prop: strength, value: 30 }
+  - { subject: 袁术, prop: strength, value: 35 }
+  - { subject: 刘表, prop: strength, value: 35 }
+  - { subject: 陶谦, prop: strength, value: 20 }
+  - { subject: 李傕, prop: strength, value: 40 }
+  - { subject: 马腾, prop: strength, value: 25 }
+  - { subject: 刘备, prop: strength, value: 6 }
+  - { subject: 孔融, prop: strength, value: 8 }
+  - { subject: 张邈, prop: strength, value: 10 }
+  - { subject: 刘虞, prop: strength, value: 15 }
+  - { subject: 孔伷, prop: strength, value: 8 }
+  - { subject: 王匡, prop: strength, value: 8 }
+  - { subject: 袁遗, prop: strength, value: 6 }
+  - { subject: 张超, prop: strength, value: 6 }
+  - { subject: 张杨, prop: strength, value: 8 }
+  - { subject: 张济, prop: strength, value: 12 }
+  - { subject: 孙策, prop: strength, value: 8 }
+  - { subject: 吕布, prop: strength, value: 10 }
+  - { subject: 袁绍, prop: hostileTo, ref: 公孙瓒 }
+  - { subject: 曹操, prop: hostileTo, ref: 陶谦 }
+  - { subject: 袁术, prop: hostileTo, ref: 刘表 }
+  - { subject: 孙策, prop: hostileTo, ref: 刘表 }
+  - { subject: 李傕, prop: hostileTo, ref: 马腾 }
+
+events:
+  - id: e1
+    type: event
+    title: 初平四年诸侯所在（手写设定）
+    time: 初平四年
+    effects:
+      - { subject: 孙策, prop: location, ref: 江东 }
+      - { subject: 吕布, prop: location, ref: 南阳 }
+      - { subject: 吕布, prop: allegiance, op: end }

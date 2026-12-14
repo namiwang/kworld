@@ -10,6 +10,7 @@ import {
   defineResolver,
   violation,
   type Outcome,
+  type Proposal,
   type StateView,
 } from "../../../src/core/pack.ts";
 import type { EffectDraft } from "../../../src/core/types.ts";
@@ -32,8 +33,19 @@ const eras = (list: readonly (readonly [string, number])[]) => list.map(([name, 
 
 // ---- helpers ----
 
-/** Lords are living people with a strength: the ones who act in a run. */
-const lords = (state: StateView) => state.entities("Person").filter((p) => isAlive(state, p.id) && numberOf(state.value(p.id, "strength")) > 0).map((p) => p.id);
+/**
+ * Lords are the ones who act in a run: living people with a strength who hold land
+ * or serve nobody. Someone with a strength who serves a lord and holds nothing is
+ * part of that lord's forces.
+ */
+const lords = (state: StateView) =>
+  state
+    .entities("Person")
+    .filter((p) => isAlive(state, p.id) && numberOf(state.value(p.id, "strength")) > 0)
+    .filter((p) => placesHeldBy(state, p.id).length > 0 || !refOf(state.value(p.id, "allegiance")))
+    .map((p) => p.id);
+/** A lord cannot feed more men than the land allows. */
+const strengthCap = (state: StateView, lord: string) => 15 + placesHeldBy(state, lord).length * 15;
 const officers = (state: StateView, lord: string) => state.referrers("allegiance", lord).filter((id) => isAlive(state, id));
 const isHostile = (state: StateView, a: string, b: string) =>
   state.values(a, "hostileTo").some((v) => refOf(v) === b) || state.values(b, "hostileTo").some((v) => refOf(v) === a);
@@ -130,7 +142,8 @@ const recruitTroops = defineResolver({
   action: "recruit",
   resolve({ state, actor, rng }): Outcome {
     const before = numberOf(state.value(actor, "strength"));
-    const gain = Math.round(placesHeldBy(state, actor).length * rng.between(2, 5) + before * 0.03);
+    const room = Math.max(0, strengthCap(state, actor) - before);
+    const gain = Math.min(room, Math.round(placesHeldBy(state, actor).length * rng.between(1, 3)) + 1);
     return {
       type: "recruit",
       title: `${nameOf(state, actor)}招兵买马，增兵${gain}`,
@@ -177,7 +190,9 @@ const harvest = defineProcess({
     const effects: EffectDraft[] = [];
     for (const lord of lords(state)) {
       const held = placesHeldBy(state, lord).length;
-      if (held) effects.push({ subject: lord, prop: "strength", value: numberOf(state.value(lord, "strength")) + held * 3 });
+      const now = numberOf(state.value(lord, "strength"));
+      const next = Math.min(Math.max(now, strengthCap(state, lord)), now + held * 2);
+      if (held && next !== now) effects.push({ subject: lord, prop: "strength", value: next });
     }
     return effects.length ? [{ type: "process", title: "秋收，诸侯各得粮草兵源", effects }] : [];
   },
@@ -189,19 +204,11 @@ const warlord = definePolicy({
   id: "sanguo.warlord",
   summary: "Each lord attacks weaker neighbours (enemies first), occupies empty land, or recruits.",
   actors: ({ state }) => lords(state),
-  decide({ state, actor, rng }) {
+  decide({ state, actor, rng }): Proposal | null {
     const mine = numberOf(state.value(actor, "strength"));
     const held = placesHeldBy(state, actor);
     const reach = reachable(state, actor);
     const empty = reach.filter((p) => !refOf(state.value(p, "holder")));
-
-    if (!held.length) {
-      // A landless lord takes empty land when there is some, otherwise wanders.
-      if (empty.length) return { action: "claim", params: { place: { ref: rng.pick(empty)! } }, reason: "无立足之地，先取一城" };
-      const here = refOf(state.value(actor, "location"));
-      const next = here ? rng.pick(neighbours(state, here)) : undefined;
-      return next && rng.chance(0.5) ? { action: "move", params: { to: { ref: next } }, reason: "漂泊无依，另投他处" } : null;
-    }
 
     const targets = reach
       .map((place) => ({ place, holder: refOf(state.value(place, "holder")) }))
@@ -210,12 +217,21 @@ const warlord = definePolicy({
       .filter((t) => mine > t.theirs * (t.hostile ? 1.1 : 1.5))
       .sort((x, y) => Number(y.hostile) - Number(x.hostile) || x.theirs - y.theirs);
 
+    if (!held.length) {
+      // A landless lord takes empty land, or a weak neighbour's, and otherwise wanders now and then.
+      if (empty.length) return { action: "claim", params: { place: { ref: rng.pick(empty)! } }, reason: "无立足之地，先取一城" };
+      if (targets.length && rng.chance(0.3)) return { action: "attack", params: { place: { ref: targets[0].place } }, reason: "无立足之地，夺城自立" };
+      const here = refOf(state.value(actor, "location"));
+      const next = here ? rng.pick(neighbours(state, here)) : undefined;
+      return next && rng.chance(0.08) ? { action: "move", params: { to: { ref: next } }, reason: "漂泊无依，另投他处" } : null;
+    }
+
     if (targets.length && rng.chance(0.45)) {
       const t = targets[0];
       return { action: "attack", params: { place: { ref: t.place } }, reason: t.hostile ? `与${nameOf(state, t.holder)}有仇，兴兵讨之` : `${nameOf(state, t.holder)}势弱，可图其地` };
     }
     if (empty.length && rng.chance(0.4)) return { action: "claim", params: { place: { ref: rng.pick(empty)! } }, reason: "其地无主，可取" };
-    return rng.chance(0.6) ? { action: "recruit", reason: "积草屯粮，以待天时" } : null;
+    return mine < strengthCap(state, actor) && rng.chance(0.4) ? { action: "recruit", reason: "积草屯粮，以待天时" } : null;
   },
 });
 
