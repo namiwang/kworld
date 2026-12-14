@@ -1,0 +1,28 @@
+kworld: "0.1"
+id: sanguo
+name: 三国演义
+summary: The world of the novel 三国演义 (Romance of the Three Kingdoms), built one chapter at a time.
+language: zh
+license: CC0-1.0
+packs:
+  - kworld.common
+  - ./pack
+trust:
+  - ./pack
+time:
+  # Tried in this order when a date names no calendar.
+  calendars: [han, shu, wu, ce]
+  display: han
+sources:
+  ranking: [sanguoyanyi, authored]
+models:
+  ingest: claude-sonnet-5-5
+  agent: claude-haiku-5-5
+run:
+  start: 初平四年
+  step: 30
+  policy: sanguo.warlord
+  agents:
+    provider: scripted
+  budget:
+    maxSteps: 240
