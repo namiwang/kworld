@@ -1,0 +1,3383 @@
+{{Infobox character
+|games       =FO4, FOWW, FOSO
+|label       =FO4
+|image       =Strong.png
+|image desc  =Appearance {{in|FO4}}
+|label2      =FOSO
+|image2      =FSO UI C ShopIcon Strong.png
+|image desc2 =Hero card {{in|FOSO}}
+|race        =[[Super mutant (Fallout 4)|Institute super mutant]]
+|affiliation =[[Super mutant (Fallout_4)#Fist's clan|Fist's clan]] (formerly)<br />[[Rex Goodman]]<br />[[Sole Survivor]] (optional)
+|family      =Sole Survivor - "leader" (optional)
+|role        =Protector<br />Bodyguard<br />[[Fallout 4 companions|Companion]]
+|location    =[[The Commonwealth]]
+* [[Trinity Tower]]
+|quests      =[[Curtain Call]]
+|level       =10→
+|special     ={{SPECIAL|24,12,8,1,6,18,1}}
+|derived     =[[Hit Points]]: 245+ ([Player Level - 10] x 5)<br />[[Carry Weight]]: 270 .lbs
+|actor       =[[Sean Schemmel]]
+|dialogue    =[[CompanionStrong.txt]]
+|voice type  =NPCMStrong
+|aggression  =Aggressive
+|confidence  =Foolhardy
+|assistance  =Helps Allies
+|eye color   =Green
+|hairstyle   =None
+|height      =1.00
+|combat style=csCompStrong
+|GECK race   =SuperMutantRace
+|edid        =CompanionStrong
+|formid      ={{ID|00027682}}
+|refid       ={{ID|0003f2bb}}
+}}
+
+{{Quotation|Milk is secret to humans. Mack Beth say milk make humans strong. Stronger than super mutants. Strong find milk, drink milk. Make super mutants stronger than humans.|sound=Fo4 Strong MilkSecretToHumans.ogg}}
+
+'''Strong''' is an [[Super mutant (Fallout 4)|Institute super mutant]] residing in [[Trinity Tower]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]], thrown in a cell with wasteland poet [[Rex Goodman]] because he wants to obtain the power of the "milk of human kindness" from [[human]]s. He is a possible [[Fallout 4 companions|companion]] of the [[Sole Survivor]].
+
+==Background==
+Like every other super mutant found in the Commonwealth, Strong was created by [[the Institute]] through their experiments with a modified strain of the [[Forced Evolutionary Virus]], though any specifics related to Strong's past humanity are unknown. He claims he has only vague memories of being inside their [[The Institute (location)|underground facility]], and what he does remember, he does not think of fondly.<ref>Strong: ''"Human ever seen Institute? Strong not remember much. Not like what remember though."''<br />([[CompanionStrong.txt|Strong's dialogue]])</ref> By [[Timeline (2250-2300)#2287|2287]], he is a member of a warband led by the mutant named [[Fist (super mutant)|Fist]] inhabiting [[Trinity Tower]] in the [[Back Bay]] neighborhood of [[Boston]]. At least one of his exploits during this time involved entering [[Fens Street sewer|the sewers]] under [[the Fens]] near [[Diamond City]] with his brothers, where they encountered, attacked, and [[Cannibalism|ate]] a group of humans.<ref>Strong: ''"Strong come here with brothers once. Ate a group of humans. Long time ago. No one human knows."''<br />([[CompanionStrong.txt|Strong's dialogue]])<br />{{small|'''Note:''' This dialogue only occurs if Strong is brought as an active companion when entering the [[Fens street sewer]].}}</ref>
+
+Sometime before the Sole Survivor woke up in [[Vault 111]] on October 23, 2287, Trinity Tower was visited by radio host and aspiring poet [[Rex Goodman]] from the [[WRVR broadcast station]], who was attempting to reintroduce the super mutants to human culture by reading them the works of [[William Shakespeare|Shakespeare]], specifically ''Macbeth''. This inadvertently led to Strong becoming fascinated with the "milk of human kindness" from a line in Act 1, Scene 5 of the play. However, rather than its intended metaphorical reference, the super mutant took it quite literally and thought that it was referring to "milk" as a physical liquid that he could find and drink which would give super mutants the "secret power" of humans.<ref>[[Rex Goodman]]: ''"I came here to teach these poor, ignorant creatures culture. I started with Macbeth. I guess they found it funny. All of them except Strong here."''<br />Strong: ''"Strong learn secret to human power from Mack Beth. Milk of human kindness. Strong will find milk. Strong will drink milk. Strong will have secret power of humans."''<br />([[RexGoodman.txt|Rex Goodman's dialogue]])</ref>
+
+When Strong began voicing his intentions to find the "milk of human kindness," his super mutant brothers grew annoyed with his appeals to the words of a human, and imprisoned him along with Rex in a cell at the top of the Tower. When asked about him, Rex states that the other mutants were planning to toss Strong off the tower, even taking bets on "how many times he would bounce."<ref>The [[Sole Survivor]]: ''"What are the super mutants going to do with Strong?"''<br />[[Rex Goodman]]: ''"Throw him off the building. They're taking bets on how many times he'll bounce."''<br />([[RexGoodman.txt|Rex Goodman's dialogue]])</ref>
+
+==Personality==
+At a glance, Strong seems to fit the archetype of a typical Commonwealth super mutant: unintelligent, naturally violent, and carrying a lust for battle at all times. The major trait that sets him apart from most of his brethren is an ability to think critically: whereas most of his brethren dismiss humans as being physically weaker and thus inferior, Strong has come to notice that despite their physical weakness, humans have consistently managed to pose a serious challenge to super mutants and other respective dangers of the wasteland. Instead of acknowledging the two races have different strengths, however, he initially determined that if super mutants could discover the secret to humankind's ability to survive, then they could truly dominate the wasteland. This, combined with the above-mentioned misinterpretation of Rex Goodman's delivery of William Shakespeare, is the origin of Strong's drive to find the "milk of human kindness."
+
+Through extended travels with the Sole Survivor, Strong may slowly realize that humanity's strength comes from its ability to come together to face threats, while super mutants tend to be divided and operate only on local levels. As a result, he will hope to find a way to instill this quality into super mutants, most likely through force. Despite his assurance of humans having a "secret power" his kind does not, Strong believes that there is much about super mutant society that makes them more worthy to inhabit the world, such as that every super mutant is a "brother" to the rest,<ref>Strong: ''"Human help brother. Super mutants help brothers."''<br>([[CompanionStrong.txt|Strong's dialogue]])</ref><ref>Strong: ''"Strong will bring brothers here one day. Make good home."''<br>([[CompanionStrong.txt|Strong's dialogue]])</ref> resources are shared equally between brothers,<ref>Strong: ''"Give what is needed. That Super mutant way. Human to human. Super mutant to super mutant."''<br>([[CompanionStrong.txt|Strong's dialogue]])</ref><ref>Strong: ''"Why keep and not share? Strong share with brothers. Make all super mutants stronger."''<br>([[CompanionStrong.txt|Strong's dialogue]])</ref> and when conflicts occur between brothers, they are dealt with straightforwardly through violence instead of what he sees as humanity's constant, boring need to talk about their problems.<ref>Strong: ''"Too much talk. Time to kill."''<br>([[CompanionStrong.txt|Strong's dialogue]])</ref><ref>Strong: ''"Walk and talk boring. Human should fight more."''<br>([[CompanionStrong.txt|Strong's dialogue]])</ref>
+
+In terms of the major powers in the Commonwealth, Strong applies the usual super mutant view: respect determined through strength, both of the individual and the group.<ref>Strong: ''"{{tooltip|This human good fighter. Kill many brothers.|Stern}} Someday Strong smash."''<br>([[CompanionStrong.txt#94|Strong's dialogue]])<br>{{small|'''Note:''' This dialogue only occurs when swapping out Strong for [[Danse|Paladin Danse]] as the new active [[Fallout 4 companions|companion]].}}</ref><ref>Strong: ''"{{tooltip|Ghoul good fighter. Strong approve.|Concerned}}"''<br>([[CompanionStrong.txt#97|Strong's dialogue]])<br>{{small|'''Note:''' This dialogue only occurs when swapping out Strong for [[John Hancock|Hancock]] as the new active [[Fallout 4 companions|companion]].}}</ref> He respects the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]] only as far as they have proven to be a serious threat to super mutants that he would like to fight and possibly destroy.<ref>Strong: ''"Steel brotherhood! Strong hates brotherhood."''<br>([[CompanionStrong.txt#46|Strong's dialogue]])</ref><ref>Strong: ''"{{tooltip|Brotherhood! Strong fight! Strong kill all brotherhood!|Battle frenzy}}"''<br>([[CompanionStrong.txt#1353|Strong's dialogue]])</ref> Conversely, he does not hold much favor for either [[the Railroad]] or [[the Institute]] due to their more subversive methods of "sneaky-killing"<ref>Strong: ''"No sneaky killing. Humans should not kill humans that way."''<br>([[CompanionStrong.txt#1461|Strong's dialogue]])</ref> and association with the "fake men" of [[synth]]kind.<ref>Strong: ''"{{tooltip|Crazy humans. Helping fake humans is stupid.|Confident}}"''<br>([[CompanionStrong.txt#118|Strong's dialogue]])</ref><ref>Strong: ''"{{tooltip|Why help fake man? Not human.|Disgust}}"''<br>([[CompanionStrong.txt#1343|Strong's dialogue]])</ref> The only faction that receives even a moderate amount of genuine respect from Strong are the [[Commonwealth Minutemen|Minutemen]], as their goals of a unified Commonwealth working and fighting together mirrors the collectivist nature of super mutant society.<ref>[[Preston Garvey]]: ''"We need someone who can bring the whole Commonwealth together in a common cause. And I think you've got it in you to be that leader."''<br>Strong: ''"Human good leader."''<br>The [[Sole Survivor]]: ''"Okay. I'll do it."''<br>Strong: ''"Good."''<br>([[PrestonGarvey.txt|Preston Garvey]] and [[CompanionStrong.txt|Strong's dialogue]])</ref><ref>Strong: ''"Like should help like. Human should help human. It is good."''<br>([[CompanionStrong.txt#827|Strong's dialogue]])</ref><ref>Accepting settlement quests, either independently or as part of a Minutemen radiant quest, is one of a few repeatable triggers for [[Affinity|approval]] from Strong.</ref>
+
+==Interactions with the player character==
+Strong is first encountered when the Sole Survivor tries to rescue Rex Goodman from Trinity Tower during [[Curtain Call]]. There, Strong has been caged alongside Rex, and aids them in defeating Fist and escaping from the tower in order to find the "milk of human kindness." Afterwards, Strong will wait at the bottom of Trinity Tower until hired as a companion.
+
+===Interactions overview===
+{{Interactions FO4
+|essential       =yes
+|temp companion  =yes
+|perm companion  =yes
+|perk            =[[Berserk]]
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =
+|quests involved =* [[Curtain Call]]
+}}
+
+===Companion===
+* Strong becomes available as a companion after completing [[Curtain Call]] by speaking with Rex Goodman in the lobby of Trinity Tower.
+* Strong cannot be romanced.
+* Despite being essential and unable to be killed, Strong has a death quote.
+* Strong will never crouch down even when the player character enters [[Sneak (Fallout 4)|Sneak]] mode themselves, meaning he is a poor choice of a companion when trying to be stealthy.
+* He will occasionally give the player character various raw meats when spoken to, similar to [[Piper Wright]] giving sweets and [[Robert MacCready|MacCready]] giving ammo.
+* Although Strong can claim that he will only use [[Sledgehammer (Fallout 4)|sledgehammers]], [[Hunting rifle (Fallout 4)|hunting rifles]], and [[Laser gun (Fallout 4)|laser guns]],<ref>The [[Sole Survivor]]: ''"We need to swap some gear."''<br />Strong: ''"Strong use hammer, hunting rifle, and lasers. Not use other guns or armor. Those for puny humans."''<br />([[CompanionStrong.txt#249|Strong's dialogue]])</ref> he can still be equipped with heavy weapons like [[Missile launcher (Fallout 4)|missile launchers]] and [[Minigun (Fallout 4)|miniguns]], and stronger weapon types including [[Super sledge (Fallout 4)|super sledges]] and [[Gauss rifle (Fallout 4)|Gauss rifles]] (see [[#Inventory|Inventory]] for the list of weapons he can equip). Conversely, he is limited to wearing [[Fallout 4 armor and clothing#Super mutant apparel|super mutant armor]], found in various super mutant strongholds throughout the Commonwealth (including several pieces found spread around Trinity Tower during Curtain Call).
+* Strong's health is about 50-60 hit points higher than most other companions. Only [[Curie]] as a Ms. Nanny has higher health, at least until around level 50. Like most companions, he levels up with the Sole Survivor. His higher than normal health is balanced out by being limited to only equipping super mutant armor, which offers only moderate protection compared to higher-tier human armors, let alone power armor. The best available combination of super mutant armor for Strong provides slightly less protection than a full suit of unmodified basic [[Metal armor (Fallout 4)|metal armor]].
+* Strong has the second-best default carrying capacity at 200 pounds. This cannot be increased with armor mods since he is unable to wear normal armor, nor can super mutant armor be modified in any way.
+* Strong has the highest [[Strength (Fallout 4)|Strength]] attribute of all companions at 24, followed by [[X6-88]] at 16.
+* If he is dismissed without designating a settlement, Strong will return to the lobby level of Trinity Tower. This is also where he will wait if not immediately recruited as a companion after Curtain Call. Upon returning to him, he may be found engaged in combat with nearby enemies - including super mutants on upper floors of the tower. He cannot be spoken to until after leaving combat.
+* Due to the encompassing range of his dislikes, Strong can be a difficult companion to garner admiration from as most of the dislike-triggering actions are sometimes hard to avoid when exploring ruins or negotiating with NPCs. On the other hand, since he likes killing things (and as with all companions, time spent with the Sole Survivor), he is a good companion for exploring unmapped areas as long as one sticks to just finding and killing all hostile occupants of an area/building and/or avoids picking too many locks.
+** One good way to boost Strong's affinity is to purchase guard dogs from the friendly Super Mutant [[Erickson]] on [[the Island]] in the ''[[Far Harbor (add-on)|Far Harbor]]'' add-on. While Strong will dislike the meeting, if present, purchasing the dog [[Duke (Far Harbor)|Duke]] or wolf [[Mishka]] from Erickson for 250 caps will garner a Like trigger from Strong; purchasing the mutant hound [[Gracie (Far Harbor)|Gracie]] will garner a Love trigger from Strong. However, he does not seem to Like or Love buying subsequent dogs, wolves or mutant hounds from Erickson, though.
+** Another easy way to gain Strong's admiration is to pick the [[Cannibal (Fallout 4)|Cannibal]] perk. When performing quests that involve clearing out large numbers of raiders from a location, one must attempt to eat the various corpses. Saving and loading between feedings will allow one to bypass the waiting period between Like triggers.
+** Progressing [[Duty or Dishonor]] for the Brotherhood of Steel has an opportunity to gain four likes in a row for Strong during the final encounter with [[D. Clarke|Clarke]].
+** Despite saying that someday all humans will be destroyed, Strong likes it when the Sole Survivor helps settlers, either independently or for the Minutemen, as well as choosing the bloodthirsty dialogue options when accepting these quests. This is one of the most effective ways to get his approval as it is the only act of charity that he tolerates.
+* Like other companions, while in an area with non-corpse [[Fallout 4 containers and storage|containers]], Strong may make unique comments about searching through them:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Looting comments
+|-
+! style="width: 25%;" | Context
+! style="width: 75%;" | Comment
+
+|-
+| rowspan="3" | Noticing a nearby container
+| ''"{{tooltip|Strong open things. Look around.|mostly talking to self, though purposefully loud enough for player to hear so he knows you're going to investigate}}"''
+|-
+| ''"{{tooltip|Strong find things to take.|mostly talking to self, though purposefully loud enough for player to hear so he knows you're going to investigate}}"''
+|-
+| ''"{{tooltip|Maybe something here.|mostly talking to self, though purposefully loud enough for player to hear so he knows you're going to investigate}}"''
+|-
+| rowspan="3" | Container locked
+| ''"{{tooltip|Locks. Strong hates locks.|as in "I can't do that, because the thing you asked me to open is locked" / Irritated}}"''
+|-
+| ''"{{tooltip|Stupid locks.|as in "I can't do that, because the thing you asked me to open is locked" / Irritated}}"''
+|-
+| ''"{{tooltip|Open, damn you.|as in "I can't do that, because the thing you asked me to open is locked" / Irritated}}"''
+|}
+
+===Effects of player's actions===
+* Upon reaching maximum [[affinity]] with Strong, he grants the [[Berserk]] perk which offers a temporary 20% increase to [[Melee Damage]] when the player character's [[Hit Points|HP]] drops below 25% of their current total.
+* If Strong follows the Sole Survivor to give [[Brian Virgil]] the [[experimental serum]] he needs to cure himself of FEV, he will join in on the conversation by expressing panic at the thought of being "cured" and no longer being a super mutant. The Sole Survivor can either assure him that he won't be cured or agree with him that Virgil's cure should not be allowed to continue leading to attacking him.
+* Strong will often voice disapproval of the player using crafting stations or picking up junk items, saying that they are wasting time tinkering and the items they take are useless, but these actions do not have any actual effect on his affinity.
+* Strong will occasionally voice his approval of the Brotherhood of Steel after joining, saying that the "metal men" are "worthy" even though he dislikes the Sole Survivor entering [[Power armor (Fallout 4)|power armor]] and will cause a Hate trigger if he witnesses the Sole Survivor joining them.
+* When entering the command deck of [[The Prydwen|the ''Prydwen'']] during [[Shadow of Steel]]/[[Reveille]], Strong will refuse to enter the room where [[Arthur Maxson]] is giving his speech and remains outside, not entering until it is over.
+* Strong will voice approval if the Sole Survivor sides with [[the Institute]] and destroys the Brotherhood, stating that the super mutants can easily beat the Institute.
+* Strong seems to like entering the set of [[T-45 power armor (Fallout 4)|T-45 power armor]] on the roof of the [[Museum of Freedom]] during [[When Freedom Calls]], but will disapprove of all others, saying "human look like robot."
+
+===Other interactions===
+* Strong will not comment if brought to [[Nate]]/[[Nora]]'s corpse in [[Vault 111]].
+* When dismissed to a settlement, Strong will gravitate towards [[chemistry station (Fallout 4)|chemistry station]]s if any are present.
+* While idling at a beach or waterfront with Strong, one of his comments has him claim to "swim good" and that it primarily helps him with catching [[Mirelurk (Fallout 4)|mirelurks]] that he wants to eat.<ref>Strong: ''"Strong swim good. Have to when catching Mirelurks."''<br />([[CompanionStrong.txt#679|Strong's dialogue]])</ref>
+* Strong can sometimes be seen interacting with the large cooking pots present in some super mutant camps (unusable to the player character), stirring the pot and tasting its contents.
+* Although Strong refuses to actually enter a [[pillory]] if assigned to one, the player character will still get the trophy/achievement [[Time Out]] for the act of assigning him to it.
+* Like other companions, while idling near certain [[Fallout 4 merchants|merchants]] around the Commonwealth, Strong may start a unique conversation:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Bartender/Merchant conversations
+|-
+! style="width: 25%;" | Character and Location
+! style="width: 75%;" | Conversation
+
+|-
+| [[Henry Cooke]] - [[Colonial Taphouse]]
+| Strong: ''"Bah! Humans drink. Humans get weak. Strong is not weak. {{tooltip|Give Strong water now. Strong thirsty.|a command to the bartender}}"''<br>Cooke: ''"Uh... whatever you say big fellah."''<br>Strong: ''"Not fellah. Strong. Strong thirsty."''<br>Cooke: ''"{{tooltip|Like I said. One drink. On the house.|Doing everything he can to no make Strong angry. / Nervous}}"''<br>Strong: ''"Looks like piss. Tastes like it too."''
+|-
+| [[Deezer]] - [[Covenant]]
+| Strong: ''"Humans always drinking. Makes them weak. {{tooltip|Metal man? Why is metal man here?|surprised and confused / Surprised}}"''<br>Deezer: ''"Do you like lemonade my dear green goliath? It's the freshest of Deezer's latest batch."''<br>Strong: ''"{{tooltip|What is lemon aid?|Thinks the word "lemonade" is two words}}"''<br>Deezer: ''"Hmm. A cultural barrier I see. Just trust me. It's a marvelous elixir made with Deezer's own secret ingredients."''<br>Strong: ''"Looks like piss. Tastes like piss."''
+|-
+| [[Settler (Fallout 4)|Settler]]-run [[drink stand]] - Various [[Fallout 4 settlements|settlements]]
+| Strong: ''"No drinks for Strong. Strong not thirsty. Another human with drinks. Humans must like drinks a lot."''<br>Settler: ''"Um... okay. I got no problem with that. Or with you."''<br>Strong: ''"Ha! Human is weak. Strong can smell fear."''<br>Settler: ''"Yep, that's me. A puny, frightened human. Not worth killing or even hurting."''<br>Strong: ''"Strong agree. Not worth fighting. Human worthless."''
+|-
+| [[Joe Savoldi]] - [[Bunker Hill]]
+| Strong: ''"Drinks. Always drinks with humans. Water. Give Strong water."''<br>Savoldi: ''"{{tooltip|Holy crap! A super mutant!|shocked / Surprised}} {{tooltip|Is it tamed? I mean are you tamed? I mean, sure, one water coming right up.|Afraid}}"''<br>Strong: ''"Tamed? Human thinks Strong is like hound? Strong should smash puny human!"''<br>Savoldi: ''"{{tooltip|No! No smashing! How about I just get you a water and leave you alone?|Afraid}}"''<br>Strong: ''"Bah! Human weak. Like all humans."''
+|-
+| {{BugOut}} [[Takahashi]] - [[Diamond City market]]<ref group="Note">A bug prevents Strong from properly triggering his conversation with Takahashi, meaning it will never be heard in normal gameplay.</ref>
+| Strong: ''"Strange place. Not inside like other human places. Metal man. Robot. Strong not thirsty."''<br>Takahashi: ''"Nan-ni shimasho-ka?"''<br>Strong: ''"Wha...? Robot is broken. Why keep broken robot?"''<br>Takahashi: ''"Nan-ni shimasho-ka?"''<br>Strong: ''"{{tooltip|Bah! Piece of junk.|disgusted}}"''
+|-
+| [[Vadim Bobrov]] - [[Dugout Inn]]
+| Strong: ''"Drinks. Humans get stupid with drinks. Give Strong water. Or hound blood."''<br>Vadim: ''"Uh... fresh out of hound blood. Not a lot of water either."''<br>Strong: ''"Just give Strong drink."''<br>Vadim: ''"{{tooltip|I'll get you a Bobrov's. It's kind of like water.|nervous smile, trying to not upset him. / Grateful}}"''<br>Strong: ''"Smells funny. Tingles."''
+|-
+| [[Wellingham]] - Colonial Taphouse
+| Strong: ''"Human thirsty again? Why robot? Strong confused."''<br>Wellingham: ''"A super mutant. One of the green brotherhood. How splendid."''<br>Strong: ''"Shut up, robot. Strong not thirsty. Strong smash robots that talk too much."''<br>Wellingham: ''"Righto. No drinks. No talking. The customer is always right I say. Even if the customer is big and green. That's what keeps people coming back here. My attention to customer service. I'm extremely attentive. Why sometimes I know what they want before they even say anything."''<br>Strong: ''"{{tooltip|Shut up!|screamed in anger}}"''
+|-
+| [[Whitechapel Charlie]] - [[The Third Rail]]
+| Strong: ''"{{tooltip|More drinks. Humans drink and drink and drink.|disgust}} Robot again? Why always robots?"''<br>Charlie: ''"We make the most congenial bartenders. Plus we are never tempted to sample the merchandise."''<br>Strong: ''"Strong not thirsty. Go away metal man."''<br>Charlie: ''"{{tooltip|No need to get huffy. I'll just go back to tidying up.|wounded pride}}"''<br>Strong: ''"Good. Strong not like robots."''
+|}
+* {{BugOut}} {{Icon|FO4FH}} The super mutant trapper [[Erickson]] is supposed to have a unique one-time greeting if he meets Strong as an active companion at [[Horizon Flight 1207]], in which he would give the player character a [[super mutant bearskin outfit]]<!--DLC03_ADV017_LItem_Strong--> for Strong to wear.<ref>{{BugOut}} [[Erickson]]: ''"Here, this is for your friend. Not often that I see other super mutants willing to travel with a human."''<br />([[DLC03 ADV017 Erikson.txt|Erickson's dialogue]]) {{Small|Adds a copy of the LeveledItem <tt>DLC03_ADV017_LItem_Strong</tt>, which contains a super mutant bearskin outfit}}</ref> This dialogue never plays because it is placed too low in priority relative to Erickson's normal greetings.<ref>Greeting line structure in Scene <tt>DLC03_ADV017_EriksonMain</tt> in quest <tt>DLC03_ADV017</tt>.</ref>
+
+===Range of interests===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2"| Range of interests
+
+|-
+! Approvals
+! Disapprovals
+|-style="vertical-align:top;"
+| width=50% |
+; Likes
+* Helping others. (he will like radiant quests, like Minutemen radiant settlement quests, upon choosing the bottom dialogue when accepting/helping; other "helpful" quests will be disliked.)
+* Responding with ''"you're in luck"'' then ''"teach a lesson"'' when accepting "[[Kidnapping]]" radiant quests from settlers. 
+* Responding with the violent dialogue option when accepting "[[Defend (Minutemen)|Defend]]" radiant quests from settlers.
+* Choosing "I don't take orders" when first speaking to [[Piper Wright|Piper]] outside [[Diamond City]].
+* Picking "fun destroying things" and "get revenge" during [[Story of the Century]] gives two likes.
+* Calling [[Ann Codman]] a bitch during the introductory conversation with her.
+* Choosing "make me" and "already have some" when speaking to [[Abbot]] about paint for the first time will garner two separate likes. 
+* Painting Diamond City's wall the wrong color, then choosing "paint is paint" when speaking to Abbot during [[Painting the Town]].
+* Choosing "Mercenary" when speaking to [[Hawthorne]] for the first time.
+* Offer help to [[Ellie Perkins]] in finding [[Nick Valentine]] during [[Jewel of the Commonwealth]].
+* Telling Nick Valentine ''"Don't lie to me, Nick. You're one of them."'' during [[Getting a Clue]].
+* Saying ''"get to the point"'' When being offered raider troubles radiant quests: 
+* Eating corpses with the [[Cannibal (Fallout 4)|Cannibal]] perk.
+* Aggressive dialogue choices. (This mainly refers to unfriendly NPCs; Strong will still often dislike sarcasm or negative responses.)
+* Completing the [[SAFE test]] and subsequently entering [[Covenant]].
+* Choosing the more abusive comments in [[Confidence Man]].
+* Threatening [[Scarlett (Fallout 4)|Scarlett]] into spending time with [[Travis Miles|Travis]].
+* Telling [[Travis Miles|Travis]] it's his fault that [[Vadim Bobrov|Vadim]] was kidnapped.
+* Calling [[Vadim Bobrov]] an "idiot" when rescuing him.
+* Asking for more money from [[Wellingham]] in [[The Devil's Due]]
+* Accepting less reputable quests such as securing [[chems]].
+** Asking for more money for such quests will result in a dislike.
+* Asking [[Maria (Fallout 4)|Maria]] why she did not handle it and hearing that the [[Sole Survivor]] is not afraid of raiders on [[Special Delivery]].
+* Threaten [[Thomas (Fallout 4)|Brother Thomas]] during [[Emogene Takes a Lover]].
+* Calling [[Emogene Cabot]] crazy after rescuing her.
+* Telling [[Jack Cabot]] that he does not care about [[Lorenzo Cabot]] on [[The Secret of Cabot House]].
+* Killing [[Lorenzo Cabot]].
+* Telling [[Magnolia]] one does not like jazz.
+* Calling [[John Hancock|Hancock]] a junkie.
+* Agreeing to investigate the [[Pickman Gallery]] for Hancock.
+* Describing the [[Pickman Gallery]] to Hancock as beautiful.
+* Being sarcastic to [[Sheffield]].
+* Giving [[Sheffield]] a [[Nuka-Cola (Fallout 4)|Nuka-Cola]].
+* Arrest [[Crocker]] in [[The Disappearing Act]].
+* Telling [[Moe Cronin]] that baseball was even more violent than he thought.
+* Giving the cure to [[Austin Engill]] at the end of [[Hole in the Wall]].
+* He likes when the Sole Survivor refuses to help [[Billy Peabody|Billy]] and dislikes when he offers to take him home. This behavior is probably set incorrectly. He even says: "Small human should be with his kind, this is good." while the message "Strong dislikes this." is displayed. He will also appreciate the attempt to convince Billy [his] parents are dead. Only trying to convince him once without pushing it can grant a like from Strong and keep the opportunity to complete the [[Kid in a Fridge]] quest.
+* Telling [[Preston Garvey]] ''"the feeling's mutual"'' and then agreeing to join him in [[Sanctuary Hills]] at the end of [[When Freedom Calls]] for two likes.
+* Powering on [[Radio Freedom]] after retaking [[the Castle]] with the Minutemen during [[Taking Independence]].
+* Test firing the [[artillery piece (Fallout 4)|artillery piece]] in [[Old Guns]].
+* Giving [[Danny Sullivan]] a [[Stimpak (Fallout 4)|stimpak]] in [[In Sheep's Clothing]].
+* Answering [[Duff (Fallout 4)|Doctor Duff]] sarcastically when she asks what type of radiation rays we are most concerned about.
+* Answering Yes to Duff when asked to return a [[Bloatfly gland (Fallout 4)|bloatfly gland]].
+* Telling [[Desdemona]] that slavery is wrong and risks life on [[Road to Freedom]].
+* Telling [[Ricky Dalton]] to not commit suicide after asking him to create a distraction during [[Tradecraft]].
+* Answering "If I let you" when talking to [[Pickman]].
+* Answering "Look after yourself" and "Saving [[synth]]s is noble" when talking to [[Joe Savoldi]] in [[Bunker Hill]].
+* Responding with 'Delays are bad' when first meeting [[Old Man Stockton]].
+* Telling [[Roger Warwick]] that "this place reeks" when he talks about his farm.
+* Being sarcastic or successfully convince [[Darla (Fallout 4)|Darla]] that she is a more dominant alpha figure than [[Skinny Malone]] during [[Unlikely Valentine]], thus inciting violence.
+* Choosing to attack Skinny Malone after asking him about his relationship with Nick.
+* Asking [[X4-18]] for grenades during [[The Battle of Bunker Hill]].
+* Four likes in a row from taking a hard line with Clarke at the climax of [[Duty or Dishonor]].
+* Choosing to attack [[Henry Cooke]] in [[Diamond City Blues]].
+* Telling [[Wiseman]] that [[The Slog]] is ugly.
+** Telling Wiseman that "It won't matter." afterwards.
+* Purchasing dogs or wolves from [[Erickson]].{{Icon|FO4FH}}
+* Choosing the sarcastic option when confronted by [[Finn (Fallout 4)|Finn]] in [[Goodneighbor]].
+* Choosing the sarcastic option when first talking to Hancock.
+* Choosing the sarcastic option when talking to [[Vault-Tec rep]].
+* Choosing the 'kill him already' option and have human [[Art (human)|Art]] kill [[Art (synth)|synth Art]].
+* Threaten [[Manny]] when entering the [[Compound]] during [[Human Error]] quest.
+* Telling [[Roslyn Chambers|Doctor Roslyn Chambers]] that [[The Institute]] must die.
+* Asking [[Honest Dan]] for more caps after siding with him during Human Error quest.
+* Threaten [[Diamond City security]] to free [[Mel (Fallout 4)|Mel]] from prison during [[The Big Dig]].
+* Betray [[Bobbi No-Nose]] at the end of The Big Dig.
+* Alternatively, side with Bobbi at the end of The Big Dig, then agree to kill her when requested to by [[John Hancock|Hancock]] for ''[[Recruiting Hancock]]''.
+* Threaten the [[First mate (robot)|First Mate]] during [[Last Voyage of the U.S.S. Constitution]].
+* Decide to help the scavengers during Last Voyage of the U.S.S. Constitution.
+* Threatening to have Madison Li shot if she doesn't help rebuild Liberty Prime during [[Liberty Reprimed]].
+* Choosing violence when talking to [[Brother Henri]] during Liberty Reprimed.
+* Telling [[Blake Abernathy]] that his deceased daughter got what she deserved.
+* Accepting [[Rogue Robot]] radiant quests. {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Accusing [[Jezebel]] of lying when questioning her about the [[Mechanist (Automatron)|Mechanist]]. {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Calling the unnamed [[Harriet (Far Harbor)|Child of Atom missionary]] on the way to [[Acadia (location)|Acadia]] crazy when meeting her during [[Walk in the Park]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Choose subliminal messages as parameter for the [[phoropter prototype]]. {{Icon|FO4VW|link=Vault-Tec Workshop}}
+* Telling [[Sierra Petrovita]] "I can help" before accepting her quest. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Harvey (Nuka-World)|Harvey]] his family is probably dead. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling Harvey "I'll Help You." {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Killing Harvey. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Choosing the "They'll fear me" option when talking with [[Porter Gage]] about the gangs during [[An Ambitious Plan]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Commenting that "raiders are stupid" after asking Gage if raiders are the same. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Mags Black|Mags]] that killing [[Colter]] was thrilling. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Nisha]] that rules are needed to recover. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Threatening Nisha to do what the [[Sole Survivor]] says as overboss. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Killing the Nuka World raiders. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+; Loves
+* Threatening [[Sinjin]] and his men during the last part of [[The Silver Shroud]].
+* Choosing violence on [[Crocker]] in [[The Disappearing Act]].
+* Telling [[Brian Virgil|Virgil]] that his research on turning super mutants back to humans needs to stop.
+* Killing Virgil.
+* Asking [[Gabriel (Fallout 4)|Gabriel]] what kind of deal he can offer, then refusing his deal by stating the Sole Survivor takes what they want, in [[Synth Retention]].
+* Three likes can be obtained during [[Pinned]] by threatening the Minutemen, telling the scientist "you screwed up" and later "screw you."
+* Killing the Railroad when speaking with Desdemona in [[End of the Line]].
+* Choosing violence on [[McDonough]] in [[In Sheep's Clothing]].
+* Not siding with Doctor Chambers in Human Error.
+* Killing settlers while another companion who hates the action witnesses it.
+* Killing Miranda, Neil, Officer Edwards and the few other guards upon completing and exiting Vault 81. <!--(Instant idolization?!?!)--> - If Vault 81 quest complete, does not effect standing or cause hostility with Vault 81.
+* Murdering the Child of Atom encountered during Walk in the Park.{{Icon|FO4FH}}
+* Purchasing a [[Mutant hound (Fallout 4)|mutant hound]] from Erickson.{{Icon|FO4FH}}
+* Killing [[Machete Mike]] during [[Hull Breach]] after declining to sell the power tools to him.{{Icon|FO4FH}}
+
+| width=50% |
+; Dislikes
+* Stealing. (The "dislike" notice never appears, but stealing red items, or stealing from inside unlocked containers, lowers the affinity by 1.00)
+* Pickpocketing. (Same as stealing, it lowers affinity by 1.00 but there is no notification message)
+* Picking locks.
+* Entering power armor.
+* Asking for more money from Hancock when asking for work.
+* Saying the song was "Lovely" when first speaking to [[Magnolia]].
+* Convincing people with [[Charisma (Fallout 4)|Charisma]].
+* Healing [[Dogmeat (Fallout 4)|Dogmeat]].
+* Speaking as the shroud during [[The Silver Shroud]].
+* Accepting more reputable quests.
+* Freeing [[Lorenzo Cabot]].
+* Giving chems to [[Mama Murphy]].
+* Boarding a vertibird that has been called in.
+* Giving the [[Vault-Tec rep]] a new home to cheer him up.
+* Accepting [[Theodore Collins]]' deal during [[Mystery Meat]].
+* Siding with [[the Railroad]] when speaking with Desdemona in [[End of the Line]].
+* Returning the [[Pristine deathclaw egg]] to its nest in [[The Devil's Due]].
+* Attempting to reject the [[Deliverer]] during [[Tradecraft]].
+* Successfully convincing Darla to leave [[Skinny Malone]] and return to her loving parents during [[Unlikely Valentine]].
+* Any attempt to talk [[Paul Pembroke]] down when confronting [[Henry Cooke]] in [[Diamond City Blues]].
+* Speaking covertly when first meeting [[Old Man Stockton]] in [[Bunker Hill]].
+* Convince [[Bobbi No-Nose]] to leave at the end of [[The Big Dig]].
+* Telling [[First mate (robot)|First Mate]] that there is misunderstanding or to calm down during [[Last Voyage of the U.S.S. Constitution]].
+* Passing any of the dialogue checks to avoid conflict when talking to [[Henri|Brother Henri]] during [[Liberty Reprimed]].
+* Keeping [[Drinkin' Buddy]] for yourself in [[Trouble Brewin']].
+* Being told to calm down when speaking to [[Brian Virgil|Virgil]] after he becomes human again.
+* Telling [[Brian Virgil|Virgil]] that his research is far from complete.
+* Rescuing [[H2-22]] to [[Ticonderoga]] will result in a 'dislike' message whichever response is chosen.
+* Ask Dr. Chambers to spare [[Amelia Stockton|Amelia]] during Human Error quest.
+* Using any response to Erickson after he asks player character to "come down and talk." {{Icon|FO4FH}}
+* Telling [[Oswald the Outrageous]] to "Go Help Her," "Give Rachel's Holotape" or "There's No Cure." {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Lying to [[Sierra Petrovita]] when asked about the Nuka-Cola Museum. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Offering [[Harvey (Nuka-World)|Harvey]] a stimpak. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Choosing the "I understand" option when talking with Harvey after surviving the Gauntlet. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Mags Black|Mags]] that killing [[Colter]] was boring. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling Mags that you intend to use [[Nuka-World (location)|Nuka-World]] to make as much caps as you can. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Nisha]] "Rules Hold us Back." {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling Nisha the gauntlet should be shut down. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+
+; Hates
+* Joining the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]].
+* Telling [[Phyllis Daily]] one is a member of the Brotherhood and has to exterminate her since she is a synth.
+* Bringing the experimental serum to [[Brian Virgil|Virgil]].
+* Telling [[Brian Virgil|Virgil]] that he is right to continue his research on reversing the [[Forced Evolutionary Virus|FEV]]
+* Claiming to [[Myrna]] about not being human.
+* Accepting [[Public Knowledge]] from [[Daisy (Fallout 4)|Daisy]] in Goodneighbor.
+* Giving [[Moe Cronin]] the signed glove, signed card, and signed ball during [[Out in Left Field]].
+* Avoiding violence when receiving Gabriel's recall code from [[X6-88]] in Synth Retention.
+* Passing the speech check with [[X9-27]] and then opening fire on the synths during [[Operation Ticonderoga]].
+* Collaring a super mutant. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+|}
+
+===Reaction comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Reaction comments
+
+|-
+! width:50%| Context
+! width:50%| Comment(s)
+
+|-
+| rowspan="8"| Waiting for response
+|''"Well?"''
+|-
+|''"{{tooltip|Speak, human.|Impatient}}"''
+|-
+|''"Human confused?"''
+|-
+|''"Say something."''
+|-
+|''"'''{A loud belch)'''"''
+|-
+|''"Is brain stuck?"''
+|-
+|''"Human smells funny."''
+|-
+|''"Say something."''
+
+|-
+| rowspan="5"| Dogmeat incapacitated<ref group="Note" name="StrongReactsDogmeat">This reaction trigger is difficult to achieve in normal gameplay due to it being impossible to have both [[Dogmeat (Fallout 4)|Dogmeat]] and Strong as companions simultaneously. The only possible way is to intentionally injure Dogmeat or place him in a situation where he fully depletes his [[Hit Points|HP]] while Strong is nearby.</ref>
+|''"Dog weak. Weak must die."''
+|-
+|''"Dog hurt. Can we eat it now?"''
+|-
+|''"Leave dog behind. It hurt bad."''
+|-
+|''"Dog hurt. Shall Strong finish dog off?"''
+|-
+|''"Dog dying. Should eat dog while fresh."''
+
+|-
+| rowspan="5"| Dogmeat healed<ref group="Note" name="StrongReactsDogmeat"/>
+|''"Why heal dog? Dog taste good."''
+|-
+|''"Should leave weak and injured to die."''
+|-
+|''"Too bad. Strong know how to cook dog."''
+|-
+|''"Should kill dog, not heal dog. Strong hungry."''
+|-
+|''"Why heal dog? Dog not human. Let dogs help dogs."''
+
+|-
+| rowspan="7"| PC's limb(s) become crippled
+|''"Cripple not matter. Fight anyway."''
+|-
+|''"Wounded? Ignore pain. No weakness."''
+|-
+|''"No weakness. No pain. Even if wounded."''
+|-
+|''"Human not need head to shoot and smash."''
+|-
+|''"Human's arm broken. Kick and bite instead."''
+|-
+|''"Human's leg wounded. Make enemies come to you."''
+|-
+|''"Pain makes human strong. Makes Strong stronger."''
+
+|-
+| rowspan="15"| Limb(s) become crippled
+|''"Strong's arm wounded."''
+|-
+|''"Strong cannot smash. Arm wounded."''
+|-
+|''"{{tooltip|Strong not care if arm hurt.|Defiant}}"''
+|-
+|''"{{tooltip|Strong still fight with broken arm.|Defiant}}"''
+|-
+|''"{{tooltip|If Strong cannot hold hammer, Strong smash with fist!|Defiant}}"''
+|-
+|''"Strong leg hurt bad."''
+|-
+|''"Strong's leg wounded."''
+|-
+|''"Strong still strong, even if no legs."''
+|-
+|''"Strong not need leg to smash."''
+|-
+|''"Strong cannot run. Leg wounded."''
+|-
+|''"Strong head hurt. Head wounded."''
+|-
+|''"Strong not need head to smash."''
+|-
+|''"Strong not care if head hurt."''
+|-
+|''"Strong not use head anyway. Strong use hammer."''
+|-
+|''"Hah! Strong not fight with head. Strong fight with hammer!"''
+
+|-
+| rowspan="5"| Shooting outside combat
+|''"Yes human! Smash first. Talk later."''
+|-
+|''"Haha yes human! Strong has your back."''
+|-
+|''"Strong was getting bored. Let's smash!"''
+|-
+|''"Shooting here. Better get ready for a fight."''
+|-
+|''"Human trying to start trouble? Strong ready for a fight."''
+
+|-
+| rowspan="5"| Murdered a non-combatant
+|''"Good kill."''
+|-
+|''"Good. One less human."''
+|-
+|''"Hah! A good death. Strong like."''
+|-
+|''"That one was weak. Best to kill."''
+|-
+|''"Human right to kill. Only strongest live."''
+
+|-
+| rowspan="5"| Picking locks
+|''"{{tooltip|Why so many locks?|Irritated}}"''
+|-
+|''"Should just break. Faster."''
+|-
+|''"Strong hates locks."''
+|-
+|''"Stop fiddling. Smash!"''
+|-
+|''"{{tooltip|Yes!|Triumphant}}'
+
+|-
+| rowspan="5"| Hacking terminals
+|''"Stupid machines."''
+|-
+|''"Stupid computers. Just smash."''
+|-
+|''"Computers worthless. Waste of time."''
+|-
+|''"Strong bored. Need smash something."''
+|-
+|''"Computer not work for Strong. Just sit there, with stupid words."''
+
+|-
+| rowspan="5"| Building via the [[Workshop (Fallout 4)|workshop]]
+|''"Change junk into that? Bah!"''
+|-
+|''"Why fix? Just get new one."''
+|-
+|''"Tinker, tinker, tinker. Strong bored."''
+|-
+|''"Humans like machines too much. Make humans weak."''
+|-
+|''"Human waste time. Smash someone and take things. Much faster."''
+
+|-
+| rowspan="5"| Entering [[Power armor (Fallout 4)|power armor]]
+|''"Human look like robot."''
+|-
+|''"Strong not need power armor."''
+|-
+|''"Power armor make human good fighter."''
+|-
+|''"{{tooltip|Bah! Power armor.|Disdain}}"''
+|-
+|''"Humans weak. Strong not want power armor."''
+
+|-
+| rowspan="5"| Entering a [[Vertibird (Fallout 4)|vertibird]]
+|''"Strong not like. Vertibird can fall."''
+|-
+|''"Vertibird? Human machine. Not for Strong."''
+|-
+|''"Vertibird worthy enemy. Many missiles to kill."''
+|-
+|''"If Strong supposed to fly, Strong should have own wings."''
+|-
+|''"Humans have too many machines. Machines make humans weak."''
+
+|-
+| rowspan="4"| Drinking [[alcohol]]
+|''"Strong not want any."''
+|-
+|''"Stupid human. Drink make you weaker."''
+|-
+|''"You not good leader. Drink make human weak."''
+|-
+|''"Human shouldn't drink. Make human lazy and bad fighter."''
+
+|-
+| rowspan="5"| Using [[chems]]
+|''"Chems bad."''
+|-
+|''"Strong not like chems."''
+|-
+|''"Super mutants don't use chems."''
+|-
+|''"Foolish human should not use chems."''
+|-
+|''"Chems make human weak, not strong."''
+
+|-
+| rowspan="5"| Having an [[addiction]]
+|''"Bah! Chems are for weaklings."''
+|- 
+|''"Chems make all humans weak."''
+|- 
+|''"Strong say many times. Chems bad."''
+|- 
+|''"This why super mutants not use chems."''
+|- 
+|''"Human weak now. Chems make human weak."''
+
+|-
+| rowspan="5"| Taking [[radiation]] damage
+|''"Stay away from glow."''
+|-
+|''"Rads try to make Strong weak. Hah!"''
+|-
+|''"Glow hurt human."''
+|-
+|''"Glow hurt? Not hurt Strong much."''
+|-
+|''"Rads hurt humans. Not hurt Super mutants much."''
+
+|-
+| rowspan="5"| Having high rads
+|''"Human, you not look so good."''
+|-
+|''"Human look very sick. Look very weak."''
+|-
+|''"Human needs to find human doctor. Make you better."''
+|-
+|''"Any more rads and human might turn into Ghoul. Or just be dead."''
+|-
+|''"If human too weak to go on, Strong not carry you. Leave weak human to die."''
+
+|-
+| rowspan="4"| Stealing owned items
+|''"That good. Need more."'
+|-
+|''"Human should take more. Might need it."'
+|-
+|''"Good human, just take what need. Not waste time."'
+|-
+|''"Now human learning. Much easier to take than make."'
+
+|-
+| rowspan="3"| [[Pickpocket (Fallout 4)|Picking pockets]]
+|''"Smash and take. Is much quicker."''
+|-
+|''"Why sneaking, human? Just smash and take."''
+|-
+|''"Not how Strong would have done, but work for human."''
+
+|-
+| rowspan="9"| PC giving orders
+|''"What?"''
+|-
+|''"Yes human?"''
+|-
+|''"What you need?"''
+|-
+|''"Strong listening."''
+|-
+|''"Need Strong to smash something?"''
+|-
+|''"Tell Strong what to do."''
+|-
+|''"'''{Just a grunt}'''"''
+|-
+|''"What needs smashing?"''
+|-
+|''"{{tooltip|What?|Irritated}}"''
+
+|-
+| rowspan="3"| Asked to wait
+|''"Strong wait here."''
+|-
+|''"Stay here? Strong confused."''
+|-
+|''"Don't forget Strong. Come back."''
+
+|-
+| rowspan="3"| Asked to follow
+|''"Lead, human."''
+|-
+|''"Strong will follow."''
+|-
+|''"Strong understand."''
+
+|-
+| rowspan="6"| Asked to do something that is disliked
+|''"Can't do that human.{{sic}}"''
+|-
+|''"Strong not want to do that."''
+|-
+|''"No! Not ask Strong to do that again."''
+|-
+|''"Strong never do that."''
+|-
+|''"Do it yourself human."''
+|-
+|''"No."''
+
+|-
+| rowspan="5"| Asked to do something that is impossible
+|''"Sorry human, can't."''
+|-
+|''"Can't help human with that."''
+|-
+|''"Strong not able to do that."''
+|-
+|''"Can't do that."''
+|-
+|''"Not do that. Sorry."''
+
+|-
+| rowspan="4"| Asked to go to an unreachable spot
+|''"Strong can't."''
+|-
+|''"Strong can't do that."''
+|-
+|''"Strong not know how."''
+|-
+|''"Strong can't get there."''
+
+|-
+| rowspan="5"| Offering item(s) to PC
+|''"Take meat. Make human strong."''
+|-
+|''"Here. Eat meat before it spoils."''
+|-
+|''"Human hungry? Strong have meat to share."''
+|-
+|''"Strong have extra meat. Take some human."''
+|-
+|''"Good meat. Not too fresh. Have some human."''
+
+|-
+| rowspan="5"| Choosing generous dialogue options
+|''"Human help brother. Super mutants help brothers."''
+|-
+|''"Strong see what human did. Human did good thing."''
+|-
+|''"Is this kindness? Like milk of human kindness. Show Strong more."''
+|-
+|''"Human give milk of kindness? Strong confused. Show Strong more."''
+|-
+|''"Humans help humans. Strong like. Super mutants help super mutants."''
+
+|-
+| rowspan="5"| Choosing nice dialogue options
+|''"Only weak human would do that."''
+|-
+|''"Bah! Human too nice to other humans."''
+|-
+|''"Was that kindness? Like milk of human kindness?"''
+|-
+|''"Should be hard with humans. Teach them to be strong."''
+|-
+|''"Should not be weak with other humans."''
+
+|-
+| rowspan="5"| Choosing peaceful dialogue options
+|''"Bah. Not enough killing."''
+|-
+|''"Not kill? Human weak. Should kill."''
+|-
+|''"Stupid human. Should fight, not talk."''
+|-
+|''"Human should kill the weak. Weak deserve to die."''
+|-
+|''"Why human not smash? Strong would have smashed."''
+
+|-
+| rowspan="5"| Failing peaceful dialogue checks
+|''"Hah! This why talking not good. Just smash."''
+|-
+|''"Hah! Waste of time. Time to smash."''
+|-
+|''"Foolish human. Why ask? Just take."''
+|-
+|''"Peace is human weakness. Super mutants fight."''
+|-
+|''"No time for human friendly. Let Strong smash."''
+
+|-
+| rowspan="5"| Choosing selfish dialogue options
+|''"Human selfish. Bad human."''
+|-
+|''"Super mutant brothers share. Stupid humans greedy."''
+|-
+|''"See how super mutants better than humans. Super mutants not selfish."''
+|-
+|''"Stupid human. Keeping make all humans weak. Super mutants share with brothers."''
+|-
+|''"Why keep and not share? Strong share with brothers. Make all super mutants stronger."''
+
+|-
+| rowspan="5"| Choosing mean/rude dialogue options
+|''"That one is weak."''
+|-
+|''"Human is tough on other human. Is good leader."''
+|-
+|''"Life is hard. Humans should learn to be tough."''
+|-
+|''"Only strong humans survive. That human weak."''
+|-
+|''"{{tooltip|Ha ha ha! Weak human.|Taunting}}"''
+
+|-
+| rowspan="5"| Choosing violent dialogue options
+|''"Yes! Kill! Smash!"''
+|-
+|''"Blood! Guts! Gore! Strong like."''
+|-
+|''"Human right to give pain. Pain makes other humans stronger."''
+|-
+|''"This good. Hurting weak ones drives them away. Make all humans strong."''
+|-
+|''"Strong see why human good fighter. Human like pain and death. Strong like pain and death."''
+
+|-
+| rowspan="5"| Demanding higher caps rewards
+|''"Stupid caps. Waste of time."''
+|-
+|''"Humans like caps too much."''
+|-
+|''"Caps worthless human thing."''
+|-
+|''"Strong not care about stupid caps."''
+|-
+|''"Why care about caps? Can't eat or shoot caps."''
+
+|-
+| rowspan="4"| Receiving quest rewards
+|''"Give, take, what is difference?"''
+|-
+|''"What is reward? Not understand."''
+|-
+|''"Human can keep. Not useful to Strong."''
+|-
+|''"Strong only want milk of human kindness."''
+
+|-
+| rowspan="5"| Walking around naked
+|''"Green skin look better."''
+|-
+|''"No armor? Stupid human."''
+|-
+|''"Stupid human. Wear armor."''
+|-
+|''"Human weak with no armor."''
+|-
+|''"Skinny, ugly human. Put armor on."''
+
+|-
+| rowspan="3"| Swimming in water
+|''"Strong not mind getting wet, but walking faster."''
+|-
+|''"Swim is for fish, not humans and super mutants."''
+|-
+|''"Human should not stay in water long. Can make human sick and weak."''
+
+|-
+| rowspan="4"| Landing from a tall jump
+|''"Not safe human. Too puny."''
+|-
+|''"Strong is super mutant, not bird!"''
+|-
+|''"Careful human. Might get hurt falling like that."''
+|-
+|''"Strong think that was bad idea. Not want to get smashed by ground."''
+
+|-
+| rowspan="11"| [[Cannibal (Fallout 4)|Eating corpses]]
+|''"That one looks stringy."''
+|-
+|''"Liver and heart are best parts."''
+|-
+|''"Strong hungry too. Save some for Strong."''
+|-
+|''"Should hang that. Tastes better after two days."''
+|-
+|''"Careful with fingers and toes. They get stuck in teeth."''
+|-
+|''"Ghoul meat make Strong sick."''<ref group="Note" name="StrongMunchies">This line is conditioned on consuming the corpses of [[Feral ghoul (Fallout 4)|feral ghouls]] and/or [[Super mutant (Fallout 4)|super mutants]], requiring taking [[Cannibal (Fallout 4)|Cannibal]] rank 2.</ref>
+|-
+|''"Nasty meat. Not good for eating."''<ref group="Note" name="StrongMunchies"/>
+|-
+|''"Strong wait for fresh meat. Ghoul meat tastes rotten."''<ref group="Note" name="StrongMunchies"/>
+|-
+|''"Give honor to brother by taking his flesh."''<ref group="Note" name="StrongMunchies"/>
+|-
+|''"Save some for Strong. Fallen brother died well."''<ref group="Note" name="StrongMunchies"/>
+|-
+|''"Eat well, human. Take strength from dead brother. It is our way."''<ref group="Note" name="StrongMunchies"/>
+
+|-
+| rowspan="5"| Looting corpses
+|''"Victor's spoils."''
+|-
+|''"Living take what dead leave."''
+|-
+|''"Dead not need things. We take."''
+|-
+|''"Should Strong check guts too?"''
+|-
+|''"Dead not care. Things ours now."''
+
+|-
+| rowspan="5"| Picking up [[Fallout 4 magazines|magazines]]
+|''"Human like reading boring words."''
+|-
+|''"Stupid book. Strong not understand."''
+|-
+|''"Human, why look at words? What they tell you?"''
+|-
+|''"What book say? Where to find milk of human kindness."''
+|-
+|''"Strong not need words. Strong use smashing to get what he wants. Not words."''
+
+|-
+| rowspan="5"| Donating items to others
+|''"That is good thing. Share with humans."''
+|-
+|''"Helping human in need is good thing. For humans."''
+|-
+|''"Brothers give to brothers that need. It is right thing."''
+|-
+|''"Like should help like. Human should help human. It is good."''
+|-
+|''"Give what is needed. That Super mutant way. Human to human. Super mutant to super mutant."''
+
+|-
+| rowspan="5"| Triggering a [[land mine]]
+|''"Mines hurt legs."''
+|-
+|''"Hah! Stupid human."''
+|-
+|''"Watch steps, human."''
+|-
+|''"No pain. No weakness."''
+|-
+|''"Watch for flashy light and beeps."''
+
+|-
+| rowspan="4"| Becoming [[Encumbered|overencumbered]]
+|''"Human too weak to carry everything."''
+|-
+|''"Greedy human. Get rid of useless junk."''
+|-
+|''"Human, not need to take everything you find."''
+|-
+|''"Guns and ammo all you need. Forget human junk."''
+
+|-
+| rowspan="5"| Dropping an item from [[inventory]]
+|''"Leave caps. Worthless junk."''
+|-
+|''"Stupid humans. Caps useless."''
+|-
+|''"Why humans like caps so much?"''
+|-
+|''"Stupid caps. Make humans do stupid things."''
+|-
+|''"Caps worthless. Can't eat them. Can't shoot them."''
+
+|-
+| rowspan="6"| Trading items from inventory
+|''"Here."''
+|-
+|''"Give to me human."''
+|-
+|''"Strong can carry a lot."''
+|-
+|''"You share with Strong?"''
+|-
+|''"Strong can carry for you."''
+|-
+|''"This what Strong carrying for human."''
+
+|-
+| rowspan="4"| Picking up pre-War items
+|''"Old human junk, worst kind of human junk."''
+|-
+|''"Leave old human junk. Only slow you down."''
+|-
+|''"Fine human, take old junk, but Strong not see point."''
+|-
+|''"If this useful stuff, would not be left by other humans."''
+
+|-
+| rowspan="5"| Picking up rare items
+|''"Yes!"''
+|-
+|''"We find. We take."''
+|-
+|''"Plunder! It is good."''
+|-
+|''"That make human better fighter."''
+|-
+|''"Hah! Now our enemies flee in fear!"''
+
+|-
+| rowspan="4"| Picking up junk items
+|''"Leave human junk. Is useless."''
+|-
+|''"Why always take human junk? Not need."''
+|-
+|''"Human should not take junk, less space for guns."''
+|-
+|''"Strong not understand why human always take garbage. Must be human thing."''
+|}
+
+===Combat comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Combat comments
+
+|-
+! width:50%| Context
+! width:50%| Comment(s)
+
+|-
+| Attacking
+| ''"Strong smash!"''
+
+|-
+| rowspan="7"| Damaged in combat
+|''"Stop hurting Strong."''
+|-
+|''"Strong not feel pain!"''
+|-
+|''"Aggh. Strong smash you for that!"''
+|-
+|''"Haha! You think that hurt Strong?"''
+|-
+|''"Strong smash!"''
+|-
+|''"{{tooltip|Oof!|getting hit/wounded in combat}}"''
+|-
+|''"{{tooltip|Yah!|getting hit/wounded in combat}}"''
+
+|-
+| rowspan="5"| Incapacitated in combat
+|''"Hold them off human. Strong hurt."''
+|-
+|''"Aggh...Strong hit bad."''
+|-
+|''"Hold them off, human. Strong hurt bad."''
+|-
+|''"Strong... need... rest..."''
+|-
+|''"Strong hurt bad."''
+
+|-
+| rowspan="5"| [[Stimpak (Fallout 4)|Healed]] in combat
+|''"Why human help Strong? Strong not human."''
+|-
+|''"Should let weak and injured die."''
+|-
+|''"Strong feel better. But human should not help Strong."''
+|-
+|''"Strong confused. Why human help? Super mutants only help super mutants."''
+|-
+|''"{{tooltip|Humans help humans. Super mutant help super mutants. Human should not help Strong.|Confused about this "unnatural" act}}"''
+
+|-
+| Killed in combat<ref group="Note">This reaction trigger is difficult to achieve in normal gameplay due to companions typically being [[Fallout 4 companions#Essential status|essential]] while active and will merely be incapacitated if their [[Hit Points|HP]] is reduced to zero, even in [[survival mode]]. Some companions can lose their essential status once they reach the lowest [[affinity]] threshold and leave permanently.</ref>
+|''"Aggh...Human...Stronger"''
+
+|-
+| Delivering power attacks
+|''"Strong kill!"''
+
+|-
+| Using [[Thrown explosive|grenades]]
+|''"Strong make you explode!"''
+
+|-
+| rowspan="3"| Enemy using grenades
+|''"Duck human. Quick!"''
+|-
+|''"Human, move now!"''
+|-
+|''"Watch out human!"''
+
+|-
+| rowspan="7"| Combat taunt
+|''"Nothing can beat Strong!"''
+|-
+|''"Strong want to hear you die!"''
+|-
+|''"Strong will smash your brains out!"''
+|-
+|''"Get them human! Smash them. Crush them. Kill them!"''
+|-
+|''"Strong will break you in half!"''
+|-
+|''"Strong gonna kill you, then Strong gonna eat you!"''
+|-
+|''"You are weak! I am Stroooonng!"''
+
+|-
+| rowspan="4"| <u>AlertToCombat</u><br/>Found enemy during search, starting combat
+|''"Strong find you!"''
+|-
+|''"Surprise! Strong got you now!"''
+|-
+|''"Haha! No one can hide from Strong!"''
+|-
+|''"Over here Human! Found them!"''
+
+|-
+| rowspan="4"| <u>AlertToNormal</u><br/>Enemy vanished/ran away, back to normal
+|''"Nothing. But Strong still watch."''
+|-
+|''"Ears play tricks on me again."''
+|-
+|''"Strong must be hearing things."''
+|-
+|''"Hmm...Strong thought something there. Guess not."''
+
+|-
+| rowspan="5"| <u>CombatToLost</u><br/>Enemy vanished/ran away during combat, starting search
+|''"Strong not see. Must be gone."''
+|-
+|''"Sneaky, sneaky. Can't sneak from Strong forever!"''
+|-
+|''"Strong will find you and make you dead!"''
+|-
+|''"No point in running. No escape from Strong!"''
+|-
+|''"Aggh, come back! Fight Strong coward!"''
+
+|-
+| rowspan="6"| <u>CombatToNormal</u><br/>Finished combat, back to normal
+|''"All dead. Strong is winner!"''
+|-
+|''"Snack time."''
+|-
+|''"Good fighting human. Strong impressed."''
+|-
+|''"Haha! No one can beat Strong!"''
+|-
+|''"Human should fight with Strong more. Good team."''
+|-
+|''"That all? Strong just getting started."''
+
+|-
+| <u>LostToCombat</u><br/>Found escaped enemy, starting/continuing combat
+|''"Strong find! Strong smash!"''
+
+|-
+| rowspan="5"| <u>LostToNormal</u><br/>Enemy vanished/ran away during search, back to normal
+|''"Strong bored."''
+|-
+|''"Agh. Wanted a fight."''
+|-
+|''"Slippery humans."''
+|-
+|''"Aggh, human, you let them get away!"''
+|-
+|''"Strong not find them. Got away."''
+
+|-
+| rowspan="5"| <u>NormalToAlert</u><br/>Detected an unseen enemy, starting search
+|''"Show yourself coward! Fight Strong!"''
+|-
+|''"Strong will find you and smash you dead!"''
+|-
+|''"Find them human!"''
+|-
+|''"Shh human, Strong heard something."''
+|-
+|''"Hear that human?"''
+
+|-
+| <u>NormalToLost</u><br/>Cannot find an attacking enemy, starting search
+|''"Ha! Run away like cowards. Afraid of Strong."''
+
+|-
+| rowspan="2"| <u>NormalToCombat</u><br/>Starting combat against [[Assaultron (Fallout 4)|Assuaultrons]]
+|''"Not care how robots work. Just smash!"''
+|-
+|''"Strong not know how to build robot, but know how to break one!"''
+
+|-
+| rowspan="2"| Starting combat against [[Bloatfly (Fallout 4)|bloatflies]]
+|''"Strong smash flying bug!"''
+|-
+|''"Strong gonna crush wings. Bug not fly anymore!"''
+
+|-
+| rowspan="2"| Starting combat against [[Bloodbug (Fallout 4)|bloodbugs]]
+|''"Bloodbugs? Smash, smash, smash!"''
+|-
+|''"Bugs weak. Weaker than humans even."''
+
+|-
+| rowspan="2"| Starting combat against [[Deathclaw (Fallout 4)|deathclaws]]
+|''"Strong will kill Deathclaw. Strong can kill anything!"''
+|-
+|''"Come Deathclaw. Strong will teach you how to die!"''
+
+|-
+| rowspan="2"| Starting combat against [[Eyebot (Fallout 4)|eyebots]]
+|''"Stop moving little robot! Let Strong break you!"''
+|-
+|''"Floating robot hard to catch, but easy to smash!"''
+
+|-
+| rowspan="2"| Starting combat against [[Feral ghoul (Fallout 4)|feral ghouls]]
+|''"Ghouls not scare Strong."''
+|-
+|''"Filthy ghouls. Time to die!"''
+
+|-
+| rowspan="2"| Starting combat against [[Mirelurk (Fallout 4)|mirelurks]]
+|''"Here fishy fishy fishy!"''
+|-
+|''"Not shoot shell. Shoot face!"''
+
+|-
+| rowspan="2"| Starting combat against [[Mirelurk (Fallout 4)#Mirelurk king|mirelurk kings]]
+|''"Aha! Big fishy. Strong want to eat you!"''
+|-
+|''"Fish out of water. Quick kill it for dinner!"''
+
+|-
+| rowspan="2"| Starting combat against [[Mister Handy (Fallout 4)|Mister Handys]], [[Mister Gutsy (Fallout 4)|Mister Gutsies]], or [[Miss Nanny (Fallout 4)|Miss Nannies]]
+|''"Stay back human. Sometimes robot shoots fire!"''
+|-
+|''"Give up robot. Strong will rip you apart piece by piece!
+
+|-
+| rowspan="2"| Starting combat against [[Mole rat (Fallout 4)|mole rats]]
+|''"Go away mole rats. Strong will crush you."''
+|-
+|''"Wait for mole rats to pop out of ground, then smash! Right on the head."''
+
+|-
+| rowspan="2"| Starting combat against [[Protectron (Fallout 4)|Protectrons]]
+|''"Robots so boring. Not scream when die."''
+|-
+|''"Just keep smashing. Robots die after smashed a lot."''
+
+|-
+| rowspan="2"| Starting combat against [[Radroach (Fallout 4)|radroaches]]
+|''"No more bugs! Smash them all!"''
+|-
+|''"Radroaches! Squash them human!"''
+
+|-
+| rowspan="2"| Starting combat against [[Radscorpion (Fallout 4)|radscorpions]]
+|''"Strong will distract it. You smash!"''
+|-
+|''"Careful human. Scorpion sting, very strong."''
+
+|-
+| rowspan="2"| Starting combat against [[Radstag (Fallout 4)|radstags]]
+|''"Not matter which head, just smash!"''
+|-
+|''"Let Strong smash your heads together!"''
+
+|-
+| rowspan="2"| Starting combat against [[Sentry bot (Fallout 4)|sentry bots]]
+|''"Smash you to pieces robot!"''
+|-
+|''"Smash it human. Smash it into junk!"''
+
+|-
+| rowspan="2"| Starting combat against [[Stingwing (Fallout 4)|stingwings]]
+|''"Aim for wings. Smash them down!"''
+|-
+|''"Aggh! Not spit at Strong! Now you die!"''
+
+|-
+| rowspan="2"| Starting combat against [[Super mutant (Fallout 4)|super mutants]]
+|''"Careful human. Brothers good at smashing too."''
+|-
+|''"Better to die fighting brothers than fighting humans."''
+
+|-
+| rowspan="2"| Starting combat against [[Super mutant (Fallout 4)#Behemoth|super mutant behemoths]]
+|''"Not want to fight, but Strong never lose!"''
+|-
+|''"Haha, yes! Strong challenge you brother!"''
+
+|-
+| rowspan="2"| Starting combat against [[synth]]s
+|''"Metal man, still die like man!"''
+|-
+|''"Aargghh, send you back to Institute broken and dead!"''
+|}
+
+===Location comments===
+{{Missing data|Requirements|FO4}}
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Specific location comments
+
+|-
+! Location/Requirement
+! Comment
+|-style="vertical-align:top;"
+| width=50% |
+
+|-
+| [[Diamond City]], entrance
+|{{Inline quote|Stinks like humans here.}}
+|-
+| [[Goodneighbor]], entrance
+|{{Inline quote|These humans like fighting.}}
+|-
+| [[Combat Zone]], exterior
+|{{Inline quote|Bah! Fighting is for killing. Not watching.}}
+|-
+| [[Boston Airport]], before the barricades after [[Shadow of Steel]]
+|{{Inline quote|Strong hates Steel Brotherhood.}}
+|-
+| [[Cabot House]], exterior by the shrubbery|}
+|{{Inline quote|This place looks different.}}
+|-
+| [[Parsons State Insane Asylum]], entrance foyer just past the front door during [[The Secret of Cabot House]].
+|{{Inline quote|Smells like death.}}
+|-
+| [[Jamaica Plain]], northwest road entrance, by the diner
+|{{Inline quote|Good place for looting. Or dying.}}
+|-
+| [[Vault 81]], entrance walkway
+|{{Inline quote|Strange human hole. All metal.}}
+|-
+| ''[[Yangtze-31]]'', outside the vessel
+|{{Inline quote|Why live here? Good buildings on land.}}
+|-
+| [[Libertalia]], entrance
+|{{Inline quote|Boats. Strong not like boats.}}
+|-
+| <!--- [[Trinity Tower]], equivalent comment by Nick Valentine is "Trinity Tower. Thirty stories of Super Mutants." --->
+|{{Inline quote|Home.}}
+|-
+| <!--- Sentinel site, interior? --->
+|{{Inline quote|My brothers live here.}}
+|-
+| [[The Castle]], near the truck parked by [[Sullivan's]]
+|{{Inline quote|Good place to fight.}}
+|-
+| The Castle, in the courtyard before [[Taking Independence]]
+|{{Inline quote|Good defenses. Hard to attack.}}
+|-
+| [[Covenant]], gate exterior
+|{{Inline quote|Good wall. Hard to break.}}
+|-
+| [[Bunker Hill]], before the stairs leading to the front gate
+|{{Inline quote|Good place for fighting.}}
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | General location comments
+
+|-
+! Location/Requirement
+! Comment
+|-style="vertical-align:top;"
+| width=50% |
+
+|-
+| rowspan="4"| Entering a watery/flooded area
+|''"Hard to walk in water. Harder to sleep in it."''
+|-
+|''"Guns get rusty in water. Not Strong's hammer."''
+|-
+|''"Weak human. Cold and wet not bother Strong."''
+|-
+|''"Water for drinking. Not walking. Not swimming."''
+
+|-
+| rowspan="4"| Entering a high-tech area
+|''"Machines make Strong nervous."''
+|-
+|''"Strong not like this place. Too... human."''
+|-
+|''"This place confuse Strong. Too much machines."''
+|-
+|''"Machines, blinky lights. Strong just want to smash it all."''
+
+|-
+| rowspan="4"| Entering a creepy area
+|''"Strong see human not like this place."''
+|-
+|''"Watch for ambush. Here feels like ambush."''
+|-
+|''"Strong feels strange. Like enemies watching."''
+|-
+|''"Strong not afraid of shadows. Go away things in shadows!"''
+
+|-
+| rowspan="4"| Entering a dark area
+|''"Step careful human. Very dark here."''
+|-
+|''"Even Strong not see well in this dark."''
+|-
+|''"Strong like dark. Brothers see well in dark."''
+|-
+|''"Dark is friend. Dark makes for good fighting."''
+
+|-
+| rowspan="4"| Entering a bright area
+|''"{{tooltip|Ah! Too much light.|Annoyed}}'''
+|-
+|''"Strong like shadows better.'''
+|-
+|''"Too bright. Strong see spots.'''
+|-
+|''"Lots of light. Nowhere to hide.'''
+
+|-
+| rowspan="4"| Entering a smelly area
+|''"Ha ha! Smells like home!"''
+|-
+|''"Death. Decay. Smells good."''
+|-
+|''"Humans say this is stink. Strong say this is good."''
+|-
+|''"Human not like smell? Smells like camp of Strong's brothers."''
+
+|-
+| rowspan="4"| Entering a quiet area
+|''"Empty. Quiet. Boring."''
+|-
+|''"Strong not like. Too quiet."''
+|-
+|''"Watch for ambush. Very quiet here."''
+|-
+|''"No noises. Walk quiet human, or enemies hear us."''
+
+|-
+| rowspan="4"| Entering a noisy area
+|''"What? Human say something?"''
+|-
+|''"Strong find noisemakers and smash them."''
+|-
+|''"Human, make noises stop. Strong can't hear."''
+|-
+|''"Strong can't hear good. Too easy for enemies to sneak up on Strong."''
+
+|-
+| rowspan="3"| Entering a messy area
+|''"Someone put junk here."''
+|-
+|''"Stuff everywhere. What humans call messy."''
+|-
+|''"Looks like behemoth nest. Filled with stuff."''
+
+|-
+| rowspan="4"| Entering a cleaned area
+|''"Here is clean like humans do."''
+|-
+|''"No stuff. No dirt. Strong not like."''
+|-
+|''"No dirt. Must be humans somewhere."''
+|-
+|''"Why humans work so hard? Humans hate dirt?"''
+
+|-
+| rowspan="5"| Entering a deserted area
+|''"Not here. Left."''
+|-
+|''"Gone. All gone."''
+|-
+|''"Not here now. Just left."''
+|-
+|''"Empty place. Not long though."''
+|-
+|''"Cowards. They know Strong is coming. Left in hurry."''
+
+|-
+| rowspan="4"| Entering an abandoned area
+|''"Dust everywhere."''
+|-
+|''"Old place. Dust and dirt."''
+|-
+|''"Nothing live here for long time."''
+|-
+|''"Dust make Strong's nose itchy."''
+
+|-
+| rowspan="4"| Entering a safe area
+|''"Safe. For now."''
+|-
+|''"No enemies get here. Good for resting."''
+|-
+|''"Can stop watching for enemies. Safe here."''
+|-
+|''"Good place for sleeping. Safe from enemies."''
+
+|-
+| rowspan="4"| Entering a fortified area
+|''"Strong like this place. Good defenses."''
+|-
+|''"This place made for fighting. Strong like."''
+|-
+|''"Safe here. Take many enemies to attack this place."''
+|-
+|''"Good place to fight. Single brother kill many enemies from here."''
+
+|-
+| rowspan="4"| Entering an open/exposed area
+|''"Enemies see us easy out here."''
+|-
+|''"Should find cover. Not stay in open."''
+|-
+|''"No cover. Not good place to fight."''
+|-
+|''"Strong not like wide open. Easy targets."''
+
+|-
+| rowspan="4"| Entering a gory area
+|''"Blood. Lots of blood. Strong like."''
+|-
+|''"Smells like food. Messy, tasty food."''
+|-
+|''"Should put all this in bag. Hang until ripe."''
+|-
+|''"Many things die here. Maybe just one big thing."''
+
+|-
+| rowspan="4"| Entering a disgusting area
+|''"This place bother human? Not Strong."''
+|-
+|''"Why human make faces? Strong like this place."''
+|-
+|''"Ha ha! Humans think this gross. Strong think this funny."''
+|-
+|''"Maybe Strong sleep here. Feels like good place to Strong."''
+
+|-
+| rowspan="3"| Entering a beautiful area
+|''"Strong not like this place."''
+|-
+|''"Want to just smash everything."''
+|-
+|''"Human like this place. Strong thinks it's bad."''
+
+|-
+| rowspan="5"| Idling in [[Boston Airport]]
+|''"Human flying machines. Strong not like."''
+|-
+|''"Big place. Big buildings. Big stone flat places."''
+|-
+|''"Best to stay on ground. Falling very dangerous."''
+|-
+|''"How machine fly? Is too heavy."''
+|-
+|''"Humans odd. Try to be bird. Strong only want to be Strong."''
+
+|-
+| rowspan="5"| Idling in a brewery
+|''"Smells like beer."''
+|-
+|''"Stupid human drinking. Makes bad warriors."''
+|-
+|''"Beer not hurt Strong. Weak human drink."''
+|-
+|''"Strong like this place. Humans like beer. This good trap for humans."''
+|-
+|''"Human, this not milk of human kindness. Only human beer."''
+
+|-
+| rowspan="5"| Idling in a cave
+|''"Cave safe place. Building better."''
+|-
+|''"No sun. Cave get cold."''
+|-
+|''"Hear that human? Something here. Maybe Ghouls or crazy humans."''
+|-
+|''"Not worry human, monsters not scariest thing in cave. Strong is scariest thing in cave."''
+|-
+|''"Quiet here. Strong like this cave."''
+
+|-
+| rowspan="4"| Idling in a campsite
+|''"No defenses. Strong not like."''
+|-
+|''"Strong not need tent. Strong sleep on ground."''
+|-
+|''"Bah! Human stuff, too puny for Strong."''
+|-
+|''"Take, human, take. It okay, you both human."''
+
+|-
+| Idling in [[Diamond City]]
+|''"Human, you know these other humans?"''<ref group="Note">This line is conditioned to occur only once ever 24 in-game hours and with a 25% chance of occurring at all.</ref>
+
+|-
+| rowspan="6"| Idling in a factory
+|''"Old human machines here. Good loot."''
+|-
+|''"Just like Institute...Better hope Strong never find you."''
+|-
+|''"What these do? Make milk of human kindness?"''
+|-
+|''"These machines not work. Strong not break, broken when Strong got here."''
+|-
+|''"Careful human, this good place for a trap."''
+|-
+|''"Strong like this place. Make good base for brothers."''
+
+|-
+| rowspan="5"| Idling in the [[Glowing Sea]]
+|''"Glow hurt humans. Super mutants stronger."''
+|-
+|''"Dangerous place. Good fights here."''
+|-
+|''"Brother super mutants not come here. Not enough to eat."''
+|-
+|''"Strong not like Glowing Sea. Too much glow."''
+|-
+|''"Ghouls and bugs like Glowing Sea. Not super mutants or humans."''
+
+|-
+| rowspan="5"| Idling in a hospital
+|''"Strong not understand this place. No place for guns. No place for machines. Just beds and tables."''
+|-
+|''"Damn Institute. Not hurt Strong anymore."''
+|-
+|''"Maybe find chems here. Make human stronger, but still no match for Strong."''
+|-
+|''"If anyone hiding here, come out. Strong not hurt you...just smash you a little."''
+|-
+|''"This big place. Why need so much space for puny humans?"''
+
+|-
+| rowspan="5"| Idling in a laboratory
+|''"Strong not like this place. This place bad."''
+|-
+|''"Strong not scared of this place, just not want to stay here anymore."''
+|-
+|''"Ugh science stuff. Strong hate science stuff. What even science do?"''
+|-
+|''"Humans think they so smart. Not smart enough to escape smashing."''
+|-
+|''"Human ever seen Institute? Strong not remember much. Not like what remember though."''
+
+|-
+| rowspan="5"| Idling in a subway station or tunnels
+|''"Stick close human. Strong know this place."''
+|-
+|''"Confusing here, lots where to go. Easy to get lost."''
+|-
+|''"Hmm. Strong not think we alone."''
+|-
+|''"This go to many places. Good shortcut for super mutants. Dangerous for puny humans."''
+|-
+|''"This not safe place to stop. Never know what living here."''
+
+|-
+| rowspan="5"| Idling at a pre-[[Great War|War]] military site
+|''"Good human, lots of weapons here. Finally find somewhere useful."''
+|-
+|''"Find something big and loud for Strong to use."''
+|-
+|''"Why humans need big strong weapons? Humans so easy to kill."''
+|-
+|''"Strong not understand why humans fight other humans? For milk of human kindness maybe."''
+|-
+|''"Human, don't leave ammo. Can never have enough ammo."''
+
+|-
+| rowspan="4"| Idling at a pre-War monument
+|''"Keep going human. Strong bored. Might start smashing everything so bored."''
+|-
+|''"Strong not care about stupid human stuff, just want milk of human kindness."''
+|-
+|''"Bah! Human trophies boring. Severed heads and spleens better."''<ref group="Note">This line is conditioned to not occur at [[Union's Hope Cathedral]], the [[USS Constitution|USS ''Constitution'']], [[Old North Church]], [[the Castle]], [[Charles View Amphitheater]], [[Lynn Woods]], or [[Faneuil Hall]].</ref>
+|-
+|''"Strong not understand humans. Humans not understand super mutants. That just how it is."''
+
+|-
+| rowspan="5"| Idling in a natural area
+|''"Come on human, nothing to see here."''
+|-
+|''"Ugh, so bored. Strong want to smash something, anything!"''
+|-
+|''"Why humans like nature? Just dirt and plants."''
+|-
+|''"Not safe to stand outside. Should find somewhere safer."''
+|-
+|''"Human, not matter how hungry, not eat dirt. Trust Strong. Taste like dirt."''
+
+|-
+| rowspan="5"| Idling in an office
+|''"What humans do here? Collect human junk?"''
+|-
+|''"Look like lots of humans here. Knowing humans, probably all dead now."''
+|-
+|''"Words on machines, words on papers, Strong not understand why humans like words so much."''
+|-
+|''"Look human, useless human things, you like useless human things."''
+|-
+|''"This good place to hide, if Strong was coward human."''
+
+|-
+| rowspan="5"| Idling in a park
+|''"This good place for little humans, but not good for Strong."''
+|-
+|''"Hmm. What this? Maybe used for smashing little humans?"''
+|-
+|''"Strong will keep lookout, maybe Ghouls or Raiders nearby."''
+|-
+|''"Why come here? To find milk of human kindness?"''
+|-
+|''"Strong not see anything useful here, unless you are little human."''
+
+|-
+| rowspan="5"| Idling in a quarry
+|''"Strong not understand this place. Just look like big hole to Strong."''
+|-
+|''"Don't fall human, not useful to Strong with broken neck."''
+|-
+|''"Need something big to make hole like this."''
+|-
+|''"Go first human. Strong follow you. Keep watch for danger."''
+|-
+|''"Humans make hole for reason. Maybe something good there."''
+
+|-
+| rowspan="5"| Idling in a ruined town
+|''"Human camp not look safe."''
+|-
+|''"Come out puny humans. Strong not bite. Just crush skull."''
+|-
+|''"This place smashed good. Was not Strong. Maybe brothers though."''
+|-
+|''"Human camp destroyed. No traps or walls to protect them."''
+|-
+|''"Maybe find something useful here. You look, Strong will smash."''
+
+|-
+| rowspan="5"| Idling in urban ruins
+|''"All smashed up around here."''
+|-
+|''"Humans, Super mutants, Freaks, very busy around here."''
+|-
+|''"Not time to be careful, best to just keep moving."''
+|-
+|''"Too many streets and buildings, sometimes Strong get confused."''
+|-
+|''"Human buildings break easy. Very weak. Just like humans."''
+
+|-
+| rowspan="4"| Idling in a junkyard
+|''"Strong not find any milk of human kindness here."''
+|-
+|''"Good stuff to use around here."''
+|-
+|''"Human, look for something Strong can use for armor."''
+|-
+|''"This where humans put dead robots. Probably good stuff here."''
+
+|-
+| rowspan="5"| Idling in a school
+|''"Nothing here but books with words. Words so stupid, not make any sense."''
+|-
+|''"What this place? Look boring to Strong, no weapons or things to smash."''
+|-
+|''"This stuff tiny, too small for humans. Maybe this camp for little humans."''<ref group="Note">This line is conditioned to not occur at [[University Point]] or in the [[C.I.T. ruins]].</ref>
+|-
+|''"Strong know how to use book. Smash human in head with them."''
+|-
+|''"More books, more words. Humans never change."''
+
+|-
+| rowspan="4"| Idling in a wrecked ship
+|''"Lots of rads in water. Strong not mind. Human should be careful."''<ref name="StrongLineLockout" group="Note">This line is conditioned to not occur on the [[USS Constitution|USS ''Constitution'']].</ref>
+|-
+|''"Strong see something in water. Maybe Mirelurk!"''<ref name="StrongLineLockout" group="Note"/>
+|-
+|''"Water machine not work. Too smashed."''
+|-
+|''"Come human. Not need water machine. Swim instead."''
+
+|-
+| rowspan="5"| Idling in a ruined skyscraper
+|''"Everything look puny from the top."''<ref group="Note">This line is conditioned to occur only above a certain height threshold.</ref>
+|-
+|''"Sometimes Strong throw humans off top. Strong like how they scream."''
+|-
+|''"Strong will be careful smashing in here. Not want to smash whole building down."''
+|-
+|''"Good protection in this building. Make good hideout."''
+|-
+|''"If anyone here, come out. Strong will kill you quick. Not even feel it."''
+
+|-
+| rowspan="4"| Idling in a store
+|''"Take what you find. Not much left."''
+|-
+|''"Look like human raiders here first."''
+|-
+|''"Humans get milk of human kindness here?"''
+|-
+|''"Food and guns, enough for Strong. Not for humans. Greedy humans."''
+
+|-
+| rowspan="5"| Idling in underground tunnels
+|''"Don't sneak up on Strong puny human. Might smash you on accident."''
+|-
+|''"Very quiet. Too quiet."''
+|-
+|''"Dark in here. Good place for something to hide."''
+|-
+|''"Hmm. Just because don't see anything, not mean nothing here."''
+|-
+|''"Strong come here with brothers once. Ate a group of humans. Long time ago. No one human knows."''
+
+|-
+| rowspan="5"| Idling in a utility area
+|''"Aargh, smell like nasty shit here."''
+|-
+|''"If milk of human kindness here, Strong not want it anymore."''
+|-
+|''"Human wasting Strong's time."''
+|-
+|''"What humans do here? Die?"''
+|-
+|''"Hurry up human, Strong want to leave here."''
+
+|-
+| rowspan="5"| Idling in a [[Vault]]
+|''"Humans make this to hide. Not work very good for humans."''
+|-
+|''"Puny humans hide here with radroaches."''
+|-
+|''"Ha! Humans make metal tunnel with no exit. Stupid humans."''
+|-
+|''"This place not too smashed. Maybe good human junk here."''<ref group="Note">This line is conditioned to not occur in [[Vault 81]].</ref>
+|-
+|''"Strong not want to live in metal tunnel. Too small."''
+
+|-
+| rowspan="4"| Idling in a warehouse
+|''"This place big. Keep lots of weapons here."''
+|-
+|''"Not worry human, Strong will smash anything hiding here. Smash it good."''
+|-
+|''"Strong will bring brothers here one day. Make good home."''
+|-
+|''"Humans leave lots of stuff here. Maybe useful."''
+
+|-
+| rowspan="5"| Idling at a beach or waterfront
+|''"Strong swim good. Have to when catching Mirelurks."''
+|-
+|''"Human, not drink water. Trust Strong. Not hurt Strong, but make weak little human sick."''
+|-
+|''"Big water. Go on forever."''
+|-
+|''"Strong like big water. Lots of Mirelurk inside."''
+|-
+|''"Human, this not milk of human kindness. This just big water."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]
+|''"Strong smash steel humans."''
+|-
+|''"Steel men are worthy warriors."''
+|-
+|''"These humans hide in steel armor."''
+|-
+|''"Steel men are hard outside, but soft inside."''
+|-
+|''"Humans need steel armor to fight as good as Strong."''
+
+|-
+| rowspan="6"| Idling in a location infested by, or recently fought mutated insects
+|''"Smash all bugs."''
+|-
+|''"'''{A loud belch}'''"''
+|-
+|''"Bug stings burn."''
+|-
+|''"Flying bugs hard to hit."''
+|-
+|''"Strong like to squish bugs."''
+|-
+|''"{{tooltip|Don't eat bugs. Taste awful.|Giving advice.}}"''
+
+|-
+| rowspan="4"| Idling in a location controlled by, or recently fought members of the [[Church of the Children of Atom|Children of Atom]]
+|''"Some humans like glow."''
+|-
+|''"Strong kill these humans."''
+|-
+|''"All humans sound same when they die."''
+|-
+|''"These humans not have milk of human kindness."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Deathclaw (Fallout 4)|deathclaws]]
+|''"Deathclaws. Worthy foes."''
+|-
+|''"Only great warriors can kill Deathclaws."''
+|-
+|''"Need many brothers to hunt Deathclaws."''
+|-
+|''"Deathclaws fast. Deathclaws strong. Deathclaws hard."''
+|-
+|''"Must keep moving to kill Deathclaw. Circle and circle and circle."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Feral ghoul (Fallout 4)|feral ghouls]]
+|''"Ghoul flesh taste bad."''
+|-
+|''"Worthless glowy ghouls."''
+|-
+|''"Ghouls not worthy foes. Bad warriors."''
+|-
+|''"Watch for glow. Ghouls with glow are bad."''
+|-
+|''"Human, shoot ghouls. Don't let ghouls get close."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Gunners]]
+|''"Gunners good fighters."''
+|-
+|''"These humans worthy foes."''
+|-
+|''"These humans use tough armor."''
+|-
+|''"Strong smash puny human gunners."''
+|-
+|''"Maybe these humans have milk of kindness."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Mirelurk (Fallout 4)|mirelurks]]
+|''"Mirelurks."''
+|-
+|''"Strong smash Mirelurks."''
+|-
+|''"Mirelurks smell bad but taste good."''
+|-
+|''"Smash Mirelurk face. It softest part."''
+|-
+|''"Mirelurks smell fishy. Strong hate fishy."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Mole rat (Fallout 4)|mole rats]]
+|''"Puny little mole rats."''
+|-
+|''"Strong smash mole rats."''
+|-
+|''"Mole rats worthless fighters."''
+|-
+|''"Strong not like mole rat tunnels."''
+|-
+|''"Strong hear humans say Mole rats annoying. Strong agree."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Raiders (Fallout 4)|raiders]]
+|''"These humans weak."''
+|-
+|''"Strong smash puny human raiders."''
+|-
+|''"Strong can kill three raiders, one blow."''
+|-
+|''"Raiders like war paint. Hide ugly faces."''
+|-
+|''"Maybe these humans have milk of human kindness."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[robot]]s
+|''"Strong hate robots."''
+|-
+|''"Robots hard to fight."''
+|-
+|''"Strong smash robots."''
+|-
+|''"Why fight robots? Can't eat steel."''
+|-
+|''"Humans make robots. Stupid humans."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Super mutant (Fallout 4)|super mutants]]
+|''"Strong smash."''
+|-
+|''"Strong hate fighting brothers."''
+|-
+|''"Strong's brothers fight well. Good warriors."''
+|-
+|''"Strong angry at human. Human make Strong kill brothers."''
+|-
+|''"We should go. Super mutants need milk of human kindness."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[The Institute|Institute synths]]
+|''"False men should fear Strong."''
+|-
+|''"Why fight false men. Can't eat them."''
+|-
+|''"Super mutants smash all false men."''
+|-
+|''"Robot try to be humans. Stupid robots."''
+|-
+|''"Institute fighters. Strong will destroy you."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought mutated animals
+|''"Animals easy kills."''
+|-
+|''"Strong smash."''
+|-
+|''"Strong smell blood and fur."''
+|-
+|''"Yao Guai hard. Other animals easy."''
+|-
+|''"Super mutants eat animals. Animals taste good."''
+|}
+
+===Quest comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Main quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| [[When Freedom Calls]]
+| Killed the [[Deathclaw (Fallout 4)|deathclaw]] in [[Concord]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Good fight. Deathclaw tough enemy.|Impressed}}"''
+
+|-
+| [[Unlikely Valentine]]
+| Exited [[Vault 114]] with [[Nick Valentine]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Fake human help find small human? Strong confused.|Neutral}}"''
+
+|-
+| rowspan="5"| [[Reunions]]
+| Gave [[Dogmeat (Fallout 4)|Dogmeat]] the [[San Francisco Sunlights]] to track down [[Conrad Kellogg|Kellogg]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Strong find Kellogg human. Make him help or Strong smash.|Neutral}}"''
+
+|-
+| Stopping at various spots during the search for Kellogg
+| ''"Dog good hunter."''<br>''"Dog almost as good as our hounds."''<br>''"Dog has scent. Good dog."''<br>''"Kellogg human good warrior. Strong better warrior."''<br>''"So much walking. Now time to fight."''
+
+|-
+| Discovered the wrecked [[Assaultron (Fallout 4)|Assaultron]] near [[Forest Grove marsh]]
+| ''"Robot broken. Kellogg did this?"''
+
+|-
+| Led to Kellogg's base at [[Fort Hagen]] by Dogmeat
+| ''"Dog is good hunter. Let dog hunt alone. Human has Strong now. Go kill Kellogg human."''
+
+|-
+| Killed Kellogg in the [[Fort Hagen Command Center]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Kellogg human dead. Good.|Neutral}}"''
+
+|-
+| rowspan="2"| ''[[The Enemy of My Enemy]]''
+| Observed [[The Prydwen|the ''Prydwen'']]'s arrival
+| ''"Steel brotherhood! Strong hates brotherhood."''
+
+|-
+| Observed the ''Prydwen''{{'}}s arrival; chose ''"Thoughts?"''
+| ''"{{tooltip|How does building fly? Building should fall. Strong not like strange building.|Just saw a massive airship fly overhead. / Surprised}}"''
+
+|-
+| rowspan="2"| [[Dangerous Minds]] - [[Memory Den]]
+| Learned about [[Amari|Doctor Amari]] from Nick Valentine; chose ''"Thoughts?"''
+| ''"{{tooltip|Brains are for eating. Not probing.|Disgust}}"''
+
+|-
+| Exited the [[memory lounger]] after viewing Kellogg's memories; chose ''"Thoughts?"''
+| ''"{{tooltip|Hah! Amari human lied. Human not go inside Kellogg. Human never left room.|Disgust}}"''
+
+|-
+| [[The Glowing Sea]]
+| Encountered the [[Super mutant (Fallout 4)|mutated]] [[Brian Virgil]] in the [[rocky cave]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Strong not trust Virgil. Not real super mutant. Make Strong angry.|Irritated}}"''
+
+|-
+| [[Hunter Hunted (Fallout 4)|Hunter/Hunted]]
+| Killed the [[courser]] [[Z2-47]] at [[Greenetech Genetics]] to obtain the [[courser chip]]; ''chose "Thoughts?"''
+| ''"{{tooltip|Courser good fighter. Strong better fighter.|Proud / Neutral}}"''
+
+|-
+| [[The Molecular Level]]
+| Built and powered on the [[signal interceptor]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Humans like big machines. Too many machines for Strong.|Impressed}}"''
+
+|-
+| [[Institutionalized]]
+| [[Fast travel]]ed out of [[The Institute (location)|the Institute]] for the first time; chose ''"Thoughts?"''
+| ''"{{tooltip|Human gone long time. Then just appear. Strong thought machine kill human.|Nervous}}"''
+
+|-
+| The Nuclear Option
+| Observed the destruction of the Institute with a chosen faction; chose ''"Thoughts?"''
+| ''"{{tooltip|Institute smashed! Strong tell brothers great story.|Surprised}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[Commonwealth Minutemen|Minutemen]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[The First Step]] - [[Sanctuary Hills]]
+| Listen to [[Preston Garvey|Preston's]] request to become Minutemen General
+| ''"Human good leader."''
+
+|-
+| Join the [[Commonwealth Minutemen|Minutemen]]
+| ''"Good."''
+
+|-
+| Refuse to join the Minutemen
+| ''"Bah! Human is coward."''
+
+|-
+| rowspan="8"| [[Taking Independence]] - [[The Castle]]
+| Agreed to retake the Castle; chose ''"Thoughts?"''
+| ''"{{tooltip|Strong ready to fight! Ready to smash!|Confident}}"''
+
+|-
+| Choose the "all-out attack" battle plan
+| ''"Yes! Stop talking. Start fighting!"''
+
+|-
+| Refuse to choose a battle plan
+| ''"Bah! Human bad leader."''
+
+|-
+| Choose the "pincer move" battle plan
+| ''"Strong hit front side."''
+
+|-
+| Choose the "firing line" battle plan
+| ''"Bah! Cowards."''
+
+|-
+| Cleared the Castle courtyard of [[Mirelurk (Fallout 4)|mirelurks]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Strong want more! More things to smash!|SinisterSmile}}"''
+
+|-
+| Go with Preston to clear out the remaining mirelurk eggs
+| ''"Strong smash big crabs."''
+
+|-
+| Killed the [[Mirelurk (Fallout 4)#Mirelurk queen|mirelurk queen]]; chose ''"Thoughts?"''
+| ''"{{tooltip|This great battle. Strong tell this story many times.|Sarcastic}}"''
+
+|-
+| rowspan="6"| [[Old Guns]] - The Castle
+| Apologize to [[Ronnie Shaw]] after questioning her Minutemen ties
+| ''"{{tooltip|Let's kill this one.|Angry}}"''
+
+|-
+| Ask Ronnie why Preston never told about her
+| ''"{{tooltip|Yeah!|Defiant}}"''
+
+|-
+| Incite Ronnie into a fistfight
+| ''"{{tooltip|Time to die puny human!|Angry}}"''
+
+|-
+| Respond sarcastically to Ronnie's taunt<sup>{{tooltip|*|"I don't have time for a dick-measuring contest. What do you actually want?"}}</sup>
+| ''"{{tooltip|Measure what? Strong confused.|Puzzled}}"''
+
+|-
+| Agreed to unlock the armory with Ronnie; chose ''"Thoughts?"''
+| ''"{{tooltip|More weapons good. Need guns. Need hammers.|Confident}}"''
+
+|-
+| Completed the test fire of the Castle's new [[Artillery piece (Fallout 4)|artillery]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Big gun. Kill many fish things.|Impressed}}"''
+
+|-
+| [[With Our Powers Combined]] - The Castle
+| Destroyed [[The Prydwen|the ''Prydwen'']] with the Minutemen; chose ''"Thoughts?"''
+| ''"{{tooltip|Floating building finally fall. Strong knew it not fly forever.|Confident}}"''
+
+|-
+| rowspan="3"| [[Returning the Favor]] - [[Abernathy farm]]
+| Tell [[Blake Abernathy]] you know the pain of losing a child
+| ''"Super mutants not have small ones."''
+
+|-
+| Tell Blake that nobody's got it easy
+| ''"Only strong ones live."''
+
+|-
+| Tell Blake that [[Mary Abernathy|Mary's]] death was her own stupid fault
+| ''"Small human was weak. The weak die."''
+
+|-
+| rowspan="5" | [[Troubled Waters]] - [[Graygarden]]
+| Tell [[Supervisor White]] the use of robots as gardeners is ingenious
+| ''"In genes? Clok? Strong confused."''
+
+|-
+| Tell Supervisor White that robots still follow a human's orders
+| ''"Robots? Strong not like metal men. Can't eat them."''
+
+|-
+| Ask Supervisor White if there is even one person around
+| ''"Can't eat metal men. Just smash them."''
+
+|-
+| Tell Supervisor White you remember Graygarden from before the bombs
+| ''"Strong bored. Let's go fight something."''
+
+|-
+| Listen to Supervisor White remarking about the robots' unique personalities
+| '''Neutral/Positive [[affinity]]:''' ''"Robot talk almost as much as humans. Shut up metal man!"''<hr>'''Negative affinity:''' ''"Robot talk almost as much as human. Just smash it."''
+
+|-
+| rowspan="3"| [[Greenskins|The Slog: Greenskins]] - [[The Slog]]
+| Tell [[Wiseman]] the "swimming pool as a [[Tarberry (Fallout 4)|tarberry]] bog" idea is clever
+| ''"{{tooltip|Bah! Plants.|Disgust}}"''
+
+|-
+| Tell Wiseman your first word upon seeing the Slog is "ugly"
+| ''"Humans say Strong ugly. Strong not look like tarberrys."''
+
+|-
+| Tell Wisemen the tarberry bog "looks fine" not that you'd know
+| ''"Hard to fight in water."''
+
+|-
+| rowspan="4"| [[Greenskins|Warwick Homestead: Greenskins]] - [[Warwick homestead]]
+| Tell [[Roger Warwick]] you're amazed that the family's crops have grown so well in old sewage
+| ''"Bah! Eat brahmin. Eat humans. Not tay toes or trees."''
+
+|-
+| Tell Roger the smell around the farmstead reeks
+| ''"Smell not so bad. Smells like brother super mutants in hot sun."''
+
+|-
+| Tell Roger you sometimes take the good with the bad
+| ''"Good and bad? Strong confused."''
+
+|-
+| Ask Roger what he's growing on his farmstead
+| ''"Strong bored."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[Brotherhood of Steel (Fallout 4)|Brotherhood]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[Fire Support]] - [[Cambridge Police Station]]
+| Agree to help [[Danse|Paladin Danse's]] team
+| ''"Helping brotherhood is bad."''
+
+|-
+| Refuse to help Paladin Danse's team
+| ''"Human is right."''
+
+|-
+| Demand payment to help Paladin Danse's team
+| ''"Caps, no caps. Don't help brotherhood."''
+
+|-
+| rowspan="3"| [[Call to Arms]] - [[ArcJet Systems]] exterior
+| Join the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]
+| ''"Never! Strong never join brotherhood!"''
+
+|-
+| Refuse to join the Brotherhood of Steel
+| ''"Ha! Human right. Brotherhood bad."''
+
+|-
+| Tell Danse you aren't sure about joining
+| ''"Bah! Brotherhood bad. Leave or kill them all."''
+
+|-
+| rowspan="7"| [[Liberty Reprimed]] - The Prydwen, [[General Atomics Galleria]], [[Sentinel site]]
+| Learn from [[Duff]] about the missing [[Professor Scara]]<sup>{{tooltip|*|"Her normal field expeditions never last more than a few days, but it's been over a week now. I'm afraid something terrible has happened to her."}}</sup>
+| ''"Then human was weak."''
+
+|-
+| Listen to Scara explaining her first name of "Professor"<sup>{{tooltip|*|"My name's Professor Scara. And in answer to what I expect to be your next question, "Professor" is my first name, not my title. The whole thing's rather complicated, perhaps I'll explain it to you sometime."}}</sup>
+| ''"Huh? Strong confused."''
+
+|-
+| Tell [[Madison Li|Dr. Li]] to help because the Brotherhood will end the Institute's greed
+| ''"More talking. Always more talking."''
+
+|-
+| Tell Dr. Li to help because the Brotherhood cares about the Commonwealth
+| ''"Talk, talk, talk."''
+
+|-
+| Ask Dr. Li why she's so opposed to helping the Brotherhood
+| ''"No asking. Make human obey."''
+
+|-
+| Tell Dr. Li to help by threatening to shoot her
+| ''"Obey us! We are strong."''
+
+|-
+| Listen to [[Henri|Brother Henri]] explaining protecting the [[Mark 28]] bombs.<sup>{{tooltip|*|"Atom has no need of help from non-believers. When He returns to us, these relics will carry his Word and his Glory to all corners of the earth. That is why they must be safeguarded."}}</sup>
+| ''"Stupid human. Makes no sense."''
+
+|-
+| rowspan="8"| [[Blind Betrayal]] - The Prydwen, [[Listening Post Bravo]]
+| Tell Maxson Danse deserves a chance to explain himself
+| ''"No fight? No kill? Bah!"''
+
+|-
+| Tell Maxson there must be "some other way"
+| ''"Don't need other way. Need to fight and kill."''
+
+|-
+| Tell Maxson you don't know what to way
+| ''"Say fight! Say we go now."''
+
+|-
+| Tell Maxson you agree to eliminate Danse for his lies
+| ''"Danse human good fighter. Hard fight for Strong. Good fight!"''
+
+|-
+| Listen to Haylen's plea for sparing Danse
+| ''"Too much talk. Time to kill."''
+
+|-
+| Carry out Danse's execution yourself
+| ''"Fake men not good. Smash them all."''
+
+|-
+| Tell Maxson to execute Danse himself
+| ''"Brotherhood man has to kill fake man. You too weak to do it."''
+
+|-
+| Convince Maxson to spare Danse's life
+| ''"{{tooltip|Strong hate brotherhood. Should kill Danse human.|Angry}}"''
+
+|-
+| rowspan="7"| [[Spoils of War]] - The Prydwen, [[Mass Fusion building]]
+| Listen to [[Ingram|Proctor Ingram]] deciding for herself to come on the mission<sup>{{tooltip|*|"That's where we're headed. Hope you don't mind a little company, because I'm coming with you."}}</sup>
+| '''Liberty Prime not built:''' ''"More fighters. Win more fights."''<hr> '''Liberty Prime rebuilt:''' ''"More fighters. Good for us."''
+
+|-
+| Eliminated the synths around the rooftop [[Mass Fusion executive suite|executive suite]]
+| ''"Machines confuse Strong."''
+
+|-
+| Discovered the [[beryllium agitator]] was moved
+| ''"Who cares?"''
+
+|-
+| Got stuck in the powered-down elevator
+| ''"Don't need elevators. Run. Jump. Find enemies."''
+
+|-
+| Listen to Ingram remarking on the design of the reactor seen from the control room<sup>{{tooltip|*|"There it is... Mass Fusion's reactor. Don't make them like that anymore."}}</sup>
+| ''"Strong hates machines. Strong hates glowy things."''
+
+|-
+| Listen to Ingram's warning about [[radiation]] before entering the decon room connected to the reactor<sup>{{tooltip|*|"Radiation levels are dangerously high in there. Let me know if you need any radiation protection."}}</sup>
+| ''"Glow hurt Strong, but not kill."''
+
+|-
+| Reaching the lobby floor with sounds of battle nearby
+| ''"More to fight!"''
+
+|-
+| rowspan="3"| [[The Lost Patrol]]
+| Discovered the attack site near [[Med-Tek Research]]
+| ''"Ha! Big fight here. Big boom. Everything die."''
+
+|-
+| Found [[Tara Astlin|Knight Astlin's]] body inside the [[National Guard training yard]]
+| ''"Weak human. Weak things must die. We should eat it."''
+
+|-
+| Found [[Faris|Scribe Faris]]'s body at the [[Revere satellite array]]
+| ''"Bah! Humans hide. Super mutants fight. Never hide."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[The Railroad|Railroad]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="2"| [[Road to Freedom]]
+| Started the trek along the [[Freedom Trail]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Strong not see trail. Just buildings.|Irritated}}"''
+
+|-
+| Convinced [[Desdemona]] you are an ally of [[the Railroad]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Human smart to leave. No railroad tracks in there. Desdemona human lies.|Amused}}"''
+
+|-
+| rowspan="9"| [[Tradecraft]] - [[Old North Church]], [[The Switchboard]]
+| Ask [[Deacon]] why the need to be "cagey"
+| ''"Cagey? No put Strong in cage. Not like cage."''
+
+|-
+| Tell Deacon no one would help the Railroad if welcomed by guns drawn
+| '''Positive [[affinity]]''': ''"Yes! Next time Strong smash."''<hr>'''Neutral/Negative affinity:''' ''"Next time, Strong smash."''
+
+|-
+| Tell Deacon what's done is done
+| ''"Not care? Human look weak to other humans."''
+
+|-
+| Tell Deacon you know Desdemona was just being cautious
+| ''"Strong no like you."''
+
+|-
+| Tell Deacon you oppose slavery, man or [[synth]]
+| ''"Not humans. Not brothers. Use them like machines"''
+
+|-
+| Tell Deacon you only think of synths as machines
+| ''"Just machines. Use like machines."''
+
+|-
+| Convince [[Ricky Dalton]] to attack the synth blockade as a distraction
+| ''"He dies, he was weak. He lives, he is strong. Is good."''
+
+|-
+| Entered the Switchboard: chose ''"Thoughts?"''
+| ''"{{tooltip|Smashed. Nothing here.|Impressed}}"''
+
+|-
+| Join the Railroad; chose ''"Thoughts?"''
+| ''"{{tooltip|Crazy humans. Helping fake humans is stupid.|Confident}}"''
+
+|-
+| rowspan="5"| [[Precipice of War]] - Old North Church, [[Cambridge Police Station]]
+| You promise [[Glory]] you will protect the Railroad
+| ''"Humans help other humans. Good."''
+
+|-
+| Ask Glory how bad her injuries are
+| ''"Let human die. Die like warrior."''
+
+|-
+| Tell Glory you don't have time to listen to her last request
+| ''"Humans should help humans. Bad leader."''
+
+|-
+| Defended the Railroad against the Brotherhood's attack; chose ''"Thoughts?"''
+| ''"{{tooltip|Brotherhood dead. Strong smashed. Good fight.|Concerned}}"''
+
+|-
+| Eliminated the Brotherhood forces at the Cambridge Police Station and acquired the [[Vertibird (Fallout 4)|vertibird]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Strong not want to fly. Metal bird fall and kill Strong.|Concerned}}"''
+
+|-
+| [[Rockets' Red Glare]]
+| Destroyed [[The Prydwen|the ''Prydwen'']] with the Railroad; chose ''"Thoughts?"''
+| ''"{{tooltip|Ha! Strong knew building couldn't fly forever. Had to fall.|Confident}}"''
+
+|-
+| rowspan="5"| [[Boston After Dark]] - [[Railroad HQ]], [[Bunker Hill]]
+| Ask [[Stanley Carrington|Dr. Carrington]] if there's anyone he actually likes
+| ''"Strong not like you."''
+
+|-
+| Ask Dr. Carrington what a dead drop is
+| ''"Dead things always drop."''
+
+|-
+| Tell [[Old Man Stockton|Stockton]] no one likes delays
+| ''"Strong confused."''
+
+|-
+| Ask Stockton bluntly if "cargo" means synths
+| ''"Synths? Fake men?"''
+
+|-
+| Tell Stockton a trader must move merchandise efficiently
+| ''"Huh?"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[The Institute|Institute]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="10"| [[Synth Retention]] - [[Libertalia]]
+| Agreed to infiltrate Libertalia and recover the rogue synth; chose ''"Thoughts?"''
+| ''"{{tooltip|Good fight. Strong not like fake humans. Act like robots.|SinisterSmile}}"''
+
+|-
+| Meeting [[X6-88]] at the [[Nahant Wharf]]
+| ''"Courser good fighter. Strong likes."''
+
+|-
+| Tell X6 you won't use the [[recall code]]<sup>{{tooltip|*|"I'm not going to destroy this man's identity and free will. Killing him would be more humane."}}</sup>
+| ''"All things die. Fake man's time to die is now."''
+
+|-
+| Tell X6 you want to avoid unnecessary violence
+| ''"Fighting always good. If human doesn't fight, human is weak."''
+
+|-
+| Ask X6 what the recall code actually does
+| ''"Iden tee? Is this human thing? Strong not need Iden tee."''
+
+|-
+| Tell X6 the recall code is "a mouthful"
+| ''"Strong agree. Too much talk."''
+
+|-
+| Ask [[Gabriel (Fallout 4)|Gabriel]] what happens by refusing him
+| ''"Human talk too much. Let's fight."''
+
+|-
+| Refuse Gabriel's offer
+| ''"Yes! Time to smash!"''
+
+|-
+| Threaten Gabriel with force
+| ''"Yes! Kill! Smash! Take!"''
+
+|-
+| Convince Gabriel you accept his offer
+| ''"Leave? Not fight? Bah!"''
+
+|-
+| rowspan="2"| [[The Battle of Bunker Hill]] - [[Bunker Hill]]
+| Listened to [[Shaun]] giving the mission at Bunker Hill; chose ''"Thoughts?"''
+| ''"{{tooltip|Good fight! Fake humans all smashed.|Confident}}"''
+
+|-
+| Listen to the courser [[X4-18]] explaining the plan to recover the synths<sup>{{tooltip|*|X4-18: "Remember, the synths are the primary objective. Harm must be avoided at all costs."}}</sup>
+| ''"{{tooltip|Bah! Strong kill all enemies.|Disgusted at the idea of mercy}}"''
+
+|-
+| rowspan="5"| [[End of the Line]] - [[Railroad HQ]]
+| Tell [[Desdemona]] the Railroad must be destroyed
+| ''"Strong smash all humans!"''
+
+|-
+| Tell Desdemona you won't destroy the Railroad
+| ''"Not fight? Why not fight?"''
+
+|-
+| Say "you're alive, so what do you think?"
+| ''"Human weak. Should kill them all."''
+
+|-
+| Ask Desdemona what to do
+| ''"Talking. Humans always talking."''
+
+|-
+| Destroyed the Railroad with the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Good fight. All dead.|Irritated}}"''
+
+|-
+| rowspan="6"| [[Mass Fusion (quest)|Mass Fusion]] - [[Mass Fusion building]]
+| Agreed to [[Allie Filmore]]'s plan to obtain the [[beryllium agitator]] in spite of the [[Brotherhood of Steel (Fallout 4)|Brotherhood]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Strong hate brotherhood. Smash them all.|Angry}}"''
+
+|-
+| Listened to Allie's observation of the [[Brotherhood of Steel (Fallout 4)|Brotherhood]] soldiers on the [[Mass Fusion executive suite|rooftop]]<sup>{{tooltip|*|"Well, you were right. The Brotherhood sure is here. Guess we'll have to go through them."}}</sup>
+| ''"{{tooltip|Brotherhood! Strong fight! Strong kill all brotherhood!|Battle frenzy}}"''
+
+|-
+| Discovered the beryllium agitator was moved
+| ''"{{tooltip|Not here. Must be coward.|Disgust}}"''
+
+|-
+| Got stuck in the powered-down elevator<sup>{{tooltip|*|"They cut the power to the elevators... It's clever, I'll give them that."}}</sup>
+| ''"Walking safer. Strong never liked Trinity Tower elevator."''
+
+|-
+| Listen to Allie remarking on the design of the reactor seen from the control room<sup>{{tooltip|*|"There's the reactor. Not a bad piece of work, for its time."}}</sup>
+| ''"{{tooltip|Huh. Big machine.|Irritated}}"''
+
+|-
+| Reaching the lobby floor with sounds of battle nearby<sup>{{tooltip|*|"These guys just don't know when they're beaten, do they?"}}</sup>
+| ''"{{tooltip|More enemies for Strong to smash!|Battle frenzy}}"''
+
+|-
+| rowspan="9"| [[Pinned]] - [[Graygarden homestead]]
+| Convince the [[Minuteman|Minutemen soldiers]] the scientist is not in danger
+| ''"Human is ours. We take him."''
+
+|-
+| Threaten the Minutemen soldiers to back down or die
+| ''"A fight! Yes!"''
+
+|-
+| Persuade the Minutemen soldiers to stop and think about their situation<sup>{{tooltip|*|"You sure you're willing to risk being wrong about this?"}}</sup>
+| ''"Strong bored."''
+
+|-
+| Tell the Minutemen soldiers the Institute wants peace too
+| ''"Talk, talk, talk."''
+
+|-
+| Scold [[Enrico Thompson]] for messing up the negotiation
+| ''"Stupid human."''
+
+|-
+| Tell Enrico he's making a lot of effort for one man<sup>{{tooltip|*|Enrico Thompson: "If things were different, we might not be here. Not now, at least. But with the situation in the Commonwealth being what it is..."}}</sup>
+| ''"Just kill human. Fix problem."''
+
+|-
+| Ask Enrico why he was chosen to negotiate<sup>{{tooltip|*|Enrico Thompson: "They thought I'd be able to relate to him, with my scientific background."}}</sup>
+| ''"Humans. Always talking."''
+
+|-
+| Tell Enrico the negotiation must continue
+| ''"Strong can fight."''
+
+|-
+| Recruited [[T.S. Wallace]] for the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Too much talk. Human should order other human. Obey or die.|Irritated}}"''
+
+|-
+| [[Powering Up (Fallout 4)|Powering Up]]
+| Delivered a broadcast to the Commonwealth from the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Other humans hear this far away. Like radio Strong trick Rex human to use.|Nervous}}"''
+
+|-
+| [[Airship Down]]
+| Destroyed [[The Prydwen|the ''Prydwen'']] with the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Floating building finally fall. Strong knew it not fly forever.|Confident}}"''
+
+|-
+| [[Nuclear Family]]
+| Powered on the [[Institute reactor]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Institute rules all now. Good. Only one enemy for super mutants to destroy.|Confident}}"''
+
+|-
+| rowspan="7"| [[Building a Better Crop]] - [[Warwick homestead]], [[The Third Rail]]
+| Agree to get the results of the Warwick experiment for [[Isaac Karlin]]
+| ''"Strong bored."''<ref name="QuestCommTrivia" group="Note">Strong's dialogue in this context is impossible to hear in normal gameplay because none of the [[Fallout 4 companions|companions]] except [[X6-88]] can enter [[The Institute (location)|the Institute]] with the [[Sole Survivor]] when [[fast travel]]ing there.</ref>
+
+|-
+| Insult Isaac over his attitude
+| ''"{{tooltip|Ha!|Quick laugh because player insulted someone}}"'<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| Listen to [[Roger Warwick]] explain how [[Bill Sutton]] has worked against him<sup>{{tooltip|*|Roger Warwick: "I think my foreman, Bill Sutton, suspects what I really am. He's been spying on me and having secret conversations with our farmhand, Cedric. Now he's starting to work on my wife and kids, trying to turn them against me to."}}</sup>
+| ''"{{tooltip|Why help fake man? Not human.|Disgust}}"''
+
+|-
+| Tell [[Cedric Hopton]] he's pathetic for demanding a bribe
+| ''"Let Strong smash this one."''
+
+|-
+| Ask Cedric if he's really willing to let the Warwick kids be harmed
+| ''"More talk? Bah!"''
+
+|-
+| Agree to pay Cedric's bribe
+| ''"Yes. No{{sic}} we go. No more talk."''
+
+|-
+| Convince Cedric he should help for the sake of the Warwick family
+| ''"Talk, talk, talk. Too much talk."''
+
+|-
+| rowspan=5"| [[Plugging a Leak]] - [[The Institute (location)|The Institute]]
+| Listen to [[Justin Ayo]] explain his suspicions about [[Alan Binet]] being the saboteur
+| ''"Huh? Strong confused."''<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| Listen to [[Liam Binet]] explain his plan to frame Ayo as the saboteur
+| ''"{{tooltip|Talk, talk, talk. Just kill human. Easy.|Heard too much talking / Disgust}}"''<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| Calm [[Eve]] saying you promise to keep Liam's crimes secret
+| ''"Not kill? Strong confused."''<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| Tell Eve that Liam must pay for his crimes
+| ''"{{tooltip|Justice! Strong smash!|Excited by the idea of combat}}"''<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| Ask Eve if she's willing to risk her life to protect Liam
+| ''"Stupid human."''<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| rowspan="4"| [[A House Divided]] - The Institute
+| Tell [[Newton Oberly]] you won't punish the revolting scientists
+| Newton Oberly: ''"Your compassion and understanding speak well of you."''<br>Strong: ''"{{tooltip|Bah! Human weak. Kill them all.|Disgust}}"''<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| Tell Newton that the scientists will be executed for their betrayal
+| ''"Yes! Human good leader. Kill all enemies."''<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| Tell Newton the scientists will be placed on probation
+| Newton Oberly: ''"That's more than fair. I'll see to it that everyone's notified."''<br>Strong: ''"{{tooltip|Prob... what? Just kill them. Kill all enemies.|Trying to pronounce an unfamiliar word}}"''<ref name="QuestCommTrivia" group="Note"/>
+
+|-
+| Tell Newton the scientists will be supplied and then exiled
+| Newton Oberly: ''"I wish I could say that would be unfair, but there's no denying those men put all our lives at risk. I'll see to those supplies. At least they'll have a fighting chance, which is perhaps more than they deserve."''<br>Strong: ''"Bah! Never let enemies like. Kill or eat prisoners."''<ref name="QuestCommTrivia" group="Note"/>
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Side quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[Kid in a Fridge]] - Ruined house near [[University Point]]
+| Agreed to bring [[Billy (Fallout 4)|Billy]] home
+| ''"Small human should be with his kind. This is good."''
+
+|-
+| Refuse to help Billy
+| ''"Humans should help humans. Not good. Strong not like."''
+
+|-
+| Tell Billy his parents are probably dead
+| ''"Life hard. Death comes to all. Best that little human learn now."''
+
+|-
+| rowspan="5"| [[The Silver Shroud]] - [[Goodneighbor]], [[Milton General Hospital]]
+| Chose "Speak like Shroud" with [[Wayne Delancy]]<sup>{{tooltip|*|"Your crimes have gone unpunished for too long."}}</sup>
+| ''"Why human talk funny?"''
+
+|-
+| Completed the contract to kill [[Shelly Tiller]]
+| ''"Human fight good. Good kill."''
+
+|-
+| Killed Kent Connolly before talking to [[Sinjin]]
+| ''"That human weak. Best to kill the weak."''
+
+|-
+| Chose "Intimidate as Shroud" with Sinjin
+| ''"Fight, no surrender! Kill them all!"''
+
+|-
+| Chose "Threaten as Shroud" with Sinjin
+| ''"Good. Strong ready to fight."''
+
+|-
+| [[The Devil's Due]]
+| Returned the pristine deathclaw egg to the nest near Lynn Woods
+| ''"{{tooltip|Should eat. Or burn. Not let grow to be deathclaw.|Irritated}}"''
+
+|-
+| rowspan="6"| [[The Disappearing Act]] - [[Diamond City]]
+| Say "screw this" and threaten [[Crocker|Doc Crocker]]
+| ''"Strong smash!"''
+
+|-
+| Ask Doc Crocker how Earl died during his surgery
+| ''"Weak humans die."''
+
+|-
+| Convince Doc Crocker to surrender for arrest<sup>{{tooltip|*|"You've killed a man, doctor. You're going to pay for it. Put the gun down, and come with me."}}</sup>
+| ''"Or else Strong smash puny human."''
+
+|-
+| Persuade Doc Crocker to do the right thing and surrender
+| ''"Talk? Just smash silly human."''
+
+|-
+| Observed Doc Crocker commit suicide by overdose
+| ''"Dead. Good."''
+
+|-
+| Killed Doc Crocker yourself
+| ''"Good fight. Maybe take some for later. Strong not hungry now."''
+
+|-
+| rowspan="15"| <u>MS09</u><br>[[Special Delivery]] - [[Parsons State Insane Asylum]]<br>[[Emogene Takes a Lover]] - [[Charles View Amphitheater]]<br>[[The Secret of Cabot House]] - Parsons State Insane Asylum
+| Tell [[Jack Cabot]] his theory about ancient civilizations is interesting
+| ''"It's boring! Human too much talking."''
+
+|-
+| Tell Jack you don't care about his beliefs, just payment
+| ''"Why humans like caps to much?"''
+
+|-
+| Tell Jack your only concern is the job
+| ''"Want job for fighting."''
+
+|-
+| Ask Jack if he really believes in aliens on Earth
+| ''"Strong not care. Smash aliens."''
+
+|-
+| Insult [[Maria (Fallout 4)|Maria]] for waiting idly and not dealing with the raiders
+| ''"Now we do something. We kill them."''
+
+|-
+| Tell Maria thanks for her help finding the raiders
+| ''"Now we fight. Kill humans."''
+
+|-
+| Tell Maria you have everything you need to know
+| ''"Time to fight. Time to kill."''
+
+|-
+| Apologize to Maria for insulting her earlier
+| ''"Bah! Strong never says sorry."''
+
+|-
+| Tell Maria you're not afraid of a few raiders
+| ''"Bah! Puny human raiders."''
+
+|-
+| Taunt Maria saying Edward would not have hired you if her men were competent
+| ''"Human weak."''
+
+|-
+| Convince [[Thomas (Fallout 4)|Brother Thomas]] you are a "friend of the family"
+| ''"Yes. Friends."''
+
+|-
+| Bribe Brother Thomas to release [[Emogene Cabot]]
+| ''"Why pay? Just smash."''
+
+|-
+| Threaten the new leader of the Pillars claiming to have killed Thomas
+| ''"Strong smash this one now?"''
+
+|-
+| Agree to hand over the single vial of [[mysterious serum]] to Emogene
+| ''"Human share. Good. Humans help humans."''
+
+|-
+| Release [[Lorenzo Cabot]] from his cell in Parsons<sup>{{tooltip|*|Jack Cabot: "You fool! Why didn't you do as I asked?"}}</sup>
+| ''"Strong not fool. Strong is strong!"''
+
+|-
+| rowspan="11" | [[Last Voyage of the U.S.S. Constitution]] - [[USS Constitution]]
+| Ask the [[First mate (robot)|first mate]] if it intends to kill you
+| ''"Robot not kill human. Strong smash metal man!"''
+
+|-
+| Tell the first mate you were invited onboard the ship
+| ''"What is invite? Just smash."''
+
+|-
+| Threaten the first mate
+| ''"Yes! Smash robot!"''
+
+|-
+| Attempt to pacify the first mate
+| ''"No talk. Smash!"''
+
+|-
+| Ask [[Ironsides]] how the ship became lodged on a building
+| ''"Yeah. How?"''
+
+|-
+| Tell Ironsides they're in quite a predicament
+| ''"Strong bored."''
+
+|-
+| Tell Ironsides the crew should abandon the ship
+| ''"Not need ship. Just take guns."''
+
+|-
+| Tell [[Mandy Stiles|Mandy]] you need to think on her offer
+| ''"Human think too much. More smashing."''
+
+|-
+| Agree to Mandy's plan to sabotage the ''Constitution''
+| ''"Yes! Crush tin can man."''
+
+|-
+| Refuse Mandy's offer and side with Ironsides
+| ''"Humans should help humans. Not robots."''
+
+|-
+| Obtain the [[sabotaged turbopump bearings]] from Mandy
+| ''"Who cares if robots blow up."''
+
+|-
+| rowspan="16"| <u>MS13</u><br>[[Diamond City Blues]] - [[Colonial Taphouse]]<br>[[The Marowski Heist]] - [[Hotel Rexford]]
+| Refuse [[Paul Pembroke|Paul's]] request to confront [[Henry Cooke|Cooke]]
+| ''"Human must learn to fight."''
+
+|-
+| Demand payment from Paul to accept his request
+| ''"Then we go fight."''
+
+|-
+| Confront Cooke without Paul - Convince Cooke that Darcy is not worth it
+| ''"Everything worth killing for."''
+
+|-
+| Confront Cooke without Paul - Threaten Cooke by counting down from three
+| ''"{{tooltip|Three! Three!|Battle frenzy}}"''
+
+|-
+| Confront Cooke without Paul - Tell Cooke he has one last chance
+| ''"{{tooltip|Say not. Strong wants to fight.|Battle frenzy}}"''
+
+|-
+| Confront Cooke without Paul - Tell Cooke he decides the next move
+| ''"Strong hopes human fights."''
+
+|-
+| Confront Cooke with Paul - Convince Paul and Cooke not to let things get out of hand
+| ''"They need to fight. Better fighter lives."''
+
+|-
+| Confront Cooke with Paul - Convince Paul to put his gun away
+| ''"Let them fight. Best fighter lives."''
+
+|-
+| Confront Cooke with Paul - Tell Paul to go ahead and shoot
+| ''"Fight! Fight!"''
+
+|-
+| Confront Cooke with Paul - Convince Paul to let Cooke explain himself
+| ''"{{tooltip|Talking. Listening. More talking. Bah!|Irritated}}"''
+
+|-
+| Killed Henry Cooke alone or with Paul
+| ''"Weak ones die. We were strong."''
+
+|-
+| Intimidate Paul to take a 70-30 split of the loot
+| ''"Brothers share, but leader takes first."''
+
+|-
+| Betray Paul by taking all of the loot
+| ''"Brothers share spoils. Human should share spoils."''
+
+|-
+| Convince [[Marowski]] to pay more caps for the hit job
+| ''"{{tooltip|Caps. Always caps. Human's weakness.|Irritated}}"''
+
+|-
+| Refuse Marowski's hit job
+| ''"Bah! Coward. Too weak to fight."''
+
+|-
+| Agree to Marowski's hit job
+| ''"Yes! Enough talking. More fighting."''
+
+|-
+| rowspan="24" | [[Confidence Man]] - [[Dugout Inn]], [[Diamond City Radio (location)|DCR station]], [[Beantown Brewery]]
+| Agree with [[Vadim Bobrov|Vadim]] that [[Travis Miles|Travis]] must be dealt with<sup>{{tooltip|*|Vadim Bobrov: "All right! Now, it has to be quietly, with no fuss. Maybe lead him out of town..."}}</sup>
+| ''"Sneaky killing bad. This bad reason to kill other human."''
+
+|-
+| Remark that Travis disappearing is "one way to handle [the problem]"<sup>{{tooltip|*|Vadim Bobrov: "It would be quick, and probably mostly painless. You just first lead him out of town..."}}</sup>
+| ''"Bad idea. Human should not sneaky kill other humans."''
+
+|-
+| Ask Vadim if he's really serious about his plan<sup>{{tooltip|*|Vadim Bobrov: "Did we not just agree this is serious problem? Calls for serious solution. First, you get him to follow you out of town..."}}</sup>
+| ''"No sneaky killing. Humans should not kill humans that way."''
+
+|-
+| Telling Vadim his idea is horrible<sup>{{tooltip|*|Vadim Bobrov: "I tell you, it would be easier than you think. You just talk him into following you out of town..."}}</sup>
+| ''"Human do right thing. Sneaky killing is bad."''
+
+|-
+| Admit to Vadim you "haven't met a man [you] couldn't lay out"
+| ''"A fight! Strong likes fights."''
+
+|-
+| Ask Vadim why your ability in a fight is important
+| ''"Always talking. Always boring."''
+
+|-
+| Tell Vadim you are "not some thug"
+| ''"No fight? Human coward. Human weak."''
+
+|-
+| Tell Vadim you can "hold [your] own"
+| ''"Hold own? Hold own what? Strong confused."''
+
+|-
+| Ask Travis if he wants the taunting to stop<sup>{{tooltip|*|Travis Miles: "Yes, but..."}}</sup>
+| ''"Bah! This human weak."''
+
+|-
+| Tell Travis you have his back in the fight<sup>{{tooltip|*|Travis Miles: "Well, if you think it would work..."}}</sup>
+| ''"Don't think. Fight!"''
+
+|-
+| Tell Travis that nothing changes until he makes it happen
+| ''"Then human fights."''
+
+|-
+| Taunt Travis calling him a coward before the fight<sup>{{tooltip|*|Travis Miles: "I'm not a coward!"}}</sup>
+| ''"Not coward? Then fight."''
+
+|-
+| Calm Travis saying Vadim's capture was not his fault<sup>{{tooltip|*|Travis Miles: "But if I hadn't gotten into that fight with them, maybe this wouldn't have happened."}}</sup>
+| ''"Fighting never wrong."''
+
+|-
+| Tell Travis that why Vadim was taken does not matter
+| ''"Yes! We fight now."''
+
+|-
+| Insult Travis saying Vadim's capture was his fault<sup>{{tooltip|*|Travis Miles: "Oh, man. I can't believe this."}}</sup>
+| ''"Strong confused. How is human's fault?"''
+
+|-
+| Ask Travis why the reason for Vadim's capture would be important<sup>{{tooltip|*|Travis Miles: "I guess... Maybe it doesn't matter. But getting him back does."}}</sup>
+| ''"Fight? Not fight? Which one?"''
+
+|-
+| Calm Travis saying it'll be fine<sup>{{tooltip|*|Travis Miles: "Okay, okay. Good. I mean, I can do this. Totally."}}</sup>
+| ''"{{tooltip|Time to fight.|SinisterSmile}}"''
+
+|-
+| Tell Travis to keep a cool head and not think too much<sup>{{tooltip|*|Travis Miles: "Okay, right. Sure. Yeah."}}</sup>
+| ''"Humans think too much. Strong smashes."''
+
+|-
+| Ask Travis if he knows anything about the Beantown Brewery raiders<sup>{{tooltip|*|Travis Miles: "Not really. I mean, I think it's... It's where their little gang hides out. There shouldn't be too many of them."}}</sup>
+| ''"{{tooltip|Strong kill them all.|SinisterSmile}}"''
+
+|-
+| Tell Travis it's likely someone will die fighting the raiders<sup>{{tooltip|*|Travis Miles: "Oh. Okay... Not, uhh, not exactly the pep-talk I was looking for..."}}</sup>
+| ''"{{tooltip|Ha! Strong kill many before dying.|Impressed}}"''
+
+|-
+| Tell Travis his epiphany is good to hear<sup>{{tooltip|*|"You came through it all pretty well, Travis. That's good to hear."}}</sup>
+| ''"Human weak fighter, but brave."''
+
+|-
+| Tell Travis the firefight was "just another day for [you]"<sup>{{tooltip|*|Travis Miles: "Yeah, I'm sure. Not me, though."}}</sup>
+| ''"(grunts in acceptance}"''
+
+|-
+| Ask Travis what comes next
+| ''"Humans think too much."''
+
+|-
+| Insult Travis saying you're tired of his "shitty, whiny attitude"
+| ''"Attitude not important. Winning fight important."''
+
+|-
+| rowspan="5"| [[Human Error]] - [[Covenant]], [[Compound|The Compound]]
+| Tell [[Honest Dan]] you won't help him anymore
+| ''"Leave now before Strong beats you."''
+
+|-
+| Accept [[Jacob Orden]]'s bribe to abandon the investigation
+| ''"Caps again? Strong hate caps."''
+
+|-
+| Ask Jacob how he can justify attacking the caravan
+| ''"Strong kill weak. That is good."''
+
+|-
+| Ask [[Roslyn Chambers|Dr. Chambers]] to spare the life of [[Amelia Stockton]]
+| ''"Take other human. Take because we are strong."''
+
+|-
+| Killed Dr. Chambers in the Compound
+| ''"{{tooltip|Kill the weak!|Battle frenzy}}"''
+
+|-
+| rowspan="3"| [[Out in Left Field]] - [[Diamond City market]]
+| Tell [[Moe Cronin]] that baseball was America's pastime and (mostly) nonviolent.
+| ''"Bah! Boring game."''
+
+|-
+| Tell Moe the definition of "spectator sport"
+| ''"Strong like that game. Strong win."''
+
+|-
+| Tell Moe the actual rules of baseball
+| ''"Huh? Strong confused."''
+
+|-
+| rowspan="3"| [[Painting the Town]] - [[The Wall]]
+| Tell [[Abbot]] you won't touch the Wall
+| ''"Strong like green."''
+
+|-
+| Delivered the can of [[Green paint (Fallout 4)|green paint]] to Abbot
+| ''"{{tooltip|Yes. Green is best.|Approving that the player picked green paint}}"''
+
+|-
+| Delivered a can of [[Blue paint (Fallout 4)|blue]] or [[Yellow paint (Fallout 4)|yellow paint]] to Abbot
+| ''"Strong like green better."''
+
+|-
+| rowspan="9"| [[In Sheep's Clothing]] - Diamond City
+| Attack [[McDonough]]
+| ''"Fake man dead. Good."''
+
+|-
+| Let McDonough leave unharmed
+| ''"{{tooltip|Bah! Next time let Strong kill fake man.|Disgust}}"''
+
+|-
+| Tell McDonough he is going to face a trial of justice
+| ''"Fake man dead. Human and Strong live."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Misc. & other quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="2"| Meeting [[Magnolia]] - [[The Third Rail]]
+| Tell Magnolia the song was perfect
+| ''"{{tooltip|Strong prefer sound of battle.|Irritated}}"''
+
+|-
+| Tell Magnolia you're not "a big fan" of jazz
+| ''"{{tooltip|Yes. Sound of battle much better.|Agreeing with the player that you don't like the music}}"''
+
+|-
+| rowspan="2"| ''[[A Pillar of the Community]] - [[Charles View Amphitheater]]
+| Listen to Brother Thomas's speech about giving up your possessions
+| Cult leader: ''"Just go ahead and give me everything you own, and I'll initiate you as a first level Pillar of the Community."''<br>Strong: ''"Strong not pillar. Strong keep hammer."''
+
+|-
+| Gave up all your items to the Pillars of the Community
+| ''"Human confuses Strong. Want to kill human."''
+
+|-
+| rowspan="2"| ''[[Virgil's Cure]]'' - [[Rocky cave]]
+| Listen to the [[Super mutant (Fallout 4)|mutated]] [[Brian Virgil]] explain the effects of his [[experimental serum]]
+| Strong: ''"{{tooltip|Wait. This make you human?|Confused / Puzzled}}"''<br>Virgil: ''"{{tooltip|That is the idea, yes.|Annoyed at the simpleton / Irritated}}"''<br>Strong: ''"{{tooltip|But you super mutant. Why you want to be human?|Confused, getting angry. This is crazy talk. / Puzzled}}"''<br>Virgil: ''"{{tooltip|You can't be serious.|Deadpan. / Irritated}} {{tooltip|Just look at me! I'm a monster! I don't want to spend another day in this wretched body.|Disgusted at his current state. / Disgust}}"''
+
+|-
+| Observed Brian Virgil's post-cure transformation into a human
+| Virgil: ''"{{tooltip|It will take years, perhaps decades, to generalize my formula.|Serious / Neutral}} {{tooltip|Still, you have my gratitude.|Polite, thankful / Grateful}}"''<br>Strong: ''"{{tooltip|Wait. You want make more? Turn more Super Mutants human?|Coldly, getting angry. / Question}}"''<br>Virgil: ''"{{tooltip|Ultimately, yes.|The player's super mutant friend is suddenly very angry... / Nervous}}"''<br>Strong: ''"{{tooltip|No. No more. Super mutants not want to be human. You not change me! You not change anyone!|Getting really worked up. / Angry}}"''
+
+|-
+| <u>DN036</u><br>Meeting [[Phyllis Daily]] - [[Egret Tours Marina]]
+| Listen to Phyllis explaining how the Institute might make her go crazy and attack
+| ''"{{tooltip|Why do we not crush the puny human?|Question}}"''
+
+|-
+| rowspan="2"| [[UFO crash site|Crashed UFO]]
+| Observed the UFO fly by
+| ''"How can metal fly? Strong confused."''
+
+|-
+| Observed the crash landing
+| ''"It attacks! Let's go kill it."''
+|}
+
+===Companion swap comments===
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan="3" | Swapping in Strong
+
+|- valign="top"
+! Previous companion
+! Comment
+! Strong's comment
+
+|-
+| [[Cait]]
+| ''"I need you to keep this one alive, Strong."''
+| ''"Don't worry. Strong smash enemy."''
+
+|-
+| [[Codsworth]]
+| ''"Well, he's a brutish one. Shall I lube the old joints while you're away?"''
+| ''"Robot stop squawking. Strong smash."''
+
+|-
+| [[Curie]]
+| ''"To see a Super Mutant up so close. It is amazing."''
+| {{BugOut}} '''Miss Nanny''': ''"Keep robot away from Strong. Strong no like."''<ref name="SwapBugOut 1" group="Note">A bug causes Strong not to respond to [[Curie]]'s comment when swapping in during normal gameplay.</ref><hr />{{BugOut}} '''Synth''': ''"Keep little woman away from Strong. Strong no like."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Danse]]
+| ''"Why you'd choose to travel with this Mutant is beyond me. It should be destroyed."''
+| ''"Metal man make Strong mad!"''
+
+|-
+| [[Dogmeat (Fallout 4)|Dogmeat]]
+| ''"(pained whimper)"''
+| ''"Go away, dog!"''
+
+|-
+| [[John Hancock|Hancock]]
+| ''"This looks like the start of a seriously good time to me."''
+| ''"No fun. Milk of human kindness is business."''
+
+|-
+| [[Robert MacCready]]
+| ''"All right, Strong... Looks like it's your turn, my massive, mutated friend."''
+| ''"Goodbye, Mack Ree Dee."''
+
+|-
+| [[Nick Valentine]]
+| ''"Hey. Big guy. Don't eat this one, alright?"''
+| ''"Roboman not tell Strong what to do."''
+
+|-
+| [[Piper Wright]]
+| ''"Jeez, you Mutants aren't much prettier up close."''
+| ''"Strong say same about little lady."''
+
+|-
+| [[Preston Garvey]]
+| ''"I sure hope you know what you're doing."''{{Inline quote|sound=Preston Garvey KnowWhatYouDoing.ogg}}
+| ''"Strong always know what Strong doing. Human not worry about me."''{{Inline quote|sound=Strong HumanNotWorryAboutMe.ogg}}
+
+|-
+| [[X6-88]]
+| ''"You have the potential to be an excellent bodyguard, Strong. I just hope you understand your responsibilities."''
+| ''"Strong protect by crushing enemies."''
+|}
+: {{small|'''Note:''' Strong does not have unique dialogue when swapping out [[Deacon]].}}
+
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan="3" | Swapping out Strong
+
+|- valign="top"
+! Previous companion
+! Strong's comment
+! Comment
+
+|-
+| [[Cait]]
+| ''"Strong find milk of human kindness on own."''
+| ''"What the hell is he talkin’ about? Never mind. I don’t want to know."''
+
+|-
+| [[Codsworth]]
+| ''"Metal man weak. When metal man smashed, come find Strong."''{{Inline quote|sound=Strong MetalManWeakComeFindStrong.ogg}}
+| ''"Weak! I'll have you know I've fended off bloodbugs when necessary!"''{{Inline quote|sound=Codsworth WeakFendedOffBloodbugs.ogg}}
+
+|-
+| [[Curie]]
+| ''"When metal man is all smashed, come find Strong."''
+| ''"Don't worry, Monsieur Strong. I don't rust so easily."''{{Ref|1}}
+
+|-
+| [[Danse]]
+| ''"This human good fighter. Kill many brothers. Someday Strong smash."
+| ''"That's never going to happen, mutant."
+
+|-
+| [[Deacon]]
+| ''"This puny human instead of Strong? Bah!"''
+| ''"Good things come in small packages. But then you know all about small packages don't you, Strong?"''{{Inline quote|sound=Deacon 00186DC1 1.ogg}}
+
+|-
+| [[Dogmeat (Fallout 4)|Dogmeat]]
+| {{BugOut}} ''"That thing food, not fighter. After human eats it, come find Strong."''<ref name="SwapBugOut 2" group="Note">A bug causes Strong, [[Dogmeat (Fallout 4)|Dogmeat]], and [[X6-88]] not to respond when the latter two are swapping in during normal gameplay.</ref>
+| {{BugOut}} ''"(curious sound)"''<ref name="SwapBugOut 2" group="Note"/>
+
+|-
+| [[John Hancock|Hancock]]
+| ''"Ghoul good fighter. Strong approve."''
+| ''"Guess you Mutants do have some sense, don't ya?"''
+
+|-
+| [[Robert MacCready]]
+| ''"This human good fighter. Almost as good as Strong."''
+| ''"Thanks, Strong. Coming from someone like you, that's a pretty big compliment."''
+
+|-
+| [[Nick Valentine]]
+| ''"Puny metal man. He dies soon. Then find Strong. We look for milk again."''
+| ''"Well, then get comfy, big guy, because I ain't checking out anytime soon."''
+
+|-
+| [[Piper Wright]]
+| ''"Bah! This human soft. Weak. Not live long."''
+| ''"Hey, now, big boy. I know a couple of your brothers that'd say different."''
+
+|-
+| [[Preston Garvey]]
+| ''"Puny human instead of Strong? Bah! Strong find milk without human."''
+| ''"Don't know how you traveled with one of those."''
+
+|-
+| [[X6-88]]
+| {{BugOut}} ''"Fake man dangerous. Good fighter, but can't trust."''<ref name="SwapBugOut 2" group="Note"/>
+| {{BugOut}} ''"Your opinion is of no concern to me."''<ref name="SwapBugOut 2" group="Note"/>
+|}
+: {{Note|1}} {{small|[[Curie]] has the same unique dialogue when swapping out Strong in both her Miss Nanny and synth body.}}
+
+==Inventory==
+{{Inventory
+|apparel   =Pants
+|weapon    =[[Sledgehammer (Fallout 4)|Sledgehammer]]
+|otheritem =
+|ondeath   =empty
+}}
+The range of weapons Strong can equip is limited to those used by enemy super mutants (with the exception of [[Laser gun (Fallout 4)|laser rifles]] and [[Fat Man (Fallout 4)|Fat Man]] launchers), including:
+{{columns|3|
+* [[Assault rifle (Fallout 4)|Assault rifles]]
+* [[Board (Fallout 4)|Boards]]
+* [[Gauss rifle (Fallout 4)|Gauss rifles]]
+* [[Grognak's axe (Fallout 4)|Grognak's axe]]
+* [[Hunting rifle (Fallout 4)|Hunting rifles]]
+* [[Minigun (Fallout 4)|Miniguns]]
+* [[Missile launcher (Fallout 4)|Missile launchers]]
+* [[Tesla cannon (Creation Club)|Tesla cannon]] {{Icon|FO4CC}}
+* [[Pipe gun (Fallout 4)|Pipe rifles]]
+* [[Pole hook (Far Harbor)|Pole hooks]] {{Icon|FO4FH}}
+* [[Sledgehammer (Fallout 4)|Sledgehammers]]
+* [[Super sledge (Fallout 4)|Super sledges]]
+* [[Fallout 4 weapons#Thrown|Thrown explosives]]
+}}
+
+==Notes==
+* On first encountering Strong, it's possible to get off on "the wrong foot" with him by accidentally shooting him or hitting him with explosive splash damage during the boss fight with Fist and other super mutants. If this happens, Strong will become hostile and attack the Sole Survivor when released. A reported workaround without reloading a save is to leave him and Rex in their cell, exit the tower, and return after a few in-game days, by which time he should "cool off."
+* During [[Curtain Call]], upon trying to interact with Strong before completing the objective he has set, he replies "Go away, bleeder!", a phrase that is also said by [[Fawkes]] in ''[[Fallout 3]]'' upon reaching him before starting [[Finding the Garden of Eden]] in [[Vault 87]].
+* Strong often pronounces names that start with "Mac" as "Mack." For example, he calls Robert MacCready "Mack Ree Dea" and refers to the titular character of ''Macbeth'' as "Mack Beth."
+* In ''[[Fallout: Wasteland Warfare]]'', Strong is part of the Super Mutants faction despite being released in a Survivors faction set.
+
+==Notable quotes==
+{{Notable content
+| {{Inline quote|Milk is secret to humans. Mack Beth say milk make humans strong. Stronger than super mutants! Strong find milk. Drink milk. Make super mutants stronger than humans.|sound=Fo4 Strong MilkSecretToHumans.ogg}}
+| {{Inline quote|Come, [[Deathclaw (Fallout 4)|Deathclaw]]. Strong will teach you how to die!}}
+| {{Inline quote|So much walking. Want to do more fighting!}}
+| {{Inline quote|Humans all look funny.}}
+| {{Inline quote|Strong hope we find milk of human kindness soon.}}
+| {{Inline quote|Tinker tinker tinker. Strong bored!}}
+| {{Inline quote|So many humans. Not so many super mutants.}}
+| {{Inline quote|Someday, super mutants kill everything.}}
+| {{Inline quote|Strong not understand why humans fight other humans? For milk of human kindness maybe.}}
+| {{Inline quote|Humans odd. Try to be bird. Strong only want to be Strong.|When near [[The Prydwen]]}}
+| {{Inline quote|How machine fly? Is too heavy.|When near [[The Prydwen]]}}
+| {{Inline quote|Human flying machines. Strong not like.|When near [[The Prydwen]]}}
+| {{Inline quote|Ha! Strong knew building couldn't fly forever. Had to fall.|After destroying the Prydwen}}
+| {{Inline quote|Fighting is for killing, not watching.|When near [[Combat Zone]]}}
+| {{Inline quote|Not shell. Shoot face.|When fighting [[Mirelurk (Fallout 4)|mirelurks]]}}
+| {{Inline quote|Old place. Dust and dirt.}}
+| {{Inline quote|Leave human junk. Is useless.|After looting junk item}}
+| {{Inline quote|Why always take human junk? Not need!|After looting junk item}}
+| {{Inline quote|Strong hates Steel Brotherhood.|When near [[Brotherhood of Steel]]}}
+| {{Inline quote|Strong not care about stupid human stuff. Just want milk of human kindness!|At [[The Castle]]}}
+| {{Inline quote| Little girl pretty. Just like on glass box.| When either near or talking to [[Nat Wright|Nat]].}}
+| {{Inline quote|Strange human hole. All metal.|Upon entering a Vault}}
+| {{Inline quote|Strong learn new word. Strong learn 'respect.}}
+| {{Inline quote|Human fight good. Human help Strong. Super mutants are brothers. Brothers share all. Not own things like humans. Humans share like brothers. Super mutants fight. Kill not talk. Human kill not talk. Human would be good super mutant.|Upon earning Strong's respect}}
+| {{Inline quote|Old human junk. Worst kind of human junk.|Picking up [[Pre-War money (Fallout 4)|pre-War money]]}}
+| {{Inline quote|Goodbye Mack Ree Dee.|When dismissing [[Robert MacCready|MacCready]] to travel with Strong}}
+| {{Inline quote|Stop fiddling. Smash!|When crafting items or lock picking.}}
+| {{Inline quote|You fight like [[Super mutant (Fallout 4)#Super mutant behemoth|Behemoth]]!}}
+| {{Inline quote|Don't fix old thing. Get new one.|When repairing [[Power armor (Fallout 4)|power armor]].}}
+| {{Inline quote|Last thing you kill make Strong proud.}}
+| {{Inline quote|Dead not need things. We take!|Describing looting}}
+| {{Inline quote|Victor's spoils.|When looting from killed enemies}}
+| {{Inline quote|These machines not work. Strong not break. Broken when Strong got here.}}
+| {{Inline quote|Snack time.|When killing the last enemy.}}
+| {{Inline quote|Metal man make Strong mad!|When dismissing [[Danse|Paladin Danse]] to travel with Strong}}
+| {{Inline quote|Strong like green.|When Strong "dislikes" the Sole Survivor for assuring [[Abbot]] that he isn't going to touch the wall.|sound=Fo4 Strong likegreen.ogg}}
+| {{Inline quote|Human look like robot.|After entering power armor.}}
+| {{Inline quote|Of course. Strong is strong.}}
+| {{inline quote|Agh… human… stronger.|Upon death.}}
+| {{inline quote|Hahahahaha! Yes...Strong Challenge you, Brother!|Encountering a [[Super mutant (Fallout 4)#Behemoth|Behemoth]]}}
+| {{Inline quote|Like should help like. Human should help human.|When helping a random [[Settler (Fallout 4)|Settler]]}}
+| {{inline quote|Tinker, tinker, tinker. Strong bored!|When using a workbench}}
+}}
+
+==Appearances==
+Strong appears {{In|FO4}}, {{In|FWW|noin}} and {{In|FOSO|noin}}.
+
+==Behind the scenes==
+* Strong is voiced by [[Sean Schemmel]], best known as the English teen and adult voice of [[w:c:dragonball:Goku|Goku]] in the ''[[wikipedia:Dragon Ball|Dragon Ball]]'' franchise. Schemmel also voiced male [[ghoul]]s and [[Marc Wilson]] in ''Fallout 4''.
+* In localized versions of the game, Strong's voice is dubbed by Juan Carlos Lozano (Spanish), Kazumasa Katsura (Japanese) and Pietro Ubaldi (Italian).
+* If Strong is a companion when fighting [[Mole rat (Fallout 4)|mole rats]], one of his comments has him declare, "Wait for mole rats to pop out of ground, then smash! Right on the head."<ref>Strong: ''"{{tooltip|Wait for mole rats to pop out of ground, then smash! Right on the head.|Entering combat against Mole Rats.}}"''<br />([[CompanionStrong.txt#1136|Strong's dialogue]])</ref> This is a reference to the popular arcade game [[wikipedia:Whac-A-Mole|Whac-A-Mole]] originally created by Japanese manufacturer [[wikipedia:TOGO|TOGO]] in 1975; it is also referenced by the in-universe arcade game [[Whac-a-Commie (Nuka-World)|Whac-A-Commie]] found in the ''[[Nuka-World (add-on)|Nuka-World]]'' add-on.
+
+==Bugs==
+{{Notable content|
+| {{Platforms|pc,ps4,xboxone}} When asked about the relationship between Strong and the player, he will interrupt the player. {{verify|verified}}
+| {{Platforms|pc,ps4}} Upon sending Strong to a settlement with 0 population, water, and food he will vanish from the game after a couple of days. The only way to fix is to summon him via console command. {{verify|verified}}
+** A possible fix is to build food and water and then wait several days.
+** Another possible fix if a bed is not present is to build a bed then save and reload while away from the settlement (this was tested at the [[Red Rocket truck stop]].)
+| {{Platforms|pc,xboxone}} On some occasions, the message showing that Strong likes/dislikes this does not appear even when a certain amount of time for that action has passed, thereby making it even more difficult to gain his Berserk perk. {{Verify|verified}}
+** This occurs at random times with other companions as well, however the approval is still given just does not show. Using a save or 3 hour wait time glitch will still give affinity as normal. Also applies to negative choices like lockpicking with Strong or hacking.
+| {{Platforms|pc,ps4}} May become unable to move, and just kneel at the door where one enters a building spewing comments about the smell. Fast travel can fix this.{{Verify|verified}}
+| {{Platforms|pc,ps4}} Strong may be unable to move correctly when wielding a [[Minigun (Fallout 4)|minigun]]. He will often stand in place when being attacked, uselessly pointing his minigun at the ground. One thing to note is the Gatling laser has the same effect but will happen less often.{{Verify|Verified}} 
+** Short-term solution: Select Strong and "command" him to attack "X." Basically pointing him into the direction of the attackers while he has a minigun equipped will make him attack everything in that direction without aiming at the ground.{{Verify|verified}}
+}}
+
+==Gallery==
+===''Fallout 4''===
+<gallery widths=200>
+Strong perk icon.png|Strong's icon from the [[Berserk]] perk
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery widths=200>
+FOWW,Strong.webp|Strong in ''[[Fallout: Wasteland Warfare]]''
+FOWW,StrongUnitCard.jpg|Unit card
+FOWW,UnusualAlliesSet.webp
+FOWW,UnusualAlliesSetOverview.webp
+</gallery>
+
+===''Fallout Shelter Online''===
+<gallery widths=200>
+FSO UI C ShopIcon Strong.png|Strong's hero card in ''[[Fallout Shelter Online]]''
+FSO UITex YS C Bg HeroShare zhuangzhuang.png|Strong's maxed hero card in ''Fallout Shelter Online''
+UI C ShopIcon strong01.png|Shop card in ''Fallout Shelter Online''
+FOSO Strong wallpaper.jpg|''Fallout Shelter Online'' wallpaper
+</gallery>
+
+===''Magic: The Gathering''===
+<gallery widths=200>
+Fallout Magic Strong, the Brutish Thespian.png
+Fallout Magic Strong, the Brutish Thespian Extended Art.png|Extended Art
+Fallout Magic Strong, the Brutish Thespian art.jpg|Card art
+</gallery>
+
+==References==
+{{References}}
+'''Notes'''
+{{References|group=Note}}
+
+{{Navbox characters FO4}}
+{{Navbox companions FO4}}
+
+[[Category:Fallout 4 super mutant characters]]
+[[Category:Fallout 4 companions]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Fallout Shelter Online characters]]
+
+[[de:Strong]]
+[[es:Strong]]
+[[fr:Strong]]
+[[ja:Strong]]
+[[pl:Silny]]
+[[pt:Strong]]
+[[ru:Силач]]
+[[uk:Силач]]
+[[zh:壯壯]]

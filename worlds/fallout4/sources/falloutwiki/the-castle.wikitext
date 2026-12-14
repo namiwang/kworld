@@ -1,0 +1,364 @@
+{{for|the similarly named ''[[Fallout 3]]'' location|Fort Independence}}
+{{Infobox location
+|games            =FO4
+|subtitle         =Fort Independence
+|type             =castle
+|image            =TheCastle-Overview-Fallout4.jpg
+|map marker       ='''The Castle'''
+|map marker image =FO4 map The Castle.jpg
+|local map        =
+|part of          =[[South Boston]]
+|sections         =[[The Castle tunnels]]
+|buildings        =
+|crafting         =[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking stove]]<br />[[Weapons workbench (Fallout 4)|Weapons workbench]]
+|other names      =Fort Independence<br />Fort Adams<br />Castle William
+|founded by       =Minutemen (post-War)
+|doctors          =[[Minuteman]] (optional)
+|leaders          =[[McGann|General McGann]] (until [[Timeline (2200-2249)#2240|2240]])<br />[[Sole Survivor]] (optional)
+|merchants        =[[Ronnie Shaw]] (optional)
+|factions         =[[Commonwealth Minutemen]] (formerly, optional)
+|owners           =[[Commonwealth Minutemen]] (formerly, optional)
+|creatures        =[[Mirelurk (Fallout 4)|Mirelurks]]
+|robots           =[[Sarge (Fallout 4)|Sarge]]<br/>[[Automated turret (Fallout 4)#Machinegun turret Mk I|Machinegun turret]]<br/>[[Automated turret (Fallout 4)#Laser turret|Laser turrets]]
+|quests           =[[Defend the Castle]]<br />[[Taking Independence]]<br />[[Old Guns]]<br />[[With Our Powers Combined]]
+|terminal         =[[The Castle terminal entries]]
+|cell name        =TheCastleExt<br />TheCastleExt02<br />TheCastleExt03<br />TheCastleExt04<br />TheCastleExt05<br />TheCastleExt06<br />TheCastleExt07<br />TheCastleExt08<br />SpectacleIslandPOIExt<br />SpectacleIslandPOIExt02
+|refid            ={{ID|0000e189}}<br />{{ID|0000e188}}<br />{{ID|0000e16a}}<br />{{ID|0000e18a}}<br />{{ID|0000e1a9}}<br />{{ID|0000e1a8}}<br />{{ID|0000e1a7}}<br />{{ID|0000e169}}
+}}
+
+{{Rotating content
+|content1={{Quotation|There it is. Pretty impressive, huh? Its real name is Fort Independence, but the Minutemen always just called it the Castle.|[[Preston Garvey]]|during [[Taking Independence]]|sound=<!--Preston Garvey ThereItIsPrettyImpressive.ogg-->}}
+|content2={{Quotation|{{Tooltip|We've gotten big enough that we're having trouble communicating with all our settlements. It's a good problem to have.|Happy}} {{Tooltip|And I have a solution. I think it's time to retake the Castle. It used to be the Minuteman HQ, way before my time.|Confident}} {{Tooltip|Well-fortified, centrally-located, and most important - it has a powerful radio transmitter we can use to broadcast to the whole Commonwealth.|Confident}}|[[Preston Garvey]]}}
+}}
+
+'''The Castle''', also known as '''Fort Independence''',<ref name="600years">[[Preston Garvey|Preston]]: ''"{{Tooltip|Everyone's here, General.|Confident}} {{Tooltip|There it is. Pretty impressive, huh? Its real name is Fort Independence, but the Minutemen always just called it the Castle.|Impressed}} {{Tooltip|Now you can see why I wanted to take it back.|Defiant}}"''<br />The [[Sole Survivor]]: ''"Definitely. For 600 years old, it's in pretty good shape."''<br />([[PrestonGarvey.txt|Preston Garvey's dialogue]])</ref><ref>[[Justin Ayo]]: ''"What exactly is he/she doing here?"''<br />[[Alana Secord]]: ''"Excuse me sir, but is it wise to have this meeting given... present company?"''<br />[[Shaun]]: ''"I will address that issue, but there are other subjects that require our attention first."''<br />Justin Ayo: ''"SRB agents are monitoring all known situations, sir."''<br />Alana Secord: ''"Oh, yes. Uhh... Watchers have not shown any additional threats at this time. We're still monitoring increased activity around Fort Independence, though there's no immediate cause for concern."''<br />([[AlanaSecord.txt|Alana Secord]], [[JustinAyo.txt|Justin Ayo]] and [[Shaun.txt|Shaun's dialogue]])</ref> '''Fort Adams''', or '''Castle William''',<ref name="adams">[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''Fort Independence was named in 1797, at a ceremony presided over by President John Adams. Before then, it was known as Castle William, and then Fort Adams. Before its destruction in 2240, the fortification served as an apt headquarters for the Minutemen.''</ref> is a [[Fallout 4 locations|location]] and potential [[Fallout 4 settlements|settlement]] in [[South Boston]] in [[Timeline (2250-2300)#2287|2287]].
+
+==Background==
+The Castle is a historic landmark in the [[Boston]] area, dating back to the pre-[[American Revolutionary War|Revolutionary]] period; by 2287, the site is said to be more than 600 years old.<ref name="600years" /> Built on Castle Island, it was one of the first forts in the [[United States of America|United States]], and provided harbor defenses for the city of Boston. The final iteration of the fort was built in the early 19th century, also to provide maritime defense.<ref group="Non-game" name="danse">[[Danse's recon reports#The Castle|Danse's recon report for the Castle]]</ref> The fort's name also changed over time; it was originally named Castle William before being renamed to Fort Adams, and was then renamed to Fort Independence in 1797 during a ceremony presided over by [[John Adams|President John Adams]].<ref name="adams" />
+
+Since the [[Great War]], the name of Fort Independence has fallen out of favor, with most residents of [[the Commonwealth]] referring to it simply as "the Castle."<ref name="GG" group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]] Collector's Edition'' p. 517: ''"'''[18.08] THE CASTLE'''''<br />''Historians have noted the original name for this settlement was Fort Independence, but the people of the Commonwealth now refer to it simply as the Castle. This place has a long and storied history; it is one of the first forts in America and predates the Revolutionary War. In recent times, it served as the base of operations for the Minutemen as they attempted (and failed) to establish a Provisional government. In 2240, the Castle was partly destroyed by gigantic Mirelurk, and most of the Minutemen leadership died."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref>
+
+===Minutemen stronghold===
+Sometime between their rise to prominence in [[Timeline (2150-2199)#2180|2180]]<ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"The Minutemen first rose to prominence in the year 2180, when they defended Diamond City against a horde of Super Mutant attackers."''</ref> and [[Timeline (2200-2249)#2240|2240]], the historic structure was selected as the headquarters for the [[Commonwealth Minutemen]] militia organization; [[The Railroad|Railroad]] master spy [[Deacon]] claims that by 2227 it was already well-known as their headquarters,<ref>[[Deacon]]: ''"When I was here last, oh, sixty or so years ago, this whole place was just crawling with Minutemen. You could smell the smugness a mile away."''<br />([[CompanionDeacon.txt/COM|Deacon's companion dialogue]])</ref> though his frequent dishonesty makes this questionable. Equipped with a radio tower used to communicate with settlements and towns across the region, the Castle also housed a well-stocked armory in its west wing and was fortified with [[Artillery piece (Fallout 4)|artillery]] created from [[Artillery schematic|schematics]] held in the armory.<ref>Evidenced by the presence of two destroyed artillery pieces on the Castle's ramparts</ref>
+
+The Castle's role as the Minutemen's main base lasted until 2240, when [[Battle of the Castle|it was attacked]] one night by a gigantic [[Mirelurk (Fallout 4)#Mirelurk queen|mirelurk queen]] and the cast of mirelurks that followed it, leading to most of the Minutemen leadership being wiped out.<ref name="GG" group="Non-game" /> Their general at the time, [[McGann]], was cut off from the battle early on when the tunnel to his quarters collapsed. While waiting for rescue, he secured the armory by activating its security.<ref>[[The Castle terminal entries#Attacked in the night|The Castle terminal entries; security terminal, Attacked in the night]]</ref> Eventually, as he ran out of supplies (and conceded that help was not coming),<ref>[[The Castle terminal entries#Bolstered my position|The Castle terminal entries; security terminal, Bolstered my position]]</ref> he drank [[Amontillado bottle (Fallout 4)|Amontillado wine]] he found, easing his passing into oblivion.<ref>[[The Castle terminal entries#Final entry|The Castle terminal entries; security terminal, Final entry]]</ref>
+
+===Mirelurk nest===
+In subsequent years, the Castle's interior and exterior became clogged with seaweed, barnacle growths, and muck, cultivated as a massive mirelurk nesting ground with clutches of [[Mirelurk egg (Fallout 4)|eggs]] spread throughout. The reigning queen itself often resides in the nearby waters of the [[Atlantic Ocean|Atlantic]], remaining close in the event of something threatening its spawn. McGann's actions in sealing off the armory, though, kept its contents preserved and out of reach of the mutated crustaceans.
+
+After the arrival of their [[Brotherhood of Steel (Fallout 4)|expeditionary force]] from the [[Capital Wasteland]] onboard [[The Prydwen|the ''Prydwen'']] in late [[Timeline (2250-2300)#2287|2287]], the [[Brotherhood of Steel]] took an interest in the Castle, with [[Danse|Paladin Danse]] recommending a plan to clear out the nesting mirelurks and garrison the ruined fortress as a forward operating base close to their main headquarters at [[Boston Airport]].<ref group="Non-game" name="danse" />
+
+===Rebirth===
+:''The following is based on player-dependent gameplay events in Fallout 4''.
+47 years after the loss of the Castle, the Commonwealth Minutemen under the [[Sole Survivor]] (as general) can [[Taking Independence|retake the fort]] by wiping out the mirelurks that have since made it their nest. They can reactivate their [[Radio Freedom|communications]] equipment, returning a critical asset to Minutemen hands,<ref>Events of [[Taking Independence]] in ''Fallout 4''</ref><ref>[[Preston Garvey]]: ''"{{Tooltip|We've gotten big enough that we're having trouble communicating with all our settlements. It's a good problem to have.|Happy}} {{Tooltip|And I have a solution. I think it's time to retake the Castle. It used to be the Minuteman HQ, way before my time.|Confident}} {{Tooltip|Well-fortified, centrally-located, and most important - it has a powerful radio transmitter we can use to broadcast to the whole Commonwealth.|Confident}}"''<br />([[PrestonGarvey.txt|Preston Garvey's dialogue]])</ref> securing their new stronghold with scouts and sentries.<ref>[[Minuteman]]: ''"Our sentries have spotted a large group of raiders moving on our position."''<br/>([[MinDefendCastle.txt|Minuteman's dialogue]])</ref><ref>[[Minuteman]]: ''"There have been recent attacks on our scouts in the area. We aren't sure who it is, but it looks to be building to a full out attack."''<br/>([[MinDefendCastle.txt|Minuteman's dialogue]])</ref> Once this is done, [[Ronnie Shaw]], an older member from before the Castle's loss, calls the general back to open its west bastion and access its armory, giving the Minutemen access to their artillery trump card once more.<ref>Events of [[Old Guns]] in ''Fallout 4''</ref> 
+
+==Layout==
+Fort Independence is a star fort, consisting of five triangular bastions connected by walls. The walls are hollow and contain most of the fort's infrastructure, with only the [[Workshop (Fallout 4)|workshop]] and the [[Radio Freedom]] transmitter in the courtyard and two ruined Minutemen artillery positions on top of the wall. The northwest and southwest walls have been all but demolished, and a sizable hole punched in the south wall as well, making the west bastion, which contains the armory, inaccessible except through the [[The Castle tunnels|tunnels]]. The north bastion contains the kitchen, the east bastion contains the general's quarters and access to the tunnels, and the southeast bastion contains the barracks. The southwest bastion is completely inaccessible.
+
+The Castle is initially occupied by a large group of mirelurks, and piles of mud studded with mirelurk egg clutches can be found all over the courtyard and all interior areas save the armory. Once the quest Taking Independence is completed, these will be cleared away and the fort made available for settlement.
+
+Inside the fort is a [[Missile launcher (Fallout 4)|missile launcher]] and [[Flamer (Fallout 4)|flamer]], as well as a small amount of ammunition for each. Once settled, it comes with five free beds, a [[Cooking station (Fallout 4)|cooking stove]], a [[first aid station]], a [[Chemistry station (Fallout 4)|chemistry station]], starter lighting and an electrical cable system, and an industrial water purifier good for 40 units of water should the player character reintroduce power into the system.
+
+The armory is blocked behind a heavy metal door until the quest [[Old Guns]] is completed. Inside the armory are a cache of heavy weapons, a [[Weapons workbench (Fallout 4)|weapons workbench]] and an [[Armor workbench (Fallout 4)|armor workbench]], and three laser turrets as well as three Tesla arcs that can be stored or redeployed elsewhere using the workshop menu. Also present are laser musket mods and the schematics for building the special artillery units, as well as an auto-restocking [[Ammo box (Fallout 4)|ammo box]] (which appears as a yellow [[Wooden crate (Fallout 4)|wooden crate]]) that contains [[Flare (Fallout 4)|flares]], [[Artillery smoke grenade (Fallout 4)|artillery smoke grenades]], and [[vertibird signal grenade]]s when the prerequisite Minutemen quests are completed.<ref name="CastleArmoryTriggerScript">See the script [[Script:CastleArmoryTriggerScript.psc|CastleArmoryTriggerScript.psc]]; this is attached to a reference for the Activator object <tt>CastleArmoryTrigger</tt>, which detects whenever the player enters the Castle armory and then restocks the ammo box accordingly.</ref>
+
+Access to the settlement is through the south via the main gate, and enemies will usually attack from this direction or the other land approach to the northwest; behind the main gate is a small and highly defensible room.
+
+===The Castle tunnels===
+{{Main|The Castle tunnels}}
+The entrance to the tunnels is difficult to find prior to beginning the quest Old Guns. It is hidden behind rubble, and cannot be accessed unless the workshop for the Castle has been unlocked by advancing in the quest Taking Independence.
+
+Once the workshop is unlocked, head to the room in the east bastion. Then, look to the left to find a pile of rubble which can be scrapped in workshop mode. Upon scrapping this rubble, the stairs leading down to the door to the Castle tunnels will be revealed.
+
+The tunnels are winding but essentially linear. Hazards include mines, explosive gas, radiation, and a turret. Storage areas are encountered first, then an area with a [[Chemistry station (Fallout 4)|chemistry station]] and a generator, followed by a barracks with usable beds. Next is a locked security door guarded by a malfunctioning, hostile [[Sentry bot (Fallout 4)|sentry bot]] named [[Sarge (Fallout 4)|Sarge]]; this door can only be unlocked by [[Ronnie Shaw]] via the nearby terminal during the quest Old Guns.  Behind the door is a room with the corpse of [[McGann|General McGann]] and the exit to the armory in the west bastion.
+
+===Settlement information===
+The Castle's courtyard is spacious, with plenty of room for growing crops or constructing buildings if desired. There is also accessible open water to the north (outside the walls of the fort) which can be useful for large-scale water production. Being a fort, the Castle is already well-fortified from attacks, which is helpful given that the area is prone to raids. There is almost no junk that can be scrapped for building materials, so [[supply line]]s will likely be needed to supplement the Castle's resources. The tunnels can be useful as an initial source of extra junk.
+
+==Inhabitants==
+
+* [[McGann|General McGann]] {{Icon|dead}}
+* [[Foster (Minuteman)|Lieutenant Foster]] {{Icon|mentioned}} (formerly)
+* [[Sarge (Fallout 4)|Sarge]]
+* [[Ronnie Shaw]]<sup>1</sup> (formerly)
+* [[Radio Freedom announcer]]<sup>2</sup>
+* [[Minuteman|Minutemen]]<sup>2 and 3</sup>
+
+{{small|<sup>1</sup>During and after the quest [[Old Guns]].<br /><sup>2</sup>After the quest [[Taking Independence]].<br/><sup>3</sup>After the radiant quest [[Defend the Castle]].}}
+
+==Notable loot==
+;Overall
+* ''[[Guns and Bullets (Fallout 4)|Guns and Bullets]]'' issue #8 - On the radio operator's desk, in the middle of the Castle courtyard.
+* [[The Last Minute]] - Sold by Ronnie Shaw, after completing Old Guns.
+* [[Bottle message|Bottle message #2]] - Outside the southeast bastion, by the water's edge. The submerged boat and steamer trunk for the objective are located just northwest of [[Spectacle Island]].
+;Armory
+* [[Fat Man (Fallout 4)|Fat Man]] and [[Mini nuke (Fallout 4)|mini nuke]] - In the armory, accessible during/after Old Guns.
+* [[Nuka grenade (Fallout 4)|Nuka grenade]] - In the armory, accessible during/after Old Guns.
+* Various laser musket upgrades - In the armory, accessible during/after Old Guns.
+* 10 [[Flare (Fallout 4)|flares]] - In the armory's yellow wooden crate named as an "ammo box." Will restock whenever the player character returns to the armory.<ref name="CastleArmoryTriggerScript" />
+* 10 [[Artillery smoke grenade (Fallout 4)|artillery smoke grenades]] - In the armory's yellow wooden crate named as an "ammo box" after finishing Old Guns. Will restock whenever the player character returns to the armory.<ref name="CastleArmoryTriggerScript" />
+* 6 [[vertibird signal grenade]]s - In the armory's yellow wooden crate named as an "ammo box" after finishing [[With Our Powers Combined]]. Will restock whenever the player character returns to the armory.<ref name="CastleArmoryTriggerScript" />
+* Two [[Stealth Boy (Fallout 4)|Stealth Boys]] - In the armory, behind the large metal door. The armory is accessible both during and after the [[Old Guns]] quest.
+
+==Related quests==
+* [[Taking Independence]]: The [[Sole Survivor]] can retake the fort by wiping out the mirelurks that have since made it their nest. They can clear out the egg clutches and corpses and reactivate their [[Radio Freedom|communications]] equipment.<ref>[[Preston Garvey]]: ''"We've gotten big enough that we're having trouble communicating with all our settlements. It's a good problem to have. And I have a solution. I think it's time to retake the Castle. It used to be the Minuteman HQ, way before my time. Well-fortified, centrally-located, and most important - it has a powerful radio transmitter we can use to broadcast to the whole Commonwealth."''<br />([[PrestonGarvey.txt|Preston Garvey's dialogue]])</ref>
+* [[Old Guns]]: [[Ronnie Shaw]], a member from before the Castle's loss, calls the Sole Survivor back to open its west bastion and access its armory, giving the Minutemen access to their [[Artillery piece (Fallout 4)|artillery]].
+* [[Defend the Castle]]: [[The Institute]] or another enemy faction will send waves of enemies to attack the Castle.
+* [[With Our Powers Combined]]: The [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]] can be destroyed by artillery strikes leading to [[Vertibird (Fallout 4)|Vertibirds]] to attack the base.
+* [[Defend the Artillery]]: Brotherhood soldiers will attempt to destroy the artillery.
+* [[Fallout 4 quests#Radiant quests|Minutemen settlement quests]]: Radio Freedom will alert any available minutemen including the Sole Survivor of any settlements requesting help.
+* [[Bottle message#Bottle message - Predator Becomes Prey|''Bottle message'']]: The Sole Survivor can discover a note in a bottle which will reveal a loot cache.
+
+==Notes==
+* It is possible to clear out the Castle before the Minutemen retake it during Taking Independence. When Preston Garvey asks the Sole Survivor if the Minutemen are ready to take back the Castle, one has the option to say that they have already cleared the place out.
+** The mess created by the mirelurks and the [[Mirelurk egg (Fallout 4)|eggs]] (intact or smashed) will remain if the player character takes this route. The Minutemen appear to clean up the mess once they arrive, although this may take some time to happen. Afterward, it will be identical to the outcome of taking it with the Minutemen, aside from any goo piles that may have been caused by the mirelurk queen killing them with acid.
+* After gaining access to the workshop, the Castle will be partially cleaned up when the Sole Survivor later visits the settlement. Much of the overgrown vegetation as well as some of the debris piles along the demolished walls will be gone.
+* The Castle's walls can be repaired effectively in build mode using shack foundations. However, this may cause a bug where enemies spawn inside the foundation blocks in some quests.
+* Unlike other settlements, [[Settler (Fallout 4)|settlers]] assigned to guard posts in the Castle will not be permanently posted at those guard posts; instead, they patrol the Castle walls and will stand watch at certain points, such as the entrances. This eliminates the need for multiple guard posts spread out around the Castle, as two guards will effectively cover all of it.
+* To open the way to the armory, the Sole Survivor must scrap the rubble blocking the stairwell in the east bastion in workshop mode, and make their way through the Castle tunnels to the other side.
+* The plasma traps on the shelves in the armory are bugged, and cannot be used. The laser turrets can be moved or stored in build mode. 
+* The Castle already has an intricate electrical system; connecting generators to the wiring will activate wall lights in the interior. There is a pre-built [[Water purifier (Fallout 4)|water purifier]] that is connected to the wiring. The water purifier is hooked up to the sinks in the kitchen in the north bastion; drinking from these will not raise radiation levels.
+* The built-in Castle radio, which broadcasts Radio Freedom, will attract more Minutemen to the Castle; however, it appears to stop recruiting after the Castle has a total of five Minutemen.
+* The Castle's Minutemen cannot be assigned to all the same tasks as settlers (such as forming a [[supply line]]). There is one [[Radio Freedom announcer|Minuteman specifically assigned]] to handle the radio transmitter. He is the announcer on Radio Freedom.
+* Once connected to a power source, Radio Freedom will automatically begin to broadcast from the Castle. However, this can be turned off by using the switch on the radio tower. Once the speakers are turned off, the only way to hear Radio Freedom will be to tune in on the Pip-Boy until one turns the speakers back on.
+* If one is following the Minutemen main storyline, the Castle will be the site of several battles against [[the Institute]] and the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]].
+* During [[Defend the Castle]], one can expect to find the enemies on the path south.
+* More minutemen can join the Castle's settlement population every time they survive an attack during Defend the Castle.
+* If used as a settlement and one uses the increased settlement size exploit, the Castle can possibly produce over 1,000 water.
+* If one stores power armor inside the armory, Ronnie Shaw may enter it during times when the Castle is being attacked.
+* There are a couple of respawning loot sites:
+** The diner with the "Ivan's" sign outside the walls where the Minutemen gather before the initial assault to retake the Castle has an ammo box, a first aid box, and three fragmentation mines that respawn. The ammo box and first aid box will contain different ammo types and chems on each visit, but the three frag mines will always be present.
+** Once the armory has been accessed, inside is a box on a shelf containing [[Artillery smoke grenade (Fallout 4)|artillery smoke grenades]], [[Vertibird signal grenade|vertibird signal grenades]] (if the player has destroyed the ''Prydwen'' with the Minutemen), and [[Flare (Fallout 4)|flares]] that respawn very frequently.
+* It is impossible to "take" the Castle before or after Taking Independence for the [[Nuka-World raiders]], or to turn it into a raider outpost.
+
+===Companion comments===
+* When at this location, [[Fallout 4 companions|companions]] have some specific comments, which are dependent on visiting the Castle before or after completing [[Taking Independence]].
+** One set of these comments is controlled by proximity to marked locations and can be triggered by entering the Castle courtyard from any position.
+** The other set of comments is controlled by "changing locations" and entering the Castle's location radius (a larger radius that includes part of the area outside the Castle walls; this is possibly the same as the Castle's workshop radius); this can be triggered by simply walking into the radius or by fast travelling inside.{{Verify|20:05, 1 December 2025 (UTC)|type=det}}
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" |Location comments
+|-
+! style="width: 15%; colspan=2" |Character
+! style="width: 10%;" |Specific location
+! style="width: 75%;" |Comment
+|-
+| rowspan="4" |[[Cait]]
+| Near the Truck
+| {{Inline quote|Please don't tell me we're gonna spend the day pickin' through this pile of rubble.}}
+|-
+| Main Gate
+| {{Inline quote|{{Tooltip|Mirelurks smell disgustin'. When we're done fightin' them I can smell them on me clothes for days.|Entering an area where it is readily obvious Mirelurks are present. / Disgust}}}}
+|-
+| Courtyard before quest
+| {{Inline quote|I don't understand these Minutemen. Why the hell would you bother helpin' a bunch of lowlife farmers and settlers for free?}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|Your Minutemen certainly cleaned the place up nicely. Even got rid of the mirelurk smell.|Observing the clean-up efforts done to make an old fortress habitable. / Surprised}}}}
+|-
+| rowspan="4" |[[Codsworth]]
+| Near the Truck
+| {{Inline quote|{{Tooltip|I do believe this is the old Fort Independence. Brings a nostalgic tear to the eye, does it not?|Remembering a past time fondly. / Neutral}}}}
+|-
+| Main Gate
+| {{Inline quote|{{Tooltip|Sad to see Fort Independence in such a state. Mirelurks... disgusting.|Disgusted - Seeing the Courtyard with Mirelurk clutter. / Disgust}}}}
+|-
+| Courtyard before quest
+| {{Inline quote|{{Tooltip|Ah, the old Fort Independence. Once again, a symbol of those fighting for a better future.|Happy}}}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|Impressive work on the ol' Castle, {{Tooltip|sir|Male}}/{{Tooltip|mum|Female}}. I couldn't have done a better job myself.|Impressed - After The Castle Courtyard has been rid of Mirelurks. / Impressed}}}}
+|-
+| rowspan="4" |[[Curie]]
+| Near the Truck
+| {{Inline quote|Oh, Fort Independence. The Commonwealth is so full of history.}}
+|-
+| Main Gate
+| {{Inline quote|Sample collected. I suspect it is partially digested meats and other biological matter.}}
+|-
+| Courtyard before quest
+| {{Inline quote|Perhaps, in time, it will return to its former grandeur.}}
+|-
+| Courtyard after quest
+| {{Inline quote|Fort Independence is looking much better thanks to you.}}
+|-
+| rowspan="4" |[[Danse]]
+| Near the Truck
+| {{Inline quote|If the Minutemen had been more organized, they wouldn't have had to abandon this fortification.}}
+|-
+| Main Gate
+| {{Inline quote|These mirelurks obviously have no respect for the historical significance of this location.}}
+|-
+| Courtyard before quest
+| {{Inline quote|The Minutemen remind me of the Brotherhood when Elder Lyons was in charge... unfocused and far too charitable for their own good.}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|Your people have done an impressive job restoring this fortress to its former glory.|Observing the clean-up efforts done to make an old fortress habitable. / Surprised}}}}
+|-
+| rowspan="4" |[[Deacon]]
+| Near the Truck
+| {{Inline quote|When I was here last, oh, sixty or so years ago, this whole place was just crawling with Minutemen. You could smell the smugness a mile away.}}
+|-
+| Main Gate
+| {{Inline quote|Mirelurk goo. Anyone else hungry?}}
+|-
+| Courtyard before quest
+| {{Inline quote|Great. The Minutemen are back. Let's just hope you can keep the redneck element in check.}}
+|-
+| Courtyard after quest
+| {{Inline quote|Wow, this place looks a hell of a lot better. Pat yourself on the back.}}
+|-
+| rowspan="4" |[[John Hancock]]
+| Near the Truck
+| {{Inline quote|{{Tooltip|This place is the closest thing the Minutemen ever got to a memorial. Shame.|Somber}}}}
+|-
+| Main Gate
+| {{Inline quote|{{Tooltip|Always wanted my own fortress.|Joking. / Amused}}}}
+|-
+| Courtyard before quest
+| {{Inline quote|{{Tooltip|Careful. Might be Mirelurks around here.|Joking while entering an area where it is readily obvious Mirelurks are present. / Amused}}}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|Damn. This the same place?|Observing the clean-up efforts done to make an old fortress habitable. / Surprised}}}}
+|-
+| rowspan="4" |[[Robert MacCready]]
+| Near the Truck
+| {{Inline quote|{{Tooltip|This must have been one heck of a circus when the Minutemen were in town.|Looking around at an abandoned ruin}}}}
+|-
+| Main Gate
+| {{Inline quote|{{Tooltip|Mirelurks are like the mole rats of the sea. Look what they did to this place.|Entering an area where it is readily obvious Mirelurks are present. / Disgust}}}}
+|-
+| Courtyard before quest
+| {{Inline quote|The only thing I'm looking for while we're here is one of those funny-looking hats. Always wanted one of them.}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|Nice. Very nice. All you need is a few throw pillows and some drapes and it'll be as good as new.|Observing the clean-up efforts done to make an old fortress habitable. / Amused}}}}
+|-
+| rowspan="4" |[[Nick Valentine]]
+| Near the Truck
+| {{Inline quote|{{Tooltip|When the Minutemen lost this place, the Commonwealth knew they were done.|Neutral}}}}
+|-
+| Main Gate
+| {{Inline quote|{{Tooltip|Gonna take a lotta elbow grease to clean this place up.|Entering an area overrun by Mirelurks filth. / Neutral}}}}
+|-
+| Courtyard before quest
+| {{Inline quote|{{Tooltip|I never thought the Minutemen would be a force to be reckoned with again. I stand corrected.|Thoughtfully. Happy. / Impressed}}}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|And that was the day the Commonwealth knew, the Minutemen were back.|Observing the clean-up efforts done to make an old fortress habitable. / Neutral}}}}
+|-
+| rowspan="4" |[[Piper Wright]]
+| Near the Truck
+| {{Inline quote|{{Tooltip|Been a long time since the Minutemen lost this place. The years haven't been good to it.|Somber}}}}
+|-
+| Main Gate
+| {{Inline quote|{{Tooltip|Blech. Sure we don't want to just let the Mirelurks keep it?|Entering an area overrun by Mirelurks filth. / Disgust}}}}
+|-
+| Courtyard before quest
+| {{Inline quote|{{Tooltip|Now everyone in the Commonwealth will know, the Minutemen are back.|A pivotal moment. / Happy}}}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|Don't even recognize the place without all the fish remains.|Observing the clean-up efforts done to make an old fortress habitable. / Amused}}}}
+|-
+| rowspan="4" |[[Preston Garvey]]
+| Near the Truck
+| {{Inline quote|This used to be the Minutemen HQ. Long before my time. Hard to believe anything could have driven us out of here.}}
+|-
+| Main Gate 
+| {{Inline quote|{{Tooltip|The story I always heard was that some kind of monster came out of the water and destroyed this place. Let's hope whatever it was is long gone.|Worried}}}}
+|-
+| Courtyard before quest
+| {{Inline quote|{{Tooltip|I never thought I'd see our flag flying over the Castle again.|Happy}}}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|The old Castle is starting to shape up, eh?|proud / Happy}}}}
+|-
+| rowspan="4" |[[Strong]]
+| Near the Truck
+| {{Inline quote|Good place to fight.}}
+|-
+| Main Gate
+| N/A
+|-
+| Courtyard before quest
+| {{Inline quote|Good defenses. Hard to attack.}}
+|-
+| Courtyard after quest
+| N/A
+|-
+| rowspan="4" |[[X6-88]]
+| Near the Truck
+| N/A
+|-
+| Main Gate
+| {{Inline quote|{{Tooltip|What a mess.|'Ugh}}}}
+|-
+| Courtyard before quest
+| {{Inline quote|{{Tooltip|Good defenses here. I can see why the Minutemen once used this as their headquarters.|Appreciative, admiring}}}}
+|-
+| Courtyard after quest
+| {{Inline quote|{{Tooltip|Looks like the Minutemen have put in some work here.|Impressed}}}}
+|}
+
+==Appearances==
+The Castle appears only in ''[[Fallout 4]]''.
+
+==Behind the scenes==
+* The Castle is based on [[wikipedia:Fort Independence (Massachusetts)|Fort Independence]], one of the oldest continuously occupied fortified defenses of the original American settlers in the United States, which was added to the [[wikipedia:National Register of Historic Places|National Register of Historic Places]] in 1970. The landmass Fort Independence is built upon is named [[wikipedia:Castle Island (Massachusetts)|Castle Island]].
+* Toward the end of the Castle tunnels, near General McGann's body, is a crate of Amontillado wine. Opposite the wine is a skeleton seemingly entombed in a wall. This is a reference to [[Wikipedia:Edgar Allan Poe|Edgar Allan Poe]]'s story [[The Cask of Amontillado]], where the protagonist's enemy is lured into an underground vault, chained and then encased by a wall. The label of the Amontillado Bottle ("Montressor, Amontillado, Bottled by: P. Edgar") is again a direct reference to the work of Poe and the protagonist, Montresor.
+** This story was, in turn, purportedly, inspired by a story involving the fort following the death of Lt. Robert F. Massie, who was killed in a duel with Lt. Gustavus Drane at the fort in 1817. The story goes that Massie was so popular with the soldiers that they took revenge on Drane by walling him up into one of fort's vaults. Poe, who served at Fort Independence in 1827, allegedly heard the tale and was inspired to write "The Cask of Amontillado". However, while the duel took place, Drane, in fact, was not murdered and continued his service until he died in 1846.
+* The small partially destroyed building to the west of the Castle with the destroyed sign that says "Ivan's" with a shamrock is based on the real-life restaurant outside Fort Independence called "Sullivan's." The real restaurant features shamrocks on its sign, and has been outside Fort Independence since June 1951.
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} The Minuteman in charge of broadcasting Radio Freedom may complain (usually after starting the Old Guns quest) that the transmitter is not being powered, despite having power. This is due to the Minuteman becoming hostile to Sarge in the Castle tunnels, and so should be able to be prevented by eliminating Sarge before Old Guns. Otherwise, this bug prevents the use of Radio Freedom.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} You can get into the armory without Ronnie Shaw and before Old Guns has been started by walking up to the door and placing a fast-travel marker underneath.{{Verify|verified}}
+* {{Platforms|pc,ps4}} Assigning guards to guard towers can be problematic, as they assign to a patrol route along (invisible) patrol markers that are already in place when you take the Castle.{{Verify|verified}}
+* {{Platforms|ps4,xboxone}} When building generators to power the beacon, the beacon will show the power requirement not being met regardless of how much power is being supplied to it, and as a result will not activate.{{Verify|verified}}
+** This can usually be fixed by removing each generator, storing them, and replacing them.
+* {{Platforms|xboxone}} Sometimes the castle door will not open, forcing the player character to go back through the tunnels.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}}  An exploit exists in which one can use power armor to glitch past the armory tunnel door using the same method one can use to acquire Quantum X-01 early. Using this method one can open the door using the terminal inside and gain access to the armory. There are 2 issues with this exploit. The first issue is that one cannot pick up the artillery schematics or have a companion pick it up. The second issue is the button used to open the large door that links the armory to the rest of the castle will be unresponsive.{{Verify|verified}}
+
+==Gallery==
+<gallery widths=200 captionalign=center>
+TheCastle-Ground-Fallout4.jpg|Courtyard
+TheCastle-Fallout4.jpg|Radio tower
+FO4 Bottle message - Predator Becomes Prey.jpg|[[Bottle message]] #2
+Artillery schematic The Castle.jpg|Artillery schematic
+TheCastle-RadioFreedom-Fallout4.jpg|[[Radio Freedom]] being broadcast
+TheCastle-General'sRoom-Fallout4.jpg|General's room
+TheCastle-Corridors-Fallout4.jpg|Corridor
+FO4 Castle Armory.jpg|Armory with [[Ronnie Shaw]]
+Weapon ammo items The Castle.jpg|Two [[Stealth Boy (Fallout 4)|Stealth Boys]]
+FO4 Castle Aerial.jpg|Aerial view
+FO4 Castle Exterior02.png|Exterior
+FO4-GunsAndBullets-TheCastle.jpg|Location of ''[[Guns and Bullets (Fallout 4)|Guns and Bullets]]'' magazine
+The_Castle_Fat_Man_and_mini_nuke.jpg|[[Fat Man (Fallout 4)|Fat Man]] and [[Mini nuke (Fallout 4)|mini nuke]]
+AWB and WWB Castle armory.jpg|[[Armor workbench (Fallout 4)|Armor workbench]] and [[Weapons workbench (Fallout 4)|weapons workbench]]
+Chemistry station Castle.jpg|[[Chemistry station (Fallout 4)|Chemistry station]]
+Cooking station Castle.jpg|[[Cooking stove]]
+Workshop The Castle.jpg|[[Workshop (Fallout 4)|Workshop]]
+Fo4 The Castle Art.png|The Castle concept art from ''[[The Art of Fallout 4]]''
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+<references group="Non-game"/>
+
+{{Navbox locations FO4}}
+{{Navbox Minutemen}}
+{{Navbox settlement FO4}}
+
+[[Category:Fallout 4 settlements|Castle]]
+[[Category:Commonwealth Minutemen|Castle]]
+[[Category:South Boston]]
+[[Category:Fallout 4 military and research facilities|Castle]]
+[[Category:United States Armed Forces locations|Castle]]
+
+[[de:Die Burg]]
+[[es:El Castillo]]
+[[fr:Le Château]]
+[[nl:The Castle]]
+[[pl:Zamek]]
+[[pt:O Castelo]]
+[[ru:Замок]]
+[[uk:Замок]]
+[[zh:城堡]]

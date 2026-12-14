@@ -1,0 +1,59 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/cambridge-police-station
+  kind: wiki
+  title: Cambridge Police Station
+  work: falloutwiki
+  text: sources/falloutwiki/cambridge-police-station.wikitext
+  url: https://fallout.fandom.com/wiki/Cambridge_Police_Station
+  license: CC BY-SA 3.0
+  revision: "4741943"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Cambridge Police Station
+    id: cambridge-police-station
+    type: Place
+    summary: The Cambridge Police Station is a location within Cambridge in the Commonwealth .
+    payload:
+      falloutwiki:
+        type: police station
+        crafting: Power armor station (outside)
+        quests: See below
+        categories:
+          - Cambridge
+          - Brotherhood of Steel locations‎ (Fallout 4)
+          - Recon Squad Gladius
+          - Police stations
+        infobox: location
+claims:
+  - subject: Cambridge Police Station
+    prop: containedIn
+    ref: Cambridge
+    soft: true
+    quote: "[[Cambridge]]"
+  - subject: Cambridge Police Station
+    prop: leader
+    ref: Danse
+    soft: true
+    quote: "[[Danse|Paladin Danse]]"
+  - subject: Cambridge Police Station
+    prop: faction
+    ref: Brotherhood of Steel (Fallout 4)
+    soft: true
+    quote: "[[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]"
+  - subject: Cambridge Police Station
+    prop: faction
+    ref: Recon Squad Gladius
+    soft: true
+    quote: "[[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]"
+  - subject: Cambridge Police Station
+    prop: resident
+    ref: Haylen
+    soft: true
+    quote: "[[Haylen|Scribe Haylen]]<br />[[Rhys|Knight L. Rhys]]"
+  - subject: Cambridge Police Station
+    prop: resident
+    ref: Rhys
+    soft: true
+    quote: "[[Haylen|Scribe Haylen]]<br />[[Rhys|Knight L. Rhys]]"

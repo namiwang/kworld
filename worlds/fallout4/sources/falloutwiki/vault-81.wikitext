@@ -1,0 +1,423 @@
+{{for|the quest|Vault 81 (quest)}}
+{{Infobox location
+|games            =FO4
+|type             =Vault
+|image            =Vault 81door.jpg
+|map marker       ='''Vault 81'''
+|map marker image =FO4 map Vault 81.jpg
+|local map        =Vault 81 entrance map.png
+|local map desc   =Entrance
+|part of          =[[The Commonwealth]]
+|sections         =Entrance<br />Vault 81<br />Secret Vault 81<br />[[Vault 81 room]]
+|crafting         =[[Cooking station (Fallout 4)|Cooking station]] (outside)
+|doctors          =[[Rachel (Fallout 4)|Rachel]]
+|leaders          =[[O. Olivette|Dr. Olivette]] (formerly)<br />[[Baht|Overseer Baht]] (formerly)<br />[[Gwen McNamara]]
+|merchants        =[[Alexis Combes]]<br />[[Maria Summerset]]
+|owners           =[[Vault-Tec Corporation|Vault-Tec]] (pre-War)
+|creatures        =[[Ashes]]<br />[[Mole rat (Fallout 4)#Vault 81 lab mole rat|Vault 81 lab mole rats]]
+|robots           =[[Curie]]<br />[[Old Rusty]]<br />[[Automated turret (Fallout 4)#Laser turret|Laser turrets]]
+|quests           =[[#Related quests|See all]]
+|terminal         =[[Vault 81 terminal entries]]
+|cell name        =Vault81Ext<br />Vault81Entry (entrance)<br />Vault81 (Vault 81)<br />Vault81Secret (secret Vault 81)<br />ElevTransVault (elevator)
+|refid            ={{ID|0000e4d0}}<br />{{ID|000a9b62}} (entrance)<br />{{ID|0002a728}} (Vault 81)<br />{{ID|0005226e}} (secret Vault 81)<br />{{ID|0013feb8}} (elevator)
+}}
+
+'''Vault 81''' is a [[Vault-Tec Corporation|Vault-Tec]] [[Vault]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]].
+
+==Background==
+Vault 81 is an active, functioning vault. The former overseer's [[Vault 81 terminal entries|terminal]] (stored in the generator room) reveals this success is due to the original overseer actively sabotaging Vault-Tec's original mandate by refusing to conduct the experiments.<ref>[[Vault 81 terminal entries#Research Comm Terminal|Vault 81 terminal entries; research comm terminal]]</ref><ref group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]]'' Collector's Edition p. 318: ''"[3.22] VAULT 81''<br />''Somewhere in the Commonwealth is a vault that never fulfilled its secret purpose. The people just lived normal lives for generation after generation. They are aware of the outside world but choose to remain within the safety of the vault rather than brave the dangers of the Commonwealth. They do trade with the outside world since they aren’t entirely self sufficient, so the people are used to seeing outsiders every couple of weeks or so. What secrets does Vault 81 contain?"''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref>
+
+Vault-Tec created Vault 81 with the purpose of developing a universal cure for every sickness that humanity could possibly suffer from, using the [[Resident (Vault 81)|residents]] as human test subjects. The vault was divided into two separate areas including the main area and a secret section, where Vault-Tec scientists would conduct their research and observe inhabitants as they were unknowingly exposed to different diseases and cures. The diseases were released via propellant nozzles hidden within the resident's rooms. In the case of an evacuation of the vault, everyone was to be incinerated with the same propellant nozzles. 
+
+The first vault overseer, [[O. Olivette|Dr. Olivette]], was skeptical of Vault-Tec's goal and possible human experimentation.<ref>[[Vault 81 terminal entries#A Job's a Job?|Vault 81 terminal entries; old overseers terminal, A job's a job?]]</ref> She planned to blow the whistle if anything was found to be unethical. When she received her full briefing, she discovered the true nature of both Vault-Tec's planned experiment and its collaboration with the federal government. Dr. Olivette was determined not to let the residents of the Vault be used as guinea pigs and tried to think of a plan. On the morning of the [[Great War]], Dr. Olivette received the "call" to begin Vault-Tec’s experiment, but sabotaged the call list so the science staff wouldn't be notified.<ref>[[Vault 81 terminal entries#Drills, Drills, Drills|Vault 81 terminal entries; old overseers terminal, Drills, Drills, Drills]]</ref> Her plan mostly worked; however, three of the science staff turned up. [[Kenneth Collins]] and [[Jim Flint]] came over with the general population and the third one, [[M. Burrow]], was visiting to ask when the next drill would be.<ref>[[Vault 81 terminal entries#What to do?|Vault 81 terminal entries; old overseers terminal, What to do?]]</ref><ref>[[Vault 81 terminal entries#The Day|Vault 81 terminal entries; old overseers terminal, The day]]</ref> As the three scientists worked to create their cure, Olivette watched over all of their data and personally had to approve the scientists moving onto Phases II and III, animal testing and human testing on unknowing participants respectively.<ref>[[Vault 81 terminal entries#Science Staff|Vault 81 terminal entries; old overseers terminal, Science staff]]</ref>
+
+Before human testing could begin, Olivette disabled the delivery systems, cutting off the scientists from infecting the vault dwellers.<ref>[[Vault 81 terminal entries#They Suspect|Vault 81 terminal entries; old overseers terminal, They suspect]]</ref><ref>[[Vault 81 terminal entries#Forgiveness|Vault 81 terminal entries; old overseers terminal, Forgiveness]]</ref><ref>[[Vault 81 terminal entries#Please Answer|Vault 81 terminal entries; old overseers terminal, Please Answer]]</ref><ref>[[Vault 81 terminal entries#Please Answer|Vault 81 terminal entries; research comm terminal, Please Answer]]</ref> Additionally, she also sealed all access points to the secret vault, leaving the three scientists to die. Though remorseful of what she had done, Olivette took solace in knowing that the scientists would have enough food and water to live out the rest of their days. To prevent any commotion within the general population, Olivette kept the vault's true purpose and the existence of the secret vault a closely guarded secret.<ref>[[Vault 81 terminal entries#Vault 81 Mission Statement|Vault 81 terminal entries; terminal, Vault 81 mission statement]]</ref><ref>[[Vault 81 terminal entries#Phase I Trial|Vault 81 terminal entries; old overseers terminal, Phase I trial]]</ref>
+
+Isolated from the other side of the vault, the scientists continued to use animal testing with their last remaining population of [[Mole rat (Fallout 4)|mole rats]]. To help with the research, Dr. Collins modified a [[Miss Nanny (Fallout 4)|Miss Nanny]] lab assistant to take on greater responsibilities due to the staff shortage, creating [[Curie]].<ref>[[Vault 81 terminal entries#Boot Up|Vault 81 terminal entries; Curie's terminal, Boot up]]</ref><ref>[[Vault 81 terminal entries#Personality Profile|Vault 81 terminal entries; Curie's terminal, personality profile]]</ref> When the scientists eventually died of old age, Curie remained and worked on the cure alone, spending decades conducting trial after trial. She achieved the vault's objective in 2204, perfecting the universal cure. Curie reached a level of self-awareness over the years; however, she was unable to overcome her original programming, which required authorization from a Vault-Tec employee in order for her to leave the vault and begin a new line of research. She patiently idled for decades, awaiting a response from security.
+
+Meanwhile, the residents in the main vault went on with their lives completely unaware that anything was amiss, or that they had been intended as test subjects.<ref>[[Vault 81 terminal entries#The Anti-Commonwealth|Vault 81 terminal entries; overseers terminal, Anti-Commonwealth]]</ref> In 2277, Overseer McNamara opened the Vault for the first time, allowing communication and trade with the outside world. This provided a badly needed source of food and other vital supplies, especially parts and tools to repair the vault's deteriorating systems. Many residents maintained an isolationist or even xenophobic mindset, distrusting any outsider who was allowed to enter.<ref>[[Vault 81 terminal entries#Repairs, Repairs, Repairs|Vault 81 terminal entries; overseers terminal, Repairs, Repairs, Repairs]]</ref>
+
+In 2287 [[Bobby De Luca]], one of Vault 81's dwellers, had discovered one of the entrances into the secret vault and used it to store his drugs. [[Austin Engill]] witnessed Bobby opening the door and went in to investigate. He was bitten by one of the lab mole rats, which had escaped containment and started a colony in the secret vault decades before.<ref>[[Sole Survivor]]: ''"These mole rats carry a disease. Do you know anything about it?"''<br />[[Curie]]: ''"My poor little darlings. They were used to grow all manner of new and interesting pathogens. Then vault citizens would be exposed to these viruses in the hopes that they would develop new antibodies. But they never got a chance to execute their plan. Clyde got out of his cage. He was smarter than the others, my sweet Clyde. He let out the others and those poor scientists never stood a chance. Clyde's been dead for almost two centuries now, but his descendants have free run of the vault. I'm rambling. Where are my manners. Are you Vault-tec security?"''<br />([[Curie's dialogue]])</ref> This nest was still infected with the various diseases used in the experiment, resulting in Austin acquiring an unknown disease, which would be lethal for his young immune system. When Bobby revealed the existence of the secret vault, the Sole Survivor agreed to search it for a potential cure. Inside, the Sole Survivor discovered Curie, who handed over the last unexpired dose of her universal cure. The Sole Survivor could either use it on themselves (should they also have become infected), leaving Austin to perish and earning the animosity of the vault dwellers, or turn it over to save Austin and be granted a room in the vault by Overseer McNamara.
+
+==Layout==
+Vault 81 is divided into two main areas: the regular vault, where the residents live, and the secret observation area, where the scientific team used to observe the vault dwellers and conduct research. By 2287, the secret area is overrun by a [[Mole rat (Fallout 4)#Vault 81 lab mole rat|special breed of mole rats]] while the regular vault is still functional and inhabited.
+
+There are two entrances from the main vault to the secret vault: an elevator located in the lobby, and a secret door in the reactor room. The elevator cannot be used until the end of the quest [[Hole in the Wall]] and the secret door is not unlocked before the beginning of the same quest.
+
+The vault opens to the admission area with the security office in the north. An elevator at the end of the hall leads to the rest of the vault. The central atrium is split into the two floors: the top floor contains the depot where people can trade, the overseer's office and a spare room (which can become the Sole Survivor's [[Vault 81 room|living quarters]] after completing Hole in the Wall); the lower floor contains the barber, cafeteria and the hallway leading down to the residential area.
+
+The rooms lining the top and bottom of the western wing are all private residences for the vault dwellers along with the classroom. Directly below the classroom is the clinic, and past the classroom is the reactor room. The reactor room holds the entrance to the secret area of Vault 81, which is accessed during Hole in the Wall.
+
+===Secret vault===
+The secret vault is a combination of vault architecture and cavernous dirt walls and floors. Navigating through the broken walls of residences leads to the small atrium which attaches to the maintenance area. Above the generators lies the entrance to the research and observation area.
+
+The observation corridor covers the depot and overseer's office. The security gate at the end leads down further into the research wing, into the molerat breeding area. The central room has two levels, with adjoining breeding cages and laboratories. 
+
+The first one on the right from the entrance contains a Master-level safe. The upper floor has a door leading further into the vault and, on the opposite end, a small medical room with a mole rat brood mother and a steamer trunk. A staircase off the south side of the second floor of the cells leads upstairs to a room containing Curie as well as an elevator to get back up to the normal Vault 81.
+
+==Inhabitants==
+;Companions
+* [[Curie]] {{icon|companion}}
+;Current residents
+{{columns|4|
+* [[Alexis Combes]]
+* [[Ashes]]
+* [[Austin Engill]]
+* [[Bobby De Luca]]
+* [[Calvin Whitaker|Calvin]]
+* [[Jacob Forsythe|Dr. Jacob Forsythe]]
+* [[Priscilla Penske|Dr. Penske]]
+* [[Erin Combes]]
+* [[Gwen McNamara]]
+* [[Holt Combes]]
+* [[Horatio (Fallout 4)|Horatio]]
+* [[Katy Pinn|Katy]]
+* [[Maria Summerset]]
+* [[Mark Summerset]]
+* [[Miranda Song]]
+* [[Neil Freund|Neil]]
+* [[Old Rusty]]
+* [[Rachel (Fallout 4)|Rachel]]
+* [[Scott Edwards]]
+* [[Sole Survivor]] {{Icon|optional}}
+* [[Tina De Luca]]
+* [[Resident (Vault 81)|12 adult residents]]
+* [[Vault security|7 Vault security]]
+* [[Resident (Vault 81)|2 children]]
+}}
+;Former residents
+{{columns|4|
+* [[Rylee|Trader Rylee]]
+* [[Baht|Overseer Baht]] {{icon|forpg}}
+}}
+
+==Notable loot==
+===Vault 81===
+[[File:Vault 81 reactor room map.png|thumb]]
+* ''[[Grognak the Barbarian (Fallout 4)|Grognak the Barbarian]]'' issue #5 - In the classroom, as a reward for the side quest [[Short Stories]].
+* ''[[Taboo Tattoos]]'' issue #16 - In [[Horatio (Fallout 4)|Horatio]]'s barbershop.
+* [[Overseer's Guardian]], [[Overseer's armor]], and [[Destroyer's right leg]] - Sold by Alexis Combes.
+* [[Fallout 4 keys#Overseer's room key|Overseer's room key]] - On [[Jacob Forsythe]] and [[Gwen McNamara]], opens sliding door in the overseer's room.
+* [[Fallout 4 keys#Vault 81 security key|Vault 81 security key]] - On [[Scott Edwards]] and the [[Vault security]] personnel. Gives access to various doors in Vault 81.
+* [[Technician's note]] - Next to the old overseer's terminal in a small room underneath the stairs in the basement where [[Bobby De Luca]] and [[Old Rusty]] work.
+* [[Syringer rifle]] - Reward from the quest [[Hole in the Wall]].
+* [[Teddy bear (Fallout 4)|Teddy bear]] - A unique clean variant can be found in a box before one of the beds in the northeast bedroom.
+* Six [[Trifold American flag (Fallout 4)|undamaged American flags]] can be found throughout the vault: three in the store, two in the overseer's office, and one in the classroom.
+* A complete [[Giddyup Buttercup (Fallout 4)|Giddyup Buttercup]] can be found in the room diagonally across from Bobby De Luca's room, to the right of the restroom.
+* A [[Nuka-Cherry (Fallout 4)|Nuka-Cherry]] - In one of the living/bedrooms behind a picture frame.
+* {{icon|FO4CC}} [[Sea scavenger outfit|Maximillian's Sea scavenger outfit]] - Sold by Alexis Combes.
+
+===Secret Vault 81===
+[[File:Vault 81 secret vault map.png|thumb]]
+* [[Mini nuke (Fallout 4)|Mini nuke]] - In the broodmother's room, inside a tipped over locker.
+* [[Fallout 4 keys#Vault 81 tech password|Vault 81 tech password]] - In the research comm room. The password gives access to the nearby secure access terminal.
+* [[Stealth Boy (Fallout 4)|Stealth Boy]] - In the same room as above.
+* [[Medicine bobblehead]] - In [[Curie]]'s laboratory.
+* [[Vault 81 cure]] - Given by Curie.
+* Three [[Nuka-Cherry (Fallout 4)|Nuka-Cherries]] can be found on the ground in the secret vault, near the depot observation terminal.
+
+==Related quests==
+{{columns|2|
+* [[Dependency]]
+* [[Here Kitty, Kitty]]
+* [[Hole in the Wall]]
+* [[Short Stories]]
+* [[Vault 81 (quest)|Vault 81]]
+* ''[[Fertilizer Woman]]''
+* ''[[Maintenance Man]]''
+* ''[[Vault 81 Tour]]''
+}}
+
+==Notes==
+* All quests related to Vault 81 grant 81 experience at 1 Intelligence.
+* If the vault is accessed by passing the [[Charisma (Fallout 4)|Charisma]] check, one will still need to speak to McNamara before access to the elevator is gained.
+* If the player character is bitten by the mole rats in Vault 81, their maximum HP will be reduced by 10 points until the vaccine from the quest [[Hole in the Wall]] is used. This will, however, affect the outcome of said quest negatively.
+** If one manages to escape without being bitten, the cure can safely be given to Austin and the quest is completed without suffering from the health penalty.
+** The virus will also be contracted if a companion is bitten.
+* For [[Survival mode]], the beds in Vault 81 are owned. However, there is one bed inside the secret vault that can be used to save (many others are not interactable). Other than that, the closest bed is the one in the shack south of the lake outside.
+* If one is still wearing the Vault 111 jumpsuit, the Vault 81 inhabitants will comment on their Vault suit. Sometimes they will comment on the player character being from a vault without them wearing the vault suit, or having interacted with them before.
+* If one brings [[Codsworth]], the Vault 81 inhabitants will compare it to their vault's [[Old Rusty]].
+* If one brings [[Dogmeat (Fallout 4)|Dogmeat]], [[Preston Garvey]], [[Robert MacCready|MacCready]], [[Cait]], [[Danse|Paladin Danse]], [[John Hancock|Hancock]], [[Strong]], [[Piper Wright|Piper]] or [[Nick Valentine]], the vault security will ask Overseer McNamara for permission to allow entrance.
+** {{cut}} There is an audio file for having a second companion along with Dogmeat when first entering. This can never be heard in-game, since only one companion can be active at a time.
+* If one brings [[Deacon]], he will change his disguise to a Vault 81 jumpsuit.
+* If one brings [[Danse|Paladin Danse]], vault security will sarcastically question his seriousness.
+* If one brings [[X6-88]], some dwellers may recognize him as an Institute courser.
+* If one brings Hancock, some vault dwellers will insult him for being a ghoul.
+* If one brings [[Piper Wright|Piper]], she may wander off on her own briefly in order to interview a resident about the vault.
+* If one brings [[Curie]] (after enabling her as a companion), she will request to leave the vault, even though she will still follow the player character.
+* If one is wearing a suit of power armor, there will be numerous comments of both fear and admiration from the residents.
+* If one is wearing a [[Silver Shroud costume (Fallout 4)|Silver Shroud costume]], there will be comments about it being Halloween already.
+* Following the successful completion of Hole in the Wall, the player character will be given a room by [[Gwen McNamara]].
+* The original overseer's change of heart led to the vault serving in its advertised role: "A shelter for its residents in the event of a nuclear attack."
+* In the reactor area, five [[Wooden block (Fallout 4)|wooden blocks]] can be found on top of two machines, spelling out "BS" and "LOL."
+* Fusion cores handed in can have anywhere from 1/100 to 100/100 charge remaining.
+* When first entering the vault, the Sole Survivor will be asked to go see [[Jacob Forsythe|Dr. Forsythe]]. He will then ask for a donation of blood for his research, to study the change in the human DNA. Agreeing to this is necessary in order to trigger the Hole in the Wall quest.
+* A former Vault 81 resident, [[Rylee]], can be encountered in [[Longneck Lukowski's Cannery]] and asked about where she got her vault suit. She will explain that she is from Vault 81 and will mark the location on the [[Sole Survivor]]'s map. If she is not asked while she is still in the cannery, she can later be found in a random encounter and the same dialogue can be had to still get the map marker.
+* In another random encounter, the player character can come across a band of raiders holding a Vault 81 resident hostage. Upon killing the raiders, should the vault dweller survive, he will thank the player character and return to his vault.
+* It's also possible to get Vault 81 marked on the map by picking up [[Dr. Forsythe's note]] if found in the Commonwealth.
+* All the clocks in the vault are stuck at 9:47, meaning the residents have made no effort to repair them, even after 210 years. It is not clear how the nuclear blast would have impacted clocks in a sealed vault.
+* After completing the Brotherhood of Steel ending, a Brotherhood of Steel knight may be eternally standing guard outside the cave leading to the vault door.
+* After gaining access to Vault 81, the vault control panel will be considered an NPC, saying normal lines like "Yeah?" or "Huh?"
+* Caravans, including [[Cricket]]'s, can sometimes be found outside the vault entrance, as it is one of the stops on their route.
+* There is a scripted scene where the [[Generalized Occupational Aptitude Test|G.O.A.T.]] is explained to the children as the player character enters the classroom. Due to it only being intended to run once and the quest script ending when Katy goes to bed, it ends before one ever enters Vault 81.
+* During the pre-War beginning of the game, the news anchor on the TV notes that there are still openings in Vault 81.
+* On the left side of the vault door, on the outside, there is a [[Railsign]] symbol meaning "Ally."
+* When passing through the radiation check at the vault entrance, a technician will remark that the player has no radiation, even if they have a rad level.
+
+===Companion comments===
+* When at this location, [[Fallout 4 companions|companions]] make comments, which are activated at three locations: the entrance walkway, the observation room, and upon entering the secret section.
+{| class="va-table va-table-full mw-collapsible"
+! colspan="3" | Location comments
+|-
+! style="width: 15%; colspan=2" | Character
+! style="width: 10%;" | Specific location
+! style="width: 75%;" | Comment
+|-
+| rowspan=3 | [[Cait]]
+| Entrance walkway
+| "This is the only Vault I know that people still call home. Kind of weird that they want to stay out here all by themselves."
+|-
+| Secret section entrance
+| "{{Tooltip|There's no end to this place.|Entering the secret wing of a vault. / Neutral}}"
+|-
+| Observation room
+| "{{Tooltip|Vault-Tec... makin' the perverts look like saints.|Upon finding a surveillance room for a vast underground facility. / Disgust}}"
+|-
+| rowspan=3 | [[Codsworth]]
+| Entrance walkway
+| "{{Tooltip|Another Vault? I must admit my excitement. I've been curious about them ever since that fateful day.|Happy}}"
+|-
+| Secret section entrance
+| "{{Tooltip|Quite the garden maze of hallways, isn't it? One could easily get lost down here.|Making conversation - In an unused secret area of a vault. / Neutral}}"
+|-
+| Observation room
+| "{{Tooltip|I say, Vault-Tec really does enjoy crossing the line, don't they? Watching these poor souls like animals in a lab.|Slight disgust - Finding an observation room where Vault-Tec was secretly watching people in the vault. / Disgust}}"
+|-
+| rowspan=3 | [[Curie]]
+| Entrance walkway
+| "Ah, my Vault. Please, let's go elsewhere."
+|-
+| Secret section entrance
+| N/A
+|-
+| Observation room
+| N/A
+|-
+| rowspan=3 | [[Danse]]
+| Entrance walkway
+| "{{Tooltip|Vault-Tec built places like this to conduct unethical experiments on human beings. Just thinking about it makes me sick.|Disgust}}"
+|-
+| Secret section entrance
+| "{{Tooltip|I'm going to guess that the residents of this vault didn't even know this section existed.|Entering the secret wing of a vault. / Neutral}}}"
+|-
+| Observation room
+| "{{Tooltip|This is exactly the reason that science never belonged in the private sector.|Upon finding a surveillance room for a vast underground facility. / Disgust}}"
+|-
+| rowspan=3 | [[Deacon]]
+| Entrance walkway
+| "Vault 81. The mad hermits as I like to call them. It's usually sealed up, although you find the occasional patrol."
+|-
+| Secret section entrance
+| "Vault-Tec's up to its usual tricks."
+|-
+| Observation room
+| "No, this isn't creepy."
+|-
+| rowspan=3 | [[John Hancock]]
+| Entrance walkway
+| "{{Tooltip|Heh. Pretty sure the Vaults were built to keep riff-raff like us out.|Entering an active Vault. / Amused}}"
+|-
+| Secret section entrance
+| "{{Tooltip|Place just keeps going, doesn't it?|Entering the secret wing of a vault. / Neutral}}"
+|-
+| Observation room
+| "{{Tooltip|No cost too great to control the common folk.|Upon finding a surveillance room for a vast underground facility. / Disgust}}"
+|-
+| rowspan=3 | [[Robert MacCready]]
+| Entrance walkway
+| "{{Tooltip|I spent my childhood living right next to a Vault. Those are some seriously bad memories I wish I could forget.|thinking about the past / Depressed}}"
+|-
+| Secret section entrance
+| "{{Tooltip|Vault-Tec built all sorts of secret sections into their vaults. I don't even want to know what this one was for.|Entering the secret wing of a vault. / Disgust}}"
+|-
+| Observation room
+| "{{Tooltip|Well that's pretty damn creepy. I bet they had no idea they were being watched.|Upon finding a surveillance room for a vast underground facility. / Disgust}}"
+|-
+| rowspan=3 | [[Nick Valentine]]
+| Entrance walkway
+| "{{Tooltip|Vault 81, friendliest Vault in all the Commonwealth. Because here, they don't shoot on sight.|Neutral}}"
+|-
+| Secret section entrance
+| "{{Tooltip|I expect there's a damn good reason this place is abandoned.|Entering an underground facility with large unused sections. / Neutral}}"
+|-
+| Observation room
+| "{{Tooltip|A peepin' tom's paradise.|Upon finding a surveillance room for a vast underground facility. / Neutral}}"
+|-
+| rowspan=3 | [[Piper Wright]]
+| Entrance walkway
+| "{{Tooltip|Vault 81. Have I got some questions for the folks down here...|Neutral}}"
+|-
+| Secret section entrance
+| "{{Tooltip|They have wings they're not even using.|A little upset upon entering an underground facility with large unused sections people could live comfortably in. / Surprised}}"
+|-
+| Observation room
+| "{{Tooltip|Now this is creepy.|Upon finding a surveillance room for a vast underground facility. / Disgust}}"
+|-
+| rowspan=3 | [[Preston Garvey]]
+| Entrance walkway
+| "{{Tooltip|Oh, this is one of those Vaults. Like you came out of, right?|Question}}"
+|-
+| Secret section entrance
+| "{{Tooltip|What do you suppose this was all about?|Curious, intrigued / Puzzled}}"
+|-
+| Observation room
+| "{{Tooltip|I'll be damned. So the whole thing was set up as a big experiment?|Surprised}}"
+|-
+| rowspan="3"| [[Strong]]
+| Entrance walkway
+| "Strange human hole. All metal."
+|-
+| Secret section entrance
+| N/A
+|-
+| Observation room
+| N/A
+|-
+| rowspan=3 | [[X6-88]]
+| Entrance walkway
+| "{{Tooltip|So Father came from a place like this? Fascinating.|Intrigued}}"
+|-
+| Secret section entrance
+| "{{Tooltip|It looks like they were planning to expand the vault here.|Curious, intrigued}}"
+|-
+| Observation room
+| "{{Tooltip|Did they interrogate people here?|Curious}}"
+|}
+
+==Appearances==
+Vault 81 appears {{In|FO4}} and {{In|FORPG|noin}}.
+
+==Behind the scenes==
+The title of the entry "Food, Glorious Food" on the overseer's office terminal is a reference to the [[wikipedia:Food, Glorious Food|song]] of the same name in the 1960 musical ''[[wikipedia:Oliver!|Oliver!]]'' and its [[wikipedia:Oliver (film)|1968 film adaptation]], both based on the 1868 [[Charles Dickens]] novel ''[[wikipedia:Oliver Twist|Oliver Twist]]'', in which London workhouse boys sing to express their longing for delicious meals.
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} When first entering the vault, you may be unable to open the door as the "You cannot do this while in combat" message will appear. This is because the two turrets on the ends of the wall are hostile, although they do not attack. The only way to "see" the hostile turrets is using VATS since they will also not appear marked on your compass. The turrets are also immortal, which makes all efforts of destroying them to continue futile.{{Verify|verified}}
+** You can remove the turrets from the game by opening the console, clicking on the turrets and typing {{console|disable}} into the console for each turret.
+** You can also destroy them via the {{console|KillAll}} console command, but this will also kill most residents and characters inside.
+** Another way of resolving this is opening the door while sneaking (completely hidden, a Stealth Boy is recommended). After, the animation will commence and everything will return to normal, but the turrets will remain hostile and immortal forever.
+** Another fix may be to fast travel from and return to the vault.
+** Another fix may be to sneak under the left facing turret until you are Hidden.
+** You can also destroy these turrets in VATS using critical hits or using explosions.
+* {{Platforms|ps4,xboxone}} After using the speech check, the main door never opens. Reloading to an earlier save (before the speech check) can fix this.{{verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} The vault security guards will sometimes refer to the male Sole Survivor as a female.{{Verify|verified|type=bug}}
+* {{Platforms|pc,ps4,xboxone}} On the surface, the button in the main elevator will be on the eastern side. While the elevator is in motion, the button will be on the northern side. When inside the vault, the button will be on the western side. This is most noticeable if the elevator is activated in the third person.{{verify|verified}}
+* {{Platforms|pc}} Holt Combes will disappear after exiting the vault. Occasionally this can be fixed by using the elevator and searching again.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Dr. Penske will give a quest to deliver fertilizer for 25 caps apiece however after agreeing she will give standard dialogue when prompted to talk. {{Verify|Verified}}
+*{{Platforms|pc}} After finishing the quest Hole in the Wall, Vault Security will refer to you as a woman even if you are a male character saying: "You're a brave woman. I wish we could've handled it ourselves, but no doubt, we'd have gotten eaten alive down here." (see gallery){{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} After entering Vault 81, the main elevator you see when you first come in may be non-existent, resulting in an [https://www.youtube.com/watch?v=UOkk7eMTsX0 Endless fall under the map] which can easily be escaped by moving forward back onto the floor (Though any companions that happened to follow you will be endlessly falling). Reloading a save, or exiting and entering the vault again should fix it.{{Verify|verified}}
+* {{Platforms|ps4,xboxone}} If access is gained to the vault via [[Charisma (Fallout 4)|Charisma]], a glitch will occur where you cannot enter the door to the elevator. [[Calvin Whitaker|Calvin]] and the Overseer will also be unable to open the door. The door or the button to the left of it would show "INACCESSIBLE". To access the door, the player must accept the overseer's exchange by delivering three [[Fusion core (Fallout 4)|fusion cores]] instead of using Charisma. {{Verify|verified}}
+* {{Platforms|pc,ps4}} When in the secret Vault 81 the mole rats that come up from the ground freeze in some areas. It also causes them to sprout from the metal roofing of the facility.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Part of the wall at the end of the hallway opposite the classroom doesn't load and is a blank space. {{Verify|verified}}
+* {{Platforms|pc,xboxone}} After the first interaction with him, Calvin (the man who bought tools), will disappear and end up in the hidden "Vault 81 Holding Cell," which is a door hidden behind the residential area upper hallway wall, between the bathroom on the left of Holt and Alexis' room, and the wall immediately to the left of the security guard in the corridor at the top of the steps leading to the 2nd floor.{{Verify|verified}}
+** This can be temporarily resolved by opening console and typing {{console|prid 00153855}} then {{console|moveto player}}.
+** If the holding cell door was opened, go back into the wall, select the door, then type lock 1. Change the point of view so the "Unlocked" message disappears, then look at the door again, it should now say "Novice Lock". NPC's will not be able to unlock this and will stay in the halls if they don't have an assigned room.
+* {{Platforms|pc}} If the player character kills all of the Vault 81 dwellers, leaving only the essential NPCs and all children in the vault alive, and hasn't finished the tour that Austin Engill gave, once the player character exits the vault and returns, all NPCs in the vault will return to neutral. When the player character talks to Austin and decides to stop the tour, the player character will complete the quest and receive EXP despite not finishing the tour and killing almost all the vault residents. Some quests might be still able to start after this happens.{{Verify|verified}}
+* {{Platforms|ps4}} If the bug that prevents one from speaking to Bobby De Luca to complete [[Dependency]] is active, and the Sole Survivor outright kills Bobby, upon exiting the vault and returning to it after a few in-game hours, aside from the vault no longer being hostile, Bobby will also be alive again.{{Verify|type=bug|07:54, 19 March 2026 (UTC)}}
+
+==Gallery==
+<gallery widths="200">
+Fo4 Vault 81 ext TV 1.png|Vault 81 exterior
+Fo4 Vault 81 ext TV 3.png|Vault 81 blast door
+Fo4 V81 Processing area.png|Airlock/processing area
+Fo4 V81 Rad Scanners.png|Entrance scanners
+Fo4 Vault 81 TV 6.png|Upper atrium level
+Vault81-Atrium-Fallout4.jpg|Atrium
+Vault 81 player room.png|Player room
+Fo4 Vault 81 TV 7.png|Diner
+Vault81-Diner-Fallout4.jpg|Diner
+Vault81-Depot-Fallout4.jpg|Depot
+Vault81-Hydroponics-Fallout4.jpg|Hydroponics lab
+Fo4 Vault 81 TV 9.png|Hydroponics lab
+Vault81-Clinic-Fallout4.jpg|Clinic
+Fo4 Vault 81 TV 4.png|Operating theater
+Vault81-Classroom-Fallout4.jpg|[[Katy Pinn|Katy's]] classroom
+Vault81-Barber-Fallout4.jpg|Barber
+Nuka Cherry Vault 81.jpg|[[Nuka-Cherry (Fallout 4)|Nuka-Cherry]]
+Nuka Cherry Secret Vault 81.jpg|Three Nuka-Cherries
+Fo4 V81 Reception Overseer Office.png|Overseer's office reception area
+Vault81-Overseer-Fallout4.jpg|Overseer's office
+Fo4 V81 Overseers Office.png|Overseer's office
+Vault81-OverseerQuarters-Fallout4.jpg|Overseer's quarters
+Fo4 V81 Overseers Office Quarters.png|Overseer's quarters
+Vault81-Reactor-Fallout4.jpg|Reactor room
+Vault81-Lavatory-Fallout4.jpg|Lavatory
+Vault81-ResidentialCorridor-Fallout4.jpg|Residential corridor
+Vault81-CombesRoom-Fallout4.jpg|Room of [[Alexis Combes]], [[Erin Combes]] and [[Holt Combes]]
+Vault81-AustinPenskeRoom-Fallout4.jpg|Room of [[Austin Engill]] and [[Priscilla Penske]]
+Fo4 V81 Living Quarters.png|Room of Austin Engill and Priscilla Penske
+Vault81-BobbyRoom-Fallout4.jpg|Room of [[Bobby De Luca]]
+Technician's note Vault 81.png|[[Technician's note]]
+Taboo Tattoos Vault 81.jpg|''[[Taboo Tattoos]]''
+VltOverseerMaps01 d2.png|Vault 81 construction survey
+Fo4 Day Tripper Vault 81 trader shack CS.jpg|[[Chemistry station (Fallout 4)|Chemistry station]] (shack north)
+Cooking station trader shack.jpg|[[Cooking stove]] (north)
+Cooking station Vault 81.jpg|Cooking station (outside vault)
+VltSignWelcome03 81 d.png|Texture file
+</gallery>
+
+===Secret vault===
+<gallery widths=200>
+Secret Vault 81 mini nuke.jpg|[[Mini nuke (Fallout 4)|Mini nuke]]
+Stealth Boy secret Vault 81.jpg|[[Stealth Boy (Fallout 4)|Stealth Boy]]
+Fo4 Vault 81 ext TV 31.png 
+Fo4 Vault 81 ext TV 30.png
+Fo4 Vault 81 ext TV 29.png 
+Fo4 Vault 81 ext TV 28.png 
+Fo4 Vault 81 ext TV 27.png 
+Fo4 Vault 81 ext TV 26.png 
+Fo4 Vault 81 ext TV 25.png 
+Fo4 Vault 81 ext TV 24.png 
+Fo4 Vault 81 ext TV 23.png 
+Fo4 Vault 81 ext TV 22.png 
+Fo4 Vault 81 ext TV 21.png 
+Fo4 Vault 81 ext TV 20.png 
+Fo4 Vault 81 ext TV 19.png 
+Fo4 Vault 81 ext TV 18.png 
+Fo4 Vault 81 ext TV 17.png 
+Fo4 Vault 81 ext TV 16.png 
+Fo4 Vault 81 ext TV 15.png 
+Fo4 Vault 81 ext TV 14.png 
+Fo4 Vault 81 ext TV 13.png 
+Fo4 Vault 81 ext TV 12.png 
+Fo4 Vault 81 ext TV 11.png 
+Fo4 Vault 81 ext TV 10.png 
+Fo4 Vault 81 ext TV 9.png|Improvised graves
+Fo4 Vault 81 ext TV 8.png 
+Fo4 Vault 81 ext TV 7.png 
+Fo4 Vault 81 ext TV 6.png 
+Fo4 Vault 81 ext TV 5.png 
+Fo4_medicine_bobblehead_on_table.jpg|The [[medicine bobblehead]] in Curie's laboratory
+Vault_81_tech_password.jpg|Vault 81 tech password
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group="Non-game"}}
+
+{{Navbox locations FO4}}
+{{Navbox Vault 81}}
+{{Navbox vaults}}
+
+[[Category:Vault 81| ]]
+[[Category:Fallout 4 locations]]
+[[Category:Fallout: The Roleplaying Game locations]]
+
+[[de:Vault 81]]
+[[es:Refugio 81]]
+[[ja:Vault 81]]
+[[pl:Krypta 81]]
+[[pt:Refúgio 81]]
+[[ru:Убежище 81]]
+[[uk:Сховище 81]]
+[[zh:81号避难所]]

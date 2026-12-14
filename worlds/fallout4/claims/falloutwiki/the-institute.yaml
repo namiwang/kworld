@@ -1,0 +1,138 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/the-institute
+  kind: wiki
+  title: The Institute
+  work: falloutwiki
+  text: sources/falloutwiki/the-institute.wikitext
+  url: https://fallout.fandom.com/wiki/The_Institute
+  license: CC BY-SA 3.0
+  revision: "4749619"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: The Institute
+    id: the-institute
+    type: Organization
+    summary: The Institute is a reclusive scientific society based in the Commonwealth, where they inhabit a massive underground facility. Founded in 2110 by survivors from the Commonwealth Institute of Technology and their descendants, by 2287 the Institute considers itself a bastion of knowledge and prosperity amid a dying world, developing numerous advanced technologies such as teleportation and synthetic beings. They serve as one of the four major factions .
+    payload:
+      falloutwiki:
+        government: Directorate of scientific heads
+        ideology: Technocracy; Transhumanism
+        members: See list
+        divisions: Facilities; BioScience; Advanced Systems; Synth Retention Bureau
+        categories:
+          - The Institute
+        infobox: faction
+claims:
+  - subject: The Institute
+    prop: founder
+    ref: Commonwealth Institute of Technology
+    soft: true
+    quote: Surviving [[Commonwealth Institute of Technology]] students and faculty
+  - subject: The Institute
+    prop: leader
+    ref: Shaun
+    soft: true
+    quote: Unnamed director (c.2187)<br/>The Old Man (c.2227)<br/>[[Shaun|Father]]<br />[[Sole Survivor]] (optional)
+  - subject: The Institute
+    prop: leader
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: Unnamed director (c.2187)<br/>The Old Man (c.2227)<br/>[[Shaun|Father]]<br />[[Sole Survivor]] (optional)
+  - subject: The Institute
+    prop: headquarters
+    ref: The Institute (location)
+    soft: true
+    quote: "[[The Institute (location)|The Institute]]"
+  - subject: The Institute
+    prop: presentIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: University Point
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: ArcJet Systems
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: Warwick homestead
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: The Switchboard
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: Boston mayoral shelter
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: Mahkra Fishpacking
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: Malden Center
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: Mass Fusion building
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: Diamond City
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: Fallout 4 military checkpoints
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: The Island
+    soft: true
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+  - subject: The Institute
+    prop: presentIn
+    ref: Rayburn Point
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[The Commonwealth]] {{Icon|FO4}}"
+events:
+  - type: founding
+    title: The Institute is founded
+    time: "2077"
+    about: The Institute
+    quote: Post-[[Timeline (2050-2099)#2077|2077]] (technical founding)<br />[[Timeline (2100-2149)#2110|2110]] (official)
+  - type: dissolution
+    title: The Institute is dissolved
+    time: "2287"
+    about: The Institute
+    quote: "[[Timeline (2250-2300)#2287|2287]] (optional, destroyed by the [[Sole Survivor]] with the help of various other factions"

@@ -1,0 +1,284 @@
+{{Infobox location
+|games            =FO4
+|type             =settlement medium
+|image            =Fo4_Quincy_Ruins.png
+|map marker       ='''Quincy Ruins'''
+|map marker image =FO4 map Quincy Ruins.jpg
+|local map        =
+|factions         =[[Commonwealth Minutemen]] (formerly)<br />[[Gunners]]
+|part of          =[[The Commonwealth]]
+|sections         =[[Quincy Quarries]]<br />[[Vault 88]]
+|buildings        =''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinelli's Bakery]]''<br />''[[Quincy apartments]]''<br />''[[Quincy church]]''<br />''[[Quincy diner]]''<br />''[[Quincy pharmacy]]''<br />[[Quincy police station]]<br />''[[Red Rocket (Quincy)|Red Rocket]]''<br />''[[The Hole in the Wall]]''
+|crafting         =[[Cooking stove]]
+|doctors          =
+|leaders          =[[Jackson (Fallout 4)|Mayor Jackson]] (formerly)<br />[[Ezra Hollis|Colonel Hollis]] (formerly)<br />[[Clint|Lieutenant Clint]]
+|merchants        =
+|owners           =[[Gunners]]<br />[[Commonwealth Minutemen]] (optional) {{icon|FO4CC}}
+|creatures        =[[Radscorpion (Fallout 4)|Radscorpions]]
+|robots           =[[Assaultron (Fallout 4)|Assaultron]]<br />[[Automated turret (Fallout 4)|Automated turrets]]
+|quests           =[[Cleansing the Commonwealth]]<br />[[Randolph Safehouse]]<br />[[War Paint]] {{icon|FO4CC}}
+|terminal         =[[Quincy ruins terminal entries]]
+|cell name        = QuincyRuinsExt (north)<br />QuincyRuinsExt02 (church)<br />QuincyRuinsExt03 (northeast)<br />QuincyRuinsExt04 (church)<br />QuincyRuinsExt05 (east)<br />QuincyRuinsExt06 (southwest)<br />QuincyRuinsExt07 ([[Peabody house]])
+|refid            ={{ID|0000e285}} (north)<br />{{ID|0000e2a5}} (church)<br />{{ID|0000e2a4}} (northeast)<br />{{ID|0000e2c4}} (church)<br />{{ID|0000e2c3}} (east)<br />{{ID|0000e2e3}} (southwest)<br />{{ID|0000e2e2}} (Peabody house)
+}}
+
+The '''Quincy ruins''' are the remains of the pre-[[Great War|War]] city of the same name and are a [[Fallout 4 locations|location]] in [[the Commonwealth]] {{In|FO4}}. 
+
+==Background==
+===History===
+In the [[United States of America|American]] state of [[State#Massachusetts|Massachusetts]], Quincy was a town with great historical significance, being the hometown of [[John Adams]], [[John Quincy Adams]], and [[John Hancock (mentioned)|John Hancock]].<ref group="Non-game" name="fo4guide">''[[Fallout 4 Vault Dweller's Survival Guide]]'' Collector's Edition pp. 387-389: ''"[6.24] QUINCY RUINS''<br />''Due to some controversial zoning, the freeway was run right over the main street, near the buildings of this once-picturesque and historical settlement. John Adams, John Quincy Adams, and John Hancock were all born here. Currently, Gunners have taken over the Quincy ruins and a section of freeway that runs through the town. This was once a Minutemen stronghold until the arrival of the Gunners and a defection of one of the Minutemen’s own."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref> In the 19th century, granite from Quincy was used to construct the [[Bunker Hill|Bunker Hill Monument]], which was intended to commemorate the [[Battle of Bunker Hill (1775)|Battle of Bunker Hill]].<ref name="plaque">[[:File:Bunker Hill Plaque.png|Bunker Hill Monument placard]]</ref>
+
+In the years leading to the Great War, a controversial zoning plan led to the construction of a raised interstate highway straight above the city's main street.<ref group="Non-game" name="fo4guide" />
+
+Following the nuclear apocalypse, the city's ruins were eventually resettled at some point, growing into a thriving community with many businesses and trade relations with other Commonwealth settlements including [[Diamond City]] in the [[Boston]] metropolitan area.<ref>[[Sole Survivor]]: ''"I just got here, but yeah."''<br />[[Piper Wright]]: ''"{{Tooltip|Shh. Play along. What was that? You said you're a trader up from Quincy? You have enough supplies to keep the general store stocked for a whole month? Huh.|(VOICE -- low voice, about to pull someone into a bluff; BODY -- silently motioning someone to play along)}} {{Tooltip|You hear that, Danny? You gonna open the gate and let us in? Or are you going to be the one talking to crazy Myrna about losing out on all this supply?|(VOICE -- bluffing, shouting at a speakerphone)}}"''<br />([[CompanionPiper.txt|Piper Wright's dialogue]])</ref> However, by the late 2280s, the community's prosperity resulted in the settlement becoming an attractive target for [[Raiders (Fallout 4)|raiders]] and other threats. The greatest threat, though, was the [[Gunners]].
+
+===Quincy Massacre===
+{{See also|Quincy Massacre}}
+Around October 2287, Quincy's destruction at the hands of the Gunners was predicted by [[Mama Murphy]], a Quincy resident who possessed a mysterious [[psychic]] precognitive power she called [[the Sight]]. She attempted to bring her warning to Quincy's then-leader, [[Jackson (Fallout 4)|Mayor Jackson]]. However, not everyone believed her, viewing her as an insane old woman, but since her predictions had come true before, the mayor was convinced of the danger and sent a request for aid to the [[Commonwealth Minutemen]].<ref>[[Mama Murphy's note]]</ref><ref>[[Quincy ruins terminal entries#Mama Murphy|Quincy ruins terminal entries; Long's terminal, Mama Murphy]]</ref><ref>[[Quincy ruins terminal entries#Mama Murphy's vision|Quincy ruins terminal entries; Sturges's terminal, Mama Murphy's vision]]</ref>
+
+Sometime later, a Minutemen detachment led by [[Ezra Hollis|Colonel Ezra Hollis]] and including [[Preston Garvey]] arrived at Quincy just in time to fight off the Gunner advance and wasted no time in helping the townspeople fortify their positions. The mayor even allowed them to use his own house as barracks out of gratitude. However, one significant problem remained; though Col. Hollis' group was well-equipped, they were outmatched numerically against a prolonged assault. Hollis attempted to send out numerous calls for reinforcements, but the other Minutemen groups either never arrived in time or never came at all. In the meantime, Hollis directed further defense measures, such as filling up the monorail platform stairwell and building rooftop walkways. By that point, the settlement was experiencing daily assaults from the Gunners, and their only option was to sit and wait, hoping that the Gunners would give up before their supplies ran out.<ref>[[Quincy ruins terminal entries#The Minutemen|Quincy ruins terminal entries; Sturges's terminal, The Minutemen]]</ref><ref>[[Quincy ruins terminal entries#Setting up defenses|Quincy ruins terminal entries; Hollis's terminal, Setting up defenses]]</ref><ref>[[Quincy ruins terminal entries#Status report|Quincy ruins terminal entries; Hollis's terminal, Status report]]</ref>
+
+Quincy's fate was sealed when a negotiating party sent in by the Gunners was revealed to be led by [[Clint]], a 10-year veteran Minuteman that betrayed the organization to join the mercenaries and was placed in charge of the siege on Quincy. After a failed attempt to convince Hollis to surrender, Clint set a special assault plan in motion: Quincy was well-defended on ground level, but not against higher positions. He had the Gunners detonate part of the highway overpass outside the city, allowing them to climb up onto the structure and use it to attack Quincy from above. In the resulting slaughter, becoming known as the [[Quincy Massacre]], the Gunners killed or captured almost everyone in the city and claimed it for themselves, save for a group of remaining survivors led by Preston and the few remaining Minutemen<!--DO NOT SAY TWENTY. Preston never says they started out with twenty, just that they had twenty a month ago.--> who fled to seek refuge elsewhere in the Commonwealth. The Gunners pursued them as far as [[Jamaica Plain]] and killed several of them on the way, but ultimately lost their trail. However, the dangers of the wasteland also took their toll on the refugee group. After a disastrous attempt to settle in [[Lexington]], by the time they reached [[Concord]], they had dropped to just five people: Preston himself, [[Sturges]], Mama Murphy, and [[Jun Long|Jun]] and [[Marcy Long]].
+
+Colonel Hollis was captured by the Gunners and personally executed by Clint. With the breaking of the Minutemen's defense at Quincy, many in the Commonwealth considered the organization effectively destroyed.<ref>The [[Sole Survivor]]: ''"What was the Quincy Massacre?"''<br />[[Preston Garvey]]: ''"{{Tooltip|I thought everyone in the Commonwealth knew about that by now.|bitterly - this is one of the worst moments of your life you're about to retell / Somber}} {{Tooltip|Where the Minutemen betrayed each other, and the people they were supposed to protect.|bitterly - note that they betrayed BOTH each other and the people they were supposed to protect - a single thought / Angry}} {{Tooltip|I was with Colonel Hollis's group. A mercenary group called the Gunners was attacking Quincy; the people there called for the Minutemen to help.|starting a painful story - all your friends died in this battle / Somber}} {{Tooltip|We were the only ones that came. The other groups... they just turned their backs. On us, and the folks in Quincy.|bitterly - you still can hardly believe the other Minutemen didn't help you / Disgust}} {{Tooltip|Only a few of us got out alive. Colonel Hollis was dead. So I ended up in charge of the survivors.|somberly - remembering one of the worst moments of your life / Somber}} {{Tooltip|We never found a safe place to settle. One disaster after another... you saw how it ended, in Concord.|rerecord - more depressed/hopeless feeling - describing a terrible time just past / Depressed}}"''<br />([[PrestonGarvey.txt#1828|Preston Garvey's dialogue]])</ref><ref>[[Quincy ruins terminal entries#Betrayed|Quincy ruins terminal entries; Hollis's terminal, Betrayed]]</ref><ref>[[Quincy ruins terminal entries#Col. Hollis|Quincy ruins terminal entries; Gunner terminal, Col. Hollis]]</ref><ref>[[Quincy ruins terminal entries#Preston|Quincy ruins terminal entries; Gunner terminal, Preston]]</ref><ref>[[Quincy ruins terminal entries#Baker here|Quincy ruins terminal entries; Sturges's terminal, Baker here]]</ref> Any surviving Minutemen disbanded into the wastes to eke out their own lives and public opinion turned against them.<ref>[[Preston Garvey]]: ''"{{Tooltip|Man, I don't know who you are, but your timing's impeccable. Preston Garvey, Commonwealth Minutemen.|relieved but cautious, player just walked into the room after killing the Raiders / Happy}}"''<br />The [[Sole Survivor]]: ''"Minutemen? So now I'm traveling backward in time?"''<br />Preston Garvey: ''"{{Tooltip|"Protect the people at a minute's notice." That was the idea. So I joined up, wanted to make a difference. And I did, but... things fell apart. Now it looks like I'm the last Minuteman left standing.|Depressed}}"''<br />The Sole Survivor: ''"Who are these people?"''<br />Preston Garvey: ''"{{Tooltip|Just folks lookin' for a new home. A fresh start. I've been with 'em since Quincy. Lexington looked good for a while, but the Ghouls drove us outta there. A month ago, there were 20 of us. Yesterday there were 8. Now, we're 5. It's just me, the Longs - Marcy and Jun - that's old Mama Murphy on the couch. And this here's Sturges.|like a soldier explaining his current situation / Sad}}"''<br />([[PrestonGarvey.txt|Preston Garvey's dialogue]])</ref>
+
+===Gunner control===
+For his part in taking over Quincy, Clint was made a lieutenant in the Gunners and placed in command of building a new stronghold in the ruins, working with two senior subordinates: [[Tessa]] and [[Baker|Sgt. Baker]]. The troops under his lead set up their main camp on the freeway so that they would not be defeated in the same way they defeated the Minutemen, and they quickly established communications with the [[Wes|main command]] at the [[Gunners plaza|GNN Plaza]]. Despite his increase in rank, Clint knew that his subordinates were skeptical because of his past with the Minutemen, likely to turn disorderly because they were no longer in active combat. To try and curb this, he began to send out scout teams, and had Tessa stationed away from the main camp to avoid her disruptive influence. The Gunners had also kept several prisoners from Quincy but ended up "losing" them under unspecified circumstances. With his troops angered and becoming unrulier due to this failure, Clint was forced to find another target to distract them; he set his eyes on the [[Atom Cats garage]], where the [[Atom Cats]] kept several suits of [[Power armor (Fallout 4)|power armor]].<ref>[[Quincy ruins terminal entries#Tessa and Baker|Quincy ruins terminal entries; Gunner terminal, Tessa and Baker]]</ref><ref>[[Quincy ruins terminal entries#The Factory|Quincy ruins terminal entries; Gunner terminal, The Factory]]</ref><ref>[[Quincy ruins terminal entries#Atom Cats|Quincy ruins terminal entries; Gunner terminal, Atom Cats]]</ref>
+
+{{CCC}}
+The defeat at Quincy did not demoralize everyone in the Minutemen, however. Instead, for [[Mercer|Captain Mercer]] and his group, it became a source of anger, enough to rally them for one last battle against the Gunners, whatever the cost. Mercer and his subordinates knew their attempt would likely end in their deaths, but were determined to make it count.<ref>[[Captain Mercer's note]]</ref><ref>[[Nunez's note]]</ref>
+{{CCC|end}}
+
+==Layout==
+To the west of Quincy is a [[Red Rocket (Quincy)|Red Rocket]] station with a [[Power armor station (Fallout 4)|power armor station]], [[Weapons workbench (Fallout 4)|weapons workbench]], and [[Armor workbench (Fallout 4)|armor workbench]].
+
+The Quincy ruins consist of the walled-off fortified settlement occupying the northwestern side of the city ruins, alongside a Gunner camp on the two levels of the highway overpass, which can be accessed via walkways on the rooftops of the settlement's buildings or by climbing up the destroyed overpass to the east of Quincy. This freeway marks the northern limit of the city, and the majority of its buildings are found to the south. A collapsed monorail train provides access to the town from the north, though several [[Fallout 4 traps|laser tripwires]] can be found inside the train and will trigger a rigged weapon if they are touched.
+
+The northwesternmost building in Quincy is the [[Quincy church|church]], inside of which are a cooking stove, a power armor station, and a weapons workbench, as well as [[Sturges]]' terminal. [[Baker|Sergeant Baker]] is located in the church bell tower, and the church roof is connected to the lower level of the highway overpass.
+
+Southwest of the church is a graveyard which the former settlers of Quincy had cleared out to use as farmland, with a Gunner guard post in the southwest corner. Just outside the graveyard is a flatbed truck with three locked but empty cages. East of the church is the Quincy town center, which is a small courtyard with a single dead tree, surrounded by a number of shops and buildings which can be entered. Just across from the church and the graveyard are the [[Quincy diner|diner]], [[Quincy apartments|apartments]], and [[Guns Guns Guns]], all of which are connected to one another. Walkways on the roofs of these buildings also link them to buildings across the streets to the north and east. The building to the north, marked "For rent," is connected to the overpass via the roof. [[Fentons Food Stuffs]], a small metal shack, is located outside.
+
+Across the street, southeast of the town center, are the [[Quincy pharmacy|pharmacy]], [[The Hole in the Wall]], and the remains of a [[Pinelli's Bakery (Quincy)|Pinelli's Bakery]]. The street intersection between the apartments and the pharmacy contains a large pile of burnt remains, including a lootable [[Raider (Fallout 4)|raider]] corpse and [[Settler (Fallout 4)|settler]] corpse. North of these buildings, closest to the overpass, is a two-story building formerly used as the barracks of Colonel Hollis' Minutemen, which still holds his terminal. This building is also connected to the lower overpass, as well as to the buildings to the south via rooftop walkways.
+
+The southeastern side of Quincy is largely unoccupied, separated from the settlement via its walls. The [[Quincy police station]] is just outside the settlement walls, near the pharmacy, and can also be accessed via the pharmacy roof. [[Tessa]] is located inside the police station. Across from the police station is a derelict and inaccessible [[Super-Duper Mart (company)|Super-Duper Mart]], alongside a nearby parking garage. The garage contains two leveled [[Radscorpion (Fallout 4)|radscorpions]] burrowed underground. Taking the vehicle ramp all the way to the bottom of the garage will lead to a [[Steamer trunk (Fallout 4)|steamer trunk]] in the back of a destroyed van.
+
+The buildings northeast of the police station are also inaccessible, but their rooftops can be accessed via the police station roof or via stairs on the side of one of the buildings. The courtyard in between these buildings holds a deceased [[Trader (Fallout 4)|trader]]'s camp, with a [[Sleeping bag (Fallout 4)|sleeping bag]] and a cooking station. Further southeast, the terrain becomes marshland, with only a few destroyed houses sinking into the marsh. The [[Peabody house]], the only occupied residence in the area, is located here.
+
+The Gunner camp is on the two levels of the freeway overpass in the northern part of the ruins. The lower level of the overpass is mainly a living quarters. The upper overpass, accessible via a collapsed road in the western part, holds a watch station and a makeshift command post set up between two trucks, from which [[Clint|Lieutenant Clint]] oversees the ruins. Clint's terminal and a steamer trunk are found in the command post.
+
+==Locations==
+{{columns|3|
+* ''[[Fentons Food Stuffs]]''
+* ''[[Guns Guns Guns]]''
+* [[Peabody house]]
+* ''[[Pinelli's Bakery (Quincy)|Pinelli's Bakery]]''
+* ''[[Quincy apartments]]''
+* ''[[Quincy church]]''
+* ''[[Quincy diner]]''
+* ''[[Quincy pharmacy]]''
+* [[Quincy police station]]
+* [[Quincy Quarries]]
+* ''[[Red Rocket (Quincy)|Red Rocket]]''
+* ''[[The Hole in the Wall]]''
+* {{icon|FO4VW}} [[Vault 88]]
+}}
+
+==Inhabitants==
+{{columns|3|
+* [[Baker]]
+* [[Billy Peabody]]<sup>1</sup>
+* [[Bullet]]
+* [[Carol Peabody]]
+* [[Clint]]
+* [[Matt Peabody]]
+* [[Tessa]]
+* [[Minuteman|Minutemen]]<sup>2</sup> {{icon|FO4CC}}
+}}{{small|<sup>1</sup>If returned to his parents during the quest [[Kid in a Fridge]].<br /><sup>2</sup>After completing the quest [[War Paint]].}}
+
+===Mentioned or former===
+{{columns|3|
+* [[Cindy (Fallout 4)|Cindy]] (pre-War) {{Icon|mentioned}}
+* [[Fenton]] {{Icon|mentioned}}
+* [[Horatio (Fallout 4)|Horatio]]
+* [[Irma (Quincy)|Irma]] {{Icon|mentioned}}
+* [[Jackson (Fallout 4)|Mayor Jackson]] {{Icon|mentioned}}
+* [[Jun Long]]
+* [[Kyle Long]] {{Icon|mentioned}} {{Icon|dead}}
+* [[Mama Murphy]]
+* [[Marcy Long]]
+* [[Natalie (Quincy)|Natalie]] {{Icon|dead}}
+* [[Sloan (Fallout 4)|Sloan]] {{Icon|mentioned}}
+* [[Sturges]]
+* [[Settler (Fallout 4)|Settlers]] {{Icon|dead}}
+* [[Mercer|Captain Mercer]] {{icon|FO4CC}} {{Icon|dead}}
+* [[Mary Jane]] {{icon|FO4CC}} {{Icon|dead}}
+* [[Lily Bell]] {{icon|FO4CC}} {{Icon|dead}}
+}}
+==Notable loot==
+* [[Nuka-Cola Quantum (Fallout 4)|Nuka-Cola Quantum]] - On the lower level of the elevated freeway, in the cooking area west of the church entrance.
+* [[Mini nuke (Fallout 4)|Mini nuke]] - On the upper level of the elevated freeway, in the small wooden shack. It should be located under the table with the radio and ammo box.
+* An issue of ''[[Guns and Bullets (Fallout 4)|Guns and Bullets]]'' - On the upper level of the elevated freeway, next to the terminal. Take the church up and follow the path west to the ramp leading up, then around the other side of the truck right at the ramp.
+* [[Good Intentions]] - a unique [[Laser gun (Fallout 4)|laser]] weapon, carried by [[Clint]], who will also be wearing a mix of T-51 and T-60 power armor minus the helmet and can be found just past the ramp to the upper level of the elevated freeway. He can occasionally be found out of the armor, mainly at night, at which point it can be stolen. If it cannot be found on Clint, check around the truck and trailer on the lower level of the freeway by the beds. Ascend through the church and follow the path west to the ramp leading up; the truck and trailer are in front of the ramp.
+* [[Tessa's Fist]] - a unique piece of power armor, carried by [[Tessa]].
+* [[Tessa's holotape]] and an almost complete set of heavy [[Combat armor (Fallout 4)|combat armor]] - Looted from [[Baker]].
+* Two [[Fusion core (Fallout 4)|fusion cores]] - One is on the first floor of the church, in a wooden box next to the terminal. Another is on the second floor of the police station, in a wooden box on a desk near a [[Cooler (Fallout 4)|cooler]] and an ammo box.
+* [[Mama Murphy's note]] - In the Quincy apartments, on a dresser on the upper floor in a heavily-furnished room accessible from both the diner and Guns Guns Guns.
+* [[Mama Murphy's stash]] - In the Quincy apartments, in a cooler containing a large number of [[chems]] on the balcony accessible from the room containing [[Mama Murphy's note]].
+* [[Plasma mine (Fallout 4)|Plasma mines]] - At least seven armed ones, scattered throughout the ruins. Their positioning makes it possible for them to be tripped and exploded by non-Gunner NPCs including passing provisioners, spawned raiders, etc.
+* {{icon|FO4CC}} [[Receiver schematics]] - In The Hole in the Wall, in an Expert-locked safe.
+* {{icon|FO4CC}} [[Quincy shop key]] - In a nearby [[Cash register (Fallout 4)|cash register]]. Unlocks the safe with the receiver schematics.
+
+==Related quests==
+* [[Kid in a Fridge]] - Return [[Billy Peabody|Billy]] to his parents in the outskirts of town or sell him to [[Bullet]].
+* [[Cleansing the Commonwealth]] - Knight [[Rhys]] gives the Sole Survivor an assignment to clear the location of what he calls "abominations" to further the aims of the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]].
+* [[Randolph Safehouse]] - The Railroad agent [[Tims|Mister Tims]] will leave dead drops in the form of six [[Randolph station updates|holotapes]] for the [[Sole Survivor]], containing information about possible hazards to the Railroad's escort and escape of [[synth]]s out of the Commonwealth. They can assist in these efforts by clearing out the location of hostiles.
+* {{icon|FO4CC}} [[Combat Ready]] - The receiver schematics for the [[CR-74L]] are in The Hole in the Wall.
+* {{icon|FO4CC}} [[War Paint]] - If this quest is completed, Quincy will be reclaimed by the Minutemen, and the Gunners will (mostly) no longer respawn in Quincy.
+
+==Notes==
+* In the far cell of the [[Quincy police station]], a skeleton can be seen who unsuccessfully tried to tunnel out of his cell with a wooden spoon.
+* Fast traveling to this location will often spawn the player character in the middle of the ruins and surrounded by Gunners if they have not been cleared or have respawned.
+* As soon as the enemies on the elevated freeway note the player character's presence, Clint will try to enter the power armor located on the wooden lookout. To prevent him from doing so, the player character can try to kill everyone from a distance, or run to enter the power armor before him, although that will be considered stealing. Quickly killing the Gunners can also be achieved by climbing the freeway by its east end and past some fragmentation mines.
+* If the Sole Survivor fast travels away from Quincy ruins after killing Tessa, Clint, and Baker, but has not defeated all of the remaining Gunners, the entire area will respawn upon the Survivor's return with a Gunner lieutenant, Gunner captain, and assaultron dominator in their place. These variants may be based upon the player character's level.
+* This is the only point of reference for more details on the lives of [[Jun Long]], [[Marcy Long]], [[Mama Murphy]], and [[Sturges]] prior to finding them in [[Concord]], e.g. inside the [[Quincy pharmacy]] are terminal entries authored by Jun.
+* Inside the liquor store, one can find a working terminal that has no entries nor any loaded holotapes.
+
+===Companion comments===
+* When at this location, [[Fallout 4 companions|companions]] make comments, which are activated at two locations: the southeast entrance and the bridge between the freeway stronghold and the roof catwalks. [[Strong]] has no unique comments.
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Location comments
+|-
+! style="width: 15%; colspan=2" | Character
+! style="width: 10%;" | Specific location
+! style="width: 75%;" | Comment
+|-
+| rowspan=2 | [[Cait]]
+| Southeast entrance
+| "{{Tooltip|This entire area's overrun with Gunners. I can smell the crazy bastards from a mile away.|Noticing that Quincy is overrun with Gunners. / Disgust}}"
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|You sure it's safe for us to be walkin' up here?|Walking across a crumbling freeway. / Concerned}}"
+|-
+| rowspan=2 | [[Codsworth]]
+| Southeast entrance
+| "{{Tooltip|Well, this place has certainly seen better days.|Matter of fact - Settlement that's been taken over by Gunners. / Neutral}}"
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|I do hope this overpass holds out long enough for us to get back down... safely, I should say.|Concerned - On an old overpass that's falling apart. / Concerned}}"
+|-
+| rowspan=2 | [[Curie]]
+| Southeast entrance
+| "I wonder if there is a monument to John Adams here. He was born in Quincy, you know?"
+|-
+| Freeway stronghold bridge
+| "I suppose driving cross-country is now out of the question."
+|-
+| rowspan=2 | [[Danse]]
+| Southeast entrance
+| N/A
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|We have to be careful. One solid hit in the right place could bring this whole overpass crashing down.|Walking across a crumbling freeway. / Concerned}}"
+|-
+| rowspan=2 | [[Deacon]]
+| Southeast entrance
+| "Gunners have overrun Quincy. Great."
+|-
+| Freeway stronghold bridge
+| "Let's get back to the ground, OK? Sometimes you can see pieces of the freeway fall off."
+|-
+| rowspan=2 | [[John Hancock]]
+| Southeast entrance
+| "{{Tooltip|Quincy's Gunner territory. At least, for now.|Suggesting that he and the player are going to kill all the Gunners in Quincy. / Amused}}"
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|Gonna be a hell of a show when this thing finally goes.|Walking across a crumbling freeway. / Neutral}}"
+|-
+| rowspan=2 | [[Robert MacCready]]
+| Southeast entrance
+| "{{Tooltip|We're entering Gunners territory so we need to be careful. If I'm recognized they'll be going after me with a vengeance.|Noticing that Quincy is overrun with Gunners. / Concerned}}"
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|Great sniping position from up here.|Walking across a crumbling freeway. / Neutral}}"
+|-
+| rowspan=2 | [[Nick Valentine]]
+| Southeast entrance
+| "{{Tooltip|Quincy wasn't exactly a tourist hotspot before the Gunners moved in.|Neutral}}"
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|Watch your step.|Walking across a crumbling freeway. / Neutral}}"
+|-
+| rowspan=2 | [[Piper Wright]]
+| Southeast entrance
+| "{{Tooltip|See scenic Quincy, home to... uh... gimme a minute...|At first sounding like a tourism movie, then failing to come up with anything of interest to see. / Amused}}"
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|Oh, it's nicer from up here... I think.|Walking across a crumbling freeway over a non-descript town. / Neutral}}"
+|-
+| rowspan=2 | [[Preston Garvey]]
+| Southeast entrance
+| "{{Tooltip|We gave the Gunners a hell of a fight, but we never really stood a chance. There were just too many of them and too few of us.|Somber}}"
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|Once the Gunners got up here, there was no way to defend the rest of Quincy.|Somber}}"
+|-
+| rowspan=2 | [[X6-88]]
+| Southeast entrance
+| N/A
+|-
+| Freeway stronghold bridge
+| "{{Tooltip|I hope we won't be up here for long.|Nervous, don't like heights}}"
+|}
+
+==Appearances==
+Quincy ruins appears only {{In|FO4}}.
+
+==Behind the scenes==
+Quincy is based on the real-world [[Wikipedia:Quincy, Massachusetts|town]] of the same name in the state of [[State#Massachusetts|Massachusetts]].
+
+==Bugs==
+* {{Platforms|ps4}} The headless T-45 power armor on the overpass will respawn every time the area respawns, allowing for infinite T-45 power armor suits every time the ruins are cleared of Gunners. {{verify|verified}}
+* {{Platforms|pc}} The [[power armor frame]] and [[Power armor (Fallout 4)|power armor]] are listed as owned, and will be marked as such if you decide to take them. {{verify|verified}}
+
+==Gallery==
+<gallery widths=200>
+FO4-GunsNBullets-QuincyRuins.jpg|''[[Guns and Bullets (Fallout 4)|Guns and Bullets]]''
+Mama Murphy's note.jpg|[[Mama Murphy's note]] on the top floor of the [[Quincy apartments]]
+Mama Murphy's stash.jpg|Mama Murphy's stash
+NC Quantum Quincy ruins.jpg|[[Nuka-Cola Quantum (Fallout 4)|Nuka-Cola Quantum]]
+Fo4CC Receiver schematics_safe.jpg|[[Receiver schematics]] {{icon|FO4CC}}
+Fo4CC Quincy shop key.jpg|[[Quincy shop key]] {{icon|FO4CC}}
+FO4 Street clean Quincy ruins.png
+FO4 RR Quincy.jpg|[[Red Rocket (Quincy)|Red Rocket]]
+RedRocket-Quincy.jpg|Red Rocket
+Plasma mine Quincy ruins overpass.jpg|[[Plasma mine (Fallout 4)|Plasma mine]] north of the ruins, below the overpass
+Plasma mine Quincy ruins PP shelter.jpg|Plasma mine near a [[Pulowski Preservation shelter (Fallout 4)|Pulowski Preservation shelter]], north of the church
+Frag mine1 Quincy ruins.jpg|Armed [[Fragmentation mine (Fallout 4)|frag mine]]
+Frag mine2 Quincy ruins.jpg|Armed frag mine
+Frag mine3 Quincy ruins.jpg|Armed frag mine
+Cooking station1 Quincy ruins.jpg|[[Cooking stove]] (drugs store)
+Cooking station Quincy playground.jpg|Cooking station, to the southeast
+Plasma mine Quincy ruins Gunners.jpg|Plasma mine near a [[Gunners]] gate, slightly to the east of the ruins
+Plasma mine Quincy ruins Minutemen house.jpg|Plasma mine at a House with a [[Minutemen]] flag, east of the ruins
+Plasma mine Quincy ruins RR.jpg|Plasma mine west of the ruins, near a Red Rocket and Gunners gate
+Medium generator Quincy ruins.jpg|[[Generator (Fallout 4)|Medium generator]]
+Quincy Massacre view afar.png
+SubSignQuincy01 d.png|MTA sign texture file
+</gallery>
+
+==References==
+{{References}}
+;Non-game
+{{References|group="Non-game"}}
+
+{{Navbox Minutemen}}
+{{Navbox locations FO4}}
+
+[[Category:Quincy (Fallout 4)| ]]
+
+[[de:Ruinen von Quincy]]
+[[es:Ruinas de Quincy]]
+[[pt:Ruínas de Quincy]]
+[[ru:Руины Квинси]]
+[[uk:Руїни Квінсі]]
+[[zh:昆西廢墟]]

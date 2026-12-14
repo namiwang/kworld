@@ -1,0 +1,63 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/the-railroad
+  kind: wiki
+  title: The Railroad
+  work: falloutwiki
+  text: sources/falloutwiki/the-railroad.wikitext
+  url: https://fallout.fandom.com/wiki/The_Railroad
+  license: CC BY-SA 3.0
+  revision: "4748678"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: The Railroad
+    id: the-railroad
+    type: Organization
+    summary: The Railroad is a secretive resistance organization based in the Commonwealth, where they carry out a shadow war against the Institute with the aim of liberating synthkind. Their core belief is that the artificial synth race deserves the right to freedom and free will. Due to a recent series of retaliatory raids on several of their safehouses and their former headquarters, the Railroad presently occupies a new base beneath the Old North Church in Boston in 2287.
+    payload:
+      falloutwiki:
+        type: Abolitionist movement
+        related: Abolitionists
+        members: See list
+        ideology: Synth liberation
+        categories:
+          - The Railroad
+        infobox: faction
+claims:
+  - subject: The Railroad
+    prop: headquarters
+    ref: The Switchboard
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[The Switchboard]] (formerly)<br />[[Old North Church]] {{Icon|FO4}}"
+  - subject: The Railroad
+    prop: leader
+    ref: Agamemnon
+    soft: true
+    qualifiers:
+      note: ?-2266
+    quote: "[[Agamemnon]] (?-2266)<br />[[Wyatt]] (2266 - 2273)<br />[[Pinky Thompson]] (2273 - 2277)<br />[[Desdemona]] {{Icon|FO4}"
+  - subject: The Railroad
+    prop: leader
+    ref: Wyatt
+    soft: true
+    from: "2266"
+    to: "2273"
+    quote: "[[Agamemnon]] (?-2266)<br />[[Wyatt]] (2266 - 2273)<br />[[Pinky Thompson]] (2273 - 2277)<br />[[Desdemona]] {{Icon|FO4}"
+  - subject: The Railroad
+    prop: leader
+    ref: Pinky Thompson
+    soft: true
+    from: "2273"
+    to: "2277"
+    quote: "[[Agamemnon]] (?-2266)<br />[[Wyatt]] (2266 - 2273)<br />[[Pinky Thompson]] (2273 - 2277)<br />[[Desdemona]] {{Icon|FO4}"
+  - subject: The Railroad
+    prop: leader
+    ref: Desdemona
+    soft: true
+    qualifiers:
+      note: 2277 - present
+    quote: "[[Agamemnon]] (?-2266)<br />[[Wyatt]] (2266 - 2273)<br />[[Pinky Thompson]] (2273 - 2277)<br />[[Desdemona]] {{Icon|FO4}"

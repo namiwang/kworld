@@ -1,0 +1,65 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/old-north-church
+  kind: wiki
+  title: Old North Church
+  work: falloutwiki
+  text: sources/falloutwiki/old-north-church.wikitext
+  url: https://fallout.fandom.com/wiki/Old_North_Church
+  license: CC BY-SA 3.0
+  revision: "4741815"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Old North Church
+    id: old-north-church
+    type: Place
+    summary: The Old North Church is a location in the North End of Boston in 2287.
+    payload:
+      falloutwiki:
+        type: church
+        creatures: Feral ghouls
+        crafting: Cooking station (outside, northeast)
+        quests: Road to Freedom
+        categories:
+          - Railroad safehouses
+          - North End
+          - Pre-War religious institutions
+          - Freedom Trail locations
+        infobox: location
+claims:
+  - subject: Old North Church
+    prop: containedIn
+    ref: North End
+    soft: true
+    quote: "[[North End]]"
+  - subject: Old North Church
+    prop: adjacentTo
+    ref: Railroad HQ
+    soft: true
+    quote: "[[Railroad HQ]]"
+  - subject: Old North Church
+    prop: leader
+    ref: Desdemona
+    soft: true
+    quote: "[[Desdemona]]"
+  - subject: Old North Church
+    prop: faction
+    ref: The Railroad
+    soft: true
+    quote: "[[The Railroad]]<br />[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]] (optional)"
+  - subject: Old North Church
+    prop: faction
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[The Railroad]]<br />[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]] (optional)"
+  - subject: Old North Church
+    prop: owner
+    ref: National Park Service
+    soft: true
+    qualifiers:
+      note: pre-War
+    quote: "[[National Park Service]] (pre-War)"

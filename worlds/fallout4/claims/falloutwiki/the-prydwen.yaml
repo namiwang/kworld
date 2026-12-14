@@ -1,0 +1,70 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/the-prydwen
+  kind: wiki
+  title: The Prydwen
+  work: falloutwiki
+  text: sources/falloutwiki/the-prydwen.wikitext
+  url: https://fallout.fandom.com/wiki/The_Prydwen
+  license: CC BY-SA 3.0
+  revision: "4757889"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: The Prydwen
+    id: the-prydwen
+    type: Place
+    names:
+      - Scabbard
+    summary: The Prydwen is an aircraft created and used by the Brotherhood of Steel and a location in the Commonwealth . It also makes an appearance .
+    payload:
+      falloutwiki:
+        name: The Prydwen
+        type: prydwen
+        creatures: Emmett; Mole rats; Super mutant
+        robots: Brotherhood Mister Gutsy; Synth (broken); P.A.M. (optional)
+        sections: Main Deck; Command Deck; Quarters
+        crafting: Armor workbench; Chemistry station; Cooking station; Power armor station; Weapons workbench
+        quests: A Loose End; A New Dawn; Airship Down; Blood Bank; Duty or Dishonor; Feeding the Troops; From Within; Getting Technical; Leading by Example; Learning Curve; Outside the Wire; Reactor Coolant; Rockets' Red Glare; Shadow of Steel; Show No Mercy; Tour of Duty; Search and Destroy
+        categories:
+          - Fallout 4 locations
+          - The Prydwen
+          - East Boston
+          - Fallout TV series vehicles
+        infobox: location
+claims:
+  - subject: The Prydwen
+    prop: containedIn
+    ref: East Boston
+    soft: true
+    quote: "[[East Boston]]"
+  - subject: The Prydwen
+    prop: faction
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    quote: "[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]"
+  - subject: The Prydwen
+    prop: resident
+    ref: Cade
+    soft: true
+    quote: "[[Cade|Knight-Captain Cade]]"
+  - subject: The Prydwen
+    prop: leader
+    ref: Arthur Maxson
+    soft: true
+    quote: "[[Arthur Maxson|Elder Maxson]]<br />[[Kells|Lancer-Captain Kells]]"
+  - subject: The Prydwen
+    prop: leader
+    ref: Kells
+    soft: true
+    quote: "[[Arthur Maxson|Elder Maxson]]<br />[[Kells|Lancer-Captain Kells]]"
+  - subject: The Prydwen
+    prop: resident
+    ref: Teagan
+    soft: true
+    quote: "[[Teagan|Proctor Teagan]]"
+  - subject: The Prydwen
+    prop: adjacentTo
+    ref: Boston Airport
+    soft: true
+    quote: "[[Boston Airport]]"

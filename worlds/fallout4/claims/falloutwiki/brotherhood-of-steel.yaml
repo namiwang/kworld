@@ -1,0 +1,185 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/brotherhood-of-steel
+  kind: wiki
+  title: Brotherhood of Steel
+  work: falloutwiki
+  text: sources/falloutwiki/brotherhood-of-steel.wikitext
+  url: https://fallout.fandom.com/wiki/Brotherhood_of_Steel
+  license: CC BY-SA 3.0
+  revision: "4735218"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Brotherhood of Steel
+    id: brotherhood-of-steel
+    type: Organization
+    summary: The Brotherhood of Steel (commonly abbreviated to BoS) is a post-War quasi-religious technocratic paramilitary order, founded in the immediate aftermath of the Great War by members of the United States Armed Forces and the government-sponsored scientific community. Originating in California, the organization has numerous extant chapters throughout the former continental United States, becoming the dominant force in many of these regions by the 2290s.
+    payload:
+      falloutwiki:
+        type: Post-War techno-religious paramilitary order
+        government: Absolute authority vested in the high elder, elder council and elders of chapters
+        structure: Strict hierarchy and caste division enforced under the Codex. Obedience and conformity mandated by the Chain That Binds doctrine.
+        currency: Bottle cap; (outside trade) (outside trade); Brotherhood scrip; (intermittent use) (intermittent use)
+        ideology: Varies by chapter, axis between traditionalists and reformists
+        demonym: Brotherhood; Brother of Steel; Sister of Steel
+        members: See dedicated article for chapters; Elders; Clerics; Paladins; Knights; Scribes; Initiates
+        divisions: Lost Hills chapter; Brotherhood First Expeditionary Force; Circle of Steel; Appalachia chapter; (formerly) (formerly); Mojave chapter; Capital Wasteland chapter; Brotherhood Outcasts; Commonwealth chapter; Knights of San Fernando; Coronado chapter; Grand Canyon chapter; Yosemite chapter; Montana ...
+        related: United States Army; Taggerdy's Thunder; Steel Plague
+        categories:
+          - Brotherhood of Steel
+        infobox: faction
+claims:
+  - subject: Brotherhood of Steel
+    prop: founder
+    ref: Roger Maxson
+    soft: true
+    quote: "[[Roger Maxson]]"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Jacob (Lost Hills)
+    soft: true
+    qualifiers: &a1
+      note: "2161"
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Rachael (Fallout)
+    soft: true
+    qualifiers: *a1
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Jonathan (Elder)
+    soft: true
+    qualifiers: *a1
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Mary (Lost Hills)
+    soft: true
+    qualifiers: *a1
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Roger Maxson
+    soft: true
+    qualifiers: &a2
+      note: c. 2082—2135
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Timeline (2050-2099)
+    soft: true
+    qualifiers: *a2
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Timeline (2100-2149)
+    soft: true
+    qualifiers: *a2
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Maxson II
+    soft: true
+    qualifiers: &a3
+      note: 2135—2155
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Timeline (2150-2199)
+    soft: true
+    qualifiers: *a3
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: John Maxson
+    soft: true
+    qualifiers: &a4
+      note: 2159—?
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Timeline (2150-2199)
+    soft: true
+    qualifiers: *a4
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Owyn Lyons
+    soft: true
+    qualifiers:
+      note: 2255—2278
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Sarah Lyons
+    soft: true
+    qualifiers:
+      note: "2278"
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Arthur Maxson
+    soft: true
+    qualifiers: &a5
+      note: 2283-
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: leader
+    ref: Timeline (2250-2300)
+    soft: true
+    qualifiers: *a5
+    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+  - subject: Brotherhood of Steel
+    prop: headquarters
+    ref: Lost Hills
+    soft: true
+    qualifiers:
+      note: West
+    quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
+  - subject: Brotherhood of Steel
+    prop: presentIn
+    ref: New California
+    soft: true
+    quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
+  - subject: Brotherhood of Steel
+    prop: presentIn
+    ref: Appalachia
+    soft: true
+    quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
+  - subject: Brotherhood of Steel
+    prop: presentIn
+    ref: Capital Wasteland
+    soft: true
+    quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
+  - subject: Brotherhood of Steel
+    prop: presentIn
+    ref: Mojave Wasteland
+    soft: true
+    quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
+  - subject: Brotherhood of Steel
+    prop: presentIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
+  - subject: Brotherhood of Steel
+    prop: presentIn
+    ref: The Island
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
+  - subject: Brotherhood of Steel
+    prop: presentIn
+    ref: Chicago
+    soft: true
+    quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
+events:
+  - type: founding
+    title: Brotherhood of Steel is founded
+    time: "2077"
+    about: Brotherhood of Steel
+    quote: October 20th, 2077 (effectively)

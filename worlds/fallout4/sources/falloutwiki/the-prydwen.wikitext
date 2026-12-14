@@ -1,0 +1,332 @@
+{{Infobox location
+|name             =The ''Prydwen''
+|games            =FO4,FOTV
+|type             =prydwen
+|label            =Fallout 4
+|image            =The Prydwen.png|Fallout 4
+|label2           =TV series
+|image2           =FoTV Prydwen.webp
+|map marker       ='''The Prydwen'''
+|map marker image =FO4 map The Prydwen.jpg
+|local map        =Prydwen local map.jpg
+|other names      =Scabbard
+|part of          =[[East Boston]]
+|factions         =[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]
+|doctors          =[[Cade|Knight-Captain Cade]]
+|leaders          =[[Arthur Maxson|Elder Maxson]]<br />[[Kells|Lancer-Captain Kells]]
+|merchants        =[[Teagan|Proctor Teagan]]
+|creatures        =[[Emmett]]<br />[[Mole rat (Fallout 4)|Mole rats]]<br />[[Super mutant (Fallout 4)|Super mutant]] {{icon|dead}}
+|robots           =[[Mister Gutsy (Fallout 4)#Brotherhood Mister Gutsy|Brotherhood Mister Gutsy]]<br />[[Synth]] (broken)<br />[[Predictive Analytic Machine|P.A.M.]] (optional)
+|connects to=[[Boston Airport]]
+|sections         =[[#Main deck|Main Deck]]<br />[[#Command deck|Command Deck]]<br />[[#Layout|Quarters]]
+|crafting         =[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking station (Fallout 4)|Cooking station]]<br />[[Power armor station (Fallout 4)|Power armor station]]<br />[[Weapons workbench (Fallout 4)|Weapons workbench]]
+|quests           =[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feeding the Troops]]<br />[[From Within]]<br />''[[Getting Technical]]''<br />[[Leading by Example]]<br />[[Learning Curve]]<br />[[Outside the Wire]]<br />''[[Reactor Coolant (quest)|Reactor Coolant]]''<br />[[Rockets' Red Glare]]<br />[[Shadow of Steel]]<br />[[Show No Mercy]]<br />[[Tour of Duty]]<br />[[Search and Destroy (Far Harbor)|Search and Destroy]]
+|terminal         =[[The Prydwen terminal entries]]
+|cell name        =BostonAirportExt11<br />PrydwenHull01 (main deck)<br />PrydwenHull02 (command deck)<br />PrydwenHull03 (quarters)
+|refid            ={{ID|00076a38}}<br />{{ID|0005c92e}} (main deck)<br />{{ID|0014fc54}} (command deck)<br />{{ID|0021630b}} (quarters)
+}}
+
+{{Quotation|People of [[the Commonwealth]]. Do not interfere. Our intentions are peaceful. We are the [[Commonwealth Brotherhood of Steel|Brotherhood of Steel]].|The Prydwen arriving in [[the Commonwealth]]|sound=The Prydwen PeopleOfTheCommonwealth.ogg}}
+
+'''The ''Prydwen''''' is an [[Fallout 4 vehicles#Aircraft|aircraft]] created and used by the [[Brotherhood of Steel]] and a [[Fallout 4 locations|location]] in [[the Commonwealth]] {{In|FO4}}. It also makes an appearance {{In|FOTV}}.
+
+==History==
+===Background===
+{{transcludesection|Brotherhood airship|prydwenbg}}
+===Conflict in the Commonwealth===
+Over the course of the [[War of the Commonwealth]], the carrier serves as the flagship, mobile command center and headquarters for the Brotherhood of Steel. [[Kells|Lancer-Captain Kells]] is posted on the bridge on the command deck's bottom level, overseeing field operations, while [[Arthur Maxson|Elder Maxson]] himself resides on the top level. [[Teagan|Proctor Teagan]], head of the Order of the Sword, acts as the ''Prydwen''<nowiki/>'s quartermaster, with his station in the armory on the main deck. The head of the airport supply depot, [[Gavil|Knight-Sergeant Gavil]], answers directly to him. [[Ingram|Proctor Ingram]], head of the Order of the Shield, works in the power armor maintenance bay on the main deck. She oversees engineering and maintenance duties both aboard the ''Prydwen'' and at the airport. It is her job to ensure the reactor remains operational and the ship airborne. She also works towards restoring [[Liberty Prime]], the keystone of Elder Maxson's stratagem against the Institute. [[Quinlan|Proctor Quinlan]], head of the Order of the Quill, oversees research and recovery operations from his quarters on the main deck, opposite the clinic. All field scribes answer to him, and he personally checks every [[technical document]] brought in from the field by scribes or other Brotherhood operatives.
+
+Apart from the elder, captain and proctors, the chapter has other prominent members posted on board the ''Prydwen''. [[Cade|Knight-Captain Cade]], one of the Brotherhood's most talented physicians, works in the clinic on the main deck, treating wounded soldiers and assessing new recruits to confirm whether they are ready for combat. He is notoriously strict such as refusing [[Brandis|Paladin Brandis]] for duty (should the paladin [[The Lost Patrol|choose to return]]) until either [[The Nuclear Option (Brotherhood of Steel)|The Nuclear Option]] for the Brotherhood or [[Mass Fusion (quest)|Mass Fusion]] for the Institute while working for the Railroad is completed. [[Neriah|Senior Scribe Neriah]] is the head of the Brotherhood's biological research department, and works in her lab on the main deck's top level. She is responsible for the dissection and analysis of fallen foes (such as [[Super mutant (Fallout 4)|super mutants]] and [[synth]]s) in the hopes of finding any weaknesses or special traits that may be useful to the Brotherhood. She also works to develop a [[X-111 compound|new anti-radiation medicine]] more potent than [[Rad-X]] but needs more [[viable blood sample]]s from the Commonwealth's creatures to create it.
+
+===Traveling West===
+[[File:FOTV Prydwen Landing.png|thumb|right|250px|The ''Prydwen'' lands at the Brotherhood base]]
+
+In [[Timeline (2250-2300)#2296|2296]], the ''Prydwen'' was redeployed from the East Coast to the West Coast, traveling to a [[Brotherhood base]] in an unknown location with its [[vertibird]] fleet carrying a platoon of [[Brotherhood of Steel ranks|knights]]. The knights were soon after assigned squires to help complete their mission of locating [[Siggi Wilzig|Dr. Siggi Wilzig]], a defector from the Enclave, was found to be escaping to New California.
+
+Later that same year, the aircraft traveled with its fleet to [[Filly]], where the Brotherhood occupied the town. Not long after, it was deployed to the [[Griffith Observatory]], commencing [[Battle of Griffith Observatory|the operation]] to seize the [[Nuclear fusion|cold fusion technology]] from the [[New California Republic|New California Republic remnants]] led by [[Lee Moldaver]].
+
+Additionally by 2296, the Brotherhood's manufacturing had expanded, with the organization creating several sister airships. Later that year, a large fleet consisting of at least four airships similar in design to the ''Prydwen'' were present for hostilities on the West Coast, of which at least one crashed or was shot down.<ref>[[Fallout season 2 teaser trailer|''Fallout'' season 2 teaser trailer]]</ref>
+
+==Design==
+{{transcludesection|Brotherhood airship|pryddes|options=nointro}}
+==Layout==
+The ''Prydwen'' is not available as an accessible location until advancing the main quest [[Reunions]] up to killing Kellogg and using the elevator in the [[Fort Hagen Command Center|command center]] to travel to the roof of [[Fort Hagen]], whereupon it will appear flying in over the map's western mountain range, crossing the Commonwealth and [[Boston]] until reaching its destination at Boston Airport. One can then advance [[Shadow of Steel]] by talking to [[Danse|Paladin Danse]] at the [[Cambridge Police Station]]. If one has not yet dealt with the Brotherhood of Steel when the ''Prydwen'' shows up (by avoiding advancing [[Fire Support]] at the Police Station), the alternative Brotherhood quest [[Reveille]] begins, where the vessel is only referenced as "the Brotherhood of Steel airship."
+
+The exterior of the airship is contained in one cell, with the flight deck stretching under the main deck and a small foredeck in front of the ship, accessible from the command deck, and a forecastle accessible from  the main deck. The interior is divided between three cells: The command deck, the main deck and personal quarters which are granted to the player after [[Blind Betrayal]].
+
+The ''Prydwen'' is oriented with the bow pointing west and stern east, but due to an apparent error, the main deck is oriented north to south. As such, references to position are made using the bow and stern (front and back) of the ship).
+
+If the ''Prydwen'' is destroyed during either [[Airship Down]] (Institute), [[Rockets' Red Glare]] (Railroad) or [[With Our Powers Combined]] (Minutemen), its remains can be visited, and respawning Brotherhood corpses can be found and looted. Brotherhood scribes, knights and paladins may appear and attack the player character. However, [[Brotherhood squire]]s will disappear from the game after its destruction.
+
+===Flight deck===
+The flight deck is the first section accessible docking via four retractable struts. To dock on the ''Prydwen'', the vertibird hovers in position, while the strut connects with its dorsal apparatus, then slowly lifts it into a docking position, while the gunship folds its nacelles and rotors for docking. At the aft end of the deck is an elevated air traffic control and storage room overlooking the area. At the fore is a walkway leading to the command deck, with another section at the very front of the airship connected to the assault ramp (retracted in the game), accessible through the command deck.
+
+During the quest [[Shadow of Steel]], the player character's vertibird docks at the flight deck's northern gantry. In [[Survival mode]], travel to and from the ''Prydwen'' is only possible via the transit vertibirds situated on the helipad in Boston Airport and a docking point on the flight deck. If the player character becomes enemies with the Brotherhood in Survival mode, it is no longer possible to reach the ''Prydwen'' (other than during the quest [[Rockets' Red Glare]]). 
+
+It is possible to fast travel to the ''Prydwen'' even if the player character has become enemies with the Brotherhood. 
+{{Map:FO4 Prydwen Interior Map}}
+===Command deck===
+The command deck has three levels. Directly in front of the entrance from the flight deck is a ladder leading up to the main deck, with an observation room providing a view of the area in front of the ship, the skyline of [[Boston]] during the war in the Commonwealth. It is the preferred location of Elder Arthur Maxson. The middle level is the staging area for the foredeck and storage for anyone going down the gangway. The lowest level has the bridge, overseen by Captain Kells, which has the navigation computers and the helm.
+
+===Main deck===
+<gallery type="slideshow" widths="290" crop="true" float="right" caption="Images from the main deck">
+Prydwen-Maxson'sRoom-Fallout4.jpg|[[Arthur Maxson|Elder Maxson]]'s quarters
+FO4 Pryd TV 16.png|Elder Maxson's quarters
+Prydwen-Quarters-Fallout4.jpg|Quarters
+FO4 Pryd TV 17.png|[[Kells|Lancer-Captain Kells]]'s quarters
+Prydwen-Sickbay-Fallout4.jpg|[[Cade|Knight-Captain Cade]]'s clinic
+Prydwen-Records-Fallout4.jpg|[[Quinlan|Proctor Quinlan]]'s quarters
+FO4 Pryd TV 18.png|Proctor Quinlan's quarters
+Prydwen-MessHall-Fallout4.jpg|Mess hall
+FO4 Pryd TV 15.png|Mess hall
+Prydwen-PowerArmorStations-Fallout4.jpg|[[Ingram|Proctor Ingram]]'s power armor bay
+FO4 Pryd TV 14.png|Ingram|Proctor Ingram's power armor bay
+Prydwen-StowageDepot-Fallout4.jpg|[[Teagan|Proctor Teagan]]'s armory
+FO4 Pryd TV 12.png|Senior Scribe Neriah's research area
+FO4 Pryd TV 13.png|Senior Scribe Neriah's research area
+Prydwen-Research-Fallout4.jpg|Senior Scribe Neriah's research area
+FO4 Pryd TV 11.png|Living quarters
+FO4 Pryd TV 10.png|Living quarters
+FO4 Pryd TV 9.png|Living quarters
+Prydwen-LivingQuarters-Fallout4.jpg|Living quarters
+FO4 Pryd TV 20.png|Storage
+FO4 Pryd TV 19.png|Recreation area
+Prydwen-Stairwell-Fallout4.jpg|Catwalks
+FO4 Pryd TV 8.png|Catwalks
+</gallery>
+The heart of the ''Prydwen'', the main deck is built into the main envelope of the airship, right beneath the massive gasbags keeping it afloat. Entered through a ladder straight from the command deck, the main deck can be divided into three distinct levels, depending on where they are relative to the deck structure:
+
+* The upper level consists of the walkways connecting the gas bags to the deck structure and the forecastle, as well as the roof. The roof is used for two purposes; the fore section is used by the crew as living quarters, containing bunks and eating areas, as well as storing miscellaneous gear. The aft section has been adapted for a field research station under Senior Scribe Neriah, responsible for analyzing the foes the Brotherhood faces (usually by dissecting their corpses) and various additional projects. The laboratory also contains a botany station, though it has been recently vacated after the senior botany scribe took to drinking [[Experiment NRT-001|glowleaf]] tea.<ref>[[Prydwen terminal entries#Experiment NRT-001 Log A026|''Prydwen'' terminals; botany terminal, Experiment NRT-001 Log A026]]:</ref><ref>[[Prydwen terminal entries#Experiment NRT-001 Log A033|''Prydwen'' terminals; botany terminal, Experiment NRT-001 Log A033]]</ref>
+* The central level, or the interior of the deck structure, is the most robust and multi-functional part of the deck. It contains the private quarters of the top members of the Brotherhood, most importantly Elder Maxson, as well as a fully stocked infirmary and medical lab ran by Knight-Captain Cade, archives maintained by Proctor Quinlan, the primary mess hall (where food is served on a first-come, first-served basis), the power armor bays and workshops supervised by Proctor Ingram, and the quartermastery ran by Proctor Teagan.
+* The lower level is situated directly above the flight deck and is used primarily for storage. The aft section is dedicated to heavy munitions, such as Fat Man rounds recovered from [[Fort Strong]]. The front section has been organized by Ingram and Teagan into a recreation area, with a supply of alcohol, cigarettes and a terminal for swapping messages. The terminal has been disconnected from the ship's network for the sake of convenience.
+
+Prydwen quarters, located just next to Elder Maxson's quarters, belong to Paladin Danse, the ranking officer on the ground. After [[Blind Betrayal]], they are assigned to the [[Sole Survivor]], along with a promotion to paladin.
+
+===Forecastle===
+The most forward part of the airship, jutting forward and providing troops stationed on it with unparalleled vision range and ability to hit any target they choose. For this reason, the Prydwen's forecastle is outfitted with a unique sharpshooter's stowage, containing a [[laser rifle (Fallout 4)|charging laser sniper rifle]]. The forecastle is also used to hold memorial services for fallen brothers and sisters.<ref>[[Prydwen terminal entries#Kells KS-390LC PM-112|''Prydwen'' terminals; Knight-Captain Cade's terminal, Kells KS-390LC PM-112]]</ref>
+
+==Inhabitants==
+===Named===
+* [[Arthur Maxson|Elder Maxson]], head of the Brotherhood
+* [[Cade|Knight-Captain Cade]], medical officer of the ''Prydwen''
+* [[Kells|Lancer-Captain Kells]], captain of the ''Prydwen''
+* [[Ingram|Proctor Ingram]], head of the Order of the Shield and main maintenance person responsible for keeping the ''Prydwen'' operational
+* [[Quinlan|Proctor Quinlan]], head of the Order of the Quill, responsible for tech salvage operations and overseeing field scribes
+* [[Teagan|Proctor Teagan]], head of the Order of the Sword and the ''Prydwen''{{'}}s quartermaster
+* [[Neriah|Senior Scribe Neriah]], responsible for research into synths and mutants
+
+===Optional crew members===
+* [[Madison Li]], if convinced to join during the quest [[From Within]].
+* [[Brandis|Paladin Brandis]], if convinced to rejoin during the quest [[The Lost Patrol]].
+* [[Predictive Analytic Machine|P.A.M.]], if reprogrammed during the quest [[Tactical Thinking]].
+* [[Professor Scara]], if convinced to join during the quest [[Liberty Reprimed]].
+* [[Haylen|Scribe Haylen]], if the player character has become enemies with the Brotherhood.
+
+===Generic characters===
+* [[Brotherhood soldier (Fallout 4)|Brotherhood soldiers]]
+* [[Brotherhood squire]]s
+
+==Notable loot==
+* [[Commando armor]], [[Honor]], [[Death From Above (weapon)|Death from Above]], [[Vengeance (Fallout 4)|Vengeance]] and [[Sentinel's Plasmacaster]] - Sold by Proctor Teagan. "Honor" and "Death from Above" become available after becoming a paladin, while "Vengeance" and "Sentinel's Plasmacaster" become available after becoming a sentinel.
+* [[Fallout 4 keys#Lucia's personal key|Lucia's personal key]] - On the main deck's top level, in [[D. Clarke|Initiate Clarke]]'s footlocker during [[Duty or Dishonor]].
+* [[X-01 power armor (Fallout 4)|X-01 power armor]] Mk I helmet, [[Gauss rifle (Fallout 4)|Gauss rifle]], [[Fat Man (Fallout 4)|Fat Man]], two [[Mini nuke (Fallout 4)|mini nukes]], [[Fusion core (Fallout 4)|fusion core]],and a large amount of ammo - On the main deck's middle level, in Proctor Teagan's armory to the north, behind a Master-locked security gate controlled by a Master-locked terminal. All are marked as "owned" and must be stolen.
+* [[Nuka-Cola Quantum (Fallout 4)|Nuka-Cola Quantum]] - On the main deck's bottom level, on a metal shelf opposite the recreation terminal in the east.
+* Three mini nukes - On the main deck's bottom level, next to the mini nuke crates in the north that are recovered from the [[Fort Strong|Fort Strong armory]] during the quest [[Show No Mercy]]. Two are on top of the crates, and the third is on the floor next to the northwestern crate.
+* [[T-60 power armor (Fallout 4)|BoS II T-60b power armor]] - Reward for completing [[Shadow of Steel]]. 
+** The two suits of T-60 power armor in the power armor stations can be accessed via the stations, allowing them to be upgraded and looted without stealing.
+** It is still possible to access the player character's own assigned power armor and power armor station on the main deck, even if they are now enemies with the Brotherhood.
+* [[Steadfast BOS combat armor chest piece]] - Reward from Lancer-Captain Kells for completing [[The Lost Patrol]]; the armor is not received if the quest is instead turned in to Paladin Danse.
+* [[Exemplar's T-60c|Exemplar's T-60c torso]] - Reward from Lancer-Captain Kells for completing Duty or Dishonor, only if Initiate Clarke was persuaded to turn himself in.
+* [[Visionary's T-60c helmet]] - Reward from Lancer-Captain Kells for completing [[A Loose End]].
+* Two bottles of [[Vodka bottle (Fallout 4)|Vodka]]; this is not the consumable item, but rather a [[Fallout 4 junk items|junk item]] which uses the same item model and name as regular vodka.
+** One in the mess hall to the left of the drink dispenser.
+** One to the left of the player's bed in the common quarters as indicated by their personal storage box.
+
+===Holotapes and notes===
+* [[C.I.T. recon report]] holotape - On the command deck's bottom level, on top of one of the southern computer stations to the left of the helm.
+* [[Knight-Captain Cade's report]] holotape - On the main deck's middle level, next to the terminal in [[Cade|Knight-Captain Cade]]'s clinic.
+* [[Quinlan to be deleted]] holotape - On the main deck's middle level, on top of a file cabinet in [[Quinlan|Proctor Quinlan]]'s quarters.
+* [[Maxson was right]] holotape - On the main deck's top level, on a nightstand between two beds in the southwest.
+* [[Your new assignment]] holotape - On the main deck's top level, on a barrel next to a bed in the southeast.
+* [[Personal log - 142]] holotape - On the main deck's top level, on a nightstand opposite the outgoing mail terminal in the east.
+* [[From Lucia]] - On the main deck's top level, in Initiate Clarke's footlocker during the quest Duty or Dishonor.
+* [[Knight Lucia's log]] - On the main deck's top level, in [[Lucia (Fallout 4)|Knight Lucia]]'s footlocker during the quest Duty or Dishonor.
+
+===Pickpocket or dropped on death===
+* Eight complete [[T-60 power armor (Fallout 4)|BOS II T-60 power armor]] suits - All must be stolen (however, see also the Notes section below regarding free access to the two suits in the power armor stations). Three are worn by the patrolling sentries, three are worn by the stationary sentries on the flight deck, command deck and main deck, and two are in the power armor stations on the main deck. (The sentries will maintain their patrols and posts even after their armor is stolen, but if they are killed, they will eventually respawn with new sets of armor.)
+* [[Fallout 4 keys#Prydwen armory key|Prydwen armory key]] - Held by a Brotherhood knight-captain on the main deck.
+* [[Final Judgment]] - Held by Elder Maxson.
+* [[Maxson's battlecoat]] - Worn by Elder Maxson.
+* [[Brotherhood fatigues (Fallout 4)|Brotherhood medic fatigues]] - Worn by Knight-Captain Cade.
+* [[Brotherhood fatigues (Fallout 4)|Brotherhood officer fatigues]] - Worn by Lancer-Captain Kells.
+* [[Airship captain's hat]] - Worn by Lancer-Captain Kells.
+* [[Quinlan's armor]] - Worn by Proctor Quinlan.
+* [[Teagan's armor]] - Worn by Proctor Teagan.
+* [[Science scribe's armor]] - Worn by [[Neriah|Senior Scribe Neriah]].
+* [[Bomber jacket (Fallout 4)|Bomber jacket]] - Worn by some Brotherhood crew.
+* [[Engineer's armor]] - Worn by some Brotherhood crew.
+* [[Medical goggles (Fallout 4)|Medical goggles]] - Worn by some Brotherhood crew.
+* [[Welding helmet (Fallout 4)|Welding helmet]] - Worn by some Brotherhood crew.
+
+==Related quests==
+{{columns|3|
+* [[A Loose End]]
+* [[A New Dawn]]
+* [[Airship Down]]
+* ''[[Blood Bank]]''
+* [[Duty or Dishonor]]
+* [[Feeding the Troops]]
+* [[From Within]]
+* ''[[Getting Technical]]''
+* [[Leading by Example]]
+* [[Learning Curve]]
+* [[Outside the Wire]]
+* ''[[Reactor Coolant (quest)|Reactor Coolant]]''
+* [[Rockets' Red Glare]]
+* [[Search and Destroy (Far Harbor)|Search and Destroy]]
+* [[Shadow of Steel]]
+* [[Show No Mercy]]
+* [[Tour of Duty]]
+* [[With Our Powers Combined]]
+}}
+
+==Notes==
+* Certain [[Fallout 4 companions|companions]], when brought to the Airport and onto the ''Prydwen'', will trigger unique reactions from the Brotherhood personnel:
+** They will insult [[Nick Valentine]] (which he will sometimes respond to) and question if he is a "spy."<ref>Generic Brotherhood member: ''"Abomination."''<br/>[[Nick Valentine]]: ''"Well, good afternoon to you, too."''<br/>'''-'''<br/>Generic Brotherhood member: ''"You disgust me."''<br/>Nick Valentine: ''"Not much of a sight yourself."''<br/>'''-'''<br/>Generic Brotherhood member: ''"No machine should have free will."''<br/>Nick Valentine: ''"Why? You jealous you had to turn yours in?"''<br/>'''-'''<br/>Generic Brotherhood member: ''"Don't get any bright ideas, synth."''<br/>Nick Valentine: ''"From you folks? I wouldn't know where to look."''<br/>'''-'''<br/>Generic Brotherhood member: ''"That thing should be scrapped for parts."''<br/>Nick Valentine: ''"Trust me, friend. Neither me nor the machine wins out in that transaction."''<br/>([[BoSDialogueGeneric.txt|Generic Brotherhood members' dialogue]] and [[CompanionNickValentine.txt/COM|Nick Valentine's companion dialogue]])</ref>
+** They will insult [[John Hancock]] (which he will sometimes respond to) and question if he is "tame."<ref>Generic Brotherhood member: ''"Behave yourself, freak."''<br/>[[John Hancock]]: ''"Ain't about to start now."''<br/>'''-'''<br/>Generic Brotherhood member: ''"Are you sure that thing's tame?"''<br/>John Hancock: ''"Heh. Hardly."''<br/>'''-'''<br/>Generic Brotherhood member: ''"Your kind aren't welcome here."''<br/>John Hancock: ''"And what are you gonna do about it?"''<br/>'''-'''<br/>Generic Brotherhood member: ''"Only good Ghoul's a dead Ghoul."''<br/>John Hancock: ''"You wanna try me?"''<br/>'''-'''<br/>Generic Brotherhood member: ''"Give me a reason to put you down, Ghoul."''<br/>John Hancock: ''"Watch your mouth, friend. It's getting you into trouble."''<br/>([[BoSDialogueGeneric.txt|Generic Brotherhood members' dialogue]] and [[Hancock.txt/COM|John Hancock's companion dialogue]])</ref>
+** They will be surprised at [[Strong]].
+** They will be suspicious of [[X6-88]].
+** They will either compliment or insult [[Dogmeat (Fallout 4)|Dogmeat]].
+* When pickpocketed, most items will respawn periodically.  
+
+==Appearances==
+The Prydwen appears {{In|FO4}} and {{In|FOTV}}.
+
+==Behind the scenes==
+* ''Prydwen'' ([[wikipedia:Middle Welsh|Middle Welsh]] lit. "fair-faced," "handsome") is the name of King Arthur's ship in the native Welsh literature concerning the legendary character. Arthur and his men board it to sail to the otherworldly fortress of [[wikipedia:Annwn|Annwn]] [pronounced: ah-noon] in the somewhat cryptic poem ''[[wikipedia:Preiddeu Annwfn|Preiddeu Annwfn]]'' [pronounced: Prey-they--Ann-oovn] as well as when they sail to and from Ireland in an attempt to gain a magical cauldron in the prose text ''[[wikipedia:Culhwch and Olwen|Culhwch ac Olwen]]''. It is not explicitly named in any other native Arthurian tale or poem, and in the Anglo-Norman literature that drew from the native material, Arthur does not appear to have a comparable vessel.
+* The vessel's name is pronounced differently by certain characters. [[Military frequency AF95]] broadcasts pronounce it "preed-win," whereas Paladin Danse, Lancer-Captain Kells, and most other characters pronounce it "prid-win." The native Welsh pronunciation is "prid-when."
+* Several early concepts of the vessel appear in ''[[The Art of Fallout 4]]'', giving additional details about its design.<ref group="Non-game">''[[The Art of Fallout 4]]'' p. 256: ''"Chapter 6 VEHICLES''<br />''Our aircraft designs were revisited for this project as well. Not having a massive crashed airliner in Fallout 3 always felt like a missed opportunity, given the precariousness of being in the air at the moment of nuclear devastation. This time, since an airport is a major location in our world, we envisioned majestic flying-wing jumbo jets as the preferred method of long-distance travel. These started out much, much bigger than what we ended up with in the game, and even still, the plane wreckage is a bit oversized in comparison to the footprint of our airport.''<br />''However, one vehicle whose size is both impressive and appropriate is the Prydwen, the only postwar-built airship. We went with a full-on diesel-punk design, combining elements of Zepplins and naval vessels and using mysterious technologies (beyond simple hydrogen) to keep it afloat. Its complement of Vertibirds are of a different variety than the gunships used by the Enclave—better suited to troop transport but modified for deployment from the airship."''</ref>
+* Early concept art depicts the ''Prydwen'' with a vertibird capacity of six and a mounted laser cannon on its underside. Including another concept artwork that can be found in the files of ''Fallout 4'', the ''Prydwen'' had at least four different concept designs before the version seen in-game was created. All other versions featured an additional deck on the top of the airship, a front-mounted mooring harpoon, rigging hanging from the exterior deck, and two cleaner versions had additional antenna equipment on the top while two others were noticeably more rusted.
+* Using in-game measurements, the ''Prydwen'' measures at 180 yards (165 meters) in length. However, this may not be accurate to how it is depicted in lore.
+* The ''Prydwen'' also appears in ''Minecraft'' as a location in the cross-promotional [[Fallout Mash-Up (Minecraft)|Fallout Mash-Up Pack]].
+
+===TV series appearance===
+[[File:FOTV RISE BtS 084.png|right|thumb|A high-resolution render by [[Rise FX]] for the TV series.]]
+* The [[Brotherhood airship]] that appears in Season 1 of the [[Fallout (TV series)|''Fallout'' TV series]] bears the name ''Prydwen'' on its hull, with minor differences compared to the ''Prydwen''{{'}}s design seen in ''Fallout 4''. A photo of the airship was captioned as the ''Caswennan'' in a [https://www.vanityfair.com/hollywood/2023/11/fallout-first-look pre-release article] in ''Vanity Fair'', though the photo in the article displays the same "PRYDWEN" designation seen in the final release of Season 1. The airship has never appeared in any official media as anything other than the ''Prydwen.''
+** The existence of the airship and the continued presence of the Brotherhood in the Commonwealth would imply that the [[Fallout 4 endings|Institute and Railroad]] endings of ''Fallout 4'' did not take place and are to be considered non-canon, as both directly involve the ''Prydwen''{{'}}s destruction. If so, the Brotherhood and Minutemen endings both remain possible options for canonicity, since destroying the ''Prydwen'' in the Minutemen quest [[With Our Powers Combined]] is entirely optional.
+** This would seemingly depart from pre-release statements by showrunners and Bethesda Game Studios that the TV series would not make any attempt to canonize major events from the video games.<ref group="Non-game">[https://thedirect.com/article/fallout-show-timeline-games Interview on ''The Direct'' with ''Fallout'' writers Geneva Robertson-Dworet and Graham Wagner (posted April 7, 2024)]<br />'''''Q: Which of the previous games does the show reference or look to the most?'''''<br />''"We do get asked that. And I keep jumping and saying like, don't answer, don't answer--because the fan base of 'Fallout' is massive, and they can't agree on which is the best one. And that debate is sort of this ongoing thing for years now. And if we show our hand in either direction, I feel like we'll be favoring one faction of 'Fallout' fan over another, whereas keeping them guessing is somehow more delicious to me as an asshole."''<br /><br />''"I think that's the thing; we were pulling a little bit from all of the games. And because our show is set after the games, we wanted to be true to the mythology of all of the pre-existing games, with the exception of we could not commit to a single ending."''<br /><br />''"There are, of any of the individual games, multiple endings to each game, and to choose one would be to imply that some player's experience of the games was not actually accurate. So, we tried to allow for all of the possible endings of each game to be true while creating a timeline that our show exists after."''</ref>
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} Stealing from the armory on the main deck can result in all Brotherhood members turning hostile against the Sole Survivor. This can happen regardless of whether the Survivor is detected, and even if a Stealth Boy is used. (However, this only happens if a significant amount of loot is stolen.) One solution is picking up the desired item and moving it outside the armory before stealing it, which will not alert the Brotherhood.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Killing the Brotherhood lancer-sergeant on the northern vertibird gantry on the flight deck may result, after a save and reload, in an invisible corpse with an untargetable version of the NPC standing over it. The invisible corpse may be looted, and may even be moved, but will revert to its original position on reload. There is no known fix for this issue, but it is ultimately harmless. This bug has also been seen with the scribes on the flight deck.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} After the completion of the quest [[Airship Down]] and the destruction of the ''Prydwen'', the vessel will still appear as a fast travel destination in the Pip-Boy. Attempting to fast travel to the ''Prydwen'' will yield the message "Fast Travel is currently unavailable from this location," regardless of where it is attempted.{{Verify|verified}}
+* {{platforms|pc}} After killing [[Conrad Kellogg|Kellogg]] in the quest [[Reunions]], the ''Prydwen'' may not be seen in the sky, and [[Military frequency AF95]] may not play. It happens if the player does not use the elevator near the end to leave Fort Hagen behind, but uses a different exit. This can be fixed by either entering Fort Hagen again and then exiting via the elevator, or by using the console command {{console|command=setstage 2bf21 1}}, which will teleport you to the roof of the [[Cambridge Police Station]] and direct you to board the vertibird.{{Verify|verified}}
+* {{Platforms|ps4}} The ''Prydwen'' is marked on the Pip-Boy map as a settlement, complete with population and happiness gauge, but it has no functions as a settlement (no workshop, etc.). If a supply line is set to connect to the [[Boston Airport]] settlement, the map will show it connecting to the ''Prydwen''{{'}}s icon instead.{{Verify|verified}}
+* {{Platforms|xboxone|ps4}} When traveling to the ''Prydwen'' via vertibird on [[Survival mode]], either by using a grenade or the airport, the player's companion will get out the wrong side and fall.{{Verify|verified}}
+
+==Gallery==
+<gallery widths="200" captionalign="center">
+Prydwen Side.png|Exterior
+FO4 Pryd TV 1.png|Exterior
+Prydwen-FlightDeck-Fallout4.jpg|Exterior
+FO4 Pryd TV 2.png|Exterior
+FO4 Pryd TV 3.png|Exterior
+FO4 Pryd TV 7.png|Exterior
+Prydwen Fort Hagen.jpg|Exterior
+FO4 Prydwen's Arrival.png|Exterior
+FO4 Prydwen's Spotlights In The Forest.png|Exterior
+FO4 Pryd TV 21.png|Exterior
+Fo4 Prydwen over Boston Airport.jpg|Exterior
+Prydwen-CommandDeck-Fallout4.jpg|Elder Maxson addressing his troops on the observation deck
+FO4 Pryd TV 4.png|Elder Maxson occupying the observation deck alone
+FO4 Pryd TV 5.png|Command deck
+Prydwen-Controls-Fallout4.jpg|Bridge
+FO4 Pryd TV 6.png|Bridge
+Prydwen-Corridor-Fallout4.jpg|Flight deck
+Prydwen-Maxson'sRoom-Fallout4.jpg|Elder Maxson's quarters
+FO4 Pryd TV 16.png|Elder Maxson's quarters
+Prydwen-Quarters-Fallout4.jpg|Quarters
+FO4 Pryd TV 17.png|Lancer-Captain Kells' quarters
+Prydwen-Sickbay-Fallout4.jpg|Knight-Captain Cade's clinic
+Prydwen-Records-Fallout4.jpg|Proctor Quinlan's quarters
+FO4 Pryd TV 18.png|Proctor Quinlan's quarters
+Prydwen-MessHall-Fallout4.jpg|Mess hall
+FO4 Pryd TV 15.png|Mess hall
+Prydwen-PowerArmorStations-Fallout4.jpg|Proctor Ingram's power armor bay
+FO4 Pryd TV 14.png|Proctor Ingram's power armor bay
+Prydwen-StowageDepot-Fallout4.jpg|Proctor Teagan's armory
+FO4 Pryd TV 12.png|[[Neriah|Senior Scribe Neriah]]'s research area
+FO4 Pryd TV 13.png|Senior Scribe Neriah's research area
+Prydwen-Research-Fallout4.jpg|Senior Scribe Neriah's research area
+FO4 Pryd TV 11.png|Living quarters
+FO4 Pryd TV 10.png|Living quarters
+FO4 Pryd TV 9.png|Living quarters
+Prydwen-LivingQuarters-Fallout4.jpg|Living quarters
+FO4 Pryd TV 20.png|Storage
+FO4 Pryd TV 19.png|Recreation area
+Prydwen-Stairwell-Fallout4.jpg|Catwalks
+FO4 Pryd TV 8.png|Catwalks
+Prydwen-Forecastle-Fallout4.jpg|Forecastle
+Prydwen Brotherhood knight-captain.jpg|Knight-captain holding the Prydwen armory key
+Prydwen-Squires-Fallout4.jpg|[[Brotherhood squire]]s
+FO4 Prydwen squire.png|Brotherhood squire
+FO4 Prydwen Clarke footlocker.png|[[D. Clarke|Initiate Clarke]]'s footlocker
+FO4 Prydwen Knight Lucia's footlocker.png|[[Lucia (Fallout 4)|Knight Lucia]]'s footlocker
+FO4 C.I.T. recon report holotape.png|[[C.I.T. recon report]]
+FO4 Knight-Captain Cade's report holotape.png|[[Knight-Captain Cade's report]]
+FO4 Quinlan to be deleted holotape.png|[[Quinlan to be deleted]]
+FO4 Maxson was right holotape.png|[[Maxson was right]]
+FO4 Your new assignment holotape.png|[[Your new assignment]]
+FO4 Personal log - 142.png|[[Personal log - 142]]
+NC Quantum Prydwen main deck.jpg|[[Nuka-Cola Quantum (Fallout 4)|Nuka-Cola Quantum]]
+Armor workbench1 Prydwen.jpg|[[Armor workbench (Fallout 4)|Armor workbench]]
+Armor workbench2 Prydwen.jpg|Armor workbench
+Armor workbench3 Prydwen.jpg|Armor workbench
+Chemistry station The Prydwen.jpg|[[Chemistry station (Fallout 4)|Chemistry station]]
+Cooking station The Prydwen.jpg|[[Cooking station (Fallout 4)|Cooking station]]
+Prydwen-PowerArmorStations-Fallout4.jpg|[[Power armor station (Fallout 4)|Power armor station]]
+Weapons workbench1 Prydwen.jpg|[[Weapons workbench (Fallout 4)|Weapons workbench]]
+Weapons workbench2 Prydwen.jpg|Weapons workbench
+Weapons workbench3 Prydwen.jpg|Weapons workbench
+BostonAirport-Prydwen-Fallout4.jpg|Wreck of the Prydwen
+Prydwen E3 InFlames.png|In E3 footage
+Fo4 airship Boston trailer.png|In the [[Fallout 4 trailer|''Fallout 4'' trailer]]
+Prydwen launch trailer closeup.png|In the ''Fallout 4'' trailer
+Prydwen interior launch trailer.png|In the ''Fallout 4'' trailer
+Rockets Red Glare trophy.png|The Prydwen in the [[Rockets' Red Glare]] achievement
+Rockets Red Glare Xbox achievement.jpg|The Prydwen in the Rockets' Red Glare achievement
+Fo4 Prydwen concept art.png|''[[The Art of Fallout 4]]''
+PrydwenDeck.jpg|''The Art of Fallout 4''
+FO4 The Prydwen Art Book 1.jpg|''The Art of Fallout 4''
+FO4 The Prydwen Art Book 2.jpg|''The Art of Fallout 4''
+Airship attack concept art.png|''The Art of Fallout 4''
+PrydwenConceptsComparison.png|Comparison of various early concepts and the in-game model
+Fallout Magic The Prydwen, Steel Flagship.png|''[[Magic: The Gathering]]'' card
+Fallout Magic The Prydwen, Steel Flagship Extended Art.png|Extended Art
+</gallery>
+
+==References==
+{{Ref box}}
+'''Non-game'''
+{{References|group="Non-game"}}
+
+{{Navbox The Prydwen}}
+{{Navbox locations FO4}}
+{{Navbox Brotherhood}}
+{{Navbox vehicles}}
+
+{{DISPLAYTITLE:The ''Prydwen''}}
+
+[[Category:Fallout 4 locations]]
+[[Category:The Prydwen| ]]
+[[Category:East Boston]]
+[[Category:Fallout TV series vehicles]]
+
+[[de:Die Prydwen]]
+[[es:El Prydwen]]
+[[fr:Prydwen]]
+[[ko:프라이드웬]]
+[[pt-br:A Prydwen]]
+[[ru:Придвен]]
+[[uk:Придвен]]
+[[zh:普利德溫號]]

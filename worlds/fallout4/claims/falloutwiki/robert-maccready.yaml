@@ -1,0 +1,142 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/robert-maccready
+  kind: wiki
+  title: Robert MacCready
+  work: falloutwiki
+  text: sources/falloutwiki/robert-maccready.wikitext
+  url: https://fallout.fandom.com/wiki/Robert_MacCready
+  license: CC BY-SA 3.0
+  revision: "4761117"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Robert MacCready
+    id: robert-maccready
+    type: Person
+    names:
+      - RJ
+      - Mayor-Mac
+      - Mack Ree Dee
+    summary: Robert Joseph "RJ" MacCready is the adolescent mayor of the child-exclusive settlement of Little Lamplight in the Capital Wasteland in 2277.
+    payload:
+      falloutwiki:
+        name: Robert Joseph MacCready
+        titles: Mayor (former)
+        dob verified: yes
+        age: 12-13; 22-23
+        age verified: yes
+        quests: Picking Up the Trail; Rescue from Paradise; Fungus Deal; Long Road Ahead; MacCready for Action
+        karma: Good
+        level: "1"
+        aggression: Unaggressive; Aggressive
+        confidence: Cowardly; Brave
+        assistance: Helps allies
+        hair color: Coral; Light Brown
+        eye color: Blue
+        hairstyle: HairChildMBase; Rebel
+        height: 0.80; 1.00
+        class: SoldierLeader
+        categories:
+          - Little Lamplight characters
+          - Fallout 3 human characters
+          - Fallout 4 human characters
+          - Fallout 4 companions
+          - "Fallout: The Board Game companions"
+          - Goodneighbor characters
+          - Fallout Shelter Online characters
+          - Characters who appear in multiple Fallout games
+          - Post-War politicians
+        infobox: character
+claims:
+  - subject: Robert MacCready
+    prop: race
+    value: Human
+    quote: "[[Human]]"
+  - subject: Robert MacCready
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Robert MacCready
+    prop: memberOf
+    ref: Little Lamplight
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Little Lamplight]] (formerly)<br />[[Gunners]] (formerly)<br />[[Sole Survivor]] (optional)"
+  - subject: Robert MacCready
+    prop: memberOf
+    ref: Gunners
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Little Lamplight]] (formerly)<br />[[Gunners]] (formerly)<br />[[Sole Survivor]] (optional)"
+  - subject: Robert MacCready
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Little Lamplight]] (formerly)<br />[[Gunners]] (formerly)<br />[[Sole Survivor]] (optional)"
+  - subject: Robert MacCready
+    prop: occupation
+    value: Mayor
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: Mayor (formerly)<br />Farmer (formerly)<br />Caravan guard (formerly)<br/>Mercenary<br />[[Fallout 4 companions|Companio
+  - subject: Robert MacCready
+    prop: occupation
+    value: Farmer
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: Mayor (formerly)<br />Farmer (formerly)<br />Caravan guard (formerly)<br/>Mercenary<br />[[Fallout 4 companions|Companio
+  - subject: Robert MacCready
+    prop: occupation
+    value: Caravan guard
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: Mayor (formerly)<br />Farmer (formerly)<br />Caravan guard (formerly)<br/>Mercenary<br />[[Fallout 4 companions|Companio
+  - subject: Robert MacCready
+    prop: occupation
+    value: Mercenary
+    quote: Mayor (formerly)<br />Farmer (formerly)<br />Caravan guard (formerly)<br/>Mercenary<br />[[Fallout 4 companions|Companio
+  - subject: Robert MacCready
+    prop: occupation
+    value: Companion
+    quote: Mayor (formerly)<br />Farmer (formerly)<br />Caravan guard (formerly)<br/>Mercenary<br />[[Fallout 4 companions|Companio
+  - subject: Robert MacCready
+    prop: relative
+    ref: Duncan (child)
+    soft: true
+    quote: "[[Duncan (child)|Duncan]] - son<br />[[Lucy (Fallout 4)|Lucy]] - wife {{Icon|dead}}"
+  - subject: Robert MacCready
+    prop: relative
+    ref: Lucy (Fallout 4)
+    soft: true
+    quote: "[[Duncan (child)|Duncan]] - son<br />[[Lucy (Fallout 4)|Lucy]] - wife {{Icon|dead}}"
+  - subject: Robert MacCready
+    prop: foundAt
+    ref: Goodneighbor
+    soft: true
+    quote: Little Lamplight {{Icon|FO3|link=Fallout 3}}<br />[[Goodneighbor]] {{Icon|FO4|link=Fallout 4}}
+  - subject: Robert MacCready
+    prop: foundAt
+    ref: The Third Rail
+    soft: true
+    quote: Little Lamplight {{Icon|FO3|link=Fallout 3}}<br />[[Goodneighbor]] {{Icon|FO4|link=Fallout 4}}
+events:
+  - type: birth
+    title: Robert MacCready is born
+    time: "2264"
+    about: Robert MacCready
+    effects:
+      - subject: Robert MacCready
+        prop: alive
+        value: true
+    quote: "[[Timeline (2250-2300)#2264|2264]] or [[Timeline (2250-2300)#2265|2265]]{{Ref|(Age)}}"

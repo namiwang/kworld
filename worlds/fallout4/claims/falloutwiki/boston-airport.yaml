@@ -1,0 +1,62 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/boston-airport
+  kind: wiki
+  title: Boston Airport
+  work: falloutwiki
+  text: sources/falloutwiki/boston-airport.wikitext
+  url: https://fallout.fandom.com/wiki/Boston_Airport
+  license: CC BY-SA 3.0
+  revision: "4741706"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Boston Airport
+    id: boston-airport
+    type: Place
+    summary: Boston Airport, formally known as Boston International Airport, is a location and potential settlement in the Commonwealth in 2287.
+    payload:
+      falloutwiki:
+        type: airfield
+        sections: Boston Airport ruins
+        crafting: Armor workbench; Weapons workbench; Workshop
+        creatures: Feral ghouls; Mirelurks
+        robots: Protectrons; Liberty Prime (optional)
+        quests: Airship Down; Duty or Dishonor; Learning Curve; Liberty Reprimed; Rockets' Red Glare; The Molecular Level
+        categories:
+          - Fallout 4 settlements
+          - Brotherhood of Steel locations (Fallout 4)
+          - East Boston
+          - Airports
+        infobox: location
+claims:
+  - subject: Boston Airport
+    prop: containedIn
+    ref: East Boston
+    soft: true
+    quote: "[[East Boston]]"
+  - subject: Boston Airport
+    prop: adjacentTo
+    ref: The Prydwen
+    soft: true
+    quote: "[[The Prydwen|The ''Prydwen'']]"
+  - subject: Boston Airport
+    prop: leader
+    ref: Arthur Maxson
+    soft: true
+    quote: "''After Reunions:''<br/>[[Arthur Maxson|Elder Maxson]]<br />[[Gavil|Knight Sergeant Gavil]]"
+  - subject: Boston Airport
+    prop: leader
+    ref: Gavil
+    soft: true
+    quote: "''After Reunions:''<br/>[[Arthur Maxson|Elder Maxson]]<br />[[Gavil|Knight Sergeant Gavil]]"
+  - subject: Boston Airport
+    prop: faction
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    quote: "''After Reunions:''<br/>[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]"
+  - subject: Boston Airport
+    prop: faction
+    ref: Brotherhood of Steel (Fallout 4)
+    soft: true
+    quote: "''After Reunions:''<br/>[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]"

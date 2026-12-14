@@ -1,0 +1,160 @@
+{{Infobox character
+|games       =FO4, FOWW, FOSO
+|label       =FO4
+|image       =Fo4 Glory.jpg
+|label2      =FOSO
+|image2      =FSO UITex YS C Bg HeroShare geluoli.png
+|race        =[[Synth]]
+|gender      =Female
+|affiliation =[[The Railroad]]
+|role        =Heavy agent
+|location    =[[Railroad HQ]]
+|quests      ='''[[Road to Freedom]]'''<br />'''[[Tradecraft]]'''<br />[[Emergent Behavior]]<br />[[Memory Interrupted]]<br />'''[[Precipice of War]]'''<br />'''[[Tactical Thinking]]'''<br />'''[[End of the Line]]'''
+|level       =22 → 38
+|tag skills  =
+|derived     =[[Hit Points]]: 250 → 550{{derived stats|dr=39 → 69|er=69 → 111}}
+|actor       =[[Chelsea Tavares]]
+|dialogue    =[[Glory.txt]]
+|aggression  =Aggressive
+|confidence  =Average
+|assistance  =Helps Allies
+|hair color  =Silver
+|eye color   =Brown
+|hairstyle   =HairFemale31
+|height      =1.00
+|class       =CourserClass
+|factions    =RailroadFaction
+|combat style=Default
+|GECK race   =HumanRace
+|edid        =Glory
+|formid      ={{ID|00045acf}}
+|refid       ={{ID|000508ee}}
+}}
+
+{{Quotation|The world's a dangerous place... for anyone in my way. Heh.|sound=Glory 000C87D0_1.ogg}}
+
+'''Glory''', originally '''G7-81''',<ref name="pam">[[Railroad HQ terminal entries#2280|Railroad HQ terminal entries; PAM mainframe terminal, Desdemona (77-), 2280]]</ref> is a [[synth]] member of [[the Railroad]] in [[Timeline (2250-2300)#2287|2287]]. She is a "heavy" for the Railroad, sent on their most dangerous and combat-heavy missions.<ref>Glory: ''"Well... since we're both here. What do you say the two heavies join forces and rock the heavens a little?"''<br >([[Glory.txt|Glory's dialogue]])</ref> Despite this, she prefers not to engage in assignments where she must kill synths, even Generation 1 or 2 models.<ref name=glory1>Glory: ''"Listen, if it's me or them - then I'll always pick me. But gen 2s are people in my book. Maybe a little like cro-magnon people. But still people."''<br />([[Glory.txt|Glory's dialogue]])</ref>
+
+==Background==
+Glory was created by [[the Institute]] and known as G7-81. She was only allowed to see a few rooms, such as her barracks and workplace. She had two known roles: to assist Synth Development in creating more synths, as well as scour the surface to find worthwhile materials and salvage. While she did not think the scientists were mean, she still began to resent them because they treated her like a mere robot and tool.
+
+In 2280, she was one of many synths rescued by the Railroad. Unlike most rescued synths, she opted to join the Railroad and actively fight for her fellow synths' freedom. She initially worked with [[High Rise]] at [[Ticonderoga]], but was eventually called into the Railroad HQ and promoted to a heavy agent in the same year,<ref name="pam" /> while doing ops for [[Griswold safehouse]]. She took [[Tommy Whispers]] under her wing in 2281 and trained him into becoming a heavy agent.<ref>[[Railroad HQ terminal entries#2281|Railroad HQ terminal entries; PAM mainframe terminal, Desdemona (77-), 2281]]</ref>
+
+According to [[Deacon]], it was Glory's suggestion to lure a pack of [[Feral ghoul (Fallout 4)|feral ghouls]] inside the [[Old North Church]] and its catacombs to serve as additional security for the Railroad's [[Railroad HQ|new HQ]] after losing the last one at [[the Switchboard]] during the Institute's [[Railroad safehouse raids|retaliatory raids]] in 2287.<ref>[[Deacon]]: ''"Glory came up with the bright idea of putting ferals in the catacombs. Not a fan."''<br />([[CompanionDeacon.txt/COM#882|Deacon's companion dialogue]])</ref>
+
+If spoken to during the initial meeting with the Railroad leaders after [[Emergent Behavior]] has been completed, she will mention that [[G5-19]] - the brain-dead synth whose body is now [[Curie]]'s - was like family to her and that she should have refused to allow her body to be donated to Curie. She can be persuaded that Curie's scientific skills will be a big help, though she does not seem particularly convinced.<ref>Glory: ''"So you're the one that wants to put a robot brain in G5-19? You know she's a synth. We're supposed to protect them."''<br />[[Amari|Dr. Amari]]: ''"Glory, she wanted new memories. She knew her personality would be all but erased. G5's off life support right now. Her body is deteriorating. It's best if you decide soon."''<br />Glory: ''"Damn it. Fine. Do it. Do it now before I change my mind."''<br />([[Glory.txt|Glory's dialogue]])</ref>
+
+Unlike some of the other members of the Railroad, Glory feels that even the primitive Generation 1 synths deserve to be freed from Institute control. She shares her opinion on this matter with the Sole Survivor during the mission [[Memory Interrupted]], when she's forced to fight against several Generation 1 synths.<ref name=glory1 />
+
+==Interactions with the player character==
+===Interactions overview===
+{{Interactions FO4
+|essential       =
+|temp companion  =yes
+|perm companion  =
+|perk            =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =
+|quests involved =* [[Road to Freedom]]
+* [[Tradecraft]]
+* [[Emergent Behavior]]
+* [[Memory Interrupted]]
+* [[Precipice of War]]
+* [[Tactical Thinking]]
+* [[End of the Line]]
+}}
+
+===Quests===
+* [[Memory Interrupted]]: Glory is assigned the same mission the [[Sole Survivor]] has been given, and the two partner up to clear the way.
+* [[Precipice of War]]: In a last attempt to defend the Railroad from the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]], she sacrifices herself by holding off the Brotherhood troops in the [[Old North Church]] catacombs. Heavily wounded, she demands the player character to ensure the Railroad's safety before dying.
+* [[Emergent Behavior]]: She is the caretaker of the synth who is the potential new body of Curie. She is replaced by a generic [[Caretaker (Emergent Behavior)|caretaker]] if she was killed or if the Railroad wasn't met beforehand.
+
+===Other interactions===
+* Glory can become a temporary companion for the player character during the quest Memory Interrupted where she will assist in clearing the Malden Center Station of synths.
+* Glory can be interrogated about what it is like being a synth, such as treating her like a lie detector and asking her to write poetry. She finds the questions dumb, and believes poetry is a waste of time.
+* If the player does not immediately answer her, she may reply, "My favorite. Awkward silences. Thanks for that." or "Any time, snowflake. I don't got all day."
+
+==Inventory==
+{{Inventory
+|apparel   =[[Railroad armored coat]] (Mk I, II Mk III)<br />[[Road leathers (Fallout 4)|Road leathers]]
+|weapon    =[[Minigun (Fallout 4)|Minigun]]
+|otheritem =
+|ondeath   =[[5mm round (Fallout 4)|5mm rounds]]
+}}
+
+==Notes==
+* Glory's death is scripted, and thus will happen regardless of any action that the player character takes. Even if they prevent the Brotherhood from reaching her in [[Precipice of War]], she will still go through her death speech, and die, despite being at full health, and standing upright when speaking with her.
+* When talking to Glory as she is dying, all companions will dislike saying anything negative or neglectful to her.
+* Despite being a synth, she does not drop a [[synth component]] on death.
+* If synth Curie accompanies the Sole Survivor on [[Memory Interrupted]], Glory's head tracks Curie after combat is finished.
+* If the Sole Survivor destroys the Institute with the [[Commonwealth Minutemen|Minutemen]], Glory will be found alive at the Railroad HQ. She cannot be interacted with and the rest of the Railroad will still mention that she died in the chaos following the Institute's destruction.
+
+==Notable quotes==
+* {{Inline quote|They call me Glory. The angel of death. The ass-kicking poster child of a liberated synth.|sound=Glory 000BF955 1.ogg}}
+* {{Inline quote|In the artificial flesh. And before you start with the questions the only thing I'll say about it is this: all those rumors out there are bullshit.|sound=Glory 000BF948 1.ogg}}
+* {{Inline quote|You're a born-in-the-wild human model 1.0. You ain't bad for that model. Not in the same league as us synths. But hey, not your fault.|sound=Glory 000BF947 1.ogg}}
+
+==Appearances==
+Glory appears in ''[[Fallout 4]]'', ''[[Fallout: Wasteland Warfare]]'', and ''[[Fallout Shelter Online]]''.
+
+==Behind the scenes==
+;Cut content
+Unused markers, packages, and scripting suggests that Glory was originally intended to survive the Brotherhood assault on Railroad HQ during Precipice of War, or at least have some possibility of being saved. These unused markers and packages indicate that in this case, Glory would have accompanied the Sole Survivor and Tinker Tom to help attack [[Cambridge Police Station]].<ref><tt>RR302BoSGloryMarker</tt> ([[Form ID]] {{ID|02d52c}}) outside Cambridge Police Station; unused package <tt>RR302GloryToStationPackage</tt>; unused scripting in the location control quest <tt>DN130_RR302</tt> (intended to control the enemy and ally spawns at the police station during Precipice of War).</ref>
+;Meta
+When first talked to after completing the [[Freedom Trail]], Glory compliments the Sole Survivor by saying their work on the trail was "Not bad. For a human, that is." This is a quote from the 1986 film ''[[wikipedia:Aliens (film)|Aliens]]''.<ref group="Non-game">[[imdb:tt0090605|IMDb quotes for ''Aliens'']]</ref>
+
+==Bugs==
+* {{Platforms|pc}} It is possible that during and after Glory assists the player character during the quest Memory Interrupted she can either become stuck in the area or die, resulting in a halt to progress during the quest [[Underground Undercover]] when the player character must warn Desdemona of the impending Brotherhood of Steel attack. This is because Glory is involved in a dialogue with the player character during that event. To avoid this, the player character should follow Glory out of the Malden Center Station as she can become stuck on metro gates or other objects.{{verify|verified}}
+** On PC, Glory can be teleported to the player character using console commands {{console|000508ee.moveto player}}.
+* {{platforms|pc,ps4,xboxone}} Though it is stated that she died during the Minutemen's ending, she can still be seen wandering around the Railroad base, though she will not make any interaction with the player character. {{verify|verified}}
+
+==Gallery==
+===''Fallout 4''===
+<gallery>
+FO4 Glorys death.png|Glory killed by the Brotherhood of Steel in the Railroad questline
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery>
+FOWW,Glory.webp|Glory in ''[[Fallout: Wasteland Warfare]]''
+FOWW,GloryUnitCard.jpg|Unit card
+Fallout wasteland warfare Railroad operatives.png
+</gallery>
+
+===''Fallout Shelter Online''===
+<gallery>
+UI_C_ShopIcon_Glory01.png|Shop icon {{in|FOSO}}
+FSO UI C ShopIcon Glory.png|Glory's hero card in ''[[Fallout Shelter Online]]''
+FSO UITex YS C Bg HeroShare geluoli.png|Glory's maxed hero card in ''Fallout Shelter Online''
+FSO Glory Full 1.gif
+FSO Glory Loop 1.gif
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group="Non-game"}}
+
+{{Navbox The Railroad}}
+{{Navbox characters FO4}}
+
+[[Category:Fallout 4 synth characters]]
+[[Category:Fallout 4 Railroad characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Fallout Shelter Online characters]]
+
+[[es:Glory]]
+[[fr:Glory]]
+[[it:Glory]]
+[[pl:Gloria]]
+[[pt:Glory]]
+[[ru:Глория (Fallout 4)]]
+[[uk:Глорія (Fallout 4)]]
+[[zh:葛洛莉]]

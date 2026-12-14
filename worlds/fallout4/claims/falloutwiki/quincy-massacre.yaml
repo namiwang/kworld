@@ -1,0 +1,75 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/quincy-massacre
+  kind: wiki
+  title: Quincy Massacre
+  work: falloutwiki
+  text: sources/falloutwiki/quincy-massacre.wikitext
+  url: https://fallout.fandom.com/wiki/Quincy_Massacre
+  license: CC BY-SA 3.0
+  revision: "4759069"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Quincy Massacre
+    id: quincy-massacre
+    type: Event
+    summary: The Quincy Massacre was a pivotal event in late 2287 where the Commonwealth Minutemen failed to repel an invasion of the town of Quincy by the Gunners, ending in the near-complete eradication of both the town's populace and the Minutemen's remaining forces. The event is mentioned .
+    payload:
+      falloutwiki:
+        date: c. late 2287
+        leader1: Colonel Ezra Hollis
+        leader2: Clint
+        forces1: Militia soldiers; Preston Garvey; Emma; Josh; Anthony
+        forces2: Gunner mercenaries; Sergeant Baker; Tessa
+        casualties1: Heavy
+        casualties2: Moderate
+        previous: Battle of the Castle
+        concurrent: War of the Commonwealth
+        categories:
+          - Commonwealth Minutemen conflicts
+          - Gunners
+        infobox: event
+claims:
+  - subject: Quincy Massacre
+    prop: foundAt
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Quincy Massacre
+    prop: foundAt
+    ref: Quincy ruins
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Quincy Massacre
+    prop: result
+    value: Decisive Gunner victory
+    quote: "* Decisive Gunner victory"
+  - subject: Quincy Massacre
+    prop: result
+    value: Majority of Quincy settlers exterminated; group of 20, both settlers and surviving Minutemen, flee northwest led by Preston Garvey
+    quote: "* Decisive Gunner victory"
+  - subject: Quincy Massacre
+    prop: result
+    value: Minutemen Colonel Ezra Hollis executed
+    quote: "* Decisive Gunner victory"
+  - subject: Quincy Massacre
+    prop: result
+    value: Quincy taken over as a major Gunners stronghold in the southern Commonwealth
+    quote: "* Decisive Gunner victory"
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Commonwealth Minutemen
+    soft: true
+    quote: "[[File:Minutemen smaller logo.png|x14px]] [[Commonwealth Minutemen]]"
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Gunners
+    soft: true
+    quote: "[[File:GunnerSymbol.png|x14px]] [[Gunners]]"
+events:
+  - type: historical
+    title: Quincy Massacre
+    time: "2287"
+    about: Quincy Massacre
+    quote: c. late [[Timeline (2250-2300)#2287|2287]]

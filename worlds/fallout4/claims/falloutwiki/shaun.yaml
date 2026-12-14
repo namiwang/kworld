@@ -1,0 +1,136 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/shaun
+  kind: wiki
+  title: Shaun
+  work: falloutwiki
+  text: sources/falloutwiki/shaun.wikitext
+  url: https://fallout.fandom.com/wiki/Shaun
+  license: CC BY-SA 3.0
+  revision: "4685747"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Shaun
+    id: shaun
+    type: Person
+    names:
+      - Father
+    summary: Shaun, also known as Father, is the son of the Sole Survivor and their spouse (either Nate or Nora). He is the director of the Institute in 2287. He serves as the main antagonist of Fallout 4 for three of the game's four endings.
+    payload:
+      falloutwiki:
+        age: <1 (during War Never Changes); 210 (chronologically); 60 (biologically)
+        age verified: yes
+        dob verified: yes
+        dod verified: yes
+        quests: War Never Changes; Institutionalized; Synth Retention; The Battle of Bunker Hill; Mankind - Redefined; Pinned; Powering Up; End of the Line; Airship Down; Nuclear Family; Banished from the Institute; The Nuclear Option
+        hair color: White
+        eye color: Hazel
+        hairstyle: Professor
+        facial hair: Survivalist
+        height: "1.00"
+        level: "1"
+        aggression: Unaggressive
+        confidence: Average
+        assistance: Helps Nobody
+        class: Citizen
+        status: Deceased
+        categories:
+          - Fallout 4 human characters
+          - Sanctuary Hills characters
+          - Vault 111 characters
+          - Institute characters
+          - Fallout Shelter Online characters
+        infobox: character
+claims:
+  - subject: Shaun
+    prop: race
+    value: Human
+    quote: "[[Human]]"
+  - subject: Shaun
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Shaun
+    prop: memberOf
+    ref: The Institute
+    soft: true
+    quote: "[[The Institute]]"
+  - subject: Shaun
+    prop: occupation
+    value: Player character's son
+    quote: "[[Sole Survivor|Player character]]'s son<br />Director of the Institute"
+  - subject: Shaun
+    prop: occupation
+    value: Director of the Institute
+    quote: "[[Sole Survivor|Player character]]'s son<br />Director of the Institute"
+  - subject: Shaun
+    prop: foundAt
+    ref: Sanctuary Hills
+    soft: true
+    qualifiers:
+      note: "2077"
+    quote: "[[Sanctuary Hills]] (2077)<br />[[Vault 111]] (2077–[[Timeline (2200-2249)#2227|2227]])<br />[[The Institute (location)|"
+  - subject: Shaun
+    prop: foundAt
+    ref: Vault 111
+    soft: true
+    from: "2077"
+    to: "2227"
+    quote: "[[Sanctuary Hills]] (2077)<br />[[Vault 111]] (2077–[[Timeline (2200-2249)#2227|2227]])<br />[[The Institute (location)|"
+  - subject: Shaun
+    prop: foundAt
+    ref: Timeline (2200-2249)
+    soft: true
+    from: "2077"
+    to: "2227"
+    quote: "[[Sanctuary Hills]] (2077)<br />[[Vault 111]] (2077–[[Timeline (2200-2249)#2227|2227]])<br />[[The Institute (location)|"
+  - subject: Shaun
+    prop: foundAt
+    ref: The Institute (location)
+    soft: true
+    quote: "[[Sanctuary Hills]] (2077)<br />[[Vault 111]] (2077–[[Timeline (2200-2249)#2227|2227]])<br />[[The Institute (location)|"
+  - subject: Shaun
+    prop: relative
+    ref: Sole Survivor
+    soft: true
+    quote: "[[Sole Survivor]] – parent<br />[[Nate]]/[[Nora]] – father/mother<br />Unnamed grandmother"
+  - subject: Shaun
+    prop: relative
+    ref: Nate
+    soft: true
+    quote: "[[Sole Survivor]] – parent<br />[[Nate]]/[[Nora]] – father/mother<br />Unnamed grandmother"
+  - subject: Shaun
+    prop: relative
+    ref: Nora
+    soft: true
+    quote: "[[Sole Survivor]] – parent<br />[[Nate]]/[[Nora]] – father/mother<br />Unnamed grandmother"
+  - subject: Shaun
+    prop: relative
+    ref: Nate's great-great-grandfather
+    soft: true
+    quote: "[[Sole Survivor]] – parent<br />[[Nate]]/[[Nora]] – father/mother<br />Unnamed grandmother"
+  - subject: Shaun
+    prop: relative
+    ref: Nate's great-great grandmother
+    soft: true
+    quote: "[[Sole Survivor]] – parent<br />[[Nate]]/[[Nora]] – father/mother<br />Unnamed grandmother"
+events:
+  - type: birth
+    title: Shaun is born
+    time: "2077"
+    about: Shaun
+    effects:
+      - subject: Shaun
+        prop: alive
+        value: true
+    quote: "[[Timeline (2050-2099)#2077|2077]]"
+  - type: death
+    title: Shaun dies
+    time: "2287"
+    about: Shaun
+    effects:
+      - subject: Shaun
+        prop: alive
+        value: false
+    quote: "[[Timeline (2250-2300)#2287|2287]]"

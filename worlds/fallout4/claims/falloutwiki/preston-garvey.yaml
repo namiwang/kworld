@@ -1,0 +1,97 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/preston-garvey
+  kind: wiki
+  title: Preston Garvey
+  work: falloutwiki
+  text: sources/falloutwiki/preston-garvey.wikitext
+  url: https://fallout.fandom.com/wiki/Preston_Garvey
+  license: CC BY-SA 3.0
+  revision: "4761492"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Preston Garvey
+    id: preston-garvey
+    type: Person
+    names:
+      - Mister/Monsieur Garvey
+      - Garvey
+    summary: Preston Garvey is a member and officer of the Commonwealth Minutemen operating in the Commonwealth in 2287, defending refugees under his protection from an attack by raiders in Concord. He is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        quests: The Molecular Level (optional); Defend the Castle; The Nuclear Option; When Freedom Calls; The First Step; Taking Independence; Old Guns; Ghoul Problem; Greenskins; Kidnapping; Raider Troubles; Clearing the Way; Taking Point; Resettle Refugees; Open Season
+        level: 10→
+        aggression: Aggressive
+        confidence: Foolhardy
+        assistance: Helps Allies
+        hair color: Jet black
+        eye color: Brown
+        hairstyle: Heavyweight
+        height: "1.00"
+        facial hair: Lazy morning
+        categories:
+          - Fallout 4 human characters
+          - Fallout 4 companions
+          - Fallout Shelter characters
+          - "Fallout: The Board Game companions"
+          - "Fallout: Wasteland Warfare characters"
+          - Commonwealth Minutemen characters
+          - Concord characters
+          - Fallout Shelter Online characters
+          - "Fallout: The Roleplaying Game characters"
+        infobox: character
+claims:
+  - subject: Preston Garvey
+    prop: race
+    value: Human
+    quote: "[[Human]]"
+  - subject: Preston Garvey
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Preston Garvey
+    prop: memberOf
+    ref: Commonwealth Minutemen
+    soft: true
+    quote: "[[Commonwealth Minutemen]]<br/>[[Ezra Hollis|Hollis' company]]<br />[[Sole Survivor]] (optional)"
+  - subject: Preston Garvey
+    prop: memberOf
+    ref: Ezra Hollis
+    soft: true
+    quote: "[[Commonwealth Minutemen]]<br/>[[Ezra Hollis|Hollis' company]]<br />[[Sole Survivor]] (optional)"
+  - subject: Preston Garvey
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Commonwealth Minutemen]]<br/>[[Ezra Hollis|Hollis' company]]<br />[[Sole Survivor]] (optional)"
+  - subject: Preston Garvey
+    prop: occupation
+    value: Senior officer
+    quote: Senior officer
+  - subject: Preston Garvey
+    prop: occupation
+    value: The Last Minuteman
+    quote: Senior officer
+  - subject: Preston Garvey
+    prop: occupation
+    value: Companion
+    quote: Senior officer
+  - subject: Preston Garvey
+    prop: foundAt
+    ref: Concord
+    soft: true
+    quote: "[[Concord]]"
+  - subject: Preston Garvey
+    prop: foundAt
+    ref: Museum of Freedom
+    soft: true
+    quote: "[[Concord]]"
+  - subject: Preston Garvey
+    prop: foundAt
+    ref: Sanctuary Hills
+    soft: true
+    quote: "[[Concord]]"

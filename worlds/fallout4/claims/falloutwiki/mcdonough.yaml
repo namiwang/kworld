@@ -1,0 +1,85 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/mcdonough
+  kind: wiki
+  title: McDonough
+  work: falloutwiki
+  text: sources/falloutwiki/mcdonough.wikitext
+  url: https://fallout.fandom.com/wiki/McDonough
+  license: CC BY-SA 3.0
+  revision: "4662352"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: McDonough
+    id: mcdonough
+    type: Person
+    names:
+      - M7-62
+    summary: McDonough is a resident of Diamond City in the Commonwealth in 2287, serving as its incumbent mayor since being elected in 2282.
+    payload:
+      falloutwiki:
+        hair color: Gray
+        eye color: Hazel
+        hairstyle: Combover
+        facial hair: Man's Man
+        quests: Jewel of the Commonwealth; Getting a Clue; In Sheep's Clothing; Political Leanings
+        level: "12"
+        aggression: Unaggressive
+        confidence: Foolhardy
+        assistance: Helps Allies
+        class: Citizen
+        categories:
+          - Fallout 4 synth characters
+          - Diamond City characters
+          - Institute characters
+          - Fallout Shelter Online characters
+          - Post-War politicians
+        infobox: character
+claims:
+  - subject: McDonough
+    prop: race
+    value: Synth
+    quote: "[[Synth]]"
+  - subject: McDonough
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: McDonough
+    prop: memberOf
+    ref: The Institute
+    soft: true
+    quote: "[[The Institute]]<br />[[Diamond City]]"
+  - subject: McDonough
+    prop: memberOf
+    ref: Diamond City
+    soft: true
+    quote: "[[The Institute]]<br />[[Diamond City]]"
+  - subject: McDonough
+    prop: occupation
+    value: Mayor
+    quote: Mayor<br />Institute agent
+  - subject: McDonough
+    prop: occupation
+    value: Institute agent
+    quote: Mayor<br />Institute agent
+  - subject: McDonough
+    prop: foundAt
+    ref: Mayor McDonough's office
+    soft: true
+    quote: Diamond City<br />[[Mayor McDonough's office]]
+  - subject: McDonough
+    prop: relative
+    ref: John Hancock
+    soft: true
+    quote: "[[John Hancock]] - brother"
+  - subject: McDonough
+    prop: relative
+    ref: Martha McDonough
+    soft: true
+    quote: "[[John Hancock]] - brother"
+  - subject: McDonough
+    prop: relative
+    ref: Patrick McDonough
+    soft: true
+    quote: "[[John Hancock]] - brother"

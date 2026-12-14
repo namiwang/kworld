@@ -1,0 +1,3319 @@
+{{Infobox character
+|games       =FO4, FOSO, FOWW
+|label       =FO4
+|image       =X6-88.jpg
+|image desc  =Appearance {{in|FO4}}
+|label2      =FOSO
+|image2      =UI_C_ShopIcon_X68801.png
+|image desc2 =Hero card {{in|FOSO}}
+|race        =[[Synth]]
+|gender      =Male
+|nicknames   =X<ref>[[Codsworth]]: ''"You have nothing to fear, Mister X. I am well aware of my duties."''{{Inline quote|sound=Codsworth YouHaveNothingToFearMrX.ogg}}<br />([[Codsworth.txt/COM|Codsworth's companion dialogue]])<br />{{small|'''Note:''' This dialogue only occurs when swapping out X6-88 for Codsworth as the new active [[Fallout 4 companions|companion]].}}</ref><br />X6<ref>[[Cait]]: ''"Let me give you some advice, X6. If you want to meet someone, you need to lose the name. It's a real turn-off."''<br />([[CompanionCait.txt|Cait's companion dialogue]])<br />{{small|'''Note:''' This dialogue only occurs when swapping out Cait for X6-88 as the new active [[Fallout 4 companions|companion]]. Due to a bug, however, neither Cait nor X6-88 will respond when swapping in normal gameplay.}}</ref><ref>[[Robert MacCready]]: ''"Your turn, X6. I'm tapped out."''<br />([[CompanionMacCready.txt|MacCready's companion dialogue]])<br />{{small|'''Note:''' This dialogue only occurs when swapping out Robert MacCready for X6-88 as the new active [[Fallout 4 companions|companion]].}}</ref>
+|affiliation =[[The Institute]]<br />[[Synth Retention Bureau]]<br />[[Sole Survivor]] (optional)
+|role        =[[Courser]]<br />[[Fallout 4 companions|Companion]] (optional)
+|location    =[[The Institute (location)|The Institute]]
+*Synth Retention Bureau
+|quests      ='''[[Dangerous Minds]]''' (cameo)<br />'''[[The Nuclear Option]]'''<br />[[Synth Retention]]
+|level       =10 → Player character level
+|special     ={{SPECIAL|16,18,17,8,10,18,8}}
+|modspecial  ={{SPECIAL|16,18,17,8,10,18,8|pemod=2|enmod=1}}
+|derived     ={{Derived stats FO4|hp=135 + (5 * level)|carry weight=150}}
+|actor       =[[David Paluck]]
+|dialogue    =[[CompanionX6-88.txt]]<br />[[CompanionX6-88.txt/COM]] (companion)<br />[[CIS RacialComments X6-88.txt]] (comments to X6-88)
+|voice type  =NPCMX6-88
+|aggression  =Aggressive
+|confidence  =Average
+|assistance  =Helps Allies
+|hair color  =Jet Black
+|eye color   =None
+|hairstyle   ={{tooltip|Dishonorable discharge|HairMale42}}
+|height      =1.00
+|factions    =InstituteFaction
+|combat style=csCompX6-88
+|head add ons={{tooltip|Lazy morning|Beard01}}
+|GECK race   =HumanRace
+|edid        =CompanionX6-88<br />MQ203MemoryH_Courser ([[Dangerous Minds]])
+|formid      ={{ID|000bbee6}}
+|refid       ={{ID|000e210a}}
+}}
+
+{{Rotating content
+|content1={{Quotation|Look... I'm not great with words. I'm more comfortable shooting people than talking to them.|sound=Fo4 X6-88 ShootingPeople.ogg}}
+|content2={{Quotation|Hunting synths is what I do best.}}
+|content3={{Quotation|Do I like wading through the filth that is the Commonwealth and all of its vermin? Of course not. But if that's what the Institute needs me to do, then I'll do it.}}
+|content4={{Quotation|Normally, I wouldn't give a mole rat's ass about offing some Commonwealth low-life, but too much of that will attract unwanted attention. It'll be easier to do our jobs if we don't have every bounty hunter from here to the Capital Wasteland after us. A little more discretion is all you need.|sound=X6-88 0012097D 1.ogg}}
+}}
+
+'''X6-88''' is a [[Generation 3 synth]] and member of the [[Courser]]s in service to [[the Institute]] in [[Timeline (2250-2300)#2287|2287]], operating in [[the Commonwealth]] to hunt down other synths trying to escape their creators. He is a possible [[Fallout 4 companions|companion]] of the [[Sole Survivor]].
+
+==Background==
+After his creation in the Institute's [[The Institute (location)|sealed underground facility]], X6-88 was selected for the Coursers,<ref name="training">The [[Sole Survivor]]: ''"You mentioned that Coursers undergo special training. Tell me more about it."''<br />[[Justin Ayo|Justin]]: ''"The SRB constantly monitors our gen-3 synth population, looking for specific traits. Those who show tenacity, fearlessness and independence undergo a rigorous training regimen. We teach them armed and unarmed combat, investigative techniques, psychology and mechanical skills. Those who pass a final evaluation become Coursers. The rest have their memories wiped and return to their former duties."''<br />([[JustinAyo.txt|Justin Ayo's dialogue]])</ref> an elite class of synth trained and/or designed for high-risk assault and retrieval operations on the surface of the Commonwealth,<ref>[[Justin Ayo]]: ''"{{Tooltip|So, here you are.|Measuring, sizing up the player}} {{Tooltip|Justin Ayo, acting director of the Synth Retention Bureau.|Direct, authoritative}} {{Tooltip|I'll be up front with you. We're going to be keeping a close eye on you for the near future. Despite your relation to Father, you're a bit of an unknown quantity.|Direct, candid, confrontational}} {{Tooltip|I'm sure you understand. There won't be any... issues, will there?|Neutral}}"''<br />The [[Sole Survivor]]: ''"So basically, you're the secret police."''<br />Justin: ''"Secret police? If that's a pre-war reference, then I'm afraid it's lost on me. Our main instrument is the Courser, a third-generation synth assigned to operate on the surface. Coursers hunt down and reclaim synths that have escaped the Institute. {{Tooltip|They are highly self-sufficient, trained in combat, infiltration and tracking. In a word, our Coursers are relentless.|Punch up "relentless"... there's an almost sinister pride here / SinisterSmile}} But I gather you know all of this, since you've encountered one already. In fact, I'd very much like to know how you defeated it."''<br />([[JustinAyo.txt|Justin Ayo's dialogue]])</ref><ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"Inside every synth Courser is a specialized chip that is instrumental in 'relaying' into the Institute. Obtaining that chip is the first step in infiltrating the shadowy organization."''</ref><ref>The [[Sole Survivor]]: ''"Why do I have to kill one?"''<br />[[Brian Virgil|Virgil]]: ''"Because you want to get into the Institute, remember? They're your ticket in. Every Courser has special hardware that gives them a direct connection to the Relay in the Institute. It's embedded in a chip in their heads. You need that chip. But to get it, you'll have to find a Courser. Now I don't know exactly where you can find one. They haven't sent any after me, and sitting here waiting doesn't seem like a good plan. You're going to have to hunt one down. I can tell you where to start, and give you some help finding one, but you'll have to do the dirty work."''<br />([[Virgil.txt|Brian Virgil's dialogue]])</ref><ref>The [[Sole Survivor]]: ''"I'd like to know more about the synth reclamation process."''<br />[[Justin Ayo|Justin]]: ''"{{Tooltip|Fine.|Slight irritation, you're getting impatient}} Once a Courser has located a rogue synth, it uses that synth's recall code to wipe its memories and render it inert. We then begin the delicate process of restoring the neural pathways to their original configuration. In those cases where the procedure is successful, the synth returns to duty with no memory of its time on the surface. {{Tooltip|All too often, we're unable to repair the damage and are forced to dispose of the unit entirely.|Tinged with bitterness}}"''<br />([[JustinAyo.txt|Justin Ayo's dialogue]])</ref> though any specifics related to X6's history of service are unknown.
+
+Sometime in or around late October 2287, X6-88 was sent to contact the Institute's top surface operative, [[Conrad Kellogg]], at [[Kellogg's house|his house]] in [[Diamond City]]. There, he delivered a dossier containing Kellogg's new mission: to hunt down the rogue Institute scientist [[Brian Virgil]], who had fled into the [[Glowing Sea]]. He was also sent to retrieve the [[Shaun (synth)|child synth]] made to resemble a ten-year-old [[Shaun]], who was then staying with Kellogg, and bring him back to the Institute.<ref>As seen during [[Dangerous Minds]] in ''Fallout 4''</ref>
+
+===Personality===
+As an elite Courser handpicked to be a deadly enforcer, X6-88 conducts his missions with one guiding idea: serve the Institute or not at all. He is rarely, if ever emotional, approaches most conversations with a cold, robotic tone of voice, and does not mince his words; if he comes on a mission, he sees it through to the end and will not entertain distractions. Mixed in with this is an immense disdain and derision for the inhabitants of the Commonwealth, which is only restrained by the notion that going on a killing spree around Diamond City would just complicate future missions for himself and his fellow coursers.
+
+All that said, X6 is not completely incapable of deeper emotion, either. He sincerely desires to support the Institute's mission of improving the post-apocalyptic world, as championed by [[Shaun|Father]], and allows himself to feel pride and joy for those that share that mentality. In spite of his general dismissal of surface life, he can still express a cocky demeanor and a desire to test his combat capabilities against worthy enemies.
+
+==Interactions with the player character==
+A short time before the Sole Survivor [[The Molecular Level|infiltrated]] the Institute in 2287, X6-88 may be dispatched to [[Libertalia]] near [[Nahant]] to retrieve the runaway synth B5-92, known as [[Gabriel (Fallout 4)|Gabriel]], who had by then taken over as the leader of the [[Raiders (Fallout 4)#Wire's gang|raider gang]] occupying Libertalia after being removed from the Institute and mind-wiped by [[the Railroad]].<ref>The [[Sole Survivor]]: ''"Who erased his memories? And why?"''<br />[[Shaun]]: ''"Those idealistic radicals who call themselves the Railroad are behind it. {{tooltip|We'll deal with them in time, but right now the priority is to reclaim that synth before more harm is done.|Urgency}}"''<br />([[Shaun.txt|Shaun's dialogue]])</ref><ref>[[Shaun]]: ''"A rogue synth has taken over the raider gang at Libertalia. His memories have been erased and his identity altered. He believes he's a man named Gabriel. {{tooltip|Under his leadership, the raiders have taken many innocent lives.|Tinged with regret}} I've dispatched a Courser to Libertalia. I'd like you to join him and reclaim that synth."''<br />([[Shaun.txt|Shaun's dialogue]])</ref><ref>Events of [[Synth Retention]] in ''Fallout 4''</ref>
+
+===Interactions overview===
+{{Interactions FO4
+|essential       =If allied with the Institute
+|temp companion  =
+|perm companion  =yes
+|perk            =[[Shield Harmonics]]
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =
+|quests involved =* [[Synth Retention]]
+* [[The Nuclear Option]]
+}}
+
+===Companion===
+* X6-88 becomes available as a companion after completing [[Mankind - Redefined]] by attending the Directorate meeting in the Institute and starting [[Mass Fusion (quest)|Mass Fusion]]. Prior to this, he is first met, and serves as a temporary companion, during [[Synth Retention]].
+* Unlike [[Nick Valentine]] and other synths, X6-88 has no innate [[Damage Resistance]] or [[Energy Resistance]] and is entirely reliant on [[Fallout 4 armor and clothing|armor]] for protection. Despite his unusually high SPECIAL stats, his health is identical to that of all the other human companions, and he lacks the enhanced [[Hit Points|HP]] and innate DR and ER stats shown by other coursers.
+* X6-88 has both the highest [[Endurance (Fallout 4)|Endurance]] and [[Perception (Fallout 4)|Perception]] of any companion in the game at 17 Endurance and 18 Perception.
+* He is the only companion who can follow the Sole Survivor when [[fast travel]]ing in and out of the Institute.
+* Despite being essential and unable to be killed, he may say one of three death quotes, "I can't... I can't...," "Functions terminated," or "Not... like this..."
+* X6-88 will occasionally give moderate amounts of [[Fusion cell (Fallout 4)|fusion cells]] when talking to him, similar to [[Robert MacCready|MacCready]] giving ammo and [[Strong]] giving pieces of meat.
+* If given a [[Stealth Boy (Fallout 4)|Stealth Boy]], he will use it in combat.
+* He will often give hints during dialogue options which can point to how he wants the Sole Survivor to answer. He will like or sometimes even love if responding accordingly. One example of this is during [[Building a Better Crop]] where, if one answers [[Cedric Hopton]] with a threatening response as X6 implies they should, he will like it.
+* When dismissed, he can be found at the Synth Retention Bureau area within the Institute. Depending on where one started the Synth Retention quest, he might also be in a shed at Nahant Wharf (often he will fight the BoS patrol dropped off in a scripted vertibird landing close by) or in front of a fishing boat about 100 yards due northeast of the [[Nordhagen Beach]] settlement, the north and south entrance to Libertalia respectively.
+* If X6-88 is dismissed while on the ''Prydwen'', he will immediately start attacking nearby Brotherhood members and will not travel to the desired location until combat has ceased. Unlike with [[the Railroad]], however, the player character will not lose faction membership with the Brotherhood if he is brought to the ''Prydwen''.
+* If sent to a settlement, X6-88 will become hostile to any Brotherhood vertibirds, including ones the Sole Survivor uses for transportation via a [[Vertibird signal grenade]]. This will cause all settlers at that settlement to also become hostile to the vertibird. This is in spite of the fact that he does not become hostile to BoS vertibirds called via a signal grenade if he is a companion.
+* If not assigned to a settlement, X6-88 has a unique dismissal action where he will immediately contact the Institute and be teleported there via the Molecular Relay.
+* Like other companions, while in an area with non-corpse [[Fallout 4 containers and storage|containers]], X6-88 may make unique comments about searching through them:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Looting comments
+|-
+! style="width: 25%;" | Context
+! style="width: 75%;" | Comment
+
+|-
+| rowspan="2" | Noticing a nearby container
+| ''"{{tooltip|Might find something useful here.|mostly talking to self, though purposefully loud enough for player to hear so he knows you're going to investigate / Neutral}}"''
+|-
+| ''"{{tooltip|I wonder what's in here?|mostly talking to self, though purposefully loud enough for player to hear so he knows you're going to investigate / Neutral}}"''
+|-
+| rowspan="3" | Container not looted
+| ''"{{tooltip|You might want to look at this.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| ''"{{tooltip|You should come and take a look at this.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| ''"{{tooltip|You should take a look here.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| rowspan="3" | Container already looted/empty
+| ''"{{tooltip|Junk. That's what I usually find.|Scrounging in a container, disappointed in what you found / Neutral}}"''
+|-
+| ''"{{tooltip|Just some scrap. Nothing of value.|Scrounging in a container, disappointed in what you found / Neutral}}"''
+|-
+| ''"{{tooltip|Nothing worthwhile here. Just some junk.|Scrounging in a container, disappointed in what you found / Neutral}}"''
+|-
+| rowspan="3" | Container locked
+| ''"{{tooltip|Locked tight.|As in "I can't do that, because the thing you asked me to open is locked" / Irritated}}"''
+|-
+| ''"{{tooltip|No good, it's locked.|As in "I can't do that, because the thing you asked me to open is locked" / Irritated}}"''
+|-
+| ''"{{tooltip|It's secured, I can't open it.|As in "I can't do that, because the thing you asked me to open is locked" / Irritated}}"''
+
+|-
+| rowspan="3" | Finding [[Fallout 4 consumables#Drinks|alcohol]]
+| ''"{{tooltip|We have no need for alcohol.|Scrounging in a container, disappointed in what you found. / Neutral}}"''
+|-
+| ''"{{tooltip|Just some alcohol... nothing useful.|Scrounging in a container, disappointed in what you found. / Neutral}}"''
+|-
+| ''"{{tooltip|Alcoholic beverages, but not much else.|Scrounging in a container, disappointed in what you found. / Neutral}}"''
+|-
+| rowspan="3" | Finding [[Fallout 4 ammunition|ammunition]]
+| ''"{{tooltip|I found some ammunition.|scrounging in a container, calling over to player / Neutral}}"''
+|-
+| ''"{{tooltip|Now here's something we need... ammunition.|scrounging in a container, calling over to player / Neutral}}"''
+|-
+| ''"{{tooltip|More ammunition, good.|scrounging in a container, calling over to player / Neutral}}"''
+|-
+| rowspan="3" | Finding [[Fallout 4 armor and clothing|armor]]
+| ''"{{tooltip|Armor, good.|Found a hunk of armor in a container. / Neutral}}"''
+|-
+| ''"{{tooltip|Someone left their armor here. It looks intact.|Found a hunk of armor in a container. / Neutral}}"''
+|-
+| ''"{{tooltip|There's armor here. You should take this.|Found a hunk of armor in a container. / Neutral}}"''
+|-
+| rowspan="3" | Finding [[Fallout 4 consumables#Chems|chems]]
+| ''"{{tooltip|Chems. Nothing that would interest us.|Scrounging in a container, disappointed not to find something better / Neutral}}"''
+|-
+| ''"{{tooltip|Drugs. I was hoping to find something more useful.|Scrounging in a container, disappointed not to find something better / Neutral}}"''
+|-
+| ''"{{tooltip|Chems in here.|Scrounging in a container, disappointed not to find something better / Neutral}}"''
+|-
+| rowspan="3" | Finding [[Fallout 4 consumables#Food|food]]
+| ''"{{tooltip|Rations, and they look edible.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| ''"{{tooltip|This food looks safe enough to eat.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| ''"{{tooltip|There's food here. It looks safe.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| rowspan="3" | Finding [[Stimpak (Fallout 4)|stimpaks]]
+| ''"{{tooltip|Stims. These will be useful.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| ''"{{tooltip|Come and take these Stims. You should carry as many of these as you can.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| ''"{{tooltip|Look at this... Stims.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| rowspan="3" | Finding water ([[Dirty water (Fallout 4)|dirty]], [[Purified water (Fallout 4)|purified]])
+| ''"{{tooltip|Water. You'll definitely want to take this.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| ''"{{tooltip|There's water here. It looks pure.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| ''"{{tooltip|Drinking water. This is worth keeping.|scrounging in a container, calling over to player. / Neutral}}"''
+|-
+| rowspan="3" | Finding [[Fallout 4 weapons|weapons]]
+| ''"{{tooltip|Someone stashed a weapon here.|Found some weapons in a container. / Neutral}}"''
+|-
+| ''"{{tooltip|You can never have enough weapons up here.|Found some weapons in a container. / Neutral}}"''
+|-
+| ''"{{tooltip|A weapon. We could put this to use.|Found some weapons in a container. / Neutral}}"''
+|}
+
+===Effects of player's actions===
+* Reaching maximum [[affinity]] with X6-88 grants the [[Shield Harmonics]] perk, which offers a permanent +20 increase to [[Energy Resistance]].
+** He likes the act of entering [[Power armor (Fallout 4)|power armor]]. After this, the player character must wait at least two hours before he will like it again.
+** He also likes accepting side quests from the Institute. '''Note''': there won't be a HUD notification about this particular trigger (can be checked on PC by clicking on him in the console and typing {{console|getav CA_Affinity}} before and after).
+* Upon first meeting him at the Nahant Wharf, if the Sole Survivor does not complete the mission or go to the location, X6-88 will follow as a second companion anywhere the Sole Survivor goes. However, he will pick fights with the [[Brotherhood of Steel]] and various other allies that spawn there.
+* After completing [[Synth Retention]], generic Coursers in the Institute will sometimes tell "Unit X6-88 speaks highly of your combat skills." and [[Justin Ayo]] will say "X6-88 was impressed with your work at Libertalia. He does not give praise lightly. Well done."
+* When completing [[The Nuclear Option]], and if X6-88 was not sent to a settlement beforehand, he can be found in the SRB after the security lockdown is lifted along with approximately seven other coursers, and will be hostile.
+** If he was not killed during The Nuclear Option in the Synth Retention Bureau, he can possibly be found close to the [[Nahant Wharf]].
+* X6-88 cannot be romanced.
+* He is the only companion who dislikes the Sole Survivor not wearing any clothes; [[Cait]] and [[John Hancock|Hancock]] like it while everyone else is neutral.
+* X6-88 will become hostile if the Sole Survivor attacks synths found in the Commonwealth.
+* If the Sole Survivor brings X6-88 to the [[Railroad HQ]], the Railroad will automatically turn hostile. The Railroad will also turn hostile if one brings X6-88 near the Old North Church or the fast-travel marker for the Railroad HQ in north Boston.
+* If the Sole Survivor is declared an [[Banished from the Institute|enemy of the Institute]], X6-88 will become unrecruitable and will be hostile until he is killed. This can prove to be a problem if he was sent to a settlement, as he may engage the settlers.
+* If X6-88 is brought to [[Boston Airport]] after [[The Prydwen|the ''Prydwen'']] arrives, the automated spotlight turret near the fast-travel point will track him and sound an alert even if the Brotherhood is not otherwise hostile towards him.
+* If completing [[The Nuclear Option (Railroad)|The Nuclear Option]] by siding with the Railroad and without having been banished from the Institute, X6-88 will continue to be available as a companion. Unlike some of the other companions, he does not have any new dialogue reacting to the destruction of the Institute and will speak as if they were still allies. Bringing him to the Railroad will still cause its members to turn hostile. In this case, if one exits quickly via the door to the Old North Church without attacking any of the Railroad members, then re-enters the area, X6-88 will remain outside the door and Railroad members will revert to friendly status (even if some of the unnamed Railroad agents have been killed by X6-88).
+
+===Other interactions===
+* According to him, the Institute once held an all-robot sports event similar to the raiders' robot racetrack at [[Easy City Downs]].
+* Compared to other companions, X6-88 is very neutral about how the Sole Survivor resolves side quests. He will often comment at the end of quests and even expresses his opinions, but this does not usually change his relationship values.
+* He appears to be afraid of flying, as he dislikes boarding vertibirds. If taken to [[Skylanes Flight 1981]], he will remark that he "can't think of a worse way to die" than a plane crash.
+* While idling in a brewery, X6-88 may remark that he once tried a [[Beer (Fallout 4)|beer]] himself and ended up disliking it.<ref>X6-88: ''"{{tooltip|So they used to brew beer here? Tried it once. Didn't care for it.|Disapproving}}"''<br />([[CompanionX6-88.txt/COM]])</ref> He may also comment how the people of the Commonwealth use alcohol to forget their troubles and spitefully calls that "weakness."<ref>X6-88: ''"{{tooltip|I've heard people up here drink to forget their troubles. I call that weakness.|Disapproving}}"''<br />([[CompanionX6-88.txt/COM]])</ref>
+* Like other companions, while idling near a [[Settler (Fallout 4)|settler]]-run [[drink stand]] in various [[Fallout 4 settlements|settlements]], X6-88 may start a unique conversation:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="5" | Bartender conversation
+
+|-
+! style="width: 20%; rowspan=2" | X6-88 [1]
+! style="width: 20%; rowspan=2" | Settler [1]
+! style="width: 20%; rowspan=2" | X6-88 [2]
+! style="width: 20%; rowspan=2" | Settler [2]
+! style="width: 20%; rowspan=2" | X6-88 [3]
+|-
+| ''"There's something I need to take care of. I won't be long. {{tooltip|I take it you know who I am?|Menacing, intimidating a peasant}}"''
+| ''"You... you're a Courser. Jesus. I ain't done anything."''
+| ''"{{tooltip|Seen anything I should know about? Anyone on the run, trying to hide?|Menacing, intimidating a peasant}}"''
+| ''"No, no way. If I did, I'd tell you. Honest."''
+| ''"{{tooltip|I'll be back to check on you later. I trust you'll keep your eyes and ears open for me.|Intimidating a peasant}}"''
+|}
+* Unique to X6-88, while idling near certain named traveling caravan [[Fallout 4 merchants|merchants]], he may engage them in conversation:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Informant conversations
+
+|-
+! style="width: 10%;" | Conversation Section
+! style="width: 20%;" | Recipient
+! style="width: 70%;" | Dialogue
+
+|-
+| rowspan="4" |Opener
+| [[Trashcan Carla]]
+| ''"{{tooltip|Hello, Carla.|Intimidating a peasant, should be menacing}}"''<br>''"{{tooltip|Carla. It's been awhile.|Intimidating a peasant, should be menacing}}"''
+|-
+| [[Cricket]]
+| ''"{{tooltip|Hello, Cricket.|Intimidating, menacing}}"''<br>''"{{tooltip|Cricket, wasn't it?|Intimidating, menacing}}"''
+|-
+| [[Weathers (Fallout 4)|Doc Weathers]]
+| ''"{{tooltip|Doc Weathers. It's been a while. If I didn't know better, I'd say you were avoiding me.|Intimidating, toying with someone}}"''<br>''"{{tooltip|Doc Weathers. How long has it been? I've lost track.|Intimidating, toying with someone}}"''
+|-
+| [[Lucas Miller]]
+| ''"{{tooltip|Hello, Lucas.|Intimidating, sinister}}"''<br>''"{{tooltip|Lucas Miller. Where have you been hiding, Lucas?|Intimidating, sinister}}"''
+
+|-
+| Statement
+| All
+| ''"{{tooltip|It's been a while since you've had anything to report.|Intimidating}}"''<br>''"{{tooltip|It's been a long time since you had anything to report.|Intimidating, leaning on someone for information}}"''<br>''"{{tooltip|No new rumors or tips for me? You used to be one of my most reliable sources.|Intimidating, leaning on someone for information}}"''<br>''"{{tooltip|I'm disappointed that I haven't heard from you with any new reports.|Intimidating, leaning on someone for information}}"''<br>''"{{tooltip|You used to share all kinds of useful rumors, but you've been quiet lately. I hope [[the Railroad]] hasn't gotten to you.|Intimidating, leaning on someone for information}}"''<br>''"{{tooltip|The lack of recent information from you is making me question your loyalty.|Intimidating, leaning on someone for information}}"''
+
+|-
+| Response
+| X6-88
+| ''"{{tooltip|Well, you know how it is. Sometimes things are just quiet.|Nervous, intimidated}}"''<br>''"{{tooltip|I guess the road's kept me busy, but if I see any runaway synths, you'll be the first to know.|Nervous, intimidated}}"''<br>''"{{tooltip|Maybe you Coursers are doing such a good job, there aren't any synths left to capture.|Nervous, intimidated}}"''<br>''"{{tooltip|To be honest, I just haven't see anything that was worth telling you about.|Nervous, intimidated}}"''<br>''"{{tooltip|That's just how it's been. You guys have put the fear in those runaway synths, and now they won't show their faces.|Nervous, intimidated}}"''<br>''"{{tooltip|You haven't missed anything, I promise. It's been quiet as a whisper out here.|Nervous, intimidated}}"''
+|}
+* Like some other companions, while idling near settlers in various settlements and/or [[Goodneighbor]] [[Drifter (Fallout 4)|drifters]], X6-88 may respond to unique comments they make:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Racial comments
+|-
+! style="width: 25%;" | Conversation Section
+! style="width: 75%;" | Dialogue
+
+|-
+| Reaction
+| ''"{{tooltip|That's a [[Courser]]!|Surprised, a little afraid... Coursers are scary terminator guys}}"''<br>''"{{tooltip|Jesus,that's{{sic}} an Institute Courser. We don't know anything, I swear.|Surprised, a little afraid... Coursers are scary terminator guys}}"''<br>''"{{tooltip|I know what you are, and I'm telling you, we have nothing to hide.|Frightened, defensive}}"''<br>''"{{tooltip|What the hell?! An Institute Courser?|Surprised, afraid}}"''<br>''"{{tooltip|[[Courser uniform (Fallout 4)|That outfit]]... is that a Courser? We didn't do anything, I swear.|Surprised, afraid}}"''<br>''"{{tooltip|We don't want any trouble with a Courser, okay?|Surprised, afraid}}"''
+
+|-
+| Response
+| ''"{{tooltip|I trust I can count on your cooperation.|Cool, dangerous, intimidating the peasants}}"''<br>''"{{tooltip|If I were here for you, you'd know it.|Cool, dangerous, intimidating the peasants}}"''<br>''"{{tooltip|Just stay out of our way. We have work to do.|Cool, dangerous, intimidating the peasants}}"''<br>''"{{tooltip|If you encounter any fugitive synths, don't offer them shelter.|Cool, dangerous, intimidating the peasants}}"''<br>''"{{tooltip|Since you know what I am, you know to stay out of my way.|Cool, dangerous, intimidating the peasants}}"''<br>''"{{tooltip|If you give us any cause for suspicion, I will be back.|Ominous. Emphasize "WILL".}}"''
+|}
+
+===Range of interests===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2"| Range of interests
+
+|-
+! Approvals
+! Disapprovals
+|- style="vertical-align:top;"
+| width="50%" |
+; Likes
+* Entering suits of power armor
+* Accepting Institute radiant quests.
+* Hacking computer terminals.
+* Modifying armor.
+* Modifying weapons.
+* Succeeding at Charisma checks for more caps.
+* Using threatening dialogue.
+* Threatening [[Cedric Hopton]] during [[Building a Better Crop]].
+* Picking "Sell them?" when talking to [[Bullet]] during [[Kid in a Fridge]].
+* Choosing not to punish the mutinous scientists during [[A House Divided]].
+* Building the new [[Artillery piece (Fallout 4)|artillery]] at [[the Castle]] during [[Old Guns]].
+* Leaving synth Shaun to die during [[The Nuclear Option (Railroad)]].
+* Calling [[Travis Miles]] a "coward" in the fight against [[Bull]] and [[Gouger]] during [[Confidence Man]].
+* Picking "not likely" when meeting Travis at the [[Beantown Brewery]] during Confidence Man.
+* Calling [[Vadim Bobrov]] an idiot after saving him during Confidence Man.
+* Telling [[Moe Cronin]] the actual rules of baseball.
+* Being sarcastic towards [[Sheffield]] asking about Nuka-Cola.
+* Not killing Virgil during [[A Loose End]].
+* Telling [[Blake Abernathy]] that his deceased daughter got what she deserved.
+* Telling [[Joe Savoldi]] you should take care of yourself when talking about [[the Railroad]].
+* Saying "Take what I need" to Jezebel in the [[Fort Hagen hangar]] during [[Headhunting]]. {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Telling the Child of Atom they're crazy on the way during [[Walk in the Park]]. {{Icon|FO4FH|link=Far Harbor (add-on)}} 
+* Telling [[DiMA]] that you're human. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling [[Tektus]] that Far Harbor is a hell hole that should be wiped out. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Saying that "DiMA sends his regards" before killing Tektus after luring him into the command center during [[The Way Life Should Be]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Killing [[Harvey (Nuka-World)|Harvey]] during [[All Aboard]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling Harvey his family is dead during All Aboard. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling Harvey "your funeral" when he rejects using a [[Stimpak (Fallout 4)|stimpak]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Refusing [[Porter Gage]]'s job upon arrival to the [[Fizztop Grille]]. {{Icon|FO4NW|link=Nuka-World (add-on)}} 
+* Telling Porter Gage that all raiders are stupid. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Shelbie Chase]] not to piss you off. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Threatening [[Nisha]] during [[An Ambitious Plan]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Mags Black]] that killing [[Colter]] was a thrill. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Completing [[Open Season]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Killing [[Oswald the Outrageous]].  {{Icon|FO4NW|link=Nuka-World (add-on)}}
+; Loves
+* Saving [[Art (synth)|synth Art]] when confronted by [[Art (human)|human Art]] during the random encounter.
+* Picking "Worth it" when speaking to [[Enrico Thompson]] during [[Pinned]].
+* Picking "For the Institute" when speaking to Enrico Thompson for the second time during Pinned.
+* Destroying the ''Prydwen'' using the Minutemen's artillery during [[With Our Powers Combined]].
+* Choosing probation for the mutineers during [[A House Divided]].
+* Telling [[Justin Ayo]] that Doctor Binet "Will regret it" during [[Plugging a Leak]]
+* Picking "Justice comes first" when speaking to Eve during Plugging a Leak.
+* Telling Liam that he is wrong after confronting Eve during Plugging a Leak.
+* Telling Justin Ayo that the SRB needs to make sure it will never happen again during Plugging a Leak.
+* Convincing [[Bill Sutton]] to stand down during [[Building a Better Crop]].
+* Warning [[Fred (Fallout 4)|Fred]] that he will anger the Institute if he kills [[Jules (Fallout 4)|Jules]] during the [[Fallout 4 random encounters#Self Admitted Synth|Self Admitted Synth]] random encounter.
+* Scaring [[Sinjin]]'s men during [[The Silver Shroud]].
+* Sparing [[Danse|Paladin Danse]] during [[Blind Betrayal]].
+* Picking "you can't be serious" with [[Holly (Fallout 4)|Holly]] at [[the Slog]].
+* Reminding the Nakanos that should their daughter indeed be a synth, she would be property of the Institute. {{Icon|FO4FH|link=Far Harbor (add-on)}} 
+* Telling [[DiMA]] you won't make deals with him. {{Icon|FO4FH|link=Far Harbor (add-on)}} 
+* Telling DiMA to drop the "Noble Leader" act when uncovering his secrets. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Agreeing to the idea of replacing [[Tektus]] with a synth during [[The Way Life Should Be]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Informing the Institute about [[Acadia (location)|Acadia]] and helping to attack it during [[Forbidden Knowledge (Far Harbor)|Forbidden Knowledge]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+| width="50%" |
+; Dislikes
+* Selflessly helping others in the Commonwealth.
+* Nudity.
+* Entering [[Diamond City]].
+* Entering [[Vertibird (Fallout 4)|vertibirds]].
+* Using as well as becoming addicted to [[chem]]s.
+* Donating items. (Trading items with settlers does ''not'' count)
+* Choosing execution for the mutineers during [[A House Divided]].
+* Firing the new artillery at the Castle during [[Old Guns]].
+* Complimenting Magnolia at [[The Third Rail]].
+* Joining the [[Commonwealth Minutemen|Minutemen]].
+* Agreeing to frame [[Justin Ayo]] during [[Plugging a Leak]].
+* Threatening [[Manny]] and his group when first entering the [[Compound]] during [[Human Error]].
+* Telling [[Enrico Thompson]] that he screwed up during [[Pinned]].
+* Curing [[Andre Michaud]] in [[Far Harbor (location)|Far Harbor]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Being sarcastic with [[DiMA]]. {{Icon|FO4FH}}
+* Apologizing after telling DiMA about being allied to the Railroad. {{Icon|FO4FH}}
+* Telling Tektus that it is an honor to be with the Children of Atom. {{Icon|FO4FH}}
+* Offering [[Harvey (Nuka-World)|Harvey]] a stimpak during [[All Aboard]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Starting [[Trip to the Stars]] for the [[Hubologists]]. {{Icon|FO4NW}}
+;Hates
+* Choosing exile for the mutineers during [[A House Divided]].
+* Convincing Eve not to attack during [[Plugging a Leak]].
+* Asking [[Liam Binet]] for a better reward during [[Plugging a Leak]].
+* Killing [[Amelia Stockton]] during [[Human Error]].
+* Killing [[Danse|Paladin Danse]] during [[Blind Betrayal]].
+* Giving the holotape to [[Sturges]] during [[Inside Job]].
+* Telling [[Z1-14]] that it is time to arm the synths and break them out during [[Underground Undercover]].
+* Choosing "Talk about Shaun" with [[Phyllis Daily|Phyllis]] at [[Egret Tours Marina]].
+* Speaking to [[Ingram|Proctor Ingram]] during [[Liberty Reprimed]].
+* Telling [[Enrico Thompson|Enrico]] "screw you" during [[Pinned]].
+* Choosing "you looked good" with [[Holly (Fallout 4)|Holly]] at [[the Slog]].
+* Telling [[DiMA]] they protect synths after stating they are allied with the Railroad. {{Icon|FO4FH}}
+|}
+
+===Reaction comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Reaction comments
+
+|-
+! width:50%| Context
+! width:50%| Comment(s)
+
+|-
+| rowspan="8"| Waiting for response
+|''"{{tooltip|I can wait.|Being patient. The player has stopped talking. You're waiting for a reply.}}"''
+|-
+|''"{{tooltip|I've lost you.|Being patient. The player has stopped talking. You're waiting for a reply.}}"''
+|-
+|''"{{tooltip|Still with me?|Being patient. The player has stopped talking. You're waiting for a reply.}}"''
+|-
+|''"{{tooltip|Take your time.|Being patient. The player has stopped talking. You're waiting for a reply.}}"''
+|-
+|''"{{tooltip|Try to focus, [sir/ma'am].|Being patient. The player has stopped talking. You're waiting for a reply.}}"''
+|-
+|''"{{tooltip|Something wrong?|Being patient. The player has stopped talking. You're waiting for a reply.}}"''
+|-
+|''"{{tooltip|You seem preoccupied.|Being patient. The player has stopped talking. You're waiting for a reply.}}"''
+|-
+|''"{{tooltip|Something on your mind?|Being patient. The player has stopped talking. You're waiting for a reply.}}"''
+
+|-
+| rowspan="5"| [[Dogmeat (Fallout 4)|Dogmeat]] incapacitated<ref name="X6ReactsDogmeat" group="Note">This reaction trigger is difficult to achieve in normal gameplay due to it being impossible to have both [[Dogmeat (Fallout 4)|Dogmeat]] and X6-88 as companions simultaneously. The only possible way is to intentionally injure Dogmeat or place him in a situation where he fully depletes his [[Hit Points|HP]] while X6-88 is nearby.</ref>
+|''"{{tooltip|Stupid animal. What were you thinking?|Annoyed.}}"''
+|-
+|''"{{tooltip|Shit, not again.|Annoyed.}}"''
+|-
+|''"{{tooltip|Oh, great... dog's down again.|Annoyed.}}"''
+|-
+|''"{{tooltip|You want to go save your dog? I sure as hell don't.|Annoyed, second half is rhetorical, under your breath.}}"''
+|-
+|''"{{tooltip|You're{{sic}} pet's bleeding out here. Maybe I should just finish him off.|Annoyed, second half is rhetorical, under your breath.}}"''
+
+|-
+| rowspan="4"| Dogmeat healed<ref name="X6ReactsDogmeat" group="Note"/>
+|''"{{tooltip|Seems like a waste of meds to me.|Disapproving}}"''
+|-
+|''"{{tooltip|He'll be fine. Just let him walk it off.|Disapproving}}"''
+|-
+|''"{{tooltip|Don't know why you keep that mutt around.|Disapproving}}"''
+|-
+|''"{{tooltip|We should save the stims for the important people here - you and me.|Disapproving}}"''
+
+|-
+| rowspan="10"| PC's limb(s) become [[Crippled Limbs#Fallout 4|crippled]]
+|''"{{tooltip|Shit, that hit bone.|Alarmed reaction}}"''
+|-
+|''"{{tooltip|Oh damn, that got you good.|Wincing... that looked painful!}}"''
+|-
+|''"{{tooltip|Ouch, that had to hurt. Hang in there.|Alarmed reaction, then reassurance}}"''
+|-
+|''"{{tooltip|Damn! You'll be alright, just keep your arm steady.|Alarmed reaction, then reassurance}}"''
+|-
+|''"{{tooltip|Doesn't look too bad.|Trying to bolster confidence}}"''
+|-
+|''"{{tooltip|Damn. Can you move okay?|Urgent concern, in the heat of battle}}"''
+|-
+|''"{{tooltip|If you've got a stimpack, that leg could use it.|Urgent concern}}"''
+|-
+|''"{{tooltip|You still with me?|Urgent... checking on a comrade in the heat of battle}}"''
+|-
+|''"{{tooltip|Fight through it, [sir/ma'am].|Urgent words of encouragement in battle}}"''
+|-
+|''"{{tooltip|Shit, right in the head.|Wincing... that looked painful!}}"''
+
+|-
+| rowspan="9"| Limb(s) become crippled
+|''"{{tooltip|Shit, my arm!|Pained and angry.}}"''
+|-
+|''"{{tooltip|Damnit, I'm hit. Right in the arm.|Pained and angry.}}"''
+|-
+|''"{{tooltip|My arm! Argh!|Argh is basically a cry/grunt of pain and frustration.}}"''
+|-
+|''"{{tooltip|My leg! Shit!|Pained and frustrated.}}"''
+|-
+|''"{{tooltip|Got me in the leg!|Pained and frustrated.}}"''
+|-
+|''"{{tooltip|Ouch! Can barely move my damn leg.|Pained and frustrated.}}"''
+|-
+|''"{{tooltip|Can't see... shit!|Pained and frustrated.}}"''
+|-
+|''"{{tooltip|Damnit, winged my head!|Pained and frustrated.}}"''
+|-
+|''"{{tooltip|Took a head shot... can barely see...|Pained and frustrated.}}"''
+
+|-
+| rowspan="4"| Shooting outside combat
+|''"{{tooltip|Now that's how you get peoples' attention.|Approving.}}"''
+|-
+|''"{{tooltip|Hey, we've got plenty of ammo, right? Let 'em fly.|Having fun.}}"''
+|-
+|''"{{tooltip|Everyone hear that? Better watch your asses.|Like a smug-faced bully.}}"''
+|-
+|''"{{tooltip|That's right, let these dirt-scratching scum know who's in charge.|Like a smug-faced bully.}}"''
+
+|-
+| rowspan="5"| Murdered a non-combatant
+|''"{{tooltip|Nice kill, [sir/ma'am].|Admiration.}}"''
+|-
+|''"{{tooltip|Probably had it coming.|Approval.}}"''
+|-
+|''"{{tooltip|Like stepping on a radroach.|A bit sadistic.}}"''
+|-
+|''"{{tooltip|That's what all these Commonwealth scum deserve.|Utterly loathing.}}"''
+|-
+|''"{{tooltip|You must have ice water running through those veins. You'd make a good Courser.|Admiration.}}"''
+
+|-
+| rowspan="4"| Picking locks
+|''"{{tooltip|Nice trick.|Admiration.}}"''
+|-
+|''"{{tooltip|Jack-of-all-trades, huh?|Admiration.}}"''
+|-
+|''"{{tooltip|Is there anything you can't do?|Impressed}}"''
+|-
+|''"{{tooltip|Must be hard to keep you out of anywhere.|Impressed}}"''
+
+|-
+| rowspan="3"| Picking owned locks
+|''"{{tooltip|You're full of surprises.|Surprised}}"''
+|-
+|''"{{tooltip|This could get interesting.|Preparing for a fight.}}"''
+|-
+|''"{{tooltip|Huh. Maybe we're more alike than I thought.|Surprised. / Impressed}}"''
+
+|-
+| rowspan="3"| Hacking terminals
+|''"{{tooltip|Looks like you know your way around a computer.|Surprised. / Impressed}}"''
+|-
+|''"{{tooltip|Keyboard jockey, huh? Did not see that coming.|Surprised. / Impressed}}"''
+|-
+|''"{{tooltip|Nicely done, [sir/ma'am]. I couldn't have done that.|Surprised. / Impressed}}"''
+
+|-
+| rowspan="5"| Building via the [[Workshop (Fallout 4)|workshop]]
+|''"{{tooltip|Building something new?|Curious}}"''
+|-
+|''"Good place to upgrade your weapon."''
+|-
+|''"{{tooltip|Not exactly up to Institute specs, is it?|Derision.}}"''
+|-
+|''"Got all the parts you need for that? We could always look for more."''
+|-
+|''"{{tooltip|Those things are all over the Commonwealth. Never paid much attention to them.|Ambivalent.}}"''
+
+|-
+| rowspan="7"| Modding armor/weapons
+|''"{{tooltip|You can never have too much protection.|Impressed}}"''
+|-
+|''"{{tooltip|That looked solid before. It looks even more solid now.|Impressed}}"''
+|-
+|''"{{tooltip|Damn, nice work. You could teach our engineers a thing or two.|Impressed}}"''
+|-
+|''"{{tooltip|Solid upgrade. I like it.|Admiration.}}"''
+|-
+|''"{{tooltip|Solid improvement. Let's go try it out.|Ready for action.}}"''
+|-
+|''"{{tooltip|Deadlier, more efficient... nice piece of craftsmanship, sir.|Ready for action.}}"''<ref group="Note" name="X6Honorific">This line is conditioned to be exclusively available for a male [[Sole Survivor]].</ref>
+|-
+|''"{{tooltip|Nice work, [sir/ma'am]. Maybe you can do the same to my weapon.|Admiration.}}"''
+
+|-
+| rowspan="5"| Entering [[Power armor (Fallout 4)|power armor]]
+|''"{{tooltip|Light 'em up, [sir/ma'am]!|Eager}}"''
+|-
+|''"{{tooltip|Time to bring the pain.|Eager}}"''
+|-
+|''"{{tooltip|This is going to be fun.|Eager}}"''
+|-
+|''"{{tooltip|Feel free to take point while you're in that thing.|Eager}}"''
+|-
+|''"{{tooltip|Anyone gets in your way, they're going to regret it.|Impressed}}"''
+
+|-
+| rowspan="5"| Entering a [[Vertibird (Fallout 4)|vertibird]]
+|''"{{tooltip|I sure as hell hope this thing is safe.|Nervous}}"''
+|-
+|''"{{tooltip|I have to go up in that thing? Damn.|Nervous}}"''
+|-
+|''"{{tooltip|All things being equal, I'd rather walk, but okay.|Nervous}}"''
+|-
+|''"{{tooltip|I'm not sure this is a good idea, sir. One raider with an RPG could end us.|Nervous}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|I'd feel better about getting on board if the Institute had made this thing.|Nervous}}"''
+
+|-
+| rowspan="5"| Drinking [[alcohol]]
+|''"{{tooltip|Might want to go easy on that, [sir/ma'am].|Disapproving}}"''
+|-
+|''"{{tooltip|That's all you. I don't touch the stuff.|Disapproving}}"''
+|-
+|''"{{tooltip|Please tell me you're not the heavy drinking type.|Concerned}}"''
+|-
+|''"{{tooltip|In the Commonwealth, drunk is a close relative of dead.|Disapproving}}"''
+|-
+|''"{{tooltip|With all due respect, [sir/ma'am], if you get wasted, don't expect me to carry you around.|Disapproving}}"''
+
+|-
+| rowspan="5"| Using [[chems]]
+|''"{{tooltip|Chems... no thanks.|Doubtful, disapproving}}"''
+|-
+|''"{{tooltip|You want to be careful with those, [sir/ma'am].|Concerned}}"''
+|-
+|''"{{tooltip|Those things will take a toll on you.|Doubtful, disapproving}}"''
+|-
+|''"{{tooltip|Never trusted chems, myself. At least not the ones you find up here.|Concern.}}"''
+|-
+|''"{{tooltip|You sure that's worth it? You can get addicted pretty easily.|Doubtful, disapproving}}"''
+
+|-
+| rowspan="4"| Having an [[addiction]]
+|''"{{tooltip|You don't look good.|Concerned}}"''
+|-
+|''"{{tooltip|[Sir/Ma'am], I'm just going to say it - you're a mess.|Disapproving}}"''
+|-
+|''"{{tooltip|Might want to lay off the chems for a while, sir.|Concerned}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|I've seen my share of junkies, so when I say you need help, I hope you know I'm serious.|Concerned}}"''
+
+|-
+| rowspan="4"| Taking [[radiation]] damage
+|''"{{tooltip|Radiation! We need to move!|Alarm.}}"''
+|-
+|''"{{tooltip|Radiation, shit. This is not good.|Rising alarm.}}"''
+|-
+|''"{{tooltip|Oh, great. Like we need this.|Alarm mixed with annoyance.}}"''
+|-
+|''"{{tooltip|Listen to your counter... we've got radiation here.|Rising alarm.}}"''
+
+|-
+| rowspan="4"| Having high rads
+|''"{{tooltip|[Sir/Ma'am], you look terrible.|Concerned}}"''
+|-
+|''"{{tooltip|Is that... is your hair falling out? That's not good.|Perplexed, then concerned.}}"''
+|-
+|''"{{tooltip|Better take some RadAways, [sir/ma'am]. You need them.|Concerned}}"''
+|-
+|''"{{tooltip|You doing alright, sir? Maybe you should see a doctor.|Concerned}}"''<ref group="Note" name="X6Honorific"/>
+
+|-
+| rowspan="5"| Stealing owned items
+|''"{{tooltip|It's yours now.|Approval because you stole something.}}"''
+|-
+|''"{{tooltip|We can make use of that.|Approval because you stole something.}}"''
+|-
+|''"{{tooltip|Only fools pay for what they can take.|Approval because you stole something.}}"''
+|-
+|''"{{tooltip|That's what I like to call 'asset appropriation.'|Approval because you stole something.}}"''
+|-
+|''"{{tooltip|When you need something, you take it. That's my philosophy.|Approval because you stole something.}}"''
+
+|-
+| rowspan="4"| [[Pickpocket (Fallout 4)|Picking pockets]]
+|''"{{tooltip|Now that was smooth.|Impressed}}"''
+|-
+|''"{{tooltip|Those are some nimble fingers.|Impressed}}"''
+|-
+|''"{{tooltip|You've got a light touch, sir. No doubt about that.|Impressed}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|Maybe I should be checking my pockets more often.|Impressed}}"''
+
+|-
+| rowspan="6"| PC giving orders
+|''"Sir?"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"Yeah?"''
+|-
+|''"What do you need?"''
+|-
+|''"Go ahead, sir."''<ref group="Note" name="X6Honorific"/>
+|-
+|''"I'm listening."''
+|-
+|''"Just point it out, sir. I'm ready."''<ref group="Note" name="X6Honorific"/>
+
+|-
+| rowspan="4"| Asked to wait
+|''"{{Tooltip|Right, I'll hold here.|Player told you to 'wait here.' / Confident}}"''
+|-
+|''"{{Tooltip|I'll keep the area secure.|Confident}}"''
+|-
+|''"{{Tooltip|I'll be more useful at your side, but if this is what you want...|Doubtful}}"''
+|-
+|''"{{tooltip|Right.|Ready for action.}}"''
+
+|-
+| rowspan="3"| Asked to follow
+|''"{{tooltip|Let's go.|Confident, ready}}"''
+|-
+|''"{{tooltip|Got your back.|Confident, ready}}"''
+|-
+|''"{{tooltip|You're on point, sir. Got it.|Confident, ready}}"''<ref group="Note" name="X6Honorific"/>
+
+|-
+| rowspan="5"| Asked to do something that is disliked
+|''"{{tooltip|That's not something I'm willing to do.|Moral objection}}"''
+|-
+|''"{{tooltip|I won't do it, sir.|Moral objection}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|Out of the question.|Moral objection}}"''
+|-
+|''"{{tooltip|Sorry, sir, but I have to refuse.|Moral objection}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"Not an option."''
+
+|-
+| rowspan="5"| Asked to do something that is impossible
+|''"{{tooltip|I wish I could.|Can't do something you want to do}}"''
+|-
+|''"If I could, I would."''
+|-
+|''"It's not possible, sir."''<ref group="Note" name="X6Honorific"/>
+|-
+|''"Can't do it, sir."''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|Damn... I can't.|Disappointed}}"''
+
+|-
+| rowspan="4"| Asked to go to an unreachable spot
+|''"{{tooltip|I can't get there.|Annoyed, frustrated, you can't reach a place the player is ordering you to go. / Irritated}}"''
+|-
+|''"{{tooltip|Can't reach that.|Annoyed, frustrated, you can't reach a place the player is ordering you to go. / Irritated}}"''
+|-
+|''"{{tooltip|No way to get there.|Annoyed, frustrated, you can't reach a place the player is ordering you to go. / Irritated}}"''
+|-
+|''"{{tooltip|I can't get to that.|Annoyed, frustrated, you can't reach a place the player is ordering you to go. / Irritated}}"''
+
+|-
+| rowspan="5"| Offering item(s) to PC
+|''"{{tooltip|Let me know if you need a fusion cell.|Offering to help the player by giving ammo.}}"''
+|-
+|''"{{tooltip|I've got some spare fusion cells if you need them.|Offering to help the player by giving ammo.}}"''
+|-
+|''"If you're going to use an energy weapon, I can give you a reload."''
+|-
+|''"{{tooltip|I picked up a few extra fusion cells. Let me know if you need one.|Offering to help the player by giving ammo.}}"''
+|-
+|''"{{tooltip|I always carry a few spare fusion cells. Let me know if you need one.|Offering to help the player by giving ammo.}}"''
+
+|-
+| rowspan="5"| Choosing generous dialogue options
+|''"{{tooltip|[Sir/Ma'am], that's not going to help us.|Disapproval.}}"''
+|-
+|''"{{tooltip|You think that's really a good idea?|Doubtful.}}"''
+|-
+|''"{{tooltip|Great, let's just give everything away.|Annoyed.}}"''
+|-
+|''"{{tooltip|Not sure what you're hoping to gain from that, [sir/ma'am].|Doubtful.}}"''
+|-
+|''"{{tooltip|Not what I would have done, but you're the one in charge.|Passive aggressive.}}"''
+
+|-
+| rowspan="6"| Choosing nice dialogue options
+|''"{{tooltip|Really? Come on...|Disappointed}}"''
+|-
+|''"{{tooltip|We're wasting our time, [sir/ma'am].|Disappointed}}"''
+|-
+|''"{{tooltip|Come on, you're not that soft.|Disappointed}}"''
+|-
+|''"{{tooltip|I don't get it. I really don't.|Disappointed}}"''
+|-
+|''"{{tooltip|Just my opinion, sir, but you care way too much.|Disapproving}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|Up here, kindness is weakness. We should keep that in mind.|Disapproving}}"''
+
+|-
+| rowspan="5"| Choosing selfish dialogue options
+|''"{{tooltip|Good call.|Approval, agreement}}"''
+|-
+|''"{{tooltip|That's a sound decision.|Approval, agreement}}"''
+|-
+|''"{{tooltip|I think that's the right choice.|Approval, agreement}}"''
+|-
+|''"{{tooltip|I couldn't agree more, sir.|Approval}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|Got to hang on to what we've got, right?|Approval, agreement}}"''
+
+|-
+| rowspan="5"| Choosing mean/rude dialogue options
+|''"{{tooltip|Hah, nice.|Impressed}}"''
+|-
+|''"{{tooltip|Damn right.|Approval, agreement}}"''
+|-
+|''"{{tooltip|Oh shit! I love it.|Impressed, mix the "Oh shit" with a laugh.}}"''
+|-
+|''"{{tooltip|Damn sir, you're a badass. I like it.|Impressed}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|You ask me, that was totally deserved.|Impressed}}"''
+
+|-
+| rowspan="3"| Demanding higher caps rewards
+|''"{{tooltip|That's what I call negotiating.|Impressed}}"''
+|-
+|''"{{tooltip|You're pretty damn persuasive when you want to be.|Impressed}}"''
+|-
+|''"{{tooltip|If you ask me, you deserve a lot more than that.|Disapproving}}"''
+
+|-
+| rowspan="4"| Receiving quest rewards
+|''"{{tooltip|Well earned, [sir/ma'am].|Impressed}}"''
+|-
+|''"Another mission completed."''
+|-
+|''"{{tooltip|Every bit helps.|Player just received a reward. / Impressed}}"''
+|-
+|''"{{tooltip|Hm. Not bad.|Player just received a reward. / Impressed}}"''
+
+|-
+| rowspan="5"| Walking around naked
+|''"{{tooltip|Come on... put some clothes on.|Worried, disapproving}}"''
+|-
+|''"{{tooltip|This is not appropriate.|Muttered under your breath, growling disapproval.}}"''
+|-
+|''"{{tooltip|Look, [sir/ma'am], no offense, but I think you've lost your mind.|Worried, disapproving}}"''
+|-
+|''"{{tooltip|[Sir/ma'am], I think you need a rest. You're not exactly acting normal.|Worried, disapproving}}"''
+|-
+|''"{{tooltip|Okay [sir/ma'am], good joke. Really, it was very funny. Now can you please get dressed?|Almost begging, pleading, trying anything....}}"''
+
+|-
+| rowspan="4"| Swimming in water
+|''"{{Tooltip|Do we have to?|Complaining}}"''
+|-
+|''"{{Tooltip|Let's just get this over with.|Complaining}}"''
+|-
+|''"{{Tooltip|Two things I can't stand - heights, and being wet.|Dubious, complaining}}"''
+|-
+|''"{{Tooltip|You sure about this? Who knows what's in that water?|Dubious, complaining}}"''
+
+|-
+| rowspan="4"| Landing from a tall jump
+|''"{{tooltip|You got a death wish?|Surprised, alarmed}}"''
+|-
+|''"{{tooltip|Why the hell would you do a thing like that?|Surprised, alarmed}}"''
+|-
+|''"{{tooltip|Whoa, what the hell!? Why did you do that?|Surprised, alarmed}}"''
+|-
+|''"{{tooltip|Look, I know you've been through hell, but the Institute needs you.|Concerned}}"''
+
+|-
+| rowspan="4"| [[Cannibal (Fallout 4)|Eating corpses]]
+|''"{{tooltip|Ugh.|You're disgusted, the player is eating a corpse. / Disgust}}"''
+|-
+|''"{{tooltip|I'm never going to get used to that.|You're disgusted, the player is eating a corpse. / Disgust}}"''
+|-
+|''"{{tooltip|I still can't understand how doing that heals your wounds.|(Brief pause after "doing". then billboard "that". Uncertain, a little disgusted. / Worried}}"''
+|-
+|''"{{tooltip|I hope you know what you're doing.|Uncertain, a little disgusted, the player is eating a corpse. / Worried}}"''
+
+|-
+| rowspan="5"| Looting corpses
+|''"{{tooltip|Good thinking.|Approving}}"''
+|-
+|''"{{tooltip|Every cap matters, right?|Approving}}"''
+|-
+|''"{{tooltip|Never know what you might find.|Approving}}"''
+|-
+|''"{{tooltip|Use every resource you can. That's how you survive up here.|Approving}}"''
+|-
+|''"{{tooltip|Better we take it than some wasteland scavenger.|Approving, last two words are said with disdain.}}"''
+
+|-
+| rowspan="4"| Picking up [[Fallout 4 magazines|magazines]]
+|''"{{tooltip|Is this really a good time to read, [sir/ma'am]?|Uncertain}}"''
+|-
+|''"{{tooltip|Interesting hobby you've got there.|Condescending}}"''
+|-
+|''"{{tooltip|I won't ask why you're reading a book meant for children.|Disapproving}}"''
+|-
+|''"{{tooltip|A pre-war book? In good shape, too. That's a rare find.|Curious, impressed}}"''
+
+|-
+| rowspan="5"| Donating items to others
+|''"{{tooltip|Are we starting a charity, sir?|Disapproving}}"''<ref group="Note" name="X6Honorific"/>
+|-
+|''"{{tooltip|We could have got caps for that.|Complaining}}"''
+|-
+|''"{{tooltip|You're just going to give that away?|Disapproval}}"''
+|-
+|''"{{tooltip|That's great. Just give everything away.|Disapproving}}"''
+|-
+|''"{{tooltip|You don't think we need that more? Alright.|Disapproving}}"''
+
+|-
+| rowspan="4"| Triggering a [[land mine]]
+|''"{{tooltip|Damnit! A mine!|Alarm, friend stepped on a mine}}"''
+|-
+|''"{{tooltip|Whoa! You okay?|Alarmed, friend stepped on a mine}}"''
+|-
+|''"{{tooltip|Better watch our step here.|Wary, there are mines around}}"''
+|-
+|''"{{tooltip|A mine... shit. Might be more around.|(Wary, there are mines around}}"''
+
+|-
+| rowspan="3"| Becoming [[Encumbered|overencumbered]]
+|''"{{tooltip|You need to drop some of that stuff you're carrying. It's slowing you down.|Disapproving. / Stern}}"''
+|-
+|''"{{tooltip|You're not going to be light on your feet with all that that gear you're carrying.|Disapproving. / Stern}}"''
+|-
+|''"{{tooltip|You're carrying too much. That's going to hamper your combat effectiveness.|Disapproving. / Stern}}"''
+
+|-
+| rowspan="5"| Dropping an item from [[inventory]]
+|''"Won't stay there for long, I bet."''
+|-
+|''"{{tooltip|Well that's a waste.|Surprise, disapproval}}"''
+|-
+|''"Hey, you dropped something there."''
+|-
+|''"{{tooltip|What, you're just going to drop that?|Surprise, disapproval}}"''
+|-
+|''"{{tooltip|Did you mean to drop that? Don't know why you would...|Perplexed}}"''
+
+|-
+| rowspan="3"| Trading items from inventory
+|''"Sure, let's take stock."''
+|-
+|''"Can't be effective without the right gear."''
+|-
+|''"An exchange of supplies could be useful."''
+
+|-
+| rowspan="4"| Picking up pre-War items
+|''"{{tooltip|Looks like something from your time.|Curious}}"''
+|-
+|''"{{tooltip|Surprised it lasted this long.|Surprised, impressed}}"''
+|-
+|''"{{tooltip|I bet that brings back some memories for you.|Curious}}"''
+|-
+|''"{{tooltip|Something from before the war, looks like. And still in pretty good shape.|Surprised, impressed}}"''
+
+|-
+| rowspan="4"| Picking up rare items
+|''"{{tooltip|Quite a find, [sir/ma'am].|Impressed}}"''
+|-
+|''"{{tooltip|Good, that'll definitely help.|Impressed}}"''
+|-
+|''"{{tooltip|And that's why you check everything.|Impressed}}"''
+|-
+|''"{{tooltip|Impressive. I'm surprised you found that there.|Impressed}}"''
+
+|-
+| rowspan="3"| Picking up junk items
+|''"{{tooltip|You can't be that desperate.|Disapproving}}"''
+|-
+|''"{{tooltip|Good luck trying to wash that smell off.|Disapproving}}"''
+|-
+|''"{{tooltip|I do not want to know what you pulled out of there.|Disapproving}}"''
+|}
+
+===Combat comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Combat comments
+
+|-
+! width:50%| Context
+! width:50%| Comment(s)
+
+|-
+| rowspan="5"| Attacking
+|''"{{tooltip|Time for some target practice.|Steely, composed, determined... attacking an enemy}}"''
+|-
+|''"{{tooltip|This won't take long.|Steely, composed, determined... attacking an enemy}}"''
+|-
+|''"{{tooltip|Engaging target.|Steely, composed, determined... attacking an enemy}}"''
+|-
+|''"{{tooltip|You're going down.|Steely, composed, determined... attacking an enemy}}"''
+|-
+|''"{{tooltip|You're dead.|Steely, composed, determined... attacking an enemy}}"''
+
+|-
+| rowspan="8"| Damaged in combat
+|''"{{tooltip|I'm hit!|Pain and frustration. You're hit!}}"''
+|-
+|''"{{tooltip|Damnit!|Pain and frustration. You're hit!}}"''
+|-
+|''"{{tooltip|Son of a...|Pain and frustration. You're hit!}}"''
+|-
+|''"{{tooltip|Argh!|Pain and frustration. You're hit!}}"''
+|-
+|''"{{tooltip|Oof!|Pain and frustration. You're hit!}}"''
+|-
+|''"{{tooltip|Waargh!|Pain and frustration. You're hit!}}"''
+|-
+|''"{{tooltip|Argh! That all you got?|Pain and frustration. You're hit!}}"''
+|-
+|''"{{tooltip|You're going to pay for that...|Pain and frustration. You're hit!}}"''
+
+|-
+| rowspan="4"| Incapacitated in combat
+|''"{{tooltip|Argh! Damn it!|Frustration and pain, you are wounded.}}"''
+|-
+|''"{{tooltip|I'm down!|Frustration and pain, you are wounded.}}"''
+|-
+|''"{{tooltip|Need... a stim...|Frustration and pain, you are wounded.}}"''
+|-
+|''"{{tooltip|Hurt pretty bad...|Frustration and pain, you are wounded.}}"''
+
+|-
+| rowspan="5"| [[Stimpak (Fallout 4)|Healed]] in combat
+|''"{{tooltip|Thanks, the pain was starting to get to me. But only starting...|A bit cocky at the end. / Grateful}}"''
+|-
+|''"{{tooltip|Much better, [sir/ma'am], thank you.|Grateful}}"''
+|-
+|''"{{tooltip|Nothing like a quick stim to get you back in the fight.|Gratitude.}}"''
+|-
+|''"{{tooltip|Hey, thanks.|Gratitude.}}"''
+|-
+|''"{{tooltip|Good as new, [sir/ma'am].|Gratitude.}}"''
+
+|-
+| rowspan="3"| Killed in combat<ref group="Note">This reaction trigger is difficult to achieve in normal gameplay due to companions typically being [[Fallout 4 companions#Essential status|essential]] while active and will merely be incapacitated if their [[Hit Points|HP]] is reduced to zero, even in [[survival mode]]. Some companions can lose their essential status once they reach the lowest [[affinity]] threshold and leave permanently.</ref>
+|''"{{tooltip|Functions... terminated...|Said with you dying breath}}"''
+|-
+|''"{{tooltip|I can't... can't...|Said with you dying breath}}"''
+|-
+|''"{{tooltip|Not... like this...|Said with you dying breath}}"''
+
+|-
+| rowspan="2"| Delivering power attacks
+|''"Yyyaaaarrgghh!"''
+|-
+|''"Nnyyyaarrgghh!"''
+
+|-
+| rowspan="3"| Using [[Thrown explosive|grenades]]
+|''"{{tooltip|Grenade out!|Giving a warning shout}}""'
+|-
+|''"{{tooltip|Catch!|Warning shout, throwing a grenade}}""'
+|-
+|''"{{tooltip|This'll clear 'em out.|Warning shout, throwing a grenade}}""'
+
+|-
+| rowspan="4"| Enemy using grenades
+|''"We've got hostiles!"''
+|-
+|''"Head's up!"''
+|-
+|''"Look sharp!"''
+|-
+|''"Danger close!"''
+
+|-
+| rowspan="8"| Combat taunts
+|''"{{tooltip|You should have given up.|Taunting}}"''
+|-
+|''"{{tooltip|I'm going to make this as painful as possible.|Taunting}}"''
+|-
+|''"{{tooltip|When will they learn....|Rhetorical, taunting}}"''
+|-
+|''"{{tooltip|You call this a fight?|Rhetorical, taunting}}"''
+|-
+|''"{{tooltip|I'm already bored.|Rhetorical, taunting}}"''
+|-
+|''"{{tooltip|I was hoping for a challenge. Guess I'll keep hoping.|Rhetorical, taunting}}"''
+|-
+|''"{{tooltip|Just drop, will you? I've got things to do.|Rhetorical, taunting}}"''
+|-
+|''"{{tooltip|Sloppy tactics, bad aim... this won't take long.|Rhetorical, taunting}}"''
+
+|-
+| rowspan="5"| <u>AlertToCombat</u><br/>Found enemy during search, starting combat
+|''"{{tooltip|Oh no you don't...|Just spotted an enemy, about to attack}}"''
+|-
+|''"Target spotted!"''
+|-
+|''"Right here! Right here!"''
+|-
+|''"Gotcha."''
+|-
+|''"Enemy sighted!"''
+
+|-
+| rowspan="5"| <u>AlertToNormal</u><br/>Enemy vanished/ran away, back to normal
+|''"{{tooltip|Guess it was nothing...|Wary}}"''
+|-
+|''"{{tooltip|I guess it's clear after all.|Wary}}"''
+|-
+|''"{{tooltip|Damn, I do not like this.|Wary}}"''
+|-
+|''"{{tooltip|I was sure there was something...|Wary}}"''
+|-
+|''"{{tooltip|Gotta stay frosty...|Wary}}"''
+
+|-
+| rowspan="5"| <u>CombatToLost</u><br/>Enemy vanished/ran away during combat, starting search
+|''"{{tooltip|What the hell happened?|Frustration}}"''
+|-
+|''"{{tooltip|I've lost sight of the target.|Frustration}}"''
+|-
+|''"{{tooltip|Target's gone. Where the hell...|Confusion, frustration}}"''
+|-
+|''"{{tooltip|Is that it?|Wary, uncertain}}"''
+|-
+|''"{{tooltip|Lost 'em!|Confused, frustrated}}"''
+
+|-
+| rowspan="9"| <u>CombatToNormal</u><br/>Finished combat, back to normal
+|''"{{tooltip|I think we're good.|Satisfied, confident}}"''
+|-
+|''"{{tooltip|Threat eliminated.|Cold, efficient}}"''
+|-
+|''"{{tooltip|Area secured.|Cold, efficient}}"''
+|-
+|''"{{tooltip|That's it.|Satisfied, confident}}"''
+|-
+|''"{{tooltip|Didn't even break a sweat.|Satisfied, confident}}"''
+|-
+|''"{{tooltip|Why do they even try?|Cold, efficient}}"''
+|-
+|''"{{tooltip|Waste of ammo.|Cold, efficient}}"''
+|-
+|''"{{tooltip|Back to work.|Cold, efficient}}"''
+|-
+|''"Don't forget to check your ammo levels."''
+
+|-
+| rowspan="5"| <u>LostToCombat</u><br/>Found escaped enemy, starting/continuing combat
+|''"{{tooltip|Hey! Over here!|Shouting to the player that you found a hidden enemy}}"''
+|-
+|''"{{tooltip|Nothing's going to save you now.|Cold, menacing}}"''
+|-
+|''"{{tooltip|Nice try.|Cold, menacing, about to kill}}"''
+|-
+|''"{{tooltip|You're dead.|Cold, menacing, about to kill}}"''
+|-
+|''"{{tooltip|Found you!|Cold, menacing, about to kill}}"''
+
+|-
+| rowspan="5"| <u>LostToNormal</u><br/>Enemy vanished/ran away during search, back to normal
+|''"{{tooltip|Slinked away, huh? Smart move.|Cocky, taunting}}"''
+|-
+|''"{{tooltip|Damn, I really wanted that kill.|Disappointed}}"''
+|-
+|''"{{tooltip|Target's gone.|Disappointed}}"''
+|-
+|''"{{tooltip|Escaped... damnit.|(Rhetorical) Angry, disappointed}}"''
+|-
+|''"{{tooltip|Where the hell?... You've got to be kidding me.|(Rhetorical) Angry, disappointed}}"''
+
+|-
+| rowspan="5"| <u>NormalToAlert</u><br/>Detected an unseen enemy, starting search
+|''"{{tooltip|There's someone else here...|Wary, alert}}"''
+|-
+|''"{{tooltip|Thought I heard something move.|Wary, alert}}"''
+|-
+|''"{{tooltip|We're not alone.|Wary, alert}}"''
+|-
+|''"{{tooltip|Wait... did you hear something?|Wary, alert}}"''
+|-
+|''"{{tooltip|I think we're being shadowed.|Wary, alert}}"''
+
+|-
+| rowspan="5"| <u>NormalToLost</u><br/>Cannot find an attacking enemy, starting search
+|''"{{tooltip|What the hell?!|Attacked by an unseen enemy}}"''
+|-
+|''"{{tooltip|Something's out there!|Attacked by an unseen enemy}}"''
+|-
+|''"{{tooltip|Come on out, and let's get this over with.|Talking to a hidden enemy}}"''
+|-
+|''"{{tooltip|Who's out there?|Talking to a hidden enemy}}"''
+|-
+|''"{{tooltip|Hostiles nearby... not sure where, though.|Talking to a hidden enemy}}"''
+
+|-
+| rowspan="8"| <u>NormalToCombat</u><br/>Starting combat (generic)
+|''"Engaging target!"''
+|-
+|''"{{tooltip|Let's do this.|Grim, determined}}"''
+|-
+|''"{{tooltip|Shouldn't take long...|Cocky}}"''
+|-
+|''"{{tooltip|Good, I was starting to get bored.|Cocky}}"''
+|-
+|''"{{tooltip|You'll regret this.|Grim, threatening}}"''
+|-
+|''"{{tooltip|I'm going to enjoy taking you apart.|Grim, threatening}}"''
+|-
+|''"{{tooltip|You're already dead.|Cocky, taunting}}"''
+|-
+|''"{{tooltip|Better make your peace.|Cocky, taunting}}"''
+|}
+
+===Location comments===
+{{Missing data|Requirements|FO4}}
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Specific location comments
+
+|-
+! Location/Requirement
+! Comment
+
+|-
+| [[Diamond City]], entrance
+| {{Inline quote|{{Tooltip|Good place to stock up on supplies, if you can stand the smell.|Disdain}}}}
+|-
+| [[Goodneighbor]], entrance
+| {{Inline quote|{{Tooltip|A lot of runners come through here. They think it's a safe place.|Second line is dripping with irony}}}}
+|-
+| [[Combat Zone]], front row
+| {{Inline quote|{{Tooltip|This is where the separate the weak from the strong.|Remarking on a fighting cage}}}}
+|-
+| Combat Zone, exterior
+| {{Inline quote|{{Tooltip|If you ask me, this place is a waste of time.|Disdain}}}}
+|-
+| [[Cabot House]], exterior by the shrubbery
+| {{Inline quote|{{Tooltip|We've got very little intel on this place. The more we can learn, the better.|Professional}}}}
+|-
+| Cabot House, laboratory
+| {{Inline quote|{{Tooltip|Is this what passes for science on the surface?|Derision}}}}	
+|-
+| Cabot House, living room
+| {{Inline quote|{{Tooltip|It must take an army of robots to keep this house so clean.|Remarking on an unusually clean house}}}}
+|-
+| [[Parsons State Insane Asylum]], entrance foyer just past the front door during [[The Secret of Cabot House]].
+| {{Inline quote|{{Tooltip|In the Institute, mental disorders are a thing of the past.|Proud, smug}}}}
+|-
+| Parsons State Insane Asylum, cell corridor 
+| {{Inline quote|{{Tooltip|Every minute we spend in here makes me appreciate the BioScience division a little bit more.|Disapproving of old technology}}}}
+|-
+| Parsons State Insane Asylum, basement
+| {{Inline quote|{{Tooltip|This technology seems too sophisticated for a mental hospital. Something else was going on in here.|DO NOT RE-RECORD (Fixed typo)}}}}	
+|-
+| [[Jamaica Plain]], northwest road entrance, by the diner
+| {{Inline quote|{{Tooltip|Rumor has it there's a treasure buried here somewhere. People have died searching for it.|Disapproving}} {{Tooltip|Greed and materialism don't exist in the Institute.|Smug, proud}}}}
+|-
+| Jamaica Plain, security room before the hallway
+| {{Inline quote|{{Tooltip|That might be more trouble than it's worth.|Expressing doubt... we should stay away from that}}}}
+|-
+| Jamaica Plain, treasure room
+| {{Inline quote|{{Tooltip|Worthless. All of it.|Disappointed}}}}	
+|-
+| [[Vault 81]], entrance walkway
+| {{Inline quote|{{Tooltip|So Father came from a place like this? Fascinating.|Intrigued}}}}
+|-
+| Vault 81; secret Vault, entrance
+| {{Inline quote|{{Tooltip|It looks like they were planning to expand the vault here.|Curious, intrigued}}}}
+|-
+| Vault 81; secret Vault, observation room
+| {{Inline quote|{{Tooltip|Did they interrogate people here?|Curious}}}}	
+|-
+| ''[[Yangtze-31]]'', outside the vessel
+| {{Inline quote|{{Tooltip|The Advanced Systems division had plans for a vehicle like this. It ended up being more trouble than it was worth.|Disapproval}}}}
+|-
+| ''Yangtze-31'', engine room, after restarting the engine during [[Here There Be Monsters]]
+| {{Inline quote|{{Tooltip|I admit it, I didn't think this would actually work.|Surprised, impressed}}}}	
+|-
+| ''Yangtze-31'', engine room
+| {{Inline quote|{{Tooltip|If we ever need to disable this vessel, this is the place to do it.|Planning ahead, just in case.}}}}	
+|-
+| ''Yangtze-31'', bridge
+| {{Inline quote|{{Tooltip|This craft is remarkably well-preserved.|Surprised to find an old sub in good shape}}}}	
+|-
+| [[Libertalia]], entrance
+| {{Inline quote|{{Tooltip|Not much cover on the walkways here. Best defense is to keep moving.|Concerned}}}}
+|-
+| [[Trinity Tower]], the roof
+| {{Inline quote|{{Tooltip|This place doesn't feel steady. I think it's shifting in the wind. We should get back down.|Trepidation. You don't like heights, are you are looking out from the top of a skyscraper.}}}}	
+|-
+| Trinity Tower, the base of the tower
+| {{Inline quote|{{Tooltip|Trinity Tower. If we're going in there, we should stick to the lower floors. We don't want to get cut off.|Trepidation, you don't like heights and that's a big skyscraper}}}}
+|-
+| <!--- [[Trinity Tower]], equivalent comment by Nick Valentine is "Trinity Tower. Thirty stories of Super Mutants." --->
+| {{Inline quote|{{Tooltip|Once we're on the higher floors, we'd better make sure our escape route isn't cut off.|On edge, anxious}}}}
+|-
+| [[Sentinel site]], exterior entrance
+| {{Inline quote|{{Tooltip|That's definitely not pre-war. What the hell is it?|Surprised, puzzled, looking at a weird temple in the distance}}}}
+|-
+| Sentinel site, gantry
+| {{Inline quote|{{Tooltip|This has to be a launch site of some kind. How did we not know about this?|Puzzled at the failure of intelligence}}}}
+|-
+| Sentinel site, bomb storage room entrance
+| {{Inline quote|{{Tooltip|Look at all of this ordnance. This is not good.|Wary, concerned, looking at a lot of bombs}}}}	
+|-
+| [[The Castle]], near the main gate
+| {{Inline quote|{{Tooltip|What a mess.|'Ugh}}}}
+|-
+| The Castle, in the courtyard before [[Taking Independence]]
+| {{Inline quote|{{Tooltip|Good defenses here. I can see why the Minutemen once used this as their headquarters.|Appreciative, admiring}}}}
+|-
+| The Castle, in the courtyard after Taking Independence
+| {{Inline quote|{{Tooltip|Looks like the Minutemen have put in some work here.|Impressed}}}}	
+|-
+| [[The Castle tunnels]], in the chamber past the red wall light during [[Old Guns]]
+| {{Inline quote|{{Tooltip|Fighting mirelurks in close quarters like this is dangerous, but at least this area is easier to fortify.|Tactical analysis}}}}	
+|-
+| [[Covenant]], gate exterior
+| {{Inline quote|{{Tooltip|This is the place with the so-called synth detector test. That's almost funny.|Amused}}}}
+|-
+| [[Bunker Hill]], before the stairs leading to the front gate
+| {{Inline quote|{{Tooltip|I've had more than one runner's trail go cold in Bunker Hill. There's a high probability of Railroad involvement.|Curious, suspicious}}}}
+|-
+| Bunker Hill, base of the monument
+| {{Inline quote|{{Tooltip|I believe this commemorates a battle that took place here.|Remarking on the environment}}}}
+|-
+| [[Parking garage (Glowing Sea)]], after entering the garage
+| {{Inline quote|{{Tooltip|No ghouls? I don't like it...|Wary, something's not right}}}}	
+|-
+| [[Public works maintenence area]], during [[The Nuclear Option (Minutemen)]]
+| {{Inline quote|{{Tooltip|The old Institute. We've come so far from this.|Wistful. proud}}}}<ref group="Note>This line is impossible to trigger in normal gameplay due to access to the old Institute wing from the public works maintenance area requiring starting the Minutemen version of The Nuclear Option, which itself requires starting and completing [[Banished from the Institute]] that turns X6-88 hostile to non-Institute factions.</ref>
+|-
+| [[Parking garage (Lexington)]], after entering the garage
+| {{Inline quote|{{Tooltip|Damn... every one of these cars is a bomb waiting to go off.|Wary, urging caution}}}}	
+|-
+| [[Ticonderoga]], penthouse foyer
+| {{Inline quote|{{Tooltip|The Railroad learned a hard lesson here.|Cold}}}}	
+|-
+| [[Old North Church]], catacombs
+| {{Inline quote|{{Tooltip|Good place for a synth to hide.|Cold, predatory, the words of a man who hunts synths}}}}	
+|-
+| Old North Church, nave
+| {{Inline quote|{{Tooltip|I suppose people stopped caring about churches and religion after the bombs fell.|Cold, unsympathetic}}}}	
+|-
+| [[Hubris Comics (Fallout 4)|Hubris Comics]], shop floor
+| {{Inline quote|{{Tooltip|These images are a poor representation of reality. It's as if a child drew them.|Frowning on comic books}}}}	
+|-
+| Hubris Comics, top floor studio
+| {{Inline quote|{{Tooltip|The Institute's founders frowned on television. They thought it was a detriment to science.|Exposition}}}}	
+|-
+| [[Starlight Drive In (Fallout 4)|Starlight Drive In]], in the projection room
+| {{Inline quote|{{Tooltip|The images must have been controlled from here. Not a bad way to conduct a large-scale briefing.|Contemplating the function of a drive-in theater projector room}}}}	
+|-
+| Starlight Drive In, at the screen
+| {{Inline quote|{{Tooltip|Some of the scientists enjoy filmed entertainment. I have no use for it.|Expressing disinterest as you look at an old drive-in theater}}}}	
+|-
+| [[Wilson Atomatoys corporate HQ]], [[Arlen Glass]]' office
+| {{Inline quote|{{Tooltip|Pristine. How is that possible?|Puzzled, why does this room look perfectly preserved?}}}}	
+|-
+| Wilson Atomatoys corporate HQ, foyer display
+| {{Inline quote|{{Tooltip|The horse looks cleaner than it should.|Wary, cautious... is someone around?}}}}	
+|-
+| [[Wildwood Cemetery]]
+| {{Inline quote|{{Tooltip|Why store corpses? This space could be put to more efficient use.|Graveyards are a waste of space.}}}}	
+|-
+| [[Weston water treatment plant]]
+| {{Inline quote|{{Tooltip|I don't like it. Who knows what might be in this water.|Wary}}}}	
+|-
+| [[West Everett Estates]], backyard bunker
+| {{Inline quote|{{Tooltip|I doubt this saved anyone when the bombs fell.|Doubtful that a backyard bunker will hold up}}}}	
+|-
+| West Everett Estates, entrance
+| {{Inline quote|{{Tooltip|If Super Mutants have claimed this place, we might want to avoid it.|Wary, cautious}}}}	
+|-
+| [[Graygarden]], near the main greenhouse
+| {{Inline quote|{{Tooltip|The most efficient farm in the Commonwealth.|Impressed by a farm run entirely by robots}}}}	
+|-
+| [[Walden Pond]], near the cabin exhibit
+| {{Inline quote|{{Tooltip|I was told a great writer once lived here. I'm not sure how anyone that wasn't a scientist can be considered great.|Doubtful, skeptical}}}}	
+|-
+| [[Milton General Hospital]], basement morgue
+| {{Inline quote|{{Tooltip|Corpse storage. Pleasant.|Sarcasm}}}}	
+|-
+| Milton General Hospital, waiting foyer
+| {{Inline quote|{{Tooltip|The medicine that was practiced here is almost barbaric compared to the Institute's advances.|Proud boating about the Institute}}}}	
+|-
+| [[Vault 95]], Overseer's office
+| {{Inline quote|{{Tooltip|The Overseer's office has been repurposed into a briefing room of some kind.}}}}
+|-
+| Vault 95, reactor room
+| {{Inline quote|{{Tooltip|These must be the Vault's primary power systems.|Remarking on a generator}}}}
+|-
+| [[Museum of Witchcraft]], just after seeing a corpse dragged away during [[The Devil's Due]]
+| {{Inline quote|{{Tooltip|Get ready for a fight.|Rising alarm}}}}
+|-
+| Museum of Witchcraft, just after entering the basement during The Devil's Due
+| {{Inline quote|{{Tooltip|Something heavy up there. Might be a Deathclaw.|Wary, rising concern}}}}
+|-
+| [[Vault 75]], in the combat training room
+| {{Inline quote|{{Tooltip|A training area of some kind. Not bad.|Remarking on a training area}}}}	
+|-
+| Vault 75, at the entrance
+| {{Inline quote|{{Tooltip|This was well-hidden.|Impressed}}}}	
+|-
+| [[Vault 111]], next to [[Nate]]/[[Nora]]'s cryo pod
+| {{Inline quote|{{Tooltip|This was your spouse? My condolences.|Respect, a touch of regret. A rare moment of feeling.}}}}	
+|-
+| [[Vault 114]], inside the entrance
+| {{Inline quote|{{Tooltip|This area was still under construction.|Remarking on a cave filled with machinery where a vault passage was being dug}}}}	
+|-
+| Vault 114, exterior tunnel construction
+| {{Inline quote|{{Tooltip|I know this architecture. This is a vault.|Mild surprise, stumbled across a tunnel leading to a vault}}}}	
+|-
+| [[Trinity Church]], theatrical rigging
+| {{Inline quote|{{Tooltip|This is an excellent vantage point if anyone attacks.|Tactical analysis}}}}	
+|-
+| Trinity Church, nursery
+| {{Inline quote|{{Tooltip|A place for infant humans. I've only seen one once. It was unsettling.|A bit disturbed, weirded out... you are looking at a nursery}}}}	
+|-
+| [[Thicket Excavations]], before [[Pull the Plug]]
+| {{Inline quote|{{Tooltip|Perfect spot for a mirelurk den.|Wary, cautious}}}}	
+|-
+| Thicket Excavations, 2-3 in-game days after Pull the Plug
+| {{Inline quote|{{Tooltip|With the water gone, we could take a closer look.|Curious}}}}
+|-
+| [[The Shamrock Taphouse]], basement during [[Trouble Brewin']]
+| {{Inline quote|{{Tooltip|More reliable than a human brewer, I guess.|Watching a robot brew beer.}}}}	
+|-
+| <!--- [[Institute concourse]]? --->
+| {{Inline quote|{{Tooltip|The future of mankind has never looked brighter. It makes me proud to serve.|Proud}}}}	
+|-
+| [[Gwinnett Brewery]], brewing floor
+| {{Inline quote|{{Tooltip|I've seen men kill each other for a single swig of this stuff. Pathetic.|Disdain for the peasants}}}}	
+|-
+| Gwinnett Brewery, entrance
+| {{Inline quote|{{Tooltip|I've seen a lot of people up here try to drown their troubles. They all end up as radroach food.|Disdain for the peasants}}}}	
+|-
+| 
+| {{Inline quote|{{Tooltip|The little people just eat this up.|Disdain for the peasants}}}}	
+|-
+| [[Taffington boathouse]], second floor near [[Mary Sutton]]'s corpse
+| {{Inline quote|{{Tooltip|I wonder if he was already dead when the insects started eating him?|Morbid curiosity}}}}	
+|-
+| [[Boston Common]], just in front of the [[armored personnel carrier]]
+| {{Inline quote|{{Tooltip|I've heard rumors about this place. People come here and are never seen again.|A note of caution, even trepidation}}}}	
+|-
+| [[Cambridge Police Station]], during [[Shadow of Steel]]
+| {{Inline quote|{{Tooltip|I advice that we not engage the Brotherhood here.|Urging caution, looking at a Brotherhood of Steel base}}}}	
+|-
+| [[South Boston military checkpoint]]
+| {{Inline quote|{{Tooltip|I just tune it out.|Ignoring a repeated automated warning that plays over and over}}}}	
+|-
+| [[Skylanes Flight 1981]]
+| {{Inline quote|{{Tooltip|I can't think of a worse way to die.|Fearful. You hate the idea of flying, and here's a place crash..}}}}	
+|-
+| 
+| {{Inline quote|{{Tooltip|We sometimes find older-model synth parts in places like this. Scavengers are a constant threat to our surface work teams.|Conversational}}}}	
+|-
+| [[Saugus Ironworks]], smelting floor
+| {{Inline quote|{{Tooltip|Let's keep our distance from that machinery.|Cautious, inside of an ironworks with molten steel, furnaces, etc}}}}	
+|-
+| Saugus Ironworks, blast furnace
+| {{Inline quote|{{Tooltip|Power armor. Recommend heavy armaments.|A warning, you spot heavily-armored enemies.}}}}	
+|-
+| [[Sandy Coves Convalescent Home]], captain's room
+| {{Inline quote|{{Tooltip|More relics of the pre-war world.|Cold, unfeeling... looking at skeletons from before the war and not caring}}}}	
+|-
+| [[Ranger cabin]], exterior
+| {{Inline quote|{{Tooltip|This monitoring station must have been built from trees so it would be invisible to enemy radar. Clever.|Admiring a log cabin}}}}	
+|-
+| Ranger cabin, interior
+| {{Inline quote|{{Tooltip|Look at the calcification. These remains are centuries old.|Examining a skeleton.}}}}
+|-
+| [[Robotics disposal ground]], near the [[Sentry bot (Fallout 4)|MK IV sentry prototype]]
+| {{Inline quote|{{Tooltip|That robot is military spec. Maybe we should just avoid it.|Cautious}}}}	
+|-
+| [[Revere Beach station]], exterior
+| {{Inline quote|{{Tooltip|Doctor Karlin thinks the world's oceans are probably filled with huge, mutated sea creatures.|Sharing an interesting thought}}}}	
+|-
+| Revere Beach station, near the end-tunnel raider camp
+| {{Inline quote|{{Tooltip|Raider strongpoint. Might not be worth the trouble.|Measured, cautious}}}}	
+|-
+| [[Reeb Marina]], warehouse interior
+| {{Inline quote|{{Tooltip|Thankfully, the concept of sibling rivalry is alien to me.|Mildly relieved}}}}	
+|-
+| [[Quincy ruins#Freeway stronghold|Quincy ruins]], bridge to rooftop catwalks
+| {{Inline quote|{{Tooltip|I hope we won't be up here for long.|Nervous, don't like heights}}}}	
+|-
+| [[Boston Police rationing site]], near trailer kiosk
+| {{Inline quote|{{Tooltip|People killed each other for food here. The Institute will never have those kinds of problems.|A condemnation of the pre-war world, a proud boast}}}}	
+|-
+| [[Poseidon Energy Turbine 18-F]], interior
+| {{Inline quote|{{Tooltip|Water power isn't as efficient as you might think.|Sharing a fact}}}}	
+|-
+| [[Poseidon Energy (Fallout 4)|Poseidon Energy]], generator room past raider defenses
+| {{Inline quote|{{Tooltip|It's unusual to find this much machinery intact. The scavengers typically tear these things to pieces.|Surprised, not expecting to find intact generators}}}}	
+|-
+| [[HalluciGen, Inc.]], foyer
+| {{Inline quote|{{Tooltip|Gas of some kind... *cough* Possibly dangerous... *cough*|Coughing as you inhale chemicals in the air... rising alarm}}}}
+|-
+| HalluciGen, Inc., demonstration control room
+| {{Inline quote|{{Tooltip|Were they performing some kind of research?|Curious}}}}	
+|-
+| [[Pickman's Gallery]]
+| {{Inline quote|{{Tooltip|I've used some of these techniques.|Appreciative, approving.}}}}	
+|-
+| <!--- [[Old Gullet sinkhole]], equivalent comment by Codsworth has more detailed script note of "Somewhat sympathetic - Seeing an old abandoned camp by a sinkhole in a cave. / Neutral" --->
+| {{Inline quote|{{Tooltip|You see a lot of abandoned camps in the Commonwealth. They're easy picking for raiders.|Matter of fact}}}}	
+|-
+| 
+| {{Inline quote|{{Tooltip|An old waste-processing station... as if that wasn't obvious from the odor.|Sarcasm}}}}	
+|-
+| [[Fiddler's Green Trailer Estates]], entrance
+| {{Inline quote|{{Tooltip|I wonder what crimes a person had to commit to be be forced to live here?|Curious}}}}	
+|-
+| [[Neponset Park]], close to [[Charles Dieter Jr.]]'s cabin
+| {{Inline quote|{{Tooltip|Where's there's water, there are always Mirelurks.|Wary, cautious, a warning}}}}	
+|-
+| [[Natick power station]]
+| {{Inline quote|{{Tooltip|If those stations have power, that's a valuable asset.|Thinking aloud, something important}}}}	
+|-
+| [[Nahant Oceanological Society]], second floor
+| {{Inline quote|{{Tooltip|I've heard all of these facts a dozen times, at least.|A little annoyed}}}}	
+|-
+| Nahant Oceanological Society, research laboratory
+| {{Inline quote|{{Tooltip|Strange. Why smash the tanks?|Perplexed}}}}	
+|-
+| [[Compound|The Compound]], Subject 12 torture chamber
+| {{Inline quote|{{Tooltip|I'll have to remember this place. I might be able to make use of it someday.|A bit sinister. Looking at an interrogation room with instruments of torture.}}}}	
+|-
+| [[Gorski Cabin]], root cellar workshop
+| {{Inline quote|{{Tooltip|We should make sure nobody ever finishes building this.|Concerned. Someone was building a nuclear bomb.}}}}	
+|-
+| [[Medford Memorial Hospital]], operating room
+| {{Inline quote|{{Tooltip|I always found it strange that pre-war surgery was performed with a live audience. Was it really that exciting?|Misunderstanding a surgical theater}}}}	
+|-
+| [[University Credit Union]], inside the vault
+| {{Inline quote|{{Tooltip|Solid construction. These walls could withstand almost any attack.|Impressed}}}}	
+|-
+| [[Mass Pike Interchange]]
+| {{Inline quote|{{Tooltip|If we're going to hit that stronghold, we should try to lure them out and pick them off.|Tactical analysis}}}}	
+|-
+| [[University Point]], just inside the gate
+| {{Inline quote|{{Tooltip|I heard about the battle here. It must have been impressive to see an army of synths in action.|Proud, impressed at the idea of an army of synths}}}}	
+|-
+| 
+| {{Inline quote|{{Tooltip|Excellent sight lines here.|Impressed}}}}	
+|-
+| 
+| {{Inline quote|{{Tooltip|Not much concern for public safety.|Disapproving}}}}	
+|-
+| [[Mass Fusion disposal site]]
+| {{Inline quote|{{Tooltip|Those geysers... Some kind of pressure release system?|Curious, perplexed}}}}	
+|-
+| {{cut}} [[Mass Fusion building]], reactor room
+| {{Inline quote|{{Tooltip|We should monitor radiation levels carefully.|Cautious}}}}	
+|-
+| Mass Fusion building, atrium before [[Spoils of War]]/[[Mass Fusion (quest)|Mass Fusion]]
+| {{Inline quote|{{Tooltip|I try not to look up when I'm in here. It's disorienting.|A reluctant admission}}}}	
+|-
+| [[Malden Center]], raider camp
+| {{Inline quote|{{Tooltip|I've always felt more at home in places like this.|Conversational}}}}	
+|-
+| [[Mahkra Fishpacking]], basement store room
+| {{Inline quote|{{Tooltip|We should find a way to weaponize this odor.|Complaining about a terrible smell}}}}	
+|-
+| [[Longneck Lukowski's Cannery]], canning floor
+| {{Inline quote|{{Tooltip|Downright primitive by Institute standards.|Looking around at the interior of an old pre-war factory}}}}	
+|-
+| Longneck Lukowski's Cannery; basement, just past the elevator
+| {{Inline quote|{{Tooltip|It's a trap!|Alarm, someone just locked you in a basement without warning}}}}
+|-
+| 
+| {{Inline quote|{{Tooltip|We're exposed here. We should head back down.|Up on a high platform with a commanding view / Neutral}}}}	
+|-
+| [[Lake Quannapowitt]], north shoreline
+| {{Inline quote|{{Tooltip|That water is heavily irradiated. We should keep away from it.|A warning}}}}	
+|-
+| [[Kingsport Lighthouse]], lightroom hut
+| {{Inline quote|{{Tooltip|A lighthouse... good vantage point. I can see why the Glowing Ones came here.|Commenting on a lighthouse}}}}	
+|-
+| [[WRVR broadcast station]], control room
+| {{Inline quote|{{Tooltip|The SRB monitors all radio broadcasts in the Commonwealth. We think the Railroad might be sharing coded messages that way.|Proud}}}}	
+|-
+| [[Jalbert Brothers Disposal]], main barn
+| {{Inline quote|{{Tooltip|If you have any Rad-X, I suggest you take it now.|Wary, cautious}}}}	
+|-
+| [[Super-Duper Mart (Fallout 4)|Super-Duper Mart]], front counters
+| {{Inline quote|{{Tooltip|Better watch our step. More of the roof could fall without warning.|Concerned; you're in a building where the roof is partially caved in}}}}	
+|-
+| [[Irish Pride Industries shipyard]], at the corpse of [[Rory Rigwell]]
+| {{Inline quote|{{Tooltip|Trying to live with Mirelurks? That's insane.|Incredulous, hardly believing it}}}}	
+|-
+| 
+| {{Inline quote|{{Tooltip|I wonder what the doctors were hoping to learn?|Curious}}}}	
+|-
+| [[Cambridge crater]], in the irradiated pool
+| {{Inline quote|{{Tooltip|A few well-placed grenades could clear out that crater with minimal effort.|Tactical planning}}}}	
+|-
+| [[Cambridge crater]], edge
+| {{Inline quote|{{Tooltip|I wouldn't advise getting too close to that crater.|A warning (radiation)}}}}	
+|-
+| [[Hyde Park]], observation hut
+| {{Inline quote|{{Tooltip|We should get back down to the ground. Or better yet, beneath it.|Nervous, edgy, scared of heights but don't want to show it}}}}	
+|-
+| [[Suffolk County Charter School]], on the second floor in the library
+| {{Inline quote|{{Tooltip|A single Institute holotape could hold all of the text in this library.|Boasting}}}}	
+|-
+| [[Hub City Auto Wreckers]], walking on the crane walkway
+| {{Inline quote|{{Tooltip|Real technological advancement means making things smaller, not larger.|Critical}}}}	
+|-
+| [[Hester's Consumer Robotics]], entrance: showroom floor
+| {{Inline quote|{{Tooltip|I'll have to mention this place in my next report. It's a perfect location for a scavenger team.|DO NOT RE-RECORD (Line edit during VO, changed text to match)}}}}	
+|-
+| [[College Square station]]
+| {{Inline quote|{{Tooltip|This must have been their fall back point. They should have reinforced it better.|Critical}}}}	
+|-
+| [[College Square]]
+| {{Inline quote|{{Tooltip|College Square used to be a raider stronghold. That was a long time ago.|Almost wistful}}}}	
+|-
+| [[Hardware Town]], basement near the pile of bodies
+| {{Inline quote|{{Tooltip|Some of this might be useful. We should take an inventory.|Perusing hardware}}}}	
+|-
+| Hardware Town, entrance
+| {{Inline quote|{{Tooltip|We're not alone here.|Chilling realization}}}}	
+|-
+| [[Fort Hagen Command Center]], outside the gated computer room
+| {{Inline quote|{{Tooltip|All of these computers put together wouldn't match the processing power of one Institute terminal.|Boasting}}}}	
+|-
+| [[Greater Mass Blood Clinic]], basement storage
+| {{Inline quote|{{Tooltip|That's real blood. Interesting.|Perplexed}}}}
+|-
+| {{Cut}} [[The Slog]]
+| {{Inline quote|{{Tooltip|Many of these ghouls were thrown out of Diamond City. I suppose this is the best they could do.|Matter-of-fact... the words sound sympathetic, but the delivery isn't.}}}}
+|-
+| [[The Slog]], near the pool
+| {{Inline quote|{{Tooltip|Clever, using the pool like that.|Impressed}}}}	
+|-
+| {{cut}} [[Atom Cats garage]]
+| {{Inline quote|{{Tooltip|It's looks like one of them is chasing the other one. Must be a fight.|Puzzled}}}}	
+|-
+| [[Gunners plaza]]; cafeteria, before the staircase
+| {{Inline quote|{{Tooltip|Some of this glass is still sharp. Be careful.|A warning}}}}	
+|-
+| Gunners plaza, at the atrium entrance
+| {{Inline quote|{{Tooltip|What a meaningless life, pushing papers around all day.|Disapproving}}}}	
+|-
+| [[Mirelurk (Fallout 4)|Mirelurk]]-infested beach between [[Reeb Marina]] and the [[Gibson Point Pier]].
+| {{Inline quote|{{Tooltip|I don't know why anyone would live near the ocean. Who knows what might crawl out of it?|Disapproving}}}}	
+|-
+| [[General Atomics factory]], in the test chamber
+| {{Inline quote|{{Tooltip|It seems likely that the robots at Graygarden were produced here.|An observation, almost rhetorical}}}}	
+|-
+| [[Back Alley Bowling]], at the lanes
+| {{Inline quote|{{Tooltip|I've never understood this game. If the objective is to destroy the pins, why not just shoot them?|A gag, play for comedy. You don't understand a bowling alley}}}}	
+|-
+| [[General Atomics Galleria]], at the gate
+| {{Inline quote|{{Tooltip|We sent up a team up to try to repair that robot, only to find it was hollowed out.|An amusing story}}}}	
+|-
+| [[Fraternal Post 115]], in the main hall
+| {{Inline quote|{{Tooltip|They must be preparing for a fight.|Remarking on a pile of ammo}}}}	
+|-
+| [[Fort Strong]]; sublevel in the generator chamber just before the mini nuke storage room
+| {{Inline quote|{{Tooltip|We should take these shells. Better to have them in our hands than someone else's.|Persuading the player}}}}	
+|-
+| [[West Roxbury station]], platform
+| {{Inline quote|{{Tooltip|Does that engine have power?|Puzzled and surprised}}}}	
+|-
+| [[Forest Grove marsh]]
+| {{Inline quote|{{Tooltip|These structures won't be around much longer.|Remarking on a flooded town}}}}	
+|-
+| [[Federal Surveillance Center K-21B]], gantry overlook
+| {{Inline quote|{{Tooltip|An old surveillance center. It could have been concealed better.|Criticism}}}}	
+|-
+| [[Faneuil Hall]], the hall
+| {{Inline quote|{{Tooltip|Impressive structure. At least, it was.|You'd be impressed if not for all the gore and entrails on the floor}}}}	
+|-
+| [[Concord Civic Access]], main pipe room
+| {{Inline quote|{{Tooltip|Concord should be just above us. I'll bet the Railroad uses these tunnels to move runaway synths.|Conversational}}}}	
+|-
+| Concord Civic Access, near tunnel before [[When Freedom Calls]]
+| {{Inline quote|{{Tooltip|Keep quiet, unless you want to wake up a Deathclaw.|Low voice, almost a whisper... sneaking around a sleeping monster}}}}	
+|-
+| [[Fairline Hill Estates]], at the fortified house
+| {{Inline quote|{{Tooltip|Good place for a runaway synth to hide. We should look into it.|Intrigued}}}}	
+|-
+| Fairline Hill Estates, at the entrance to the cul-de-sac
+| {{Inline quote|{{Tooltip|Strange. People were living here the last time I came through. Now, nothing.|Puzzled}}}}
+|-
+| [[Egret Tours Marina]]
+| {{Inline quote|{{Tooltip|Dangerous place to fight. Can't exactly flee into the ocean.|Wary, not liking this area}}}}	
+|-
+| [[Easy City Downs]], at the robot "stables"
+| {{Inline quote|{{Tooltip|This must be where they work on the robots.|Remarking on a workshop}}}}	
+|-
+| Easy City Downs, northern corner fence hole to the racetrack, next to the stands
+| {{Inline quote|{{Tooltip|The Robotics division did something like this once.|An amusing story}}}}	
+|-
+| [[East Boston Preparatory School]], third floor torture chamber
+| {{Inline quote|{{Tooltip|An interrogation chamber. Rudimentary, but effective.|Admiring a torture chamber}}}}	
+|-
+| [[Dunwich Borers]], near the flooded pit
+| {{Inline quote|{{Tooltip|I don't like the look of that water.|Careful, wary}}}}	
+|-
+| Dunwich Borers, at the edge
+| {{Inline quote|{{Tooltip|Why dig this here? Were they looking for something?|Puzzled}}}}	
+|-
+| [[Cutler Bend]], near the boat bridge
+| {{Inline quote|{{Tooltip|These old hulks have been washing up here for decades.|Remarking on old wrecked boats that piled up}}}}	
+|-
+| [[USS Constitution|USS ''Constitution'']], after [[Last Voyage of the U.S.S. Constitution]]
+| {{Inline quote|{{Tooltip|I'm not sure that's an improvement.|Sarcasm}}}}	
+|-
+| [[Weatherby Savings and Loan]], before Last Voyage of the U.S.S. Constitution
+| {{Inline quote|{{Tooltip|One of the scientists in Advanced Systems tried to figure out how this boat could have ended up here.|An amusing story}}}} {{Inline quote|{{Tooltip|Eventually, he just gave up|An amusing story}}}}	
+|-
+| [[D.B. Technical High School]], basement, either near the throne or recently killing [[Bosco]]
+| {{Inline quote|{{Tooltip|Someone's been hitting the chems a little hard.|An aside to the player, sarcasm... you're mocking an enemy with a stupid hat}}}}	
+|-
+| D.B. Technical High School, generator room
+| {{Inline quote|{{Tooltip|Something big punched through this wall. Deathclaw maybe?|Mild concern}}}}	
+|-
+| [[Croup Manor]], basement
+| {{Inline quote|{{Tooltip|How did all these Ghouls get down here?|Puzzled}}}}	
+|-
+| [[Crater House]], edge of crater
+| {{Inline quote|{{Tooltip|Sheltering in a crater? Where's the sense in that?|Perplexed}}}}	
+|-
+| [[Mass Pike Tunnel east]]
+| {{Inline quote|{{Tooltip|Looks like Raiders have claimed the tunnel.|A note of caution}}}}	
+|-
+| [[Corvega assembly plant]], entrance to assembly line room
+| {{Inline quote|{{Tooltip|The older sections of the Institute look a lot like this.|Curious, interested. What was this place?}}}}	
+|-
+| {{cut}} [[Coast Guard Pier]]
+| {{Inline quote|{{Tooltip|That's... not normal super mutant behavior.|Humor. You're puzzled by super mutants dressed in coast guard outfits}}}}	
+|-
+| [[Wreck of the USS Riptide|Wreck of the USS ''Riptide'']]
+| {{Inline quote|{{Tooltip|The boat's pilot was probably blinded by the atomic blast.|Remarking on a tugboat that's been rammed into a bridge}}}}	
+|-
+| [[Chestnut Hillock Reservoir]]
+| {{Inline quote|{{Tooltip|That overturned boat... I wonder if that was really an accident.|Suspicious, something's up with that boat}}}}	
+|-
+| [[Shaw High School]], library
+| {{Inline quote|{{Tooltip|In the Institute, we've advanced far beyond books. Children learn from interactive terminals.|DO NOT RE-RECORD (Fixed typo)}}}}	
+|-
+| Shaw High School, cafeteria
+| {{Inline quote|{{Tooltip|There must have been a lot of children here to require a commissary of this size.|Remarking on a school cafeteria}}}}	
+|-
+| [[Charles View Amphitheater]]
+| {{Inline quote|{{Tooltip|I used to come here for target practice.|Looking at an amphitheater}}}}	
+|-
+| [[Cambridge Polymer Labs]], laboratory during [[Cambridge Polymer Labs (quest)|Cambridge Polymer Labs]]
+| {{Inline quote|{{Tooltip|Look at this place. Talk about humble beginnings...|Not impressed}}}}	
+|-
+| [[Breakheart Banks]], shack
+| {{Inline quote|{{Tooltip|Super Mutant attack. These people were probably eaten.|DO NOT RE-RECORD (Fixed typo)}}}}	
+|-
+| [[Boston Public Library]], main hall
+| {{Inline quote|{{Tooltip|Learning from books? Not exactly efficient.|Disapproval, the Institute is better because it has computers}}}}	
+|-
+| Boston Public Library, main entrance
+| {{Inline quote|{{Tooltip|These creatures must have been impressive in person.|DO NOT RE-RECORD (Line edit during VO, changed text to match)}}}}	
+|-
+| [[Boston mayoral shelter]], basketball court
+| {{Inline quote|{{Tooltip|This looks like a combat arena, but I'm not sure what the hoops were for.|Perplexed by a basketball court}}}}	
+|-
+| [[Greenetech Genetics]], atrium
+| {{Inline quote|{{Tooltip|Watch for snipers.|Cautious, alert}}}}	
+|-
+| {{cut}} [[Bedford Station]], control tower
+| {{Inline quote|{{Tooltip|This unit could have been saved with a memory reset.|Detached, logical}}}}	
+|-
+| [[Beantown Brewery]], bottling room floor
+| {{Inline quote|{{Tooltip|We send scavenger teams to places like this to collect chemicals.|Matter-of-fact}}}}	
+|-
+| [[Fallon's department store]], by the fountain
+| {{Inline quote|{{Tooltip|It must have been quite a chore to keep this communal drinking basin clean.|Misunderstanding a fountain}}}}	
+|-
+| Fallon's department store, by the escalators
+| {{Inline quote|{{Tooltip|Maybe we should install these in the Institute. They look useful.|Admiring escalators}}}}	
+|-
+| [[Joe's Spuckies sandwich shop]], speakeasy stairway
+| {{Inline quote|{{Tooltip|A secret room for drinking? Strange.|Perplexed. Remarking on the environment}}}}	
+|-
+| [[The Switchboard]], central foyer
+| {{Inline quote|{{Tooltip|This place reminds me of the SRB office.|Matter-of-fact, remarking on the environment}}}}	
+|-
+| [[BADTFL regional office]], evidence lockup
+| {{Inline quote|{{Tooltip|These weapons could be useful.|Matter-of-fact, remarking on the environment}}}}
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | General location comments
+
+|-
+! Location/Requirement
+! Comment
+
+|-
+| rowspan="4"| Entering a creepy area
+|''"{{tooltip|Careful...|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Ominous. I like it.|Remarking on surroundings}}"''
+|-
+|''"{{tooltip|This place has me on edge.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Feel like we're being watched...|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering a dark area
+|''"{{tooltip|Too little light.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Hard to see here.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Dark here. Watch your step.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Good place to stage an ambush.|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering a bright area
+|''"{{tooltip|Lot of light here.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|It's bright.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Tough place to hide. Good.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|This light gives us the advantage.|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering a cleaned area
+|''"{{tooltip|Surprisingly clean.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Someone cleaned up.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|This place is pretty well-kept.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Neat and tidy. Don't see that often.|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering a deserted area
+|''"{{tooltip|Nobody here.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Looks abandoned.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Everyone's long gone.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|No one's been here in a while.|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering an abandoned area
+|''"{{tooltip|Air's thick in here.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Look at all the dust.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Could choke on this dust...|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Lot of dust... might want to cover your mouth.|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering a fortified area
+|''"{{tooltip|Looks solid.|Reamrking on surroundings.}}"''
+|-
+|''"{{tooltip|Looks fortified.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Good defenses.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Solid defensible position.|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering an open/exposed area
+|''"{{tooltip|Too exposed.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Wouldn't mind more cover...|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|I don't like being this exposed.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Keep your eyes open. We're exposed here.|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering a gory area
+|''"{{tooltip|That smell...|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|What a mess.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Look at this gore.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|Something bad happened here.|Remarking on surroundings.}}"''
+
+|-
+| rowspan="4"| Entering a disgusting area
+|''"{{tooltip|Not pleasant.|Remarking on surroundings..}}"''
+|-
+|''"{{tooltip|Glad I have a strong stomach.|Remarking on surroundings.}}"''
+|-
+|''"{{tooltip|If synths could have appetites, I think I would have lost mine.|Smug, being a tough guy, mocking the player}}"''
+|-
+|''"{{tooltip|Feeling queasy? '''*Chuckle*'''|Smug, being a tough guy, mocking the player}}"''
+
+|-
+| rowspan="5"| Idling in [[Boston Airport]]
+|''"{{tooltip|Guess people used to think the future was up there, above us. Ironic.|ironic humor}}"''
+|-
+|''"{{tooltip|All this technology, and what did it amount to?|Disapproval}}"''
+|-
+|''"{{tooltip|This has to be the biggest scrap yard in the Commonwealth.|Impressed}}"''
+|-
+|''"{{tooltip|I don't like all this wreckage. Lots of places to hide...|Wary}}"''
+|-
+|''"{{tooltip|Flying machines... no thanks. Relay transit is the only way to travel.|Disdain}}"''
+
+|-
+| rowspan="4"| Idling in a brewery
+|''"{{tooltip|So they used to brew beer here? Tried it once. Didn't care for it.|Disapproving}}"''
+|-
+|''"{{tooltip|Don't know much about alcohol, but I know this - drunk raiders can't aim.|Disapproving}}"''
+|-
+|''"{{tooltip|I've heard people up here drink to forget their troubles. I call that weakness.|Disapproving}}"''
+|-
+|''"{{tooltip|Never saw much difference between alcohol and chems. The end result's basically the same.|Disapproving}}"''
+
+|-
+| rowspan="5"| Idling in a cave
+|''"{{tooltip|Watch your footing.|Wary}}"''
+|-
+|''"{{tooltip|Hard to track sound in here... everything echoes.|Wary}}"''
+|-
+|''"Colder in here... I like it."''
+|-
+|''"{{tooltip|Lots of places to hide...|Edgy, nervous}}"''
+|-
+|''"{{tooltip|Ground's uneven... better take it slow.|Cautious}}"''
+
+|-
+| rowspan="5"| Idling in a campsite
+|''"We should check for supplies."''
+|-
+|''"{{tooltip|A camp means someone's nearby. Could be trouble.|Wary}}"''
+|-
+|''"Don't think we'll find much here."''
+|-
+|''"Guess not everyone's welcome in the towns."''
+|-
+|''"You see a lot of camps like this out here."''
+
+|-
+| rowspan="3"| Idling in a factory
+|''"{{tooltip|Some kind of old mass-production facility...|Rhetorical}}"''
+|-
+|''"{{tooltip|Lot of metal here. Good salvage location.|Appraising}}"''
+|-
+|''"Might find some pre-war tech you can use."''
+
+|-
+| rowspan="4"| Idling in the [[Glowing Sea]]
+|''"{{tooltip|This place is a toxic wasteland.|Disdain, you don't' want to be here. It's not safe}}"''
+|-
+|''"{{tooltip|The sooner we leave this place behind, the better.|Disdain, you don't' want to be here. It's not safe}}"''
+|-
+|''"{{tooltip|The Glowing Sea is home to some of the Commonwealth's toughest mutants.|Disdain, you don't' want to be here. It's not safe}}"''
+|-
+|''"{{tooltip|Hope you brought some Radaway.|Disdain, you don't' want to be here. It's not safe}}"''
+
+|-
+| rowspan="3"| Idling in a hospital
+|''"{{tooltip|I'd rather die than go under some wasteland surgeon's knife.|Disdain}}"''
+|-
+|''"Might find some stimpacks here."''
+|-
+|''"Keep a lookout for chems... RadAway, Jet, that kind of thing."''
+
+|-
+| rowspan="4"| Idling in a laboratory
+|''"{{tooltip|An old science lab. I'm not impressed.|Disdain}}"''
+|-
+|''"{{tooltip|Courser training includes some basic science. but I never really took to it.|Conversational}}"''
+|-
+|''"{{tooltip|Hm. Interesting place.|Rhetorical}}"''
+|-
+|''"{{tooltip|Look at these old instruments.|Amused}}"''
+
+|-
+| rowspan="5"| Idling in a subway station or tunnels
+|''"{{tooltip|Just the kind of place runaway synths like to hide.|Cold}}"''
+|-
+|''"{{tooltip|These tunnels run under the whole city.|Impressed (but reluctantly)}}"''
+|-
+|''"{{tooltip|This place is a tomb.|Grim}}"''
+|-
+|''"{{tooltip|Cars, metro trains... people in your time must have hated walking.|Sarcasm}}"''
+|-
+|''"{{tooltip|You could choke on this dust.|Concerned}}"''
+
+|-
+| rowspan="4"| Idling at a pre-[[Great War|War]] military site
+|''"{{tooltip|Army base... we'll never need places like this again.|Certain}}"''
+|-
+|''"If you find any ammo, stock up."''
+|-
+|''"{{tooltip|War destroyed the world once. Father used to say it would never happen again.|Admiration (for Father)}}"''
+|-
+|''"{{tooltip|Let's be careful... there's some dangerous stuff in here.|Cautious}}"''
+
+|-
+| rowspan="5"| Idling at a pre-War monument
+|''"{{tooltip|Look at this... so much hubris.|Disapproving}}"''<ref group="Note">This line is conditioned to not occur at [[Lynn Woods]], [[Union's Hope Cathedral]], or the [[Old North Church]].</ref>
+|-
+|''"{{tooltip|They made this so people would remember. Now nobody cares.|Mocking}}"''<ref group="Note">This line is conditioned to not occur at [[Lynn Woods]], the [[USS Constitution|USS ''Constitution'']], [[Faneuil Hall]], the [[Old North Church]], or [[Charles View Amphitheater]].</ref>
+|-
+|''"{{tooltip|A relic of a dead civilization. That's all this is.|Disdain}}"''
+|-
+|''"{{tooltip|People thought this was important once.|Detached, ambivalent}}"''
+|-
+|''"{{tooltip|All for nothing.|Disdain}}"''
+
+|-
+| rowspan="4"| Idling in an office
+|''"{{tooltip|Can't imagine spending a whole work cycle in a place like this.|Disapproving}}"''
+|-
+|''"{{tooltip|Slaving away for money. Pitiful.|Disdain}}"''
+|-
+|''"Check any terminals you see. Some might have power."''
+|-
+|''"Might find something useful in one of these desks."''
+
+|-
+| rowspan="4"| Idling in a park
+|''"Never cared for children much."''
+|-
+|''"{{tooltip|Nothing useful here.|Emphasis on "here"}}"''
+|-
+|''"{{tooltip|Children in the Institute wouldn't waste time in a place like this.|Disapproving}}"''
+|-
+|''"{{tooltip|We should move on. No reason to stay here.|Impatient}}"''
+
+|-
+| rowspan="5"| Idling in a quarry
+|''"Good place for a sniper rifle."''
+|-
+|''"{{tooltip|Don't like it here. Too exposed.|On edge}}"''
+|-
+|''"{{tooltip|Not a place you want to slip and fall.|On edge}}"''
+|-
+|''"Might be some explosives laying around. We could use those."''
+|-
+|''"{{tooltip|Look out for rusted supports and platforms.|Wary}}"''
+
+|-
+| rowspan="5"| Idling in a ruined town
+|''"{{tooltip|The Commonwealth is just plain ugly.|Disapproving}}"''
+|-
+|''"{{tooltip|It's amazing anything can live in a place like this.|Disapproving}}"''
+|-
+|''"{{tooltip|Everywhere I look, I see filth and decay.|Disapproving}}"''
+|-
+|''"{{tooltip|Must have been stifling, everyone packed in so close together.|Disapproval}}"''
+|-
+|''"{{tooltip|Look at this place. Pure chaos in all directions. It makes my head hurt.|Disapproval}}"''
+
+|-
+| rowspan="5"| Idling in urban ruins
+|''"{{tooltip|Never could get used to the sky. Makes me uncomfortable.|On edge}}"''
+|-
+|''"{{tooltip|You feel small, standing among all these iron towers.|A bit sad}}"''
+|-
+|''"{{tooltip|I've seen pictures of places like this before the war. Hundreds of people packing the sidewalks... I couldn't handle that.|Disapproving}}"''
+|-
+|''"{{tooltip|I always feel like something's watching me from one of these buildings.|On edge}}"''
+|-
+|''"{{tooltip|I want to watch one of these towers come down. Be a hell of a mess, I bet.|Amused}}"''
+
+|-
+| rowspan="5"| Idling in a junkyard
+|''"{{tooltip|Dangerous place.|Wary}}"''
+|-
+|''"{{tooltip|Better stay off these scrap piles.|Wary}}"''
+|-
+|''"Wasteland scavengers just love these old scrap yards."''
+|-
+|''"Maybe you could build something useful out of all this junk."''
+|-
+|''"Good cover here."''
+
+|-
+| rowspan="4"| Idling in a school
+|''"{{tooltip|Got some primitive teaching tools here.|Disapproving}}"''
+|-
+|''"{{tooltip|Won't find much here, unless you like to read.|Sarcastic}}"''
+|-
+|''"{{tooltip|I guess most of the kids who learned here never got to grow up.|Detached, cold}}"''<ref group="Note">This line is conditioned to not occur at [[University Point]] or in the [[C.I.T. ruins]].</ref>
+|-
+|''"{{tooltip|The Institute has perfected education. Every child grows up to be a genius.|Proud}}"''
+
+|-
+| rowspan="5"| Idling in a wrecked ship
+|''"We should stay clear of the water. Could be mirelurks down there."''<ref name="X688LineLockout" group="Note">This line is conditioned to not occur at the [[USS Constitution|USS ''Constitution'']].</ref>
+|-
+|''"{{tooltip|Could never stomach the smell of dead fish. It clings to you.|Disgust}}"''
+|-
+|''"I don't know how these old hulks stay afloat."''<ref name="X688LineLockout" group="Note"/>
+|-
+|''"Some of these old ships have first aid kits with stimpacks."''
+|-
+|''"Watch your step, [sir/ma'am]. Some of the metal might be rusted through."''<ref name="X688LineLockout" group="Note"/>
+
+|-
+| rowspan="3"| Idling in a ruined skyscraper
+|''"{{tooltip|I am not fond of heights.|On edge}}"''
+|-
+|''"{{tooltip|I'm a lot happier twenty stories below the ground than twenty stories above it.|On edge, nervous humor}}"''<ref group="Note">This line is conditioned to occur only above a certain height threshold.</ref>
+|-
+|''"{{tooltip|The place looks like a stiff breeze could bring it down.|On edge, nervous}}"''
+
+|-
+| rowspan="5"| Idling in a store
+|''"{{tooltip|Not much left.|Disappointed}}"''
+|-
+|''"{{tooltip|Maybe we'll get lucky and find something edible. Something in a can, maybe.|Cautious optimism}}"''
+|-
+|''"{{tooltip|Looks like it's been picked clean. Damn.|Disappointed}}"''
+|-
+|''"{{tooltip|Something's rotting...|Open with a sniff or two, then the line}}"''
+|-
+|''"{{tooltip|These places are prime targets for raiders.|Wary}}"''
+
+|-
+| rowspan="5"| Idling in underground tunnels
+|''"Careful with explosives, [sir/ma'am]. Don't want to be buried alive."''
+|-
+|''"{{tooltip|Hard to breathe in here.|Rhetorical}}"''
+|-
+|''"{{tooltip|Check every shadow, every corner...|Wary, alert}}"''
+|-
+|''"{{tooltip|Some of the deadliest creatures in the Commonwealth live in tunnels like this.|Wary, alert}}"''
+|-
+|''"{{tooltip|I usually prefer to be underground, but not like this.|Sarcasm}}"''
+
+|-
+| rowspan="5"| Idling in a utility area
+|''"Some kind of resource distribution facility, I guess."''
+|-
+|''"More archaic pre-war technology."''
+|-
+|''"Lot of metal here... most of it's probably rusted through."''
+|-
+|''"{{tooltip|Look at all this machinery. This place must have been important.|Bewildered}}"''
+|-
+|''"{{tooltip|Behind the wall panels, a lot of the Institute looks like this.|Curious, intrigued}}"''
+
+|-
+| rowspan="5"| Idling in a [[Vault]]
+|''"{{tooltip|I heard Father came from a place like this. Of course, you already knew that.|Second sentence is an abashed realization... sort of an "Oh, yeah... duh"}}"''
+|-
+|''"{{tooltip|This is a little more like what I'm used to.|Approving}}"''
+|-
+|''"{{tooltip|Strong walls, limited access points, all the necessities provided... I can see people wanted to live here.|Approval}}"''
+|-
+|''"{{tooltip|Impressive construction.|Impressed}}"''
+|-
+|''"{{tooltip|Reminds me a little bit of home.|Approval}}"''
+
+|-
+| rowspan="5"| Idling in a warehouse
+|''"I've chased a few synths through places like this."''
+|-
+|''"An old storage depot... Wonder what they kept here?"''
+|-
+|''"Guess we could look for supplies."''
+|-
+|''"Another good site for a synth salvage team."''
+|-
+|''"So this is where people stored their possessions? Guess they thought they'd be safer here."''
+
+|-
+| rowspan="2"| Idling at a beach or waterfront
+|''"The waterline is usually mirelurk territory."''
+|-
+|''"{{tooltip|Ugh, that smell...Disgusting.|An old storage depot.}}"''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]
+|''"{{tooltip|The Brotherhood of Steel... finally, a real challenge.|Confident}}"''
+|-
+|''"{{tooltip|Without his armor, a Brotherhood soldier is nothing.|Confident}}"''
+|-
+|''"{{tooltip|If anyone poses a threat to the Institute, it's the Brotherhood.|Wary}}"''
+|-
+|''"{{tooltip|These guys pack some heavy firepower, but nothing good cover can't handle.|Confident}}"''
+|-
+|''"Brotherhood soldiers tend to carry a lot of ammo. Maybe we can scavenge some."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought mutated insects
+|''"{{tooltip|Bugs aren't as scary as they look.|Confident}}"''
+|-
+|''"{{tooltip|These things are a damn nuisance.|Annoyed}}"''
+|-
+|''"{{tooltip|Aim for the soft parts, that's how you kill bugs.|Confident}}"''
+|-
+|''"Don't want to let a bug get too close. That could hurt."''
+|-
+|''"{{tooltip|If you know where to hit them, these things go down quick.|Confident}}"''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Church of the Children of Atom|Children of Atom]]
+|''"{{tooltip|Hope you've got some meds for radiation poisoning.|Irritated}}"''
+|-
+|''"{{tooltip|There's not a shred of humanity left in these fanatics.|Disdain}}"''
+|-
+|''"{{tooltip|Nothing I love more than airing out these deranged lunatics.|Cocky}}"''
+|-
+|''"{{tooltip|Why the hell anyone would worship radiation is beyond me.|Disdain}}"''
+|-
+|''"Spend too much time around these psychotics, and you're{{sic}} skin will fall off."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Deathclaw (Fallout 4)|deathclaws]]
+|''"{{tooltip|You'll want to stay clear of those claws, [sir/ma'am].|Urgency}}"''
+|-
+|''"{{tooltip|Deathclaw... shit. This is a class-A threat.|Urgent concern}}"''
+|-
+|''"{{tooltip|Hope you're ready for a fight, because a Deathclaw always is.|Urgent concern}}"''
+|-
+|''"Best way to fight a Deathclaw is to flank it. Sometimes they get confused."''
+|-
+|''"{{tooltip|Deathclaw armor's thick... gotta have something strong to punch through it.|Concerned}}"''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Feral ghoul (Fallout 4)|feral ghouls]]
+|''"{{tooltip|Don't let the shamblers surround you.|Urging caution}}"''
+|-
+|''"{{tooltip|Careful, [sir/ma'am]. Ghouls are quicker than they look.|Urging caution}}"''
+|-
+|''"{{tooltip|That smell... should have brought a breath mask.|Disgust}}"''
+|-
+|''"{{tooltip|If you ask me, [sir/ma'am], killing a ghoul isn't murder. It's more like mercy.|Almost sympathetic}}"''
+|-
+|''"{{tooltip|Ghouls... without the Institute, they'd be the future of humanity.|Emphasis on "they"... Disapproval}}"''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Gunners]]
+|''"{{tooltip|These guys are vermin, the lowest of the low.|Disgust}}"''
+|-
+|''"{{tooltip|Shoot to kill, [sir/ma'am]. You can't reason with Gunners.|Hard-edged}}"''
+|-
+|''"{{tooltip|The best-armed Gunners are usually the leaders. Watch out for them.|Urging caution}}"''
+|-
+|''"{{tooltip|Gunners... they're all the things I hate about the Commonwealth, rolled into one.|Disgust}}"''
+|-
+|''"{{tooltip|I've heard stories about what Gunners do to their prisoners. Yeah, you don't want to know.|Disapproval}}"''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Mirelurk (Fallout 4)|mirelurks]]
+|''"{{tooltip|We're going to smell like seafood for a week.|Disgust}}"''
+|-
+|''"{{tooltip|I've seen a Mirelurk crush a cement block like it was nothing.|Concerned}}"''
+|-
+|''"{{tooltip|Mirelurks are slower on land. That's where you want to fight them.|Stern}}"''
+|-
+|''"{{tooltip|You want to keep a mirelurk at range, [sir/ma'am]. Fire, fall back and repeat.|Stern}}"''
+|-
+|''"{{tooltip|Mirelurk shells are as hard as rock. Aim for the eyes, or bewteen{{sic}} the plates.|Stern}}"''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Mole rat (Fallout 4)|mole rats]]
+|''"{{tooltip|Time for some pest control.|Confident}}"''
+|-
+|''"{{tooltip|Come on, give me something real to fight.|Confident}}"''
+|-
+|''"{{tooltip|Damn mole rats get into everything out here.|Disgust}}"''
+|-
+|''"{{tooltip|Mole rats... the scourge of the Commonwealth. At least they die easy enough.|Disdain}}"''
+|-
+|''"{{tooltip|If these things were a little smaller, we could just step on them and save bullets.|Amused}}"''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Raiders (Fallout 4)|raiders]]
+|''"{{tooltip|These aren't people, they're parasites.|Disgust}}"''
+|-
+|''"{{tooltip|If they were smart, these raiders would run.|Grim confidence}}"''
+|-
+|''"{{tooltip|Let's teach these low-lifes a lesson, [sir/ma'am].|Cocky}}"''
+|-
+|''"{{tooltip|I don't mind telling you, [sir/ma'am], any day I get to air out some raiders is a good day.|Grim humor}}"''
+|-
+|''"{{tooltip|Raiders... sloppy tactics, unreliable gear and drunk half the time. Not much of a challenge.|Disdain}}"''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[robot]]s
+|''"Some of these old bots pack some serious firepower."''
+|-
+|''"{{tooltip|So this is what passes for technology in the Commonwealth.|Condescending}}"''
+|-
+|''"{{tooltip|These machines are so outdated, it's almost funny.|Condescending}}"''
+|-
+|''"{{tooltip|The Institute has left these things way behind.|Amused}}"''
+|-
+|''"Sometimes you can sell robot parts to junk vendors for extra caps."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Super mutant (Fallout 4)|super mutants]]
+|''"{{tooltip|Would it kill these things to bathe once in a while?|Disgust}}"''
+|-
+|''"{{tooltip|Super Mutants aren't bright, but they're smart enough to call for backup.|Concerned}}"''
+|-
+|''"No need to take these guys head-on if we can slip past them."''
+|-
+|''"{{tooltip|Sure, they're brutes, but Super Mutants have some vulnerable spots you can exploit.|Confident}}"''
+|-
+|''"{{tooltip|I don't care how big these things get, a few shots to the head and they'll drop like everything else.|Confident}}"''
+
+|-
+| rowspan="5"| Idling in a location controlled by [[The Institute|Institute synths]]
+|''"I should get a team up here to retrieve these units."''
+|-
+|''"Some of the older model synths were built over a century ago."''
+|-
+|''"The synths won't see us as a threat. Their programming prevents it."''
+|-
+|''"{{tooltip|I hate the idea of Institute tech in the hands of surface-dwellers. What a waste.|Disgust}}"''
+|-
+|''"{{tooltip|The gen-1 synths you see out here are usually part of a work crew that got hit by raiders.|Gen-1 is short for "generation 1"}}"''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought, mutated animals
+|''"{{tooltip|To think, people cook and eat these creatures. Disgusting.|Disgusted}}"''
+|-
+|''"No need to fight the local wildlife if we don't have to. Better to conserve ammo."''
+|-
+|''"{{tooltip|Just goes to show, you can't let your guard down up here. Not for a second.|Warning}}"''
+|-
+|''"{{tooltip|Guess these animals are a little nastier than what you were used to, huh?|Amused}}"''
+|-
+|''"{{tooltip|The Commonwealth's home to all kinds of creatures, and every one wants to kill you.|Disdain}}"''
+|}
+
+===Quest comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Main quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| [[When Freedom Calls]]
+| Killed the [[Deathclaw (Fallout 4)|deathclaw]] in [[Concord]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Not many people in the Commonwealth can take down a Deathclaw.|Impressed}}"''
+
+|-
+| [[Institutionalized]]
+| [[Fast travel]]ed out of [[The Institute (location)|the Institute]] for the first time; chose ''"Thoughts?"''
+| ''"{{tooltip|Now that you've seen the Institute, you've seen the future of mankind.|Proud}}"''
+
+|-
+| The Nuclear Option
+| Observed the destruction of the Institute with a chosen faction; chose ''"Thoughts?"''
+| ''"{{tooltip|You haven't just destroyed your son's legacy, you've destroyed all hope for mankind.|Stern. disappointed, disbelieving / Stern}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[Commonwealth Minutemen|Minutemen]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[The First Step]] - [[Sanctuary Hills]]
+| Listen to [[Preston Garvey|Preston's]] request to become Minutemen General
+| ''"{{tooltip|Flattering, but running the Institute will be a full-time job.|Dissuading the player away from joining another group}}"''
+
+|-
+| Join the Minutemen
+| ''"{{tooltip|I hope you're not serious.|Strong objection}}"''
+
+|-
+| Refuse to join the Minutemen<sup>{{tooltip|*|"No. I'm not your savior. I have my own problems to deal with."}}</sup>
+| ''"{{tooltip|Not to mention an Institute to run.|Reminding the player of his priorities}}"''
+
+|-
+| rowspan="7"| [[Taking Independence]] - [[The Castle]]
+| Agreed to retake the Castle; chose ''"Thoughts?"''
+| ''"{{tooltip|Remember, you're important to the Institute, so don't take any unnecessary risks.|Cautious}}"''
+
+|-
+| Choose the "all-out attack" battle plan
+| ''"{{tooltip|Engaging them so recklessly will just result in more casualties.|Doubtful, expressing reservation. You don't like the player's plan.}}"''
+
+|-
+| Choose the "pincer move" battle plan
+| ''"{{tooltip|That's a better plan that just charging in.|Even, neutral. Could be better, could be worse.}}"''
+
+|-
+| Choose the "firing line" battle plan
+| ''"{{tooltip|Definitely. We have the advantage of ranged firepower. We should exploit it.|Firm agreement.}}"''
+
+|-
+| Cleared the Castle courtyard of [[Mirelurk (Fallout 4)|mirelurks]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Stay focused on the enemy. Don't get too confident.|Alert, watchful for enemies, battlefield talk}}"''
+
+|-
+| Go with Preston to clear out the remaining mirelurk eggs
+| ''"{{tooltip|This shouldn't take long.|Cocky}}"''
+
+|-
+| Killed the [[Mirelurk (Fallout 4)#Mirelurk queen|mirelurk queen]]; chose ''"Thoughts?"''
+| ''"{{tooltip|You handled yourself well against that Mirelurk Queen, but I don't see how any of this helps the Institute.|Uncertain, skeptical / Concerned}}"''
+
+|-
+| rowspan="5" | [[Old Guns]] - The Castle
+| Incite [[Ronnie Shaw]] into a fistfight
+| ''"{{tooltip|I'm not sure what you're hoping to gain from this.|Reservation, doubt... you think the player is making a mistake / Concerned}}"''
+
+|-
+| Respond sarcastically to Ronnie's taunt<sup>{{tooltip|*|"I don't have time for a dick-measuring contest. What do you actually want?"}}</sup>
+| ''"{{tooltip|Couldn't have said it better myself.|Amused}}"''
+
+|-
+| Agreed to unlock the armory with Ronnie; chose ''"Thoughts?"''
+| ''"{{tooltip|Wonder what we'll find in this armory.|Thoughtful, curious}}"''
+
+|-
+| Acquired the [[artillery schematic]]s from the Castle armory; chose ''"Thoughts?"''
+| ''"{{tooltip|Any chance you get to stock up on arms and ammunition, you should take it.|Professional, military}}"''
+
+|-
+| Completed the test fire of the Castle's new [[Artillery piece (Fallout 4)|artillery]]; chose ''"Thoughts?"''
+| ''"{{tooltip|With firepower like that, the Minutemen could actually pose a threat to our surface operations.|Under your breath, an aside to the player... growing concern / Concerned}}"''
+
+|-
+| [[With Our Powers Combined]] - The Castle
+| Destroyed [[The Prydwen|the ''Prydwen'']] with the Minutemen<sup>{{tooltip|*|Preston Garvey: "Good lord above. Almost makes you feel sorry for those poor bastards."}}</sup>
+| ''"{{tooltip|I've seen my share of destruction, but I have to admit, that's impressive.|Impressed}}"''
+
+|-
+| [[Sanctuary]] - Sanctuary Hills
+| Agree to help [[Sturges]]
+| ''"{{tooltip|I'm not sure he'd be up for my kind of work.|Sarcastic}}"''
+
+|-
+| rowspan="2"| [[Returning the Favor]] - [[Abernathy farm]]
+| Tell [[Blake Abernathy]] that nobody's got it easy
+| ''"That's true."''
+
+|-
+| Tell Blake that [[Mary Abernathy|Mary's]] death was her own stupid fault
+| ''"{{tooltip|Maybe she didn't want to go on living. If I were in her place, I wouldn't.|Neutral}}"''
+
+|-
+| rowspan="2"| [[Troubled Waters]] - [[Graygarden]]
+| Tell [[Supervisor White]] the use of robots as gardeners is ingenious
+| ''"{{tooltip|It's nothing that compares to the Institute... but it's not bad.|A grudging admission}}"''
+
+|-
+| Tell Supervisor White that robots still follow a human's orders
+| ''"{{tooltip|They seem to be doing well enough without one.|Disagreement}}"''
+
+|-
+| rowspan="2" | [[Greenskins|The Slog: Greenskins]] - [[The Slog]]
+| Tell [[Wiseman]] the "swimming pool as a [[Tarberry (Fallout 4)|tarberry]] bog" idea is clever
+| ''"{{tooltip|If that kind of thing impresses you, sure.|Indifferent}}"''
+
+|-
+| Tell Wiseman your first word upon seeing the Slog is "ugly"
+| ''"{{tooltip|You could say that about any place up here, and you'd be right.|Disdainful agreement. The Commonwealth is ugly and you don't like it. / Disgust}}"''
+
+|-
+| [[Greenskins|Warwick Homestead: Greenskins]] - [[Warwick homestead]]
+| Tell Roger the smell around the farmstead reeks
+| ''"{{tooltip|That's an understatement.|Annoyed, complaining. Stuck in a place you don't want to be. / Irritated}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[Brotherhood of Steel (Fallout 4)|Brotherhood]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[Fire Support]]<ref name="QuestCommTrivia 1" group="Note">X6-88's dialogue in this context is impossible to trigger in normal gameplay due to him not becoming available as a [[Fallout 4 companions|companion]] until after completing [[Mankind - Redefined]] which requires entering the Institute during [[The Molecular Level]] in Act 2 of the main quest and advancing their faction questline.</ref> - [[Cambridge Police Station]]
+| Agree to help [[Danse|Paladin Danse's]] team
+| ''"{{tooltip|I'm not sure we can trust the Brotherhood to have our best interests in mind.|Serious reservations}}"''
+
+|-
+| Refuse to help Paladin Danse's team
+| ''"{{tooltip|Likewise.|Firm agreement}}"''
+
+|-
+| Agreed to help Paladin Danse's team; chose ''"Thoughts?"''
+| ''"{{tooltip|Let's gather as much information as we can about the Brotherhood. It might prove useful later.|Sly, an ulterior motive}}"''
+
+|-
+| rowspan="3"| [[Call to Arms]]<ref name="QuestCommTrivia 1" group="Note"/> - [[ArcJet Systems]] exterior
+| Join the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]
+| ''"{{tooltip|Not that I mean to sound insubordinate, but I'm forced to question your priorities.|Expressing serious reservations / Concerned}}"''
+
+|-
+| Refuse to join the Brotherhood
+| ''"{{tooltip|I agree, sir. The Brotherhood has nothing to offer us.|Smug-faced / Confident}}"''
+
+|-
+| Helped Paladin Danse obtain the [[deep range transmitter]] from ArcJet Systems; chose ''"Thoughts?"''
+| ''"{{tooltip|Now we have a way to lure Brotherhood soldiers out in small numbers.|Under your breath, sly, an aside to the player.}}"''
+
+|-
+| [[Semper Invicta]]<ref name="QuestCommTrivia 1" group="Note"/>
+| Joined the Brotherhood and met the other members of [[Recon Squad Gladius]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Joining the Brotherhood? I hope you know what you're doing.|Skeptical of player's intentions / Concerned}}"''
+
+|-
+| rowspan="4"| [[Shadow of Steel]]/[[Reveille]] - Cambridge Police Station, [[The Prydwen]]
+| Tell Paladin Danse that the Brotherhood will have a "quick war"
+| ''"{{tooltip|I hope you're right. But I suspect the Institute has more resources than you realize.|Worried}}"''
+
+|-
+| Tell Paladin Danse the ''Prydwen''{{'}}s arrival means "starting a war"
+| ''"{{tooltip|You've certainly got the Institute's attention. I hope you're prepared for what comes next.|Worried}}"''
+
+|-
+| Tell [[Arthur Maxson|Elder Maxson]] you agree the Brotherhood is needed to help the Commonwealth<sup>{{tooltip|*|Elder Maxson: "Exactly. I just hope we're here in time. I refuse to allow the mistakes of the past to be repeated."}}</sup>
+| {{BugOut}} ''"{{tooltip|What's the point? The Commonwealth is already dead.|Cold, apathetic / Stern}}"''<ref name="QuestCommBugOut 1" group="Note">A bug causes X6-88 not to respond after [[Arthur Maxson|Elder Maxson's]] dialogue during normal gameplay.</ref>
+
+|-
+| Tell Elder Maxson the Commonwealth should be left to its own devices<sup>{{tooltip|*|Elder Maxson: ''Leaving them to their own devices is what reduced this metropolis to ruins in the first place. I'm a bit surprised that you don't realize that by now."}}</sup>
+| {{BugOut}} ''"{{tooltip|He's right about that much, at least.|Agreeing with player. / Confident}}"''<ref name="QuestCommBugOut 1" group="Note"/>
+
+|-
+| rowspan="5"| [[Show No Mercy]] - The Prydwen, [[Fort Strong]]
+| Agree to eliminate the [[Super mutant (Fallout 4)|super mutants]] at Fort Strong
+| ''"{{tooltip|Sounds like a challenge. I'm up for it.|Approving, a little eagerness / Confident}}"''
+
+|-
+| Tell Maxson that assaulting Fort Strong is a "waste of time"<sup>{{tooltip|*|Elder Maxson: "Eager to take the fight to the Institute? Good. Save that for later. Those abominations are playing nursemaid to a huge nuclear arsenal. If we leave Fort Strong unchecked, we have a potential security threat on our hands."}}</sup>
+| ''"{{tooltip|He has a point.|Concerned}}"''
+
+|-
+| Tell Danse you believe super mutants are "no different" from people<sup>{{tooltip|*|Danse: "Have you taken leave of your senses?"}}</sup>
+| ''"{{tooltip|Not sure I can agree with you there, sir.|Doubtful}}"''
+
+|-
+| Tell Danse it was a pleasure to eradicate the super mutants<sup>{{tooltip|*|Danse: "I wish all of mankind shared your sentiment."}}</sup>
+| ''"{{tooltip|I certainly share it.|Confident}}"''
+
+|-
+| Eliminated the super mutants at Fort Strong; chose ''"Thoughts?"''
+| ''"{{tooltip|Arming the Brotherhood with Fat Man shells won't win you any friends in the Institute.|Disapproving / Stern}}"''
+
+|-
+| rowspan="6"| [[Liberty Reprimed]] - The Prydwen, [[General Atomics Galleria]], [[Sentinel site]]
+| Learn from [[Duff]] about the missing [[Professor Scara]]<sup>{{tooltip|*|"Her normal field expeditions never last more than a few days, but it's been over a week now. I'm afraid something terrible has happened to her."}}</sup>
+| ''"{{tooltip|That seems likely.|Cool, detached / Neutral}}"''
+
+|-
+| Listen to Scara explaining her first name of "Professor"<sup>{{tooltip|*|"My name's Professor Scara. And in answer to what I expect to be your next question, "Professor" is my first name, not my title. The whole thing's rather complicated, perhaps I'll explain it to you sometime."}}</sup>
+| ''"{{tooltip|Was that supposed to be a joke?|Deadpan / Neutral}}"''
+
+|-
+| Tell [[Madison Li|Dr. Li]] to help because the Brotherhood cares about the Commonwealth
+| ''"{{tooltip|Well, one of us does.|Rhetorical, spoken as an aside to the player / Irritated}}"''
+
+|-
+| Tell Dr. Li to help by threatening to shoot her
+| ''"{{tooltip|No objection here.|Approving}}"''
+
+|-
+| Listen to [[Henri|Brother Henri]] explaining protecting the [[Mark 28]] bombs.<sup>{{tooltip|*|Henri: "Atom has no need of help from non-believers. When He returns to us, these relics will carry his Word and his Glory to all corners of the earth. That is why they must be safeguarded."}}</sup>
+| ''"{{tooltip|Or don't.|Spoken as an aside, refuting a crazy suggestion.}}"''
+
+|-
+| Helped the Brotherhood start the rebuilding of [[Liberty Prime]]; chose ''"Thoughts?"''
+| ''"{{tooltip|With a weapon like Liberty Prime, the Brotherhood will be unstoppable. Is that what you really want?|Concerned, starting to wonder at the player's motives / Concerned}}"''
+
+|-
+| rowspan="9"| [[Blind Betrayal]] - The Prydwen, [[Listening Post Bravo]]
+| Tell Maxson Danse deserves a chance to explain himself
+| ''"{{tooltip|You should reconsider. Hunting synths is my area of expertise.|Disappointed}}"''
+
+|-
+| Tell Maxson you don't know what to way
+| ''"{{tooltip|I suggest we take the mission. Hunting synths is what I do best.|Hopeful, you want to take this mission / Confident}}"''
+
+|-
+| Tell Maxson you agree to eliminate Danse for his lies
+| ''"{{tooltip|Hunting synths is what I do best.|Confident}}"''
+
+|-
+| Listen to Haylen's plea for sparing Danse
+| ''"No sense in wasting what could be a valuable asset."''
+
+|-
+| Received the mission to hunt down the missing Danse; chose ''"Thoughts?"''
+| ''"{{tooltip|Even I didn't know he was a synth.|Surprised}}"''
+
+|-
+| Carry out Danse's execution yourself
+| ''"{{tooltip|Too bad. He was a valuable asset in his time.|Shrug your shoulders, "oh well"}}"''
+
+|-
+| Convince Maxson to spare Danse's life
+| ''"{{tooltip|Good call. We might have gained a useful ally.|Approval}}"''
+
+|-
+| Observed Danse's execution; chose ''"Thoughts?"''
+| ''"{{tooltip|Waste of a fully operational gen-3. That's disappointing.|Disappointed / Stern}}"''
+
+|-
+| Ensured Danse was spared execution; chose ''"Thoughts?"''
+| ''"{{tooltip|Too bad, he was making himself useful. At least he'll live.|Shrug your shoulders, "oh well"}}"''
+
+|-
+| rowspan="8"| [[Spoils of War]]<ref group="Note">Despite X6-88 having unique dialogue for the entirety of [[Spoils of War]], every contextual interaction after boarding the vertibird docked at [[The Prydwen|the ''Prydwen'']] is impossible to trigger in normal gameplay as the player is required to choose the option in a message prompt that triggers and completes [[Banished from the Institute]] in order to board the vertibird, which itself results in X6-88 turning hostile upon landing at the [[Mass Fusion executive suite]] and needing to be killed to progress.</ref> - The Prydwen, [[Mass Fusion building]]
+| Listen to [[Ingram|Proctor Ingram]] deciding for herself to come on the mission<sup>{{tooltip|*|"That's where we're headed. Hope you don't mind a little company, because I'm coming with you."}}</sup>
+| '''Liberty Prime not built:''' ''"{{tooltip|If you slow us down, you're on your own.|Judging, critical / Stern}}"''<hr> '''Liberty Prime rebuilt:''' ''"{{tooltip|I'd prefer to keep our numbers small, but it's not my choice.|Skeptical, a little passive-aggressive / Stern}}"''
+
+|-
+| Agreed to retrieve the [[beryllium agitator]] with the Brotherhood; chose ''"Thoughts?"''
+| ''"{{tooltip|Liberty Prime could threaten the Institute itself. You should think very carefully about what you do next.|A warning, the player is heading toward a betrayal of the Institute / Stern}}"''
+
+|-
+| Eliminated the synths around the rooftop [[Mass Fusion executive suite|executive suite]]
+| ''"{{tooltip|I've seen better.|Sardonic, disapproving / Irritated}}"''
+
+|-
+| Discovered the beryllium agitator was moved
+| ''"Then we'd better find it quickly."''
+
+|-
+| Got stuck in the powered-down elevator
+| ''"{{tooltip|Smart. That's what I would do.|Admiring an enemy tactic / Amused}}"''
+
+|-
+| Listen to Ingram remarking on the design of the reactor seen from the control room<sup>{{tooltip|*|"There it is... Mass Fusion's reactor. Don't make them like that anymore."}}</sup>
+| ''"{{tooltip|I'm not impressed.|Disdain}}"''
+
+|-
+| Listen to Ingram's warning about [[radiation]] before entering the decon room connected to the reactor<sup>{{tooltip|*|"Radiation levels are dangerously high in there. Let me know if you need any radiation protection."}}</sup>
+| ''"{{tooltip|You should accept that offer. You're too important to risk.|Worried}}"''
+
+|-
+| Reaching the lobby floor with sounds of battle nearby
+| ''"{{tooltip|Believe me, there's a lot more where those came from.|Concerned}}"''
+
+|-
+| [[Tactical Thinking]]
+| Helped the Brotherhood wipe out [[the Railroad]]: chose ''"Thoughts?"''
+| ''"{{tooltip|Every time we've wiped out the Railroad, it came back. Not sure they'll be coming back from that.|SinisterSmile}}"''
+
+|-
+| [[Ad Victoriam]]
+| Powered up Liberty Prime to attack the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|You're making a terrible mistake. There's no other way to say it.|Stern, a warning / Stern}}"''
+
+|-
+| rowspan="3"| [[The Lost Patrol]]
+| Discovered the attack site near [[Med-Tek Research]]
+| ''"{{tooltip|Explosive damage. Something big hit here.|Curious}}"''
+
+|-
+| Found [[Tara Astlin|Knight Astlin's]] body inside the [[National Guard training yard]]
+| ''"{{tooltip|Not a bad kill ratio. Too bad she didn't survive.|Mildly impressed / Impressed}}"''
+
+|-
+| Found [[Faris|Scribe Faris]]'s body at the [[Revere satellite array]]
+| ''"{{tooltip|Hm... not a bad vantage point. Still didn't save him, though.|Cool, detached... looking at a corpse in a sniper's nest. / Neutral}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[The Railroad|Railroad]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="2"| [[Road to Freedom]]<ref name="QuestCommTrivia 1" group="Note"/>
+| Started the trek along the [[Freedom Trail]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Let's keep our eyes open. We could be walking into a trap.|Wary, cautious / Suspicious}}"''
+
+|-
+| Convinced [[Desdemona]] you are an ally of [[the Railroad]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Now we know where the Railroad's been hiding. That could be useful.|Confident, smug, feeling superior. Found out where your enemies were hiding. / Confident}}"''
+
+|-
+| rowspan="2"| [[Tradecraft]] - [[The Switchboard]]
+| Entered the Switchboard: chose ''"Thoughts?"''
+| ''"{{tooltip|This is about what I expected for the Railroad.|Condescending, insulting a rival faction's HQ}}"''
+
+|-
+| Join the Railroad; chose ''"Thoughts?"''
+| ''"{{tooltip|I guess the best place to gather intel is from the inside.|Skeptical / Concerned}}"''
+
+|-
+| rowspan="2"| [[Precipice of War]]
+| Defended the Railroad against the Brotherhood's attack; chose ''"Thoughts?"''
+| ''"{{tooltip|One thing's for sure -- the Brotherhood is going to remember this.|Concerned}}"''
+
+|-
+| Eliminated the Brotherhood forces at the Cambridge Police Station and acquired the [[Vertibird (Fallout 4)|vertibird]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Please don't tell me we're actually going to fly in that thing.|Nervous, you don't like flying / Nervous}}"''
+
+|-
+| [[Rockets' Red Glare]]
+| Destroyed [[The Prydwen|the ''Prydwen'']] with the Railroad; chose ''"Thoughts?"''
+| ''"{{tooltip|I hope you found that as satisfying as I did.|SinisterSmile}}"''
+
+|-
+| [[The Nuclear Option (Railroad)]]
+| Preparing to start the attack on [[the Institute]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Taking on the Institute is a very bad idea.|Ominous, a warning / Stern}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[The Institute|Institute]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="2"| [[The Battle of Bunker Hill]] - [[Bunker Hill]]
+| Listened to [[Shaun]] giving the mission at Bunker Hill; chose ''"Thoughts?"''
+| ''"{{tooltip|The people at Bunker Hill learned the price for harboring fugitive synths.|SinisterSmile}}"''
+
+|-
+| Listen to the courser [[X4-18]] explaining the plan to recover the synths<sup>{{tooltip|*|X4-18: "Remember, the synths are the primary objective. Harm must be avoided at all costs."}}</sup>
+| ''"{{tooltip|We'll take the lead.|Confident}}"''<ref name="QuestCommTrivia 1" group="Note"/>
+
+|-
+| rowspan="5"| [[End of the Line]]<ref group="Note">Despite X6-88 having unique dialogue during [[End of the Line]] when speaking to Desdemona as an ally of [[the Railroad]], it is impossible to trigger in normal gameplay because bringing him as a [[Fallout 4 companions|companion]] into both the [[Old North Church]] and the [[Railroad HQ]] automatically and permanently turns the Railroad hostile.</ref> - [[Railroad HQ]]
+| Tell [[Desdemona]] the Railroad must be destroyed
+| ''"{{tooltip|This time, we'll make sure the Railroad never comes back.|Cold, remorseless, pronouncing a death sentence / Stern}}"''
+
+|-
+| Tell Desdemona you won't destroy the Railroad
+| ''"{{tooltip|I strongly advise that you reconsider. We might not get this opportunity again.|Strong disagreement, you think the player is making a big mistake / Worried}}"''
+
+|-
+| Say "you're alive, so what do you think?"
+| ''"{{tooltip|[Sir/Ma'am], you know what we need to do. Why drag this out?|Anxious, wanting the player to act / Concerned}}"''
+
+|-
+| Ask Desdemona what to do
+| ''"{{tooltip|Our duty is clear. We need to eliminate the Railroad now, while we still can.|Urging the player to action, making your case / Concerned}}"''
+
+|-
+| Destroyed the Railroad with the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|With the Railroad out of the way, rogue synths will have nowhere to hide.|SinisterSmile / Impressed}}"''
+
+|-
+| rowspan="6"| [[Mass Fusion (quest)|Mass Fusion]] - [[Mass Fusion building]]
+| Agreed to [[Allie Filmore]]'s plan to obtain the [[beryllium agitator]] in spite of the [[Brotherhood of Steel (Fallout 4)|Brotherhood]]; chose ''"Thoughts?"''
+| ''"{{tooltip|The Brotherhood of Steel has no idea what they're up against. They're about to find out.|Smug, confident, eager for violence / SinisterSmile}}"''
+
+|-
+| Listened to Allie's observation of the [[Brotherhood of Steel (Fallout 4)|Brotherhood]] soldiers on the [[Mass Fusion executive suite|rooftop]]<sup>{{tooltip|*|"Well, you were right. The Brotherhood sure is here. Guess we'll have to go through them."}}</sup>
+| ''"{{tooltip|Good, I like a challenge.|Confident, even cocky}}"''
+
+|-
+| Discovered the beryllium agitator was moved<sup>{{tooltip|8|Allie Filmore: "No sign of the Agitator... We'll have to search the rest of the building."}}</sup>
+| ''"{{tooltip|The sooner, the better. Reinforcements could be on the way.|Urgent}}"''
+
+|-
+| Got stuck in the powered-down elevator<sup>{{tooltip|*|"They cut the power to the elevators... It's clever, I'll give them that."}}</sup>
+| ''"{{Tooltip|It's a sound strategy, but nothing we can't handle.|Confident}}"''
+
+|-
+| Listen to Allie remarking on the design of the reactor seen from the control room<sup>{{tooltip|*|"There's the reactor. Not a bad piece of work, for its time."}}</sup>
+| ''"{{tooltip|The operative words being 'for its time.'|Sarcastic}}"''
+
+|-
+| Reaching the lobby floor with sounds of battle nearby<sup>{{tooltip|*|"These guys just don't know when they're beaten, do they?"}}</sup>
+| ''"{{tooltip|They're dedicated to their duty. As a Courser, I can respect that.|Begrudging admiration, respecting an enemy / Amused}}"''
+
+|-
+| rowspan="5"| [[Pinned]] - [[Graygarden homestead]]
+| Threaten the [[Minuteman|Minutemen soldiers]] to back down or die
+| ''"{{tooltip|Ready to back you up, sir.|Steely, ready for a fight / Confident}}"''
+
+|-
+| Tell the Minutemen soldiers the Institute wants peace too
+| ''"{{tooltip|We don't need their help.|Disdain, looking down your nose / Irritated}}"''
+
+|-
+| Scold [[Enrico Thompson]] for messing up the negotiation
+| ''"{{tooltip|Disappointing, doctor.|Disdain, disapproval}}"''
+
+|-
+| Tell Enrico the negotiation must continue
+| ''"{{tooltip|What information do you have?|Direct, impatient / Stern}}"''
+
+|-
+| Recruited [[T.S. Wallace]] for the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|I can't understand why anyone would need to be persuaded to join the Institute.|Puzzled}}"''
+
+|-
+| [[Powering Up (Fallout 4)|Powering Up]]
+| Delivered a broadcast to the Commonwealth from the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|The reactor's online and our enemies are on the run. It takes a lot to impress me, but you've done just that.|Impressed}}"''
+
+|-
+| rowspan="6"| [[Building a Better Crop]] - [[Warwick homestead]], [[The Third Rail]]
+| Agree to get the results of the Warwick experiment for [[Isaac Karlin]]
+| ''"{{tooltip|We're not idiots, doctor.|Annoyed, a rebuke / Irritated}}"''
+
+|-
+| Insult Isaac over his attitude
+| ''"{{tooltip|Don't forget who you're talking to, doctor.|A warning / Irritated}}"''
+
+|-
+| Listen to [[Roger Warwick]] explain how [[Bill Sutton]] has worked against him<sup>{{tooltip|*|Roger Warwick: "I think my foreman, Bill Sutton, suspects what I really am. He's been spying on me and having secret conversations with our farmhand, Cedric. Now he's starting to work on my wife and kids, trying to turn them against me to."}}</sup>
+| ''"{{tooltip|Your incompetence has jeopardized the entire operation.|{Angry, a harsh judgement. / Angry}}"''
+
+|-
+| Tell [[Cedric Hopton]] he's pathetic for demanding a bribe
+| ''"{{tooltip|That's just how it is up here. You get used to it.|Disdain / Neutral}}"''
+
+|-
+| Agree to pay Cedric's bribe
+| ''"{{tooltip|We should kill him later and take back the caps. We might need them for more bribes.|Cold, analytical, matter-of-fact / Neutral}}"''
+
+|-
+| Convince Cedric he should help for the sake of the Warwick family
+| ''"{{tooltip|Or perhaps we should use a more forceful method of persuasion?|Implying violence. / SinisterSmile}}"''
+
+|-
+| rowspan="4"| [[Plugging a Leak]] - [[The Institute (location)|The Institute]]
+| Listen to [[Justin Ayo]] explain his suspicions about [[Alan Binet]] being the saboteur
+| ''"{{tooltip|Binet. Of course.|Confident, certain. Binet = "Bih-NAY"}}"''
+
+|-
+| Listen to [[Liam Binet]] explain his plan to frame Ayo as the saboteur
+| ''"{{tooltip|We can't even consider that. SRB is shorthanded as it is. Losing another director would be crippling.|A stern rebuke - no way this is happening}}"''
+
+|-
+| Calm [[Eve]] saying you promise to keep Liam's crimes secret
+| ''"{{tooltip|Do not to go through with this. You're risking Father's legacy.|Serious objection / Stern}}"''
+
+|-
+| Tell Eve that Liam must pay for his crimes
+| ''"{{tooltip|He'll be lucky not to be exiled.|Ominous, a serious punishment / Disgust}}"''
+
+|-
+| rowspan="5"| [[A House Divided]] - The Institute
+| Listen to [[Newton Oberly]] explaining the revolting scientists' takeover of [[Institute BioScience|BioScience]]
+| Newton Oberly: ''"Doctor Higgs and Doctor Loken have decided to protest your appointment as Father's successor. They've taken control of the BioScience security systems and cut off our food supply."''<br>X6-88: ''"{{tooltip|That kind of insubordination can't be tolerated.|Firm, resolved / Stern}}"''
+
+|-
+| Tell Newton you won't punish the revolting scientists
+| Newton Oberly: ''"Your compassion and understanding speak well of you."''<br>X6-88: ''"{{tooltip|I agree, but they should be watched carefully, or they might try this again.|Concerned}}"''
+
+|-
+| Tell Newton that the scientists will be executed for their betrayal
+| ''"{{tooltip|Those men are valuable. Killing them is wasteful.|Disapproving}}"''
+
+|-
+| Tell Newton the scientists will be placed on probation
+| Newton Oberly: ''"That's more than fair. I'll see to it that everyone's notified."''<br>X6-88: ''"{{tooltip|Good decision. Those men could still have a lot to contribute, they just need to learn their lesson.|Strong approval / Impressed}}"''
+
+|-
+| Tell Newton the scientists will be supplied and then exiled
+| Newton Oberly: ''"I wish I could say that would be unfair, but there's no denying those men put all our lives at risk. I'll see to those supplies. At least they'll have a fighting chance, which is perhaps more than they deserve."''<br>X6-88: ''"{{tooltip|The surface? That's a fate worse than death. They don't deserve that.|Strong disapproval / Concerned}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Side quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[Kid in a Fridge]] - Ruined house near [[University Point]]
+| Agreed to bring [[Billy (Fallout 4)|Billy]] home
+| ''"{{tooltip|They're probably long gone.|Cold / Neutral}}"''
+
+|-
+| Refuse to help Billy
+| ''"{{tooltip|That's a relief. I was afraid we might actually waste time on this.|Relieved / Amused}}"''
+
+|-
+| Tell Billy his parents are probably dead
+| ''"{{tooltip|Not much doubt of that.|Agreeing with the player / Amused}}"''
+
+|-
+| rowspan="5"| [[The Silver Shroud]] - [[Goodneighbor]], [[Milton General Hospital]]
+| Tell [[Kent Connolly]] he's "completely nuts"
+| ''"{{tooltip|No doubt of that.|Agreeing with the player / Amused}}"''
+
+|-
+| Chose "Speak like Shroud" with [[Wayne Delancy]]<sup>{{tooltip|*|"Your crimes have gone unpunished for too long."}}</sup>
+| ''"{{tooltip|I recommend a mental health examination when you return to the Institute.|You doubt the player's sanity / Concerned}}"''
+
+|-
+| Accept [[AJ]]'s bribe
+| ''"{{tooltip|We can put that to use.|Approval}}"''
+
+|-
+| Completed the contract to kill [[Shelly Tiller]]
+| ''"{{tooltip|Easy enough job.|Matter-of-fact. / Neutral}}"''
+
+|-
+| Killed Kent Connolly before talking to [[Sinjin]]
+| ''"{{tooltip|Problem solved.|Cold, unsympathetic / Neutral}}"''
+
+|-
+| [[The Devil's Due]]
+| Returned the [[pristine deathclaw egg]] to the nest near [[Lynn Woods]]
+| ''"{{tooltip|I'm not sure the Institute needs more Deathclaws, but it's your decision.|Skeptical, questioning the player's sanity / Puzzled}}"''
+
+|-
+| rowspan="5"| [[The Disappearing Act]] - [[Diamond City]]
+| Say "screw this" and threaten [[Crocker|Doc Crocker]]
+| ''"{{tooltip|Finally.|Grim, about to attack / SinisterSmile}}"''
+
+|-
+| Convince Doc Crocker to surrender for arrest<sup>{{tooltip|*|"You've killed a man, doctor. You're going to pay for it. Put the gun down, and come with me."}}</sup>
+| ''"{{tooltip|I doubt he'll listen. If he doesn't, I'm ready.|A word of caution / Neutral}}"''
+
+|-
+| Persuade Doc Crocker to do the right thing and surrender
+| ''"{{tooltip|He's deranged. No sense trying to reason with him.|Dissuading the player / Neutral}}"''
+
+|-
+| Observed Doc Crocker commit suicide by overdose
+| ''"{{tooltip|Saw that coming.|Cold, matter of fact / Neutral}}"''
+
+|-
+| Killed Doc Crocker yourself
+| ''"{{tooltip|He made his choice when he threatened you.|With conviction. "He deserved it" / Stern}}"''
+
+|-
+| rowspan="9"| <u>MS09</u><br>[[Special Delivery]] - [[Parsons State Insane Asylum]]<br>[[Emogene Takes a Lover]] - [[Charles View Amphitheater]]<br>[[The Secret of Cabot House]] - Parsons State Insane Asylum
+| Tell [[Jack Cabot]] his theory about ancient civilizations is interesting
+| ''"{{tooltip|Another chem addict. Let's not feed his delusion.|Disdain}}"''
+
+|-
+| Tell Jack you don't care about his beliefs, just payment
+| ''"{{tooltip|I'm not sure any amount of caps is worth this, but we should get something, at least.|Disdain}}"''
+
+|-
+| Insult [[Maria (Fallout 4)|Maria]] for waiting idly and not dealing with the raiders
+| ''"{{tooltip|That surprises you?|Disdain}}"''
+
+|-
+| Tell Maria you have everything you need to know
+| ''"{{tooltip|Ready when you are.|Steely, ready for action / Confident}}"''
+
+|-
+| Apologize to Maria for insulting her earlier
+| ''"{{tooltip|You don't owe anyone an apology.|A little disappointed in the player... "You're above these people" kinda thing / Irritated}}"''
+
+|-
+| Tell Maria you're not afraid of a few raiders
+| ''"{{tooltip|I hope not.|Sarcastic}}"''
+
+|-
+| Bribe Brother Thomas to release [[Emogene Cabot]]
+| ''"{{tooltip|One bullet would have cost far less.|Expressing doubt in the player's decision. "If that's what you think is best..."}}"''
+
+|-
+| Threaten the new leader of the Pillars claiming to have killed Thomas
+| ''"{{tooltip|It would be more efficient just to kill him.|Cool, matter-of-fact / SinisterSmile}}"''
+
+|-
+| Agree to hand over the single vial of [[mysterious serum]] to Emogene
+| ''"{{tooltip|That could have been valuable to the BioScience division.|Disappointed}}"''
+
+|-
+| rowspan="5" | [[Last Voyage of the U.S.S. Constitution]] - [[USS Constitution]]
+| Threaten the first mate
+| ''"{{tooltip|Just give the order.|Steely, ready for action. / Confident}}"''
+
+|-
+| Attempt to pacify the first mate
+| ''"{{tooltip|By all means, let them try. I'm ready.|Steely, ready for action / SinisterSmile}}"''
+
+|-
+| Agree to [[Mandy Stiles|Mandy]]'s plan to sabotage the ''Constitution''
+| ''"{{tooltip|These scavengers could be useful allies. They're a good source of information on rogue synths.|Approving the player's decision / Amused}}"''
+
+|-
+| Refuse Mandy's offer and side with [[Ironsides]]
+| ''"{{tooltip|Hm. I'm not sure that broken robot has much to offer us.|Doubtful / Disdain}}"''
+
+|-
+| Obtain the [[sabotaged turbopump bearings]] from Mandy
+| ''"{{tooltip|Good decision. These robots are clearly malfunctioning.|Agreeing with the player's choice / Neutral}}"''
+
+|-
+| rowspan="8"| <u>MS13</u><br>[[Diamond City Blues]] - [[Colonial Taphouse]]<br>[[The Marowski Heist]] - [[Hotel Rexford]]
+| Confront Cooke with Paul - Convince Paul to put his gun away<sup>{{tooltip|*|"Paul, put the gun away. Nobody needs to get shot here."}}</sup>
+| ''"{{tooltip|I can think of a few people I'd like to shoot here.|sarcastic}}"''
+
+|-
+| Confront Cooke with Paul - Tell Paul to go ahead and shoot
+| ''"{{tooltip|That's how I usually solve problems.|Agreement, emphasize "I" / Amused}}"''
+
+|-
+| Confront Cooke with Paul - Convince Paul to let Cooke explain himself
+| ''"{{tooltip|I hope he makes it quick.|Impatient, annoyed / Irritated}}"''
+
+|-
+| Intimidate Paul to take a 70-30 split of the loot>sup>{{tooltip|*|"70-30 seems more like it."}}</sup>
+| ''"{{tooltip|At least.|Agreement. / Neutral}}"''
+
+|-
+| Betray Paul by taking all of the loot<sup>{{tooltip|*|"No. I'm taking all of it as the rest of my payment."}}</sup>
+| ''"{{tooltip|Definitely.|Strong agreement}}"''
+
+|-
+| Convince [[Marowski]] to pay more caps for the hit job
+| ''"{{tooltip|Even that feels low.|A little disappointed... you think the player should ask for more money / Puzzled}}"''
+
+|-
+| Refuse Marowski's hit job
+| ''"{{tooltip|No reason to turn down easy caps. We might need them later.|Trying to talk the player into taking a mercenary job / Puzzled}}"''
+
+|-
+| Agree to Marowski's hit job
+| ''"{{tooltip|Extra caps and target practice? Why not?|Agreement. "Sure, let's do this." Emphasize "and". / SinisterSmile}}"''
+
+|-
+| rowspan="9" | [[Confidence Man]] - [[Dugout Inn]], [[Diamond City Radio (location)|DCR station]], [[Beantown Brewery]]
+| Agree with [[Vadim Bobrov|Vadim]] that [[Travis Miles|Travis]] must be dealt with<sup>{{tooltip|*|Vadim Bobrov: "All right! Now, it has to be quietly, with no fuss. Maybe lead him out of town..."}}</sup>
+| ''"Just make sure they compensate you. Supplies are expensive."''
+
+|-
+| Telling Vadim his idea is horrible<sup>{{tooltip|*|Vadim Bobrov: "I tell you, it would be easier than you think. You just talk him into following you out of town..."}}</sup>
+| ''"{{tooltip|He's right. Outside the city is best. No need to attract unwanted attention.|Agreement. / Neutral}}"''
+
+|-
+| Tell Travis you have his back in the fight<sup>{{tooltip|*|Travis Miles: "Well, if you think it would work..."}}</sup>
+| ''"{{tooltip|For the record, I still like the original suggestion.|Irritated}}"''
+
+|-
+| Taunt Travis calling him a coward before the fight<sup>{{tooltip|*|Travis Miles: "I'm not a coward!"}}</sup>
+| ''"{{tooltip|I think he actually believes himself.|Mock surprised, play it deadpan / Amused}}"''
+
+|-
+| Insult Travis saying Vadim's capture was his fault<sup>{{tooltip|*|Travis Miles: "Oh, man. I can't believe this."}}</sup>
+| ''"{{tooltip|That should get results.|Matter of fact / Neutral}}"''
+
+|-
+| Calm Travis saying it'll be fine<sup>{{tooltip|*|Travis Miles: "Okay, okay. Good. I mean, I can do this. Totally."}}</sup>
+| ''"{{tooltip|He's probably going to be killed. You could at least be honest with him about that.|Mild disapproval / Concerned}}"''
+
+|-
+| Tell Travis it's likely someone will die fighting the raiders<sup>{{tooltip|*|Travis Miles: "Oh. Okay... Not, uhh, not exactly the pep-talk I was looking for..."}}</sup>
+| ''"{{tooltip|Do you think he wants to guess which one of us you're referring to?|Sarcastic}}"''
+
+|-
+| Tell Travis his epiphany is good to hear<sup>{{tooltip|*|"You came through it all pretty well, Travis. That's good to hear."}}</sup>
+| ''"{{tooltip|I still don't know how he's alive.|Sarcastic}}"''
+
+|-
+| Insult Travis saying you're tired of his "shitty, whiny attitude"
+| ''"{{tooltip|You and I both.|Amused}}"''
+
+|-
+| rowspan="3"| [[Human Error]] - [[Covenant]], [[Compound|The Compound]]
+| Tell [[Honest Dan]] you won't help him anymore
+| ''"{{tooltip|No reason to let this man dictate terms to you.|Relief / Neutral}}"''
+
+|-
+| Accept [[Jacob Orden]]'s bribe to abandon the investigation
+| ''"{{tooltip|That'll be useful.|Agreeing with the player / Neutral}}"''
+
+|-
+| Killed Dr. Chambers in the Compound
+| ''"{{tooltip|If you ask me, she was doing us a favor by thinning the herd.|Callous, unsympathetic / Disdain}}"''
+
+|-
+| rowspan="3"| [[Out in Left Field]] - [[Diamond City market]]
+| Tell [[Moe Cronin]] that baseball was America's pastime and (mostly) nonviolent.
+| ''"{{tooltip|America... there's a word I don't hear very often.|Curious}}"''
+
+|-
+| Tell Moe the definition of "spectator sport"
+| ''"{{tooltip|Someone should revive this sport.|Curious}}"''
+
+|-
+| Tell Moe the actual rules of baseball
+| ''"{{tooltip|Strange terminology. It sounds complicated.|Puzzled}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Misc. & other quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| Meeting Contacts
+| Introducing himself
+| ''"{{tooltip|Hello, Carla.|Intimidating a peasant, should be menacing}} / {{tooltip|Carla. It's been awhile.|Intimidating a peasant, should be menacing}}"''<br>''"{{tooltip|Hello, Cricket.|Intimidating, menacing}}"'' / ''"{{tooltip|Cricket, wasn't it?|Intimidating, menacing}}"''<br>''"{{tooltip|Doc Weathers. It's been a while. If I didn't know better, I'd say you were avoiding me.|Intimidating, toying with someone}}"'' / ''"{{tooltip|Doc Weathers. How long has it been? I've lost track.|Intimidating, toying with someone}}"''<br>''"{{tooltip|Hello, Lucas.|Intimidating, sinister}}"'' / ''"{{tooltip|Lucas Miller. Where have you been hiding, Lucas?|Intimidating, sinister}}"''
+
+|-
+| -
+| ''"{{tooltip|It's been a while since you've had anything to report.|Intimidating}}"''<br>''"{{tooltip|It's been a long time since you had anything to report.|Intimidating, leaning on someone for information}}"''<br>''"{{tooltip|No new rumors or tips for me? You used to be one of my most reliable sources.|Intimidating, leaning on someone for information}}"''<br>''"{{tooltip|I'm disappointed that I haven't heard from you with any new reports.|Intimidating, leaning on someone for information}}"''<br>''"{{tooltip|You used to share all kinds of useful rumors, but you've been quiet lately. I hope the Railroad hasn't gotten to you.|Intimidating, leaning on someone for information}}"''<br>''"{{tooltip|The lack of recent information from you is making me question your loyalty.|Intimidating, leaning on someone for information}}"''
+
+|-
+| Miscellaneous [[Fallout 4 merchants|trader]] responses<br>([[Trashcan Carla]], [[Cricket]], [[Weathers (Fallout 4)|Doc Weathers]], [[Lucas Miller]])
+| ''"Well, you know how it is. Sometimes things are just quiet."''<br>''"I guess the road's kept me busy, but if I see any runaway synths, you'll be the first to know."''<br>''"Maybe you Coursers are doing such a good job, there aren't any synths left to capture."''<br>''"To be honest, I just haven't see anything that was worth telling you about."''<br>''"That's just how it's been. You guys have put the fear in those runaway synths, and now they won't show their faces."''<br>''"You haven't missed anything, I promise. It's been quiet as a whisper out here."''
+
+|-
+| rowspan="2"| ''[[Nuka Cola Needs]]'' - [[Diamond City]]
+| Give [[Sheffield]] a [[Nuka-Cola (Fallout 4)|Nuka-Cola]]
+| ''"{{tooltip|If we stop for every beggar, we'll never make it out of this place.|Annoyed / Disdain}}"''
+
+|-
+| Refuse Sheffield's request
+| ''"That's probably best."''
+
+|-
+| rowspan="2"| ''[[A Pillar of the Community]]'' - [[Charles View Amphitheater]]
+| Listen to Brother Thomas's speech about giving up your possessions
+| ''"{{tooltip|He can't be serious.|Incredulous / Irritated}}"''
+
+|-
+| Gave up all your items to the Pillars of the Community
+| ''"{{tooltip|With all due respect, you're being played for a fool.|A little insubordinate / Stern}}"''
+
+|-
+| <u>DN036</u><br>Meeting [[Phyllis Daily]] - [[Egret Tours Marina]]
+| Listen to Phyllis explaining how the Institute might make her go crazy and attack
+| ''"{{tooltip|Protocol states that Rogue Synths should be reported to the SRB.|Somber}}"''
+
+|-
+| rowspan="2"| [[UFO crash site|Crashed UFO]]
+| Observed the UFO fly by
+| ''"{{tooltip|What is that?|Astonishment. Emphasize "is". / Surprised}}"''
+
+|-
+| Observed the crash landing
+| ''"{{tooltip|That wasn't Institute technology. We should investigate.|Concerned}}"''
+|}
+
+===Companion swap comments===
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan="3" | Swapping in X6-88
+
+|- valign="top"
+! Previous companion
+! Comment
+! X6-88's comment
+
+|-
+| [[Cait]]
+| {{BugOut}} ''"Let me give you some advice, X6. If you want to meet someone, you need to lose the name. It's a real turn-off."''<ref name="SwapBugOut 1" group="Note">A bug causes X6-88, [[Cait]], [[Codsworth]], [[Curie]], [[Danse|Paladin Danse]], [[Deacon]], [[Nick Valentine]], [[Piper Wright]], [[Preston Garvey]], and [[Strong]] not to respond when the latter nine are swapping out during normal gameplay.</ref>
+| {{BugOut}} ''"Your logic appears flawed. I 'meet' people all the time."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Codsworth]]
+| {{BugOut}} ''"Godspeed, X6-88. I know I can rest easy with someone of your skill at my [master's/mistress'] side."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"[He/She] couldn't be in better hands."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Curie]]
+| {{BugOut}} ''"I am so curious about just everything in the Institute."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"Watch it, Curie. The graveyard's full of people who got too curious."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Danse]]
+| {{BugOut}} ''"Get that damn synth away from me before I shoot it in the head."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"If you attempt violence, I will respond accordingly."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Deacon]]
+| {{BugOut}} ''"So I'll just be going."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"One day you're going to tell me who exactly that is."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Dogmeat (Fallout 4)|Dogmeat]]
+| ''"(curious sound)"'' 
+| ''"Good riddance."''
+
+|-
+| [[John Hancock|Hancock]]
+| {{BugOut}} ''"You really taking up with this Institute bootlicker?"''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"It would appear [he's/she's] had [his/her] fill of topside garbage."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Robert MacCready]]
+| ''"Your turn, X6. I'm tapped out."''
+| ''"I'm ready to take over."''
+
+|-
+| [[Nick Valentine]]
+| {{BugOut}} ''"So anyone ask about me down there in the Institute?"''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"Why? Would you like a return visit?"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Piper Wright]]
+| {{BugOut}} ''"Well, if it isn't the Institute's little errand boy."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"Spare me your quips, Ms. Wright. Some of us have real work to do."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Preston Garvey]]
+| {{BugOut}} ''"If you trust him, General, then I guess I have to stop worrying."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"{{tooltip|No harm will come to [him/her] while [he's/she's] under my protection.|Implying that YOUR protection is better than Preston's / Stern}}"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Strong]]
+| {{BugOut}} ''"Fake man dangerous. Good fighter, but can't trust."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"Your opinion is of no concern to me."''<ref name="SwapBugOut 1" group="Note"/>
+|}
+
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan="3" | Swapping out X6-88
+
+|- valign="top"
+! New companion
+! X6-88's comment
+! Comment
+
+|-
+| [[Cait]]
+| ''"I’ll be watching, Cait. If you fail to protect this man/woman, I’ll know about it."''
+| ''"Yeah, sure… what are you gonna do? Leak oil all over me?"''
+
+|-
+| [[Codsworth]]
+| ''"If you fail in this assignment, Codsworth, I will personally make sure that you are dismantled and then melted down."''{{Inline quote|sound=X6-88 DismantledAndThenMeltedDown.ogg}}
+| ''"You have nothing to fear, Mister X. I am well aware of my duties."''{{Inline quote|sound=Codsworth YouHaveNothingToFearMrX.ogg}}
+
+|-
+| [[Curie]]
+| ''"In my judgement, you're not ready for this, Curie. I hope you'll prove me wrong."''
+| '''Miss Nanny''': ''"I am the top of the line of RobCo technology. I assure you I am capable of this."''<hr />'''Synth''': ''"I have survived centuries more than you, monsieur."''
+
+|-
+| [[Danse]]
+| ''"You have the training and equipment to handle this assignment. The Institute's future is in good hands."''
+| ''"Don't mistake my tolerance of your existence for friendship, synth. We have nothing to say to each other."''
+
+|-
+| [[Deacon]]
+| ''"I don't know who you are, but if any harm comes to this [man/woman], I will find out, and I will find you."''
+| ''"Me? Oh, I'm nobody. But hey, don't you worry about a thing!"''
+
+|-
+| [[Dogmeat (Fallout 4)|Dogmeat]]
+| {{BugOut}} ''"You can't be serious."''<ref name="SwapBugOut 2" group="Note">A bug causes X6-88 and [[Dogmeat (Fallout 4)|Dogmeat]] not to respond when the latter is swapping in during normal gameplay.</ref>
+| {{BugOut}} ''"(playful growl)"''<ref name="SwapBugOut 2" group="Note"/>
+
+|-
+| [[John Hancock|Hancock]]
+| ''"I hope you understand your responsibilities, Hancock."''
+| {{BugOut}} ''"Hey, it's me we're talking about. I got this, brother."''<ref group="Note">A bug causes [[John Hancock|Hancock]] not to respond to X6-88's comment when swapping in during normal gameplay.</ref>
+
+|-
+| [[Robert MacCready]]
+| ''"I know your reputation, MacCready. I'm confident you can handle whatever threats you encounter."''
+| ''"Uh, yeah... thanks... I guess."''
+
+|-
+| [[Nick Valentine]]
+| ''"This is the future of the Institute that you're protecting, unit. Remember that."''
+| ''"And we wouldn't want to do anything to upset the Institute, would we?"''
+
+|-
+| [[Piper Wright]]
+| ''"Our files indicate that you have a tendency to get into trouble, Piper. Try to stay out of it from now on."''
+| ''"And who's gonna stop me? You?"''
+
+|-
+| [[Preston Garvey]]
+| ''"Our intelligence indicates that you have a strong sense of duty. This is the most important duty you will ever undertake."''
+| ''"I know what I'm doing. It's not the first time I've had to protect someone."''
+
+|-
+| [[Strong]]
+| ''"You have the potential to be an excellent bodyguard, Strong. I just hope you understand your responsibilities."''
+| ''"Strong protect by crushing enemies."''
+|}
+
+==Inventory==
+{{Inventory
+|apparel   =[[Courser uniform (Fallout 4)|Courser uniform]]<br />[[Patrolman sunglasses (Fallout 4)|Patrolman sunglasses]]<br />[[Synth uniform]]
+|weapon    =[[Institute laser|Institute laser rifle]]
+|otheritem =
+|ondeath   =empty
+}}
+
+==Notable quotes==
+{{notable content
+| {{inline quote|Look... I'm not great with words.. I'm more comfortable shooting people, than talking to them.|sound=Fo4 X6-88 ShootingPeople.ogg}}
+| {{Inline quote|Good place to stock up on supplies --- if you can stand the smell|When arriving in Diamond City to pick up [[McDonough|Mayor McDonough]]'s report.}}
+| {{Inline quote|This was your spouse? My condolences|when taken to [[Nate]]/[[Nora]]'s corpse in Vault 111.}}
+| {{Inline quote|Yes, sir/ma'am. Designation X6-88. I've already neutralized the perimeter guard. When you're ready, we can move on the main flotilla.|When meeting X6 for the first time}}
+| {{Inline quote|I'm already bored.|Said usually during combat}}
+| {{Inline quote|Good. I was starting to get bored.|Starting combat}}
+| {{Inline quote|Two things I can't stand: heights, and getting wet.}} When the player starts swimming.
+| {{Inline quote|I'm not sure the Institute needs more Deathclaws, but it's your decision.|When returning the Deathclaw egg to its nest in [[The Devil's Due]].}}
+| {{Inline quote|I've used some of these techniques.|When brought to Pickman's Gallery.}}
+| {{Inline quote|A place for infant humans. I've only seen one once. It was unsettling.|When brought the Abandoned Nursery in Trinity Church.}}
+| {{Inline quote|If I've learned anything since we've been running together, it's this: Holy shit, was I wrong about you. You're as tough and determined as anyone I've met. Maybe more.|During his final approval talk.}}
+| {{Inline quote|Clever, using the pool like that.|At [[The Slog]].}}
+| {{Inline quote|We have very little intel on this place. The more we can learn, the better.|At [[Cabot House]].}}
+| {{Inline quote|Why store corpses? This space could be put to more efficient use.|At [[Wildwood Cemetery]].}}
+| {{Inline quote|Even I didn't know [[Danse|he]] was a synth.|During [[Blind Betrayal]], when asked about his thoughts after speaking with [[Arthur Maxson|Elder Maxson]].}}
+| {{Inline quote|Good riddance.|When dismissing Dogmeat to recruit him.}}
+}}
+
+==Appearances==
+X6-88 appears {{In|FO4}}, {{In|FOSO|noin}}, and {{In|FORPG}} supplement book ''[[Settler's Guide Book]]''.
+
+==Behind the scenes==
+* X6-88 is voiced by actor [[David Paluck]], for whom ''Fallout 4'' was his first and only video game voice acting role. In localized versions of the game, X6-88's voice is dubbed by Paolo Sesana (Italian).
+
+===[[Fallout 4 cultural references|Cultural references]]===
+* If X6 is an active companion when [[Locksmith (Fallout 4)|picking locks]], one of his comments has him remark, "Jack-of-all-trades, huh?"<ref>X6-88: ''"{{tooltip|Jack-of-all-trades, huh?|Player just picked a lock. / Impressed}}"''<br />([[CompanionX6-88.txt/COM#1227|X6-88's companion dialogue]])</ref> This is a reference to the first half of the figure of speech [[wikipedia:Jack of all trades|of the same name]]; the complete phrase is ''"Jack of all trades, master of none."'' While in older media it served as a pejorative, the modern usage since the 1800s is in reference to a person who has dabbled in many skills, rather than gaining expertise by focusing on only one.
+* If X6 is an active companion when looting dead bodies, one of his comments has him remark "Every cap matters, right?" This is a paraphrase of a popular idiom about money management.<ref>X6-88: ''"{{tooltip|Every cap matters, right?|Player is looting a corpse. / Approving}}"''<br />([[CompanionX6-88.txt/COM#1258|X6-88's companion dialogue]])</ref>
+
+==Bugs==
+* {{Platforms|pc,ps4}} If X6-88 falls into the water in Libertalia, he won't be able to interact with the player character and would not leave the water. This can be fixed by shooting him several times or proceeding alone to find Gabriel or simply advancing further into Libertalia.{{Verify|verified}}
+* {{Platforms|pc}} When commanding X6-88 to travel to a settlement while the player character is in the Institute, he may disappear. When using the console to teleport the player character to him via the {{Console|player.moveto}} command, the player character gets teleported to the Institute but X6 does not appear. To prevent this, simply dismiss him outside the Institute. To remedy this, pull up the console and enter {{Console|prid 000e210a}}, then type in {{Console|enable}} and finally {{Console|moveto player}} {{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Even after the player character has destroyed the Institute, X6-88 still can be found near the Nordhagen Beach settlement and still can be recruited as a companion. Moreover, dismissing him will simply make him teleport back to the Institute SRB as if it is not destroyed.{{Verify|verified}}
+* {{Platforms|ps4}} X6-88 may be found wandering the Commonwealth even though he is assigned to a settlement. When found he will be hostile towards the player if the player destroyed the Institute. After fast traveling to the settlement he is assigned to, he will still be present there.{{Verify|Verified}}
+** When found, X6-88 may or may not be Essential.
+* {{Platforms|pc,ps4}} X6-88 may continue following the player character even when dismissed or replaced with another follower. This prevents all interaction with the Railroad. The fix is unknown.{{Verify|verified}}
+* {{Platforms|pc,ps4}} If X6-88 is the companion when boarding the vertibird for the [[Spoils of War]] quest and becoming enemies with the Institute, X6-88 will fall off the Prydwen, become hostile, and become invulnerable. This will become an issue after the quest completes, as he remains by Boston Airport and will distract all troops, including Liberty Prime, and one will not be able to continue.{{Verify|verified}}
+* {{Platforms|pc}} If sent to a settlement in forehand, X6-88 will not become hostile if one completes the main questline with the Railroad. This could happen because of that one never technically became "enemy" with the Institute.{{Verify|verified}}
+* {{Platforms|xboxone}} If X6-88 is killed, after becoming hostile with the Institute, his body may disappear and then reappear at Nahant Wharf where one first meets him.{{Verify|verified}}
+* {{Platforms|xboxone}} If X6-88 is killed after the player character becomes hostile to the Institute, his body may disappear and then reappear on the beach southwest of Libertalia, next to a shored boat.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Even after destroying the Institute during The Nuclear Option with X6 as a companion, he will not become hostile and will even go into the teleporter with the player character.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} For some reason once one is able to recruit X6-88, he will be nowhere in the Institute. The Sole Survivor can find him southwest of Libertalia and northeast of Nordhagen Beach, by a shored boat.{{Verify|verified}}
+* {{Platforms|ps4}} If encountered and killed after The Nuclear Option, X6-88's remains may continue to be tracked by the [[Vault-Tec Workshop]] function/quest [[Overseer's Most Wanted]], even if he is no longer listed on the [[Vault-Tec Population Management System]].{{verify|type=bug|19:56, 9 November 2025 (UTC)}}
+
+==Gallery==
+<gallery widths=200>
+X6-88 perk icon.png|X6-88's icon from the [[Shield Harmonics]] perk
+Fo-promo-X6-88.png|X6-88's model for ''[[Fallout: Wasteland Warfare]]''
+UI_C_ShopIcon_X68801.png|Shop icon  in ''[[Fallout Shelter Online]]''
+FSO UI C ShopIcon X688.png|X6-88's hero card in ''[[Fallout Shelter Online]]''
+FSO UITex YS C Bg HeroShare X6-88.png|X6-88's maxed hero card in ''[[Fallout Shelter Online]]''
+X6 88 SGB.png|In the ''[[Settler's Guide Book]]''
+</gallery>
+
+==References==
+{{References}}
+'''Notes'''
+{{References|group=Note}}
+
+{{Navbox companions FO4}}
+{{Navbox characters FO4}}
+
+[[Category:Fallout 4 synth characters]]
+[[Category:Fallout 4 companions]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Institute characters]]
+[[Category:Fallout Shelter Online characters]]
+[[Category:Fallout: The Roleplaying Game characters]]
+
+[[de:X6-88]]
+[[es:X6-88]]
+[[ja:X6-88]]
+[[pl:X6-88]]
+[[pt:X6-88]]
+[[ru:X6-88]]
+[[uk:X6-88]]
+[[zh:X6-88]]

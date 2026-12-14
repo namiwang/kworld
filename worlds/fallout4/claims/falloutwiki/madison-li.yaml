@@ -1,0 +1,151 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/madison-li
+  kind: wiki
+  title: Madison Li
+  work: falloutwiki
+  text: sources/falloutwiki/madison-li.wikitext
+  url: https://fallout.fandom.com/wiki/Madison_Li
+  license: CC BY-SA 3.0
+  revision: "4749572"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Madison Li
+    id: madison-li
+    type: Person
+    summary: Doctor Madison Li is the lead scientist and council representative for the science lab of Rivet City in the Capital Wasteland in 2277.
+    payload:
+      falloutwiki:
+        titles: Doctor
+        age: 48; c. 58
+        age verified: yes
+        dob verified: yes
+        quests: Scientific Pursuits; The Waters of Life; Take it Back!; Institutionalized; From Within; Liberty Reprimed; Ad Victoriam; Airship Down; Powering Up
+        karma: Good
+        level: "1"
+        aggression: Unaggressive
+        confidence: Cowardly (labor ward); Brave; Average
+        assistance: Helps Nobody; Helps Friends and Allies
+        hair color: Dark gray; Steel gray
+        eye color: Dark brown; Brown
+        hairstyle: HairDrLi; So Sultry
+        height: "1.00"
+        class: Scientist; BloatflyClass
+        categories:
+          - Fallout 3 human characters
+          - Fallout 3 scientists
+          - Broken Steel mentioned-only characters
+          - Project Purity
+          - Rivet City characters
+          - Jefferson Memorial characters
+          - Fallout 4 human characters
+          - Fallout 4 scientists
+          - Institute characters
+          - Fallout Shelter characters
+          - Fallout Shelter Online characters
+          - "Fallout: Wasteland Warfare characters"
+          - Characters who appear in multiple Fallout games
+        infobox: character
+claims:
+  - subject: Madison Li
+    prop: race
+    value: Human
+    quote: "[[Human]]"
+  - subject: Madison Li
+    prop: gender
+    value: Female
+    quote: Female
+  - subject: Madison Li
+    prop: memberOf
+    ref: Project Purity
+    soft: true
+    quote: "[[Project Purity]] {{Icon|FO3}}<br />[[Rivet City Council]] {{Icon|FO3}}<br />[[The Institute]] {{Icon|FO4|link=Fallout "
+  - subject: Madison Li
+    prop: memberOf
+    ref: Rivet City Council
+    soft: true
+    quote: "[[Project Purity]] {{Icon|FO3}}<br />[[Rivet City Council]] {{Icon|FO3}}<br />[[The Institute]] {{Icon|FO4|link=Fallout "
+  - subject: Madison Li
+    prop: memberOf
+    ref: The Institute
+    soft: true
+    quote: "[[Project Purity]] {{Icon|FO3}}<br />[[Rivet City Council]] {{Icon|FO3}}<br />[[The Institute]] {{Icon|FO4|link=Fallout "
+  - subject: Madison Li
+    prop: memberOf
+    ref: Brotherhood of Steel
+    soft: true
+    qualifiers:
+      note: "optional "
+    rank: deprecated
+    quote: "[[Project Purity]] {{Icon|FO3}}<br />[[Rivet City Council]] {{Icon|FO3}}<br />[[The Institute]] {{Icon|FO4|link=Fallout "
+  - subject: Madison Li
+    prop: occupation
+    value: Council member
+    quote: Council member {{Icon|FO3}}<br />Scientist<br />Head of Advanced Systems {{Icon|FO4}}
+  - subject: Madison Li
+    prop: occupation
+    value: Scientist
+    quote: Council member {{Icon|FO3}}<br />Scientist<br />Head of Advanced Systems {{Icon|FO4}}
+  - subject: Madison Li
+    prop: occupation
+    value: Head of Advanced Systems
+    quote: Council member {{Icon|FO3}}<br />Scientist<br />Head of Advanced Systems {{Icon|FO4}}
+  - subject: Madison Li
+    prop: office
+    value: Scribe
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Brotherhood of Steel ranks#Journeyman scribe|Scribe]] (optional)"
+  - subject: Madison Li
+    prop: foundAt
+    ref: Rivet City science lab
+    soft: true
+    quote: "{{Icon|FO3}}<br />[[Rivet City science lab|Science lab]], [[Rivet City]]<br />[[Jefferson Memorial]]<br />[[The Citadel]"
+  - subject: Madison Li
+    prop: foundAt
+    ref: Rivet City
+    soft: true
+    quote: "{{Icon|FO3}}<br />[[Rivet City science lab|Science lab]], [[Rivet City]]<br />[[Jefferson Memorial]]<br />[[The Citadel]"
+  - subject: Madison Li
+    prop: foundAt
+    ref: Jefferson Memorial
+    soft: true
+    quote: "{{Icon|FO3}}<br />[[Rivet City science lab|Science lab]], [[Rivet City]]<br />[[Jefferson Memorial]]<br />[[The Citadel]"
+  - subject: Madison Li
+    prop: foundAt
+    ref: The Citadel
+    soft: true
+    quote: "{{Icon|FO3}}<br />[[Rivet City science lab|Science lab]], [[Rivet City]]<br />[[Jefferson Memorial]]<br />[[The Citadel]"
+  - subject: Madison Li
+    prop: foundAt
+    ref: The Institute (location)
+    soft: true
+    quote: "{{Icon|FO3}}<br />[[Rivet City science lab|Science lab]], [[Rivet City]]<br />[[Jefferson Memorial]]<br />[[The Citadel]"
+  - subject: Madison Li
+    prop: foundAt
+    ref: The Prydwen
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "{{Icon|FO3}}<br />[[Rivet City science lab|Science lab]], [[Rivet City]]<br />[[Jefferson Memorial]]<br />[[The Citadel]"
+  - subject: Madison Li
+    prop: foundAt
+    ref: Boston Airport
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "{{Icon|FO3}}<br />[[Rivet City science lab|Science lab]], [[Rivet City]]<br />[[Jefferson Memorial]]<br />[[The Citadel]"
+events:
+  - type: birth
+    title: Madison Li is born
+    time: "2229"
+    about: Madison Li
+    effects:
+      - subject: Madison Li
+        prop: alive
+        value: true
+    quote: c. 2229

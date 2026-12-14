@@ -1,0 +1,175 @@
+{{Image needed|FO4|More FO4 images needed, such as her at the table, in Railroad HQ, during quests, etc.}}
+{{Infobox character
+|games       =FO4, FOS, FOSO, FWW
+|label       =FO4
+|image       =FO4 Desdemona.jpg
+|label2      =FOS
+|image2      =FoS Desdemona.png
+|label3      =FSO
+|image3      =FSO UI C ShopIcon Desdemona.png
+|image desc3 =Desdemona's hero card in [[Fallout Shelter Online]]
+|race        =[[Human]]
+|nicknames   =Dez<br />Big D<ref>[[Randolph station updates]]</ref>
+|gender      =Female
+|affiliation =[[The Railroad]]
+|role        =Leader
+|location    =[[Railroad HQ]]
+|quests      ='''[[Road to Freedom]]'''<br />'''[[Tradecraft]]'''<br />'''[[The Molecular Level]]'''<br />[[Boston After Dark]]<br />[[Memory Interrupted]]<br />[[Operation Ticonderoga]]<br />'''[[Underground Undercover]]'''<br />'''[[The Battle of Bunker Hill]]'''<br />'''[[Precipice of War]]'''<br />'''[[Rockets' Red Glare  ]]'''<br />'''[[The Nuclear Option (Railroad)|The Nuclear Option]]'''<br />'''[[Burning Cover]]'''<br />'''[[Tactical Thinking]]'''<br />'''[[End of the Line]]'''<br />[[To the Mattresses]]
+|hair color  ={{tooltip|Red|HairColor06Red}}
+|hairstyle   ={{tooltip|Evening out|HairFemale11}}
+|eye color   ={{tooltip|Hazel|FemaleEyesHumanHazel}}
+|special     ={{SPECIAL|0,4,0,0,0,5,1|pemax=7}}→0<!-- Luck goes down as level goes up. -->
+|modspecial  ={{SPECIAL|0,4,0,0,0,5,1|pemax=7|agmod=1}}→0<!-- Luck goes down as level goes up. -->
+|derived     ={{derived stats FO4|hp=120|hp max=1300|ap=50|ap max=50}}
+|level       =8→94
+|aggression  =Aggressive
+|confidence  =Brave
+|assistance  =Helps Friends and Allies
+|factions    =RailroadFaction<br />CrimeRailroadHQ
+|class       =raiderClass
+|combat style=csGunnerRanged
+|actor       =[[Claudia Christian]]
+|dialogue    =[[Desdemona.txt]]
+|edid        =Desdemona
+|formid      ={{ID|00045ad1}}
+|refid       ={{ID|000508ed}}
+}}
+
+{{Quotation|I have a question. The only question that matters. Would you risk your life for your fellow man? Even if that man is a synth?|Desdemona on where the Sole Survivor's loyalties lie.|sound=Desdemona Dialogue RiskLifeFellowMan.ogg}}
+
+'''Desdemona''', also known by her nickname '''Dez''', is the leader of the secretive underground movement known as [[the Railroad]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]]. Believing [[synth]]s to be sentient beings who deserve freedom and respect, the Railroad's mission is to help them flee [[the Institute]], as well as protect them from the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]].
+
+==Background==
+Desdemona first signed up with and joined the Railroad sometime before September [[Timeline (2250-2300)#2276|2276]], serving under [[Pinky Thompson]].<ref>[[Railroad HQ terminal entries#Pinky (73-77)|Railroad HQ terminal entries; Pinky (73-77)]]</ref> Desdemona was voted into the Alpha position following the resignation of Thompson around December [[Timeline (2250-2300)#2277|2277]].
+
+During her tenure, she, along with the assistance of [[Stanley Carrington|Dr. Stanley Carrington]] and [[Deacon]], made major changes concerning the organization's operational security, leading to a drastic increase in the number of synths successfully rescued. During her time as the Railroad leader, she devised a system of [[railsign]]s and improvements to the dead drops used for communication, and added [[Tinker Tom]], [[Glory]], and [[Tommy Whispers]] as members to Railroad HQ. [[Predictive Analytic Machine|P.A.M.]] was also discovered at some point during Desdemona's time as the leader.<ref name=DezTerminal />
+
+Previous security breaches have lead to Desdemona being wary of those who manage to follow the [[Freedom Trail]] and enter the passcode to access the [[Railroad HQ]].<ref>The [[Sole Survivor]]: ''"I need to build a Signal Interceptor to get into the Institute."''<br />Desdemona: ''"{{Tooltip|Even if one of my own agents told me that, I'd be skeptical. And from a stranger...|Disbelief}}"''<br />([[Desdemona.txt#323|Desdemona's dialogue]])</ref><ref name=DezTerminal>[[Railroad HQ terminal entries#Desdemona (77-)|Railroad HQ terminal entries; PAM mainframe terminal, Desdemona (77-)]]</ref> Despite this, those who can prove themselves to her will, in time, earn her respect,<ref>Desdemona: ''"{{Tooltip|Without you those synths would've surely been lost. Hell, we wouldn't even have had the chance to defend them.|Grateful}}"''<br />([[Desdemona.txt#232|Desdemona's dialogue]])</ref> often to the ire of her second-in-command, Dr. Carrington.<ref>Desdemona: ''"{{Tooltip|I don't want to talk about Blackbird. Carrington is sure to give me an earful about it.|Foul mood, she made a bad call}}"''<br />([[Desdemona.txt#166|Desdemona's dilalogue]])</ref> As the leader of the Railroad, Desdemona is in charge of day-to-day operations and maintaining contact with the widespread network of safehouses.<ref name=DezTerminal />
+
+==Interactions with the player character==
+===Interactions overview===
+{{Interactions FO4
+|essential       =
+|temp companion  =
+|perm companion  =
+|perk            =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =
+|quests involved =* [[Road to Freedom]]
+* [[Tradecraft]]
+* [[Underground Undercover]]
+* [[Boston After Dark]]
+* [[Operation Ticonderoga]]
+* [[Precipice of War]]
+* [[Rockets' Red Glare]]
+* [[The Nuclear Option]]
+* [[Burning Cover]]
+* [[Memory Interrupted]]
+* [[Randolph Safehouse]]
+* [[To the Mattresses]]
+}}
+
+===Other interactions===
+* The [[Sole Survivor]] must seek her aid after dealing with [[Z2-47]] and getting his [[Courser chip]], as she and her people are the only ones who can decode it. If on hostile relations with the Railroad, they can decode it themselves by using Tinker Tom's circuit analyzer instead.
+* If the Sole Survivor does not speak to Desdemona prior to entering [[the Institute]] and accepting a mission, she shuns them and the Railroad questline ends.
+* If one is a Railroad agent but is [[banished from the Institute]] then this also ends the Railroad questline as the Sole Survivor remaining undercover was vital to the plan. Desdemona encourages the player character to stop the Institute with the [[Commonwealth Minutemen]] as she sees it as the best remaining option for protecting the [[synth]]s.
+
+==Inventory==
+{{Inventory
+|game      =FO4
+|title     =yes
+|apparel   =[[Fatigues]]
+|weapon    =[[Pipe gun (Fallout 4)|Pipe gun]], [[.44 pistol (Fallout 4)|.44 pistol]] or [[10mm pistol (Fallout 4)|10mm pistol]]<br />[[Railway rifle (Fallout 4)|Railway rifle]]<br />(during [[Tactical Thinking]] and [[End of the Line]])
+|otheritem =[[Fallout 4 keys#Railroad HQ key|Railroad HQ key]]
+|ondeath   =empty
+}}
+{{Inventory
+|game      =FOS
+|title     =yes
+|image     =FoS Desdemona.png
+|apparel   =[[Heavy merc gear]]
+|weapon    =[[Railmaster]]
+}}
+
+==Notes==
+* If the player character has not yet joined the Railroad by completing [[Tradecraft]], but progressed sufficiently far enough in the Minuteman questline, Desdemona will tell them that the Minutemen do not care about synths and plead with them to work with the Railroad instead. She will initiate this line of conversation even if they have active quests involving her, preventing those quests from progressing. Despite her wording, agreeing does not require the completion of the Railroad questline or prevent progression with the Minutemen questline, and will not affect one's standing with the Minutemen or Preston Garvey. Thus if the player character wishes to speak to her concerning other quests, it is safe to agree to her request to make this possible.
+* When failing the Railroad questline and destroying the Institute with the Minutemen, Desdemona may not offer dialogue outside of quests, instead remaining completely silent.
+* At some point in her life, Desdemona knew someone named [[Sam (Fallout 4)|Sam]], as her last words when killed are, "Sam... I'm coming home."<ref>Desdemona: ''"Sam... I'm coming home."''<br />([[Desdemona.txt#140|Desdemona's dialogue]])</ref>
+* In the [[Randolph station updates]], [[Tims|Mister Tims]] refers to Desdemona twice as the "Big D."
+* Desdemona is the only non-Institute related character who the Sole Survivor can talk to about [[Shaun]] being the Institute's leader.
+* {{Icon|FOS}} Desdemona was added to ''[[Fallout Shelter]]'' in the 2.4.0 update as part of the ''[[Synthetic Identity]]'' [[Fallout Shelter seasons|season]].
+
+==Notable quotes==
+* {{Inline quote|Wake up, Commonwealth. Synths are not your enemy. They are victims in this war, as well. True, they were created by the Institute. But they were created as slaves. Thinking, feeling, and dreaming beings utterly oppressed by their tyrannical masters. So join with us in fighting the real enemy: The Institute. Join the Railroad. When you're ready for that next step, don't worry, we'll find you.|sound=Join The Railroad File.ogg}}
+* {{Inline quote|In a world full of suspicion, treachery, and hunters - we're the synths' only friends. We're the Railroad. So answer my question.}}
+* {{Inline quote|They're mostly organic, part machine. Somewhere along the line they became more than just constructs.}}
+
+==Appearances==
+Desdemona appears in ''[[Fallout 4]]'', ''[[Fallout Shelter]]'', ''[[Fallout Shelter Online]]'', and ''[[Fallout: Wasteland Warfare]]''.
+
+==Behind the scenes==
+* Desdemona is voiced by [[Claudia Christian]], an actress known for her work on ''[[wikipedia:Babylon 5|Babylon 5]]'' and who voices several other characters in ''[[Fallout 76]]''.
+* In localized versions of the game, Desdemona's voice is dubbed by Stefania Patruno (Italian).
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} After completing the main questline with the support of the [[Commonwealth Minutemen]], if on good terms with the Railroad and the Sole Survivor returns to their hideout, Desdemona will speak of Glory as if she had died even though Glory can be seen walking about. If trying to interact with Glory she will stay silent and not say any dialogue.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} In her speech to Railroad HQ informing them of the Sole Survivor's successful infiltration of the Institute, she may incorrectly refer to them as "Wanderer" even if they chose a different code name when joining the Railroad.{{Verify|verified}}
+* {{platforms|pc,ps4,xboxone}} While receiving the first [[To the Mattresses]] quest following [[The Nuclear Option]], the dialogue option to tell Desdemona that the player misses Glory will be available even if the main story was finished with the Minutemen and Glory is alive, possibly even standing right next to Desdemona at that moment. It is useful for gaining a large approval boost for several companions including Deacon and [[Curie]].{{Verify|verified}}
+
+==Gallery==
+===''Fallout Shelter''===
+<gallery widths=200>
+FoS Desdemona.png|''[[Fallout Shelter]]'' render
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery widths=200>
+FOWW,Desdemona.webp|Desdemona in ''[[Fallout: Wasteland Warfare]]''
+FOWW,DesdemonaUnitCard.jpg|Unit card
+Fallout wasteland warfare Railroad core box.png
+</gallery>
+
+===''Fallout Shelter Online''===
+<gallery widths=200>
+UI_C_ShopIcon_Desdemona03.png|Shop icon in ''[[Fallout Shelter Online]]''
+UI_C_ShopIcon_Desdemona不要.png|Shop icon in ''Fallout Shelter Online''
+FSO UI C ShopIcon Desdemona.png|Desdemona's hero card in ''Fallout Shelter Online''
+FSO UITex YS C Bg HeroShare daisemengna.png|Desdemona's maxed hero card in ''Fallout Shelter Online''
+</gallery>
+
+===''Magic: The Gathering''===
+<gallery widths=200>
+Fallout Magic Desdemona, Freedom's Edge.png|''[[Magic: The Gathering]]'' card
+Fallout Magic Desdemona, Freedom's Edge Extended Art.png|Extended art
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group="Non-game"}}
+
+{{Navbox The Railroad}}
+{{Navbox characters FO4}}
+
+[[Category:Fallout 4 human characters]]
+[[Category:Fallout 4 Railroad characters]]
+[[Category:Fallout Shelter characters]]
+[[Category:Fallout Shelter Online characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+
+[[de:Desdemona]]
+[[es:Desdémona]]
+[[fr:Desdemona]]
+[[it:Desdemona]]
+[[pl:Desdemona]]
+[[pt:Desdemona]]
+[[ru:Дездемона]]
+[[uk:Дездемона]]
+[[zh:戴瑟蒙娜]]

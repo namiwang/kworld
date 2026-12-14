@@ -1,0 +1,587 @@
+{{Infobox creature
+|games       =FO3, FO4, FO4FH, FOWW, FOSO
+|type        =robot
+|label       =Gen 1
+|image       =Gen1Synth.png
+|label2      =Gen 2
+|image2      =Gen2Synth.png
+|label3      =Gen 3
+|image3      =Gen3Synth.png
+|variants    =[[#Synth|Synth]]<br />[[#Synth strider|Synth strider]]<br />[[#Synth leader|Synth leader]]<br />[[#Synth patroller|Synth patroller]]<br />[[#Synth seeker|Synth seeker]]<br />[[#Synth trooper|Synth trooper]]<br />[[#Synth assaulter|Synth assaulter]]<br />[[#Synth stormer|Synth stormer]]<br />[[#Synth eradicator|Synth eradicator]]<br />[[Courser]]
+|location    =[[Capital Wasteland]]<br />[[The Commonwealth]]<br />[[The Island]]<br />[[East Coast]]
+|affiliation =[[The Institute]]<br />[[Acadia (faction)|Acadia]]<br />[[The Railroad]]<br />[[Freeques]]
+|actor       =[[Damian Cecere]] (male, gen 3)<br />[[Keythe Farley]] (male, gen 3)<br />[[Misty Lee]] (female, gen 3)<br />[[Salli Saffioti]] (female, gen 3)
+|dialogue    =[[SynthGen1.txt]]<br />[[SynthGen3.txt]]<br />[[InstituteRefugee.txt]]<br />[[REAssault LvlSynth Institute.txt]] (RE)
+}}
+
+{{Quotation|At that time, the year 2227, [[the Institute]] had made great strides in synth production. But it was never enough. Scientific curiosity, and the goal of perfection, drove them ever onward. What they wanted was... the perfect machine. So they followed the best example thus far - the [[Human|human being]]. Walking, talking, fully articulate... Capable of anything.|[[Shaun|Father]], regarding the creation of the Gen 3 synths.|sound=Fo4_Shaun CapableOfAnything.ogg}}
+
+'''Synth''' (short for '''synthetic humanoids''', also called '''androids''' or '''artificial humans''')<ref>[[Glossary of common wasteland terms#The Commonwealth|Glossary of common wasteland terms]]</ref> is [[Glossary of common wasteland terms#Commonwealth|a common term]] used to refer to the [[robot]]ic and biomechanical beings manufactured by [[the Institute]]. While Generation (Gen) 1 and 2 synths are entirely mechanical designs using simplistic [[Artificial personality|artificial intelligence]], Generation 3 synths produced from the late [[Timeline (2200-2249)#2227|2220s]] onward are biological constructs near-indistinguishable from [[humans]],<ref>[[Fallout 4 loading screens|''Fallout 4'' loading screen hints]]: ''"Institute synths come in a variety of models, from the skeletal Gen 1 to the advanced Gen 3, which is indistinguishable from a human."''</ref> and are frequently sent to abduct and replace residents of [[the Commonwealth]] for espionage purposes.
+
+Generation 3 synths display a level of consciousness resembling sentience, evidenced by their attempts to escape the Institute, with the [[Synth Retention Bureau]] hunting down any that succeed. Whether these synths are truly sentient beings with self-determination, or merely advanced machines experiencing errors, is a subject of debate both within the Institute and beyond it. While viewed with suspicion and paranoia by most wastelanders (particularly the [[Commonwealth Brotherhood of Steel|Brotherhood of Steel]], who consider them an existential threat to humanity), some view them with sympathy, such as [[the Railroad]], who compare their servitude under the Institute to [[slavery]] and have centered themselves around [[Synth abolitionism|liberating synthkind]].<ref>[[Shaun]]: ''"The group that calls themselves "The Railroad" has acquired several synths from the Institute, synths that had gone missing in recent months. They no doubt mean to "free" these synths, in their delusion that synths are somehow sentient beings."''<br />([[Shaun.txt|Shaun's dialogue]])</ref> Their existence is the linchpin of the [[war of the Commonwealth|war for the Commonwealth]] in late 2287.
+
+==Nomenclature==
+{{see also|Synth designation}}
+Both ''android'' and ''synth'' are terms which were formerly used interchangeably by [[the Institute]] to refer to its creations. The former term has been deprecated at the insistence of the Institute's most recent director [[Shaun]], following the introduction of the third generation models. In his rationale, "android" is no longer a technically correct term because the third generation synths are fully synthetic beings.<ref>[[Institute Robotics terminal entries#Synth vs.Android|Institute Robotics terminal entries; Robotics terminal, Synth vs.Android]]</ref>
+
+Synths are all issued a four character identification number when processed and assigned duties. It always begins with a letter, followed by a number, dash and two more numbers. The "M" prefix is seen in use with M7-62 ([[McDonough|Mayor McDonough]]) and M7-97 ([[Danse|Paladin Danse]]).<ref>[[Institute SRB terminal entries#Infiltrator Unit: McDonough|Institute SRB terminal entries; SRB terminal, Infiltrator Unit: McDonough]]</ref><ref>The [[Sole Survivor]]: ''"That's impossible!"''<br />[[Arthur Maxson|Elder Maxson]]: ''"I'm afraid not. The evidence is quite damning. The data you brought back included a record of each subject's DNA. We keep the same information on file for all of our soldiers. Paladin Danse's DNA is a perfect match for a synth they called "M7-97." To make matters worse, he's gone AWOL. Disappeared without a trace. His sudden absence simply reinforces our conclusion that "M7-97" and Paladin Danse are one in the same. I'm finding it difficult to believe that he never confided in you and then swore you to secrecy."''<br />([[BoSElderMaxson.txt|Elder Maxson's dialogue]])</ref>
+
+==Background==
+[[File:Institute-Robotics.jpg|thumb|250px|Synths being created in the Institute's Robotics division in 2287]]
+While the precise date of when the Institute first began to produce and field its synths is not stated, it is known that some of the older models of synths have existed for more than a century as of 2287.<ref>[[X6-88]]: ''"Some of the older model synths were built over a century ago."''<br />([[CompanionX6-88.txt/COM|X6-88's dialogue]])</ref> Their creation came at a time when the Institute had not yet become the major boogeyman of the Commonwealth and were able to continue their work in relative peace. Further attempts to work peacefully with the region's other inhabitants eventually culminated in mutual mistrust that quickly ended any possible relationships between the two.<ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"Long ago, when the Institute created their first synths, they attempted to work peacefully with the people of the Commonwealth. Mutual mistrust ended that relationship quickly."''</ref> 
+
+By the 2170s, the first generation synths were no longer enough for the Institute's needs, and the Institute endeavored to find ways for their creations to more safely traverse the surface world. One avenue of this research, using [[Forced Evolutionary Virus|F.E.V.]] samples, officially began in [[Timeline (2150-2199)#2178|2178]] under the auspices of [[Frederick|Doctor Frederick]], despite the objections of some senior members of the [[Institute BioScience|BioScience division]].<ref name="FEVHolo2178">[[FEV research notes#Year 2178|FEV research notes (2178)]]</ref> Human subjects were abducted from the Commonwealth and submerged in the Institute's modified FEV, their mutations carefully tracked and extensively investigated. Successful mutations were monitored to ensure survivability, then tagged and discarded.<ref>[[FEV lab terminal entries#Subject CM-153|FEV lab terminal entries; Terminal, Subject CM-153]]</ref> The research was intended to produce effective synthetic organics, but it ground to a halt in March 2224, as the research team concluded that the organic synth project could not proceed despite perfecting two FEV strains for the project. Radiation-induced hereditary damage proved too much of an obstacle.<ref name="FEVHolo2224">[[FEV research notes#Year 2224|FEV research notes (2224)]]</ref>
+
+[[File:FO4 Kidnapping Shaun.jpg|thumb|250px|Shaun's pre-War DNA was used as the basis of third generation synths]] 
+Just three years later, in 2227, the organic synth project was spun off from the FEV research initiative due to the acquisition of [[Shaun]] and his undamaged pre-War genetic code from [[Vault 111]]. He was recovered by [[Conrad Kellogg]],<ref name="FatherHS" /><ref>Events of [[Out of Time]]</ref> and his DNA became the basis of the third generation of synths in a project led by [[Walter (Institute)|Dr. Walter]].<ref>[[Implant update session No. 7]]</ref> The infant Shaun became "Father" to a whole family of engineered synthetic beings.
+
+Tests were not without setbacks; in May 2229, a defective 3rd generation infiltrator caused the [[Broken Mask incident]] in [[Diamond City]], vilifying the Institute in the eyes of the Commonwealth. The synth, which called itself [[Carter (Fallout 4)|Mr. Carter]], was a prototype that was field tested without the Institute director's approval. After an apparent malfunction, Carter went on a shooting spree, murdering at least four people before being brought down by Diamond City Security and revealed to be a synth. Though the Institute did not actually intend to massacre the people of Diamond City, the people of Diamond City have feared and resented the Institute ever since.<ref>[[Fear the Future?]]</ref><ref>[[Director's recordings#Director's recording 108|Director's recording 108]]</ref>
+
+[[File:DiMA.png|thumb|250px|[[DiMA]], a synth who created a refuge for synths called Acadia]]
+[[Nick Valentine]] and [[DiMA]] are unique synths, both being prototype synths intended to bridge the gap between the Gen 2 synths and the truly sapient Gen 3 synths. While DiMA was made to freely develop a personality from experience, Nick's personality was built upon the mind of a pre-War detective who had his mind encoded from a pre-War brain scan, giving him all of the memories and experiences of his namesake. The two of them escaped the Institute together, but due to the limited memory space of their prototype brains, Nick's memory of the escape was deleted. This led him to believe that he was thrown out by the Institute. DiMA later traveled to the Island and founded the synth refuge of [[Acadia (faction)|Acadia]] with [[Faraday]]. As DiMA reached the limit of remaining space in his prototype brain, he began to artificially increase his memory capacity by storing his memories in connected computers. 
+
+===Synth Retention Bureau===
+[[File:Fo4_Courser.png|right|thumb|250px|A [[courser]] ([[Z2-47]]) interrogating [[Gunners]].]]
+The [[Synth Retention Bureau]] is a branch of the Institute tasked with tracking and capturing escaped synths. [[Courser]]s are elite gen-3 synth hunters and operatives trained to carry out specific surface missions for the Institute, recruited by the SRB from synths observed to be exceptionally tenacious and independent.<ref>The [[Sole Survivor]]: ''"You mentioned that Coursers undergo special training. Tell me more about it."''<br />[[Justin Ayo]]: ''"The SRB constantly monitors our gen-3 synth population, looking for specific traits. Those who show tenacity, fearlessness and independence undergo a rigorous training regimen. We teach them armed and unarmed combat, investigative techniques, psychology and mechanical skills. Those who pass a final evaluation become Coursers. The rest have their memories wiped and return to their former duties."''<br />([[JustinAyo.txt|Justin Ayo's dialogue]])</ref>
+
+===First generation===
+[[File:Fo4_1st_Gen_Synths.png|right|thumb|250px|A work crew of Gen 1 synths.]]
+The first models created by the Institute are skeletal creatures with an unmistakable provenance. Patterned after the human silhouette, their basic chassis consists of a human-like skeleton constructed from alloys, with the power cell and additional mechanisms stored where the chest cavity would be, while visual receptors and the primary processing unit are contained within the artificial skull. Limbs are minimalist, articulated by a network of tensile fibers, simulating muscle action, like in early human prostheses.<ref>Synth appearance</ref>
+
+In practice, first generation synths are simple, yet effective machines. They are employed by The Institute for menial labor within the Institute, maintaining the hundreds of systems keeping the underground habitat in operation, and performing tasks that can be easily automated.<ref>First generation synths are commonly seen maintaining different subsystems of the Institute.</ref> Like all robots, they can take large amounts of damage, almost never backing down from a fight even with their limbs blown off. What the Gen 1 synths lacked in ability or strength compared to later models, they made up for in expendability and numbers, always capable of being replaced by the Institute.<ref>[[Conrad Kellogg]]: ''"The first synths weren't all that impressive. I'm good, but I'm not that good. But the Institute could always make more, and kept making them better each time."''<br />([[Kellogg.txt#160|Kellogg's dialogue]])</ref>
+
+While capable of recognizing human speech and interpreting commands given to them, they require careful programming and instructing, as well as patches to keep them in operation.<ref>[[Enrico Thompson]]: ''"{{Tooltip|Remember to keep unnecessary power consumption to a minimum. Don't recharge unless your primary levels are below two percent.|Talking to a robot work crew, laying out rules}} {{Tooltip|Also, if you haven't patched your navigation software, do so after this meeting.|Addressing a robot work crew.}} {{Tooltip|The last thing we need is more synths bumping into walls.|Addressing a robot work crew. Slight irritation... referring to an ongoing problem.}} {{Tooltip|Alright, that's all for now. You can resume your duties.|Addressing a robot work crew.}}"''<br />([[EnricoThompson.txt|Enrico Thompson's dialogue]]) {{Small|'''Note:''' Enrico Thompson is seen briefing three first gens on operations they need to perform during the player's first visit there.}}</ref> The most notorious functionality of first generation synths is navigational software, which requires frequent patching and fixing. Pathfinding software frequently causes first generation synths to try to walk through walls.<ref name="Maintenance">[[Institute Robotics terminal entries#Maintenance Requests|Institute Robotics terminal entries; Robotics terminal, Maintenance Requests]]</ref>
+
+===Second generation===
+[[File:Fo4_2ndGen_Synths.png|right|thumb|250px|A pair of 2nd generation synths in a combat situation.]]
+<section begin="2ndGenBG" />The most common variant of mechanical synth in the Commonwealth, second generation synthetics are essentially Gen 1 synths provided with a suite of upgrades to their mechanisms and programming. The most noticeable difference is the inclusion of an internal mesh that shields the mechanisms of the synth from damage and provides support for the artificial skin layer that makes the Gen 2 similar to a human. Though more humanoid in appearance, Gen-2s still possess limited A.I. and superficially resemble a mannequin more than a human. These synths are often found dressed in [[synth armor]] when on the surface, or else in [[Institute jumper]]s when working down in the Institute. They also speak in a robotic voice, but at a much lower pitch than Gen 1 synths. 
+
+The Gen 2 synths work in maintenance roles within the Institute<ref>Editor IDs of Gen 2s around the Institute label them as "synth workers" or "synth maintenance workers."</ref> but are also used on the surface, where their artificial skin layer and improved mechanics improve their performance well above that of Gen 1s. On the surface, Gen 2 synths are the primary workhorses of scouting operations and scavenging missions. They are feared, as they are usually witnessed stripping entire settlements down for parts and killing everything that gets in their way.<ref>The [[Sole Survivor]]: ''"So you think this Institute is responsible?"''<br />[[Nick Valentine]]: ''"{{Tooltip|Well, they're the boogeyman of the Commonwealth. Something goes wrong, everyone blames them.|you don't think there's evidence they took him, you're just used to people making that assumption}} Easy to see why. Those early model synths of theirs strip whole towns for parts, killing everything in their way. Then you got the newer models, good as human, that infiltrate cities and pull strings from the shadows. {{Tooltip|Worst of all, no one knows why they do it, what their plan is, or where they are. Not even me, and I'm a synth myself. A discarded prototype, anyway.|Depressed}}"''<br />([[CompanionNickValentine.txt|Nick Valentine's dialogue]])</ref><ref>The [[Sole Survivor]]: ''"What's the Institute do that's got everyone so scared?"''<br />[[Nat Wright]]: ''"{{Tooltip|The Institute has been making them for years. The old ones are sort of human-looking, but you can tell they're robots.|player asks about Synths}} You see a bunch of them out there in the Commonwealth. I heard they murder whole towns and carry what's left to who knows where. But the real danger is in the newer models. Synths with real flesh and blood and guts and everything."''<br />([[Natalie.txt|Nat Wright's dialogue]])</ref> One of the latest targets of a Gen 2 stripping unit was [[University Point]], which saw its population exterminated for resources after failing to hand over a [[Jacqueline Spencer|girl]] the Institute mistakenly believed was in possession of pre-War energy research.<ref>The [[Sole Survivor]]: ''"You're afraid of the Institute? Who are they?"''<br />[[Moe Cronin]]:''"{{Tooltip|Hell if I know. One day someone's human, next day they're a synth. And no one can tell the difference. Not until they kill someone for no reason.|player asks how Synths replace people / Irritated}} {{Tooltip|It was bad enough when the older, robot-looking Synths would occasionally grind a town down to pulp and haul off what was left. University Point was the last loser in that game. Nothing there but Synths now.|Nervous}}"''<br />([[MoeCronin.txt|Moe Cronin's dialogue]])</ref>
+
+Of course, due to their mechanical nature, mechanical synthetics can suffer from major software bugs, such as remaining in a single room executing its duties in a loop due to faulty navigation software. Other failures are typically mechanical in nature, with their servo motors and drives breaking down due to age.<ref name="Maintenance"/> In fact, most second generation synths have lasted long past their projected lifespans, with all the bugs that crop up due to overuse.<ref>[[Institute scientist]]: ''"Almost done. Just need to tighten up this primary drive servo."''<br />[[Allie Filmore]]: ''"{{tooltip|That's the third primary drive breakdown this month.|Concerned, a little irritated}} As far as I'm concerned, the phase-out on these older models can't come soon enough."''<br />Institute scientist: ''"Oh, I don't know. Most of them have lasted long past their projected lifespans."''<br />Allie Filmore: ''"{{tooltip|I can't argue with that. Even so, I'm ready to see the full gen-3 rollout.|Friendly, but a little exasperated}}"''<br />([[AllieFilmore.txt|Allie Filmore's dialogue]])</ref><section end="2ndGenBG" />
+
+===Third generation===
+{{Main|Generation 3 synth}}
+[[File:FO4 Magnolia Singing on Stage.png|thumb|250px|[[Magnolia]], a singer who is secretly a synth. These synths are biological-based.]]
+The most advanced synthetics created by the Institute are fundamentally different from their predecessors. Despite the sequential numbering, they are unrelated to their mechanical counterparts. They are derived from [[Shaun]]'s pre-War DNA extensively modified using the Institute's own research into the [[Forced Evolutionary Virus]], combining the advantageous adaptations encoded into FEV with the versatility of the human body shape. This allowed the Institute to create varieties of synths of different races and appearances despite the base DNA coming from only one source. They are the result of nearly five decades of research, from 2178 to 2227.<ref name="FEVHolo2178"/><ref name="FatherHS">The [[Sole Survivor]]: ''"Human synths? Really?"''<br />[[Shaun]]: ''"{{Tooltip|Human-like synths. A great distinction.|correcting an error / Stern}} The Institute endeavored to create synthetic organics. The most logical starting point, of course, was human DNA. Plenty of that was available, of course, but it had all become corrupted. In this... wasteland... radiation affected everyone. Even in their attempts to shield themselves from the world above, members of the Institute had been exposed. Another source was necessary. But then the Institute found me, after discovering records from Vault 111. An infant, frozen in time, protected from the radiation-induced mutations that had crept into every other human cell in the Commonwealth. I was exactly what they needed. And so it was my DNA that became the basis of the synthetic organics used to create every human-like synth you see today. I am their Father. Through Science, we are family. The synths, me... and you."''<br />([[Shaun.txt|Shaun's dialogue]])</ref><ref name="virg1">[[FEV lab terminal entries#2287.2.10|FEV lab terminal entries; terminal, 2287.2.10]]</ref><ref>[[FEV lab terminal entries#2277.7.10|FEV lab terminal entries; terminal, 2277.7.10]]</ref><ref>[[FEV lab terminal entries#2286.4.10|FEV lab terminal entries; terminal, 2286.4.10]]</ref> 
+
+Third generation synthetics represent the pinnacle of synth technology, being virtually indistinguishable from natural-born humans right down to the cellular level. Each Gen 3 synth is built from lab-grown bones, muscles, and other tissues that are assembled and brought to life at the Institute's Robotics lab, and are "born" with the bodies and mental faculties of full-grown adult humans. Though entirely biological, each Gen 3 synth contains a [[Synth component|neurological implant]] inside their brain allowing them to be "programmed" and manipulated via voice commands. This implant cannot be detected or removed without killing the synth. Synths can also have additional components installed, such as [[Android component|neuro-servos]] and other implants.<ref>The [[Lone Wanderer]]: ''"The android is dead. See, here's an internal component. <Lie.>"''<br />[[Zimmer|Dr. Zimmer]]: ''"What? Let me see that! This is a Neuro-Servo... Unique to the A3-21... I... And you say you got this from his corpse? I suppose there's no other way you could have obtained it. Well... damn it. I was afraid this would happen, out here in this, this... Wasteland. Well. Here's 50 caps for your troubles. Try to buy yourself an education out here in this hell. Good day."''<br />([[Zimmer.txt|Dr. Zimmer's dialogue]])</ref>
+
+Third generation synthetics are unlike humans in some respects, and some liberated synths do not consider themselves human at all. The reasons for this are multiple; chief among them is the assembly process.<ref>The [[Sole Survivor]]: ''"How do they make synths?"''<br />[[Glory]]: ''"Damned if I know. The machines are... massive. Complicated. Not like anything I've seen out here. {{Tooltip|No matter what Dez and others say, synths ain't human. We're assembled bone by bone. Muscle by muscle. I've seen it.|Somber}} {{Tooltip|I'm gonna hit the range. I need to shoot something. Now.|Angry}}"''<br />([[Glory.txt|Glory's dialogue]])</ref> Max Loken suggests that synths do not require sleep at all to function properly (although Gen 3 synth [[Fallout 4 companions|companions]] are shown to sometimes sleep) and need not "fear" hunger or disease (though he does not mention thirst or breathing).<ref>The [[Sole Survivor]]: ''"What makes them superior?"''<br />[[Max Loken]]: ''"The list of improvements is exhaustive. I can talk for an hour and still not cover all of it. Imagine what you could accomplish if you could live without fear of hunger or disease. Imagine what you could create if you could use every waking moment of your life as you saw fit, with no need of sleep? Like I said, a momentous time."''<br />([[MaxLoken.txt|Max Loken's dialogue]])</ref> This is in conflict with [[Curie]], who mentions needing to sleep and eat when in her synth body;<ref>[[Curie]]: ''"All of these bodily functions. How do you keep track of them all? I am hungry, I am sleepy. The list goes on."''<br />([[CompanionCurie.txt|Curie's dialogue]])</ref> to some degree, it appear that synths can still maintain these functions even if not required. They may even specifically want to eat, such as the case of third generation synths' shared affinity for [[Fancy Lads Snack Cakes]].<ref name="FancySnacks">[[Institute concourse terminal entries#Fancy Lads Snack Cakes|Institute concourse terminal entries; Binet quarters terminal, Fancy Lads Snack Cakes]]</ref>
+
+Generation 3 synths are physically and mentally indistinguishable from ordinary humans, having lab-grown bodies of real human flesh, bones, and organs instead of plastic and metal. As [[Roslyn Chambers|Dr. Roslyn Chambers]] found, no medical tests or procedures can identify someone as a synth without killing them (synths that infiltrate settlements, for example, only drop [[synth component]]s when killed). Psychological tests, such as [[Covenant]]'s [[SAFE test]], are dubious at best. However, they are not perfect duplicates and have a few key differences from humans that are not immediately obvious: synths do not age,<ref>[[Enrico Thompson]]: ''"{{Tooltip|What's wrong? You look upset|Concerned / Concerned}}"''<br />Janet Thompson: ''"{{Tooltip|Nothing... I saw the synth Shaun today. There's something about him that just makes me sad.|Upset / Sad}}"''<br />Enrico Thompson: ''"{{Tooltip|Why? He's not perfect, but he's a remarkable step forward for the program. You all did an amazing job.|Comforting / Friendly}}"''<br />Janet Thompson: ''"{{Tooltip|No I know, but I can't stop thinking about him. He's supposed to be an exact replica of a child but that's all he'll ever be. It feels wrong.|Upset / Sad}}"''<br />Enrico Thompson: ''"{{Tooltip|I don't understand what the issue is. He is as real as any child I've ever seen.|Confused / Puzzled}}"''<br />Janet Thompson: ''"{{Tooltip|That! We gave him every capability of a real child, except a future. He'll never age, he'll never be allowed to grow up or have a family of his own.|Upset, a little angry at herself / Sad}}"''<br />Enrico Thompson: ''"{{Tooltip|So you're worried about what will happen to him?|Trying to sympathize / Apologetic}}"''<br />Janet Thompson: ''"{{Tooltip|He'll be a child forever...Sometimes I feel we have no right to do the things we do, just because we can is not a reason. I think we made a mistake.|Sad, guilty / Sad}}"''<br />Enrico Thompson: ''"{{Tooltip|Janet, don't say things like that. Someone might not understand, and take it the wrong way.|Concerned, a little frightened / Concerned}}"''<br />([[EnricoThompson.txt|Enrico Thompson]] and [[JanetThompson.txt|Janet Thompson's dialogue]])</ref> may or may not require sleep, and will not normally gain or lose weight (Mayor McDonough was specifically designed to be obese to match the human he replaced).<ref name="FancySnacks"/>
+
+===Views on synths===
+Many denizens of the Commonwealth have become paranoid and prejudiced against synths, fearing they might be abducted by the Institute and replaced with identical copies of themselves. Their paranoia is justified, as some of the most sophisticated synths encountered act as spies and could fool the unaware. There are some examples of Commonwealth citizens that were murdered and replaced with synth duplicates who the [[Sole Survivor]] interacts with on missions if they choose to join the Institute.
+
+The synths' Institute creators view them as nothing more than machines and treat them as slaves. The Railroad has committed itself to freeing Generation 3 synths from their masters and smuggling them out of the Commonwealth to somewhere the Institute cannot reach them. In contrast, the Brotherhood of Steel has sworn to eliminate all synths, for to them, a machine capable of thinking like a man is an abomination of technology and cannot be allowed to exist, likening the lack of ethics used to create them to that of decadent pre-War corporations.
+
+Gen 1 and 2 synths are less intelligent than Gen 3 synths, but display a certain level of sapience, as exemplified in their dialogue. They call out to their target "whoever you are, I know you're there"<ref>Synth: ''"Whoever, or whatever you are, I know you are out there."''<br />([[CreatureDialogueSynth.txt|Generic synths' dialogue]])</ref> and will comment that their systems may be in need of recalibration if they lose track of a target.<ref>Synth: ''"Appears to be nothing. Perhaps my sensors need calibration."''<br />([[CreatureDialogueSynth.txt|Generic synths' dialogue]])</ref><ref>Synth: ''"The sensitivity of my sensors clearly needs adjustment."''<br />([[CreatureDialogueSynth.txt|Generic synths' dialogue]])</ref><ref>Synth: ''"Odd. My scanners must be malfunctioning."''<br />([[CreatureDialogueSynth.txt|Generic synths' dialogue]])</ref> Railroad master spy [[Deacon]] comments that Gen 1 and 2 synths are on a similar mental level to [[Protectron (Fallout 4)|protectrons]] and other pre-War robots, which has led to some debate among members of the Railroad as to if Gen 1 and 2 synths are worth trying to rescue.<ref>The [[Sole Survivor]]: ''"What can you tell me about the Gen 1s and 2s?"''<br />Deacon: ''"{{Tooltip|Everyone wants to liberate the Gen 3s. The human looking synths. Some of the synths in the Railroad, like Glory, think we should help earlier models, too.|Disagrees with Glory}} {{Tooltip|But Gen 1s are basically the same as, well, a Protectron. So the line gets muddy. Do we defend AI rights? Terminals? Hell, turrets?|Thinks these points get ridiculous}} {{Tooltip|Any time it gets brought up: fireworks. All the old arguments flare up. The upshot is Glory and some others won't run missions like this.|Amused at the arguing}}"''<br />([[CompanionDeacon.txt|Deacon's dialogue]])</ref><ref>[[Railroad HQ conversations#ConvRailroadGenericGlory02|Railroad HQ conversations; ConvRailroadGenericGlory02]]</ref>
+
+Outside of the Commonwealth, knowledge about synths is less common. By 2277, at least some people in the [[Capital Wasteland]] had heard of the "synthetic men" made in the Commonwealth, though few considered it anything more than a rumor (mostly due to never having encountered synths).<ref>[[Replicated Man holotapes#Tier 1|Replicated Man holotapes]]</ref> Inhabitants of [[The Island|Mount Desert Island]] in 2287 are aware of what synths are, to some degree,<ref>[[Kye]]: ''"I've heard there's a passel of synths on this island now. Whatever that means."''<br />([[DLC03FarHarborResidentM04Fisherman.txt|Kye's dialogue]])</ref> due to the presence of the synth colony [[Acadia (faction)|Acadia]], but they do not hold any strong opinions about synths, at least not in regards to synths being what they are.
+
+==Characteristics==
+While most synths are Gen 1 or Gen 2 and are thus allied to the Institute, they can also be encountered in other places.
+
+If the player character has built a radio beacon, incoming settlers have the potential to be Gen 3 synths (non-infiltration). If these settlers are put on a supply line and happen to pass any major Brotherhood of Steel encampment (Cambridge, etc.) they will be fired upon by the entire station, stalling any building the player can do.
+
+Synths can also be a part of a Minutemen patrol if the Sole Survivor has retaken the Castle and has an ample amount of well-off settlements. If a Minutemen patrol that possesses these synths passes a Brotherhood encampment, they will not be fired upon. Sometimes their patrol routes take them straight through Boston Airport, into the courtyard of Fort Strong, and back through again. They will not fire upon each other and will sometimes pleasantly engage in dialogue with each other.
+
+If the player character has established a bad reputation with the Institute (in other words, completed the quest [[Banished from the Institute]]), the Sole Survivor's settlements will often be infiltrated by synths who will eventually open fire on the player character's other settlers. This will be a rare occurrence after the Institute is destroyed.
+
+According to [[Dr. Zimmer]], synths can think and feel like humans, and can even eat and digest food realistically.
+
+===Gameplay attributes===
+A synth's limbs will be destroyed when crippled, which will affect a synth in different ways based on its armament. Should a synth's legs be destroyed, it will sit in place and fire upon the player character. A synth armed with a pistol can continue to fire while down after having its left arm destroyed, a synth armed with a rifle must have both arms intact in order to attack. Should a synth's arms be destroyed, they will continue to attack by striking the player character with their electrified stumps. A synth that has its weapon arm and a leg destroyed will be effectively removed from combat, and will not even attempt a melee strike if the player character wanders close.
+
+==Variants==
+===Synth===
+[[File:FO4_Synth.png|right|90px]]
+Synths often come in groups of four or so, armed with Institute weapons.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth
+|formid     ={{ID|00066644}}
+|level      =10
+|perception =4
+|hp         =50
+|xp         =20
+|dr         =16
+|er         =24
+|rr         =50
+|aggression =1
+|confidence =3
+|assistance =1
+|attack1    =[[Institute laser|Institute pistol]] (17 {{Icon|damage}})
+|attack2    =Melee (5 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]]
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+
+===Synth strider===
+[[File:FO4_Synth_Strider.png|right|90px]]
+Stronger than an ordinary synth, these striders, while fairly weak, are still a significant step up. They, like their counterparts, almost exclusively use Institute weapons and in some instances, shock batons.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth strider
+|formid     ={{ID|00246977}}
+|level      =13
+|perception =4
+|hp         =140
+|xp         =20
+|dr         =15
+|er         =5
+|rr         =Immune
+|aggression =1
+|confidence =3
+|assistance =1
+|attack1    =[[Institute laser|Institute pistol]] (17 {{Icon|damage}})
+|attack2    =Melee (8 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]]
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+
+===Synth leader===
+[[File:FO4_Synth_Leader.png|right|90px]]
+Unlike most synths, leaders are armored and possess heavily modified Institute weapons. They almost exclusively travel with other synths and often act as the final opponent in synth occupied areas.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth leader
+|formid     ={{ID|00075342}}
+|level      =13
+|perception =4
+|hp         =140
+|xp         =20
+|dr         =15
+|rr         =Immune
+|aggression =2
+|confidence =4
+|assistance =2
+|attack1    =[[Institute laser|Institute rifle]] (23 {{Icon|damage}})
+|attack2    =Melee (13 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Synth uniform]]
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]] 
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+
+===Synth patroller===
+[[File:FO4_Synth_Patroller.png|right|90px]]
+A step up from the synth strider and leader variants, the patroller is stronger and has better aim. They are usually seen in groups with other synths, such as synth striders or leaders, and are usually seen with Institute pistols or rifles.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth patroller
+|formid     ={{ID|001a03f4}}
+|level      =21
+|perception =6
+|hp         =265
+|xp         =32
+|dr         =18
+|er         =5
+|rr         =Immune
+|aggression =2
+|confidence =4
+|assistance =2
+|attack1    =[[Institute laser|Institute pistol]] (17 {{Icon|damage}})
+|attack2    =[[Institute laser|Institute rifle]] (23 {{Icon|damage}})
+|attack3    =Melee (15 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]]
+* {{Icon|dead}} [[Synth armor]]
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+
+===Synth seeker===
+[[File:FO4 Synth Seeker.jpg|thumb]]
+A variant even stronger than the synth patroller. As with other synths, they can be found traveling in groups. Usually seen with the same weapons as the synth patroller.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth seeker
+|formid     ={{ID|001a03f5}}
+|level      =29
+|perception =4
+|hp         =300
+|xp         =42
+|dr         =23
+|er         =5
+|rr         =Immune
+|aggression =2
+|confidence =4
+|assistance =2
+|attack1    =[[Institute laser|Institute pistol]] (17 {{Icon|damage}})
+|attack2    =[[Institute laser|Institute rifle]] (23 {{Icon|damage}})
+|attack3    =Melee (15 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]]
+* {{Icon|dead}} [[Synth armor]]
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+
+===Synth trooper===
+[[File:FO4 Synth Trooper.jpg|thumb]]
+Synth troopers are the standard Institute soldier and more aggressive than most of their counterparts. They usually spawn in weaker packs of synth striders or occasionally patrollers.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth trooper
+|formid     ={{ID|001a03f6}}
+|level      =39
+|perception =4
+|hp         =425
+|xp         =55
+|dr         =25
+|er         =15
+|rr         =Immune
+|aggression =2
+|confidence =4
+|assistance =2
+|attack1    =[[Institute laser|Institute pistol]] (17 {{Icon|damage}})
+|attack2    =Melee (17 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]]
+* {{Icon|dead}} [[Synth armor]]
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+
+===Synth assaulter===
+[[File:FO4_Synth_Assaulter.png|right|90px]]
+The synth assaulter is a mid-to-high level synth, that is the first variant to be equipped with synth heavy armor. 
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth assaulter
+|formid     ={{ID|001a03f7}}
+|level      =49
+|perception =4
+|hp         =500
+|xp         =70
+|dr         =35
+|er         =25
+|rr         =Immune
+|aggression =2
+|confidence =4
+|assistance =2
+|attack1    =[[Institute laser|Institute pistol]] (19 {{Icon|damage}})
+|attack2    =Melee (18 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]]
+* {{Icon|dead}} [[Synth armor]]
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+
+===Synth stormer===
+[[File:FO4 Synth Stormer.jpg|thumb]]
+The synth stormer is a high-level synth, often seen with other high-level variants of synths equipped with sturdy or heavy synth armor.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth stormer
+|formid     ={{ID|001a03f8}}
+|level      =61
+|perception =5
+|hp         =635
+|xp         =87
+|dr         =50
+|er         =40
+|rr         =Immune
+|aggression =2
+|confidence =4
+|assistance =2
+|attack1    =[[Institute laser|Institute pistol]] (19 {{Icon|damage}})
+|attack2    =Melee (17 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]]
+* {{Icon|dead}} [[Synth armor]]
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+
+===Synth eradicator===
+[[File:FO4 Synth Eradicator.jpg|thumb]]
+The synth eradicator is the  second strongest variant of synth. Boasting strong weapons and armor, they are on par with Brotherhood knights.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Synth eradicator
+|formid     ={{ID|001a03f9}}
+|level      =71+
+|perception =6
+|hp         =760+
+|xp         =102
+|dr         =65
+|er         =50
+|rr         =Immune
+|aggression =2
+|confidence =4
+|assistance =2
+|attack1    =[[Institute laser|Institute rifle]] (26 {{Icon|damage}})
+|attack2    =Melee (18 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Synth uniform]]
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]] 
+* {{Icon|dead}} [[Baton (Fallout 4)|Shock baton]]
+}}
+{{Stats creature FO4|end}}
+[[File:SynthvirusRocketredglare.png|thumb]]
+
+=== Institute courser ===
+[[File:X6-88.jpg|thumb]]
+{{Main|Courser}}
+The courser is the strongest variant of synth, on par with the Brotherhood star-paladins, and possess a stealth boy along with strong weapons and high endurance. It can summon various synths through the teleporter grenades.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Institute courser
+|formid     ={{ID|001628EF}}
+|level      =70+
+|perception =8
+|hp         =1250+
+|xp         =100
+|dr         =150
+|er         =150
+|rr         =Immune
+|aggression =2
+|confidence =4
+|assistance =2
+|attack1    =[[Institute laser|Institute rifle]] (26 {{Icon|damage}})
+|attack2    =Melee (18 {{Icon|damage}})
+|items      =
+* {{Icon|dead}} [[Courser uniform (Fallout 4)|Courser uniform]]
+* {{Icon|dead}} [[Fusion cell (Fallout 4)|Fusion cell]]
+* {{Icon|dead}} [[Institute laser]] 
+}}
+{{Stats creature FO4|end}}
+
+==Bases==
+{{columns|2|
+* [[Acadia (location)|Acadia]] {{Icon|FO4FH}}
+* [[ArcJet Systems]] (during [[Call to Arms]]) 
+* [[Boston mayoral shelter]]
+* [[C.I.T. ruins]]
+* [[Federal Surveillance Center K-21B]]
+* [[Fort Hagen]] (during [[Reunions]])
+* [[Mahkra Fishpacking]]
+* [[Malden Center]]
+* [[Mass Fusion building]] (after [[Mass Fusion]])
+* [[Sandy Coves Convalescent Home]]
+* [[The Institute (location)|The Institute]]
+* [[The Switchboard]] (during [[Tradecraft]])
+* [[Ticonderoga]] (during [[Operation Ticonderoga]])
+* [[University Point]]
+* [[Warren Theater]]
+}}
+
+==Notable synths==
+===''Fallout 3''===
+* [[Armitage]]
+* [[Harkness]] (A3-21)
+
+===''Fallout 4''===
+{{columns|3|
+* [[A-2018]]
+* [[Amelia Stockton]]
+* [[Art (synth)|Art]]
+* [[Aster (Acadia)|Aster]] {{Icon|FO4FH}}
+* [[Olympia Avery|Captain Avery]] {{Icon|FO4FH}}
+* [[B-263]] {{Icon|FO4CC}} {{Icon|dead}}
+* [[B2-57]]
+* [[Barbara]] {{Icon|dead}}
+* [[Brooks]] (L7-92) {{Icon|FO4FH}}
+* [[Burner]] (R3-11) {{Icon|FO4CC}}
+* [[Carol Janssen|Captain Carol Janssen]] (PR-15) {{Icon|FO4CC}}
+* [[Carter (Fallout 4)|Mr. Carter]] {{Icon|dead}}
+* [[Chase (Far Harbor)|Chase]] {{Icon|FO4FH}}
+* [[Cog]] {{Icon|FO4FH}}
+* [[Cole (Far Harbor)|Cole]] {{Icon|FO4FH}}
+* [[Curie]] (after [[Emergent Behavior]]; originally G5-19)
+* [[Danse|Paladin Danse]] (M7-97)
+* [[Dejen]] {{Icon|FO4FH}}
+* [[Derrick (Far Harbor)|Derrick]] {{Icon|FO4FH}} {{Icon|dead}}
+* [[DiMA]] {{Icon|FO4FH}}
+* [[Dodger (fake)|Dodger]] {{Icon|FO4CC}}
+* [[Eve]]
+* [[F6-33]]
+* [[Faraday]] {{Icon|FO4FH}}
+* [[G5-19]]
+* [[G9-81]]
+* [[Gabriel (Fallout 4)|Gabriel]] (B5-92)
+* [[Glory]] (G7-81)
+* [[H2-22]]
+* [[Jule]] {{Icon|FO4FH}}
+* [[Jules (Fallout 4)|Jules]]
+* [[K1-98]] (Jenny)
+* [[K8]]
+* [[K8-23]]
+* [[Magnolia]]
+* [[McDonough|Mayor McDonough]] (M7-62)
+* [[Miranda (Far Harbor)|Miranda]] {{Icon|FO4FH}}
+* [[Naveen]] {{Icon|FO4FH}}
+* [[NM-96]] {{Icon|FO4CC}}
+* [[Nick Valentine]]
+* [[R5]]
+* [[Roger Warwick]]
+* [[S2-30]] {{Icon|FO4CC}}
+* [[Sammy (Fallout 4)|Sammy]] {{Icon|dead}}
+* [[Shaun (synth)|Shaun]] (S9-23)
+* [[Yuki]] (S.N.O.W.; optional) {{Icon|FO4CC}}
+* [[Sturges]] - based on game files, no in-game dialogue indicators
+* [[Synth cafeteria worker]]
+* [[Synth refugee]] {{icon|FO4FH}}
+* [[Synth requisition officer]]
+* [[Synth virus]]
+* [[Tektus|High Confessor Tektus]] (after [[Reformation]]) {{Icon|FO4FH}}
+* [[Timothy (Fallout 4)|Timothy]]
+* [[Ticonderoga synth|Unnamed synth]] in [[Ticonderoga]]
+* [[X4-18]]
+* [[X6-88]]
+* [[X9-27]]
+* [[XPN-20A]]
+* [[Y9-15]]
+* [[Z1-14]]
+* [[Z2-47]]
+* [[Z3-22]]
+* [[Z4K-97B]]
+}}
+
+==Notes==
+* In ''Fallout 3'', synths are known as "androids." An entry on [[Institute concourse terminal entries#Synth vs.Android|Father's terminal]] gives an explanation for the name change, indicating that "android" is a largely outdated term and he has since ordered for "synth" to become the official term.
+* After a synth's destruction, one can observe their eyes still moving around, despite having been defeated. This seems to stop after decapitation.
+* Synth models as early as Nick Valentine and DiMA can smell.
+* DiMA and Nick Valentine are able to read and write data to [[holotape]]s.
+* Gen 1 and 2 synths are affected by the Troubleshooter's legendary prefix, but Gen 3 synths are affected by the Assassin's prefix.
+* Whether or not the [[Sole Survivor]] is a synth is a longstanding popular theory since ''Fallout 4'' was released, with fans pointing out various evidence for both sides. During conversation with [[DiMA]] in the add-on ''[[Far Harbor (add-on)|Far Harbor]]'', the Sole Survivor can choose to express the belief that they themselves may be a synth.<ref>[[DiMA]]: ''"{{Tooltip|Tell me: Are you a synth?|emphasis on you}}"''<br />The Sole Survivor: ''"In the back of my mind, I've always suspected..."''<br />([[DLC03DiMA.txt|DiMA's dialogue]])</ref> DiMA posits that the Sole Survivor could be a synth, especially since the Sole Survivor can express that they have no memories before the day of the Great War. Similar to [[Kasumi Nakano]], whether or not the Sole Survivor actually is a synth remains unresolved by the end of ''Far Harbor''.
+
+==Appearances==
+Synths appear {{In|FO3}}, {{In|FO4}}, ''[[Fallout: Wasteland Warfare]]'', and ''[[Fallout Shelter Online]]''. The two synths encountered in ''Fallout 3'', [[Armitage]] and [[Harkness]], were ostensibly Generation 3 synths, and Generation 1 and 2 synths were not introduced until ''Fallout 4''.
+
+==Behind the scenes==
+===Other sources and notes===
+* The exact distinction between Gen 1 and Gen 2 synths is somewhat vague. In the game's files, there are three types of non-Generation 3 synths, not two. Some are unambiguously Gen 1 synths and spawn with a completely exposed mechanical skeleton and typically do not use armor, as seen in [[Conrad Kellogg|Kellogg's]] memories during [[Dangerous Minds]]. On the other hand, some are unambiguously Gen 2 synths and have intact "skin" which can only be damaged by crippling their limbs, expressive faces, and typically wear clothes, such as the [[synth requisition officer]]. In between these are synths with rigid plastic skin, which typically spawn at least partially damaged and can be blasted off by the player character even without crippling limbs, similar to other robots. The last group could represent Gen 2's that have begun to decay, but given the more rigid appearance of their skin, they appear to be an earlier model.
+* According to [[Conrad Kellogg]] in ''[[Fallout Shelter Online]]'', the synths were intended to help humanity conquer the wasteland and defeat monsters, primarily the [[super mutant]]s.<ref>''[[Fallout Shelter Online]]'': [[Conrad Kellogg]]: ''"The Institute made these synths as a weapon to free the wasteland from super mutants."''</ref> The canonicity of ''Fallout Shelter Online'' and thus Kellogg's statement is not reliable, as there has been no statement on the game's canonicity and it was developed by a separate studio uninvolved with Bethesda Softworks aside from licensing.
+* According to correspondence between Father and [[Alan Binet]], existing first-generation units were provided with a suite of upgrades in order to increase their functionality and allow for increased deployment into the Boston ruins. Designated as second generation synthetics, bridging the gap between the skeletal and human-like synths, these models are characterized by thick artificial skin. These second-generation synths continued to serve the Institute well into 2287, along with the first-generation remnants, although plans were made to gradually retire both the first and second generations in favor of organic synths, with the remainder of the mechanical units relegated solely to surface duties.<ref>[[Institute Robotics terminal entries#Unique Project|Institute Robotics terminal entries; Robotics terminal 2, Unique Project]]<br />{{Small|This terminal entry is cut content in base game ''[[Fallout 4]]'', but was reimplemented with ''[[Far Harbor (add-on)|Far Harbor]]''.}}</ref>
+
+===Inspiration and design===
+* Bethesda designers took inspiration from vintage artificial prosthetic limbs in creating the model for the synth as it appears in ''Fallout 4'', and saw creating a new version of the "classic android endoskeleton" as a fun challenge.<ref>''[[The Art of Fallout 4]]'', p. 211: ''"'''SYNTH'''<br />Coming up with a fresh take on the classic android endoskeleton was a fun challenge. We looked at vintage artificial prosthetic limbs for inspiration."''</ref>
+* Synths share many similarities to the terminators from the [[wikipedia:The Terminator|''Terminator'']] film franchise. One is that the Generation 1 synths are nothing more than endoskeletons that loosely resemble a human skeleton, just like the majority of terminators created by SkyNet. The Generation 2 synths differ in that they possess artificial skin like the T-600 terminators shown in ''Terminator: Salvation''. The Generation 3 synths were designed to look exactly like human beings so that they can infiltrate human settlements undetected, which is the exact purpose of the T-800 infiltrator seen in every ''Terminator'' film. Sometimes, when in combat with Gen 1 and Gen 2 synths, they will say to the player character "You must be terminated."
+* The Generation 3 synths are quite similar to the [[Wikipedia:Replicants|Replicants]] from ''[[Wikipedia:Blade Runner|Blade Runner]]'', based on the novel ''[[Wikipedia:Do Androids Dream of Electric Sheep?|Do Androids Dream of Electric Sheep?]]'' by [[Wikipedia:Phillip K, Dick|Philip K. Dick]], in that they are synthetic humans genetically engineered entirely out of organic substances and are virtually indistinguishable from real human beings. The author, Philip K. Dick, explored ideas of different types of conscious beings as equal with humanity, and the human reaction to these rival sentient beings.
+* Synths also allude to ''[[wikipedia:Star Trek|Star Trek's]]'' androids. Both have human variants such as Data and Gen-3 synths. There is controversy on what to call them, androids or synths, synths being short for synthetic humans. Both have controversy as to whether they are people or not, as Data, at one point, was threatened to be dissected and used to create more, saying he is not a person.
+
+==Gallery==
+===''Fallout 3''===
+<gallery widths="200">
+Harkness.jpg|[[Harkness]], an android found in [[Rivet City]] in [[Timeline (2250-2300)#2277|2277]]
+Armitage.jpg|[[Armitage]], [[Dr. Zimmer]]'s bodyguard in 2277
+</gallery>
+
+===''Fallout 4''===
+<gallery widths="200">
+FO4 Synth Loading Screen.jpg|A Generation 1 synth
+FO4 Synth loading screen 1.jpg|Generation 2 synth
+Damaged synth.png|A damaged Generation 2 synth
+Synth - Generation.jpg|Different Gen 2 synth damage stages
+Synth concept art.jpg|Concept art
+Synth_gen_1_and_2_concept_art.jpg|Synth Gen 1 and 2 concept art
+FO4 Synths and Courser Art Book.jpg|Concept art of a [[courser]] and Gen 2 synths
+Fallout4 Render SynthGen2.jpg
+DiMA Fo4FH_trailer.png|Modified synth [[DiMA]] in the ''[[Far Harbor (add-on)|Far Harbor]]'' trailer
+Ilya-nazarov-robotics concept art.jpg|Concept art of Gen 3 synth fabrication
+Amelia Stockton (Fallout 4).jpg|[[Amelia Stockton]]
+Art synth.png|[[Art (synth)|Art]]
+Fo4 aster.jpg|[[Aster (Acadia)|Aster]]
+Brooks.png|[[Brooks]]
+Chase-Fallout4.jpg|[[Chase (Far Harbor)|Chase]]
+Fo4 Cog.jpg|[[Cog]]
+FO4FH Cole.png|[[Cole (Far Harbor)|Cole]]
+FO4 Curie synth.png|[[Curie]], a companion, in [[G5-19]]'s body
+Fo4 Paladin Danse.png|[[Danse]], a companion
+FO4FH Dejen.png|[[Dejen]]
+Eve.png|[[Eve]]
+FO4FH Faraday.png|[[Faraday]]
+FO4 Gabriel (B5-92).png|[[Gabriel (Fallout 4)|Gabriel]]
+Fo4 Glory.jpg|[[Glory]]
+H2-22 .jpg|[[H2-22]]
+FO4FH Jule.png|[[Jule]]
+Jules (Fallout 4).png|[[Jules (Fallout 4)|Jules]]
+K1-98.png|[[K1-98]] (Jenny)
+Magnolia.jpg|[[Magnolia]]
+FO4FH Miranda.png|[[Miranda (Far Harbor)|Miranda]]
+Mayor McDonough.png|[[McDonough]]
+FO4FH Naveen.png|[[Naveen]]
+Nick Valentine.png|[[Nick Valentine]]
+Captain Avery.jpg|[[Olympia Avery]]
+Roger Warwick.png|[[Roger Warwick]]
+Shaun (synth).png|[[Shaun (synth)|Shaun]]
+FO4 Sturges Infobox.png|[[Sturges]]
+FO4 Timothy.png|[[Timothy (Fallout 4)|Timothy]]
+X6-88.jpg|[[X6-88]], a companion
+X9-27.png|[[X9-27]]
+Z1 14.png|[[Z1-14]]
+Z2-47.png|[[Z2-47]]
+Icon Powering Up.png|A synth in the [[Powering Up (Fallout 4)|Powering Up]] achievement
+Icon Hunter Hunted.png|A synth in the [[Hunter Hunted (Fallout 4)|Hunter Hunted]] achievement
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery widths="200">
+Fo-promo-synth-gen-1-baton-pose-a-low-res orig.jpg|''[[Fallout: Wasteland Warfare]]'' Gen 1 synth figurines
+Fo-promo-synth-gen-1-baton-pose-c-low-res orig.jpg|{{icon|FOWW}}
+Fo-promo-synth-gen-1-pistol-pose-a-low-res orig.jpg|{{icon|FOWW}}
+Fo-promo-synth-gen-1-pistol-pose-c-low-res orig.jpg|{{icon|FOWW}}
+Fo-promo-synth-1.png|Gen 2 synth figurine
+Fo-promo-synth-2.png|{{Icon|FOWW}}
+Fo-promo-synth-3.png|{{Icon|FOWW}}
+Fallout wasteland warfare Institute synths.jpg|{{icon|FOWW}}
+FOWW,InstituteCourser.webp|[[Courser|Institute courser]]
+FOWW,StealthBoyCoursers.webp|[[Stealth Boy]] coursers
+</gallery>
+
+===''[[Magic: The Gathering]]''===
+<gallery widths="200">
+Fallout Magic Copy token.png|Copy token
+Fallout Magic Synth Eradicator.png|Synth Eradicator
+Fallout Magic Synth Eradicator Extended Art.png|Synth Eradicator (Extended Art)
+Fallout Magic Synth Infiltrator.png|Synth Infiltrator
+Fallout Magic Synth Infiltrator PipBoy.png|Synth Infiltrator (Extended Art)
+</gallery>
+
+===''[[Fallout: The Roleplaying Game]]''===
+<gallery>
+2d20 synth.png|Character origin image
+</gallery>
+
+==References==
+{{References}}
+
+{{Navbox robots}}
+
+[[Category:Fallout 3 robots and computers]]
+[[Category:Fallout 4 robots and computers]]
+[[Category:Fallout: Wasteland Warfare robots and computers]]
+[[Category:Technology]]
+
+[[de:Synth]]
+[[es:Synth]]
+[[fr:Synthétique]]
+[[hu:Synth]]
+[[ja:Synth]]
+[[ko:신쓰]]
+[[pl:Syntek]]
+[[pt:Sintético]]
+[[ru:Синт]]
+[[uk:Синт]]
+[[zh:合成人]]

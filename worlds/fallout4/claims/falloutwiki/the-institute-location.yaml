@@ -1,0 +1,67 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/the-institute-location
+  kind: wiki
+  title: The Institute (location)
+  work: falloutwiki
+  text: sources/falloutwiki/the-institute-location.wikitext
+  url: https://fallout.fandom.com/wiki/The_Institute_(location)
+  license: CC BY-SA 3.0
+  revision: "4659974"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: The Institute (location)
+    id: the-institute-location
+    type: Place
+    summary: The Institute is a location in the Commonwealth in 2287.
+    payload:
+      falloutwiki:
+        type: institute
+        sections: "See all: Advanced Systems; BioScience; Concourse; FEV lab; Old Robotics; Public works; Reactor; Robotics; Sublevel 21-D; Synth Retention"
+        creatures: Gorillas
+        robots: Synths
+        quests: See related quests
+        categories:
+          - Institute locations
+          - Fallout 4 towns
+        infobox: location
+claims:
+  - subject: The Institute (location)
+    prop: containedIn
+    ref: Cambridge
+    soft: true
+    quote: "[[Cambridge]]"
+  - subject: The Institute (location)
+    prop: resident
+    ref: Dean Volkert
+    soft: true
+    quote: "[[Dean Volkert]]"
+  - subject: The Institute (location)
+    prop: leader
+    ref: Shaun
+    soft: true
+    quote: "[[Shaun|Father]]<br />[[Sole Survivor]] (optional)"
+  - subject: The Institute (location)
+    prop: leader
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Shaun|Father]]<br />[[Sole Survivor]] (optional)"
+  - subject: The Institute (location)
+    prop: resident
+    ref: Synth requisition officer
+    soft: true
+    quote: "[[Synth requisition officer]]<br />[[Synth cafeteria worker]]"
+  - subject: The Institute (location)
+    prop: resident
+    ref: Synth cafeteria worker
+    soft: true
+    quote: "[[Synth requisition officer]]<br />[[Synth cafeteria worker]]"
+  - subject: The Institute (location)
+    prop: faction
+    ref: The Institute
+    soft: true
+    quote: "[[The Institute]]"

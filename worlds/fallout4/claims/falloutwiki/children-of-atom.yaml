@@ -1,0 +1,35 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/children-of-atom
+  kind: wiki
+  title: Children of Atom
+  work: falloutwiki
+  text: sources/falloutwiki/children-of-atom.wikitext
+  url: https://fallout.fandom.com/wiki/Children_of_Atom
+  license: CC BY-SA 3.0
+  revision: "4633841"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Children of Atom
+    id: children-of-atom
+    type: Place
+    summary: Children of Atom is a building in Megaton and the home to the Church of the Children of Atom in 2277.
+    payload:
+      falloutwiki:
+        type: section
+        quests: Church Donations
+        categories:
+          - Megaton buildings
+        infobox: location
+claims:
+  - subject: Children of Atom
+    prop: containedIn
+    ref: Megaton
+    soft: true
+    quote: "[[Megaton]]"
+  - subject: Children of Atom
+    prop: faction
+    ref: Church of the Children of Atom
+    soft: true
+    quote: "[[Church of the Children of Atom]]"

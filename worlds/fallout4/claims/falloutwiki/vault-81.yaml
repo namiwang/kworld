@@ -1,0 +1,79 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/vault-81
+  kind: wiki
+  title: Vault 81
+  work: falloutwiki
+  text: sources/falloutwiki/vault-81.wikitext
+  url: https://fallout.fandom.com/wiki/Vault_81
+  license: CC BY-SA 3.0
+  revision: "4738737"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Vault 81
+    id: vault-81
+    type: Place
+    summary: Vault 81 is a Vault-Tec Vault in the Commonwealth in 2287.
+    payload:
+      falloutwiki:
+        type: Vault
+        sections: Entrance; Vault 81; Secret Vault 81; Vault 81 room
+        crafting: Cooking station (outside)
+        creatures: Ashes; Vault 81 lab mole rats
+        robots: Curie; Old Rusty; Laser turrets
+        quests: See all
+        categories:
+          - Vault 81
+          - Fallout 4 locations
+          - "Fallout: The Roleplaying Game locations"
+        infobox: location
+claims:
+  - subject: Vault 81
+    prop: containedIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Vault 81
+    prop: resident
+    ref: Rachel (Fallout 4)
+    soft: true
+    quote: "[[Rachel (Fallout 4)|Rachel]]"
+  - subject: Vault 81
+    prop: leader
+    ref: O. Olivette
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[O. Olivette|Dr. Olivette]] (formerly)<br />[[Baht|Overseer Baht]] (formerly)<br />[[Gwen McNamara]]"
+  - subject: Vault 81
+    prop: leader
+    ref: Baht
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[O. Olivette|Dr. Olivette]] (formerly)<br />[[Baht|Overseer Baht]] (formerly)<br />[[Gwen McNamara]]"
+  - subject: Vault 81
+    prop: leader
+    ref: Gwen McNamara
+    soft: true
+    quote: "[[O. Olivette|Dr. Olivette]] (formerly)<br />[[Baht|Overseer Baht]] (formerly)<br />[[Gwen McNamara]]"
+  - subject: Vault 81
+    prop: resident
+    ref: Alexis Combes
+    soft: true
+    quote: "[[Alexis Combes]]<br />[[Maria Summerset]]"
+  - subject: Vault 81
+    prop: resident
+    ref: Maria Summerset
+    soft: true
+    quote: "[[Alexis Combes]]<br />[[Maria Summerset]]"
+  - subject: Vault 81
+    prop: owner
+    ref: Vault-Tec Corporation
+    soft: true
+    qualifiers:
+      note: pre-War
+    quote: "[[Vault-Tec Corporation|Vault-Tec]] (pre-War)"

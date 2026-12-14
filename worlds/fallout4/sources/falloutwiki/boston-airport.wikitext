@@ -1,0 +1,241 @@
+{{Infobox location
+|games            =FO4
+|type             =airfield
+|image            =BostonAirport-Fallout4.jpg
+|image desc       =Before the Prydwen's arrival
+|label            =Derelict
+|image2           =BostonAirport-Defenses-Fallout4.jpg
+|image desc2      =Occupied by the Brotherhood expedition
+|label2           =Occupied
+|image3           =BostonAirport-Prydwen-Fallout4.jpg
+|image desc3      =The remains after the downing of the ''Prydwen''
+|label3           =Destroyed
+|local map        =
+|map marker       ='''Boston Airport'''
+|map marker image =FO4 map Boston Airport.jpg
+|part of          =[[East Boston]]
+|sections         =[[Boston Airport ruins]]
+|connects to      =[[The Prydwen|The ''Prydwen'']]
+|buildings        =
+|crafting         =[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Weapons workbench (Fallout 4)|Weapons workbench]]<br />[[Workshop (Fallout 4)|Workshop]]
+|doctors          =
+|leaders          =''After Reunions:''<br/>[[Arthur Maxson|Elder Maxson]]<br />[[Gavil|Knight Sergeant Gavil]]
+|factions         =''After Reunions:''<br/>[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]
+*[[Brotherhood of Steel (Fallout 4)#Divisions|Logistics Division]]
+|creatures        =[[Feral ghoul (Fallout 4)|Feral ghouls]]<br />[[Mirelurk (Fallout 4)|Mirelurks]]
+|robots           =[[Protectron (Fallout 4)|Protectrons]]<br />[[Liberty Prime]] (optional)
+|quests           =[[Airship Down]]<br />[[Duty or Dishonor]]<br />[[Learning Curve]]<br />[[Liberty Reprimed]]<br />[[Rockets' Red Glare]]<br />[[The Molecular Level]]
+|terminal         =[[Boston Airport terminal entries]]
+|cell name        =BostonAirportExt<br />BostonAirportExt01<br />BostonAirportExt02<br />BostonAirportExt03<br />BostonAirportExt04<br />BostonAirportExt05<br />BostonAirportExt06<br />BostonAirportExt07<br />BostonAirportExt08<br />BostonAirportExt09<br />BostonAirportExt10<br />BostonAirportExt11<br />BostonAirportExt12<br />BostonAirportExt13<br />BostonAirportExt14<br />BostonAirportExt16
+|refid            ={{ID|00e034}}, {{ID|00e035}}<br />{{ID|00e016}}, {{ID|00e033}}<br />{{ID|00e054}}, {{ID|00e053}}<br />{{ID|00e052}}, {{ID|00e051}}<br />{{ID|00e050}}, {{ID|00e073}}<br />{{ID|00e072}}, {{ID|00e071}}<br />{{ID|00e070}}, {{ID|00e06f}}<br />{{ID|00e091}}, {{ID|00e090}}<br />{{ID|00e036}}
+}}
+
+'''Boston Airport''', formally known as '''Boston International Airport''',<ref>[[Alana Secord]]: ''"Oh, yes. Uhh... Watchers have not shown any additional threats at this time. We're still monitoring increased activity around Fort Independence, though there's no immediate cause for concern. Boston International Airport remains occupied, and Brotherhood presence has been noted at several other locations. And, uhh... Despite a lack of concrete evidence, we have reason to believe that the "Railroad" continues to operate within the Commonwealth. Personally I suspect they're becoming more ambitious, but I can't confirm that at this time. For now, we have assets monitoring all known situations."''<br />([[AlanaSecord.txt|Alana Secord's dialogue]]) '''Note:''' These lines are a part of Inst303DirectorateOpeningScene.</ref><ref name="guide"  group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]]'' Collector's Edition pp. 324-325: ''"'''[4.27] BOSTON AIRPORT'''''<br />''Before the war, Boston International Airport was a major transportation hub on the East Coast. In addition to its distinctive control tower, it also had a large terminal, parking garage, runways, and numerous hangars and support buildings. The airport suffered heavily from the war. Most of its major buildings, including large sections of the terminal, have long since collapsed, and the rising sea levels have swamped the low-lying runways and outbuildings. Only the control tower and a few hangars remain relatively intact.''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref> is a [[Fallout 4 locations|location]] and potential [[Fallout 4 settlements|settlement]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]].
+
+==Background==
+Before the [[Great War]], Boston International Airport served as a hub for both domestic and international flights. Airlines including [[Horizon Airlines]] and [[Skylanes Air]] operated at the airport, providing service to cities such as Chicago and New York; according to the welcome sign, the airport also facilitated "private flying" (i.e., general aviation or charter flights). Countless remains can be found in and around the site.
+
+The airport is initially deserted, but later comes under the control of the [[Commonwealth Brotherhood of Steel|Brotherhood of Steel]].<ref group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]]'' Collector's Edition pp. 324-325: ''"'''ZONE 4: COASTAL COMMONWEALTH'''''<br />''Those hoping to vacation on the eastern shores of the Commonwealth would do well to pack a copious supply of ammunition and have trained long and hard for this outing, as the threat level of the roaming miscreants in this zone is deemed “most dangerous.” The township of Revere has been razed by Raiders. Nahant offers quiet walks interspersed with carnage, courtesy of ferals. Up north, Salem long continues its reputation for horror. Farther inland, toward East Boston and the airport, the ferociousness of your foes lessens just a little. The Brotherhood of Steel's imminent arrival at the airport should provide a brief respite should you agree to ally with them. Finally, those brave to dip their toes in the ocean may find one or two surprises under the waves."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref> When the ''[[The Prydwen|Prydwen]]'' is moored at the control tower, the airport is repurposed as a logistics center and forward base for Brotherhood operations in the Commonwealth. Everything the Brotherhood needs passes through the compound, including supplies from the ''Prydwen'' and salvage from the field. Access is strictly limited, and every item is tracked, down to every bullet and bolt.<ref>Gavil: ''"{{Tooltip|Let me guess. Captain Kells sent you?|Irritated / Irritated}}"''<br />The [[Sole Survivor]]: ''"That's right. You're in charge here?"''<br />Gavil: ''"{{Tooltip|I am. And you're here about the missing supplies. Let's take this somewhere more private. Follow me.|Irritated, stern / Irritated}}"''<br />Gavil: ''"{{Tooltip|We've converted this section of the terminal into our primary supply depot.|Military, giving a tour. / Stern}} {{Tooltip|Everything the Brotherhood needs to operate passes through here. Supplies from the Prydwen. Salvage from the field. We handle it all.|Military, giving a tour. / Irritated}} {{Tooltip|Access is strictly limited to the Logistics detail. And we track every crate, every bullet, every bolt that comes through that door.|Military, giving a tour. / Stern}}"''<br />Gavil: ''"{{Tooltip|Which is why I don't take kindly to these accusations.|Coldly, intense, leaning in towards the player. / Defiant}} {{Tooltip|I know every soldier in this unit. The thought that anyone would question their loyalty makes me sick.|Angrily, intense, leaning in towards the player. / Defiant}} {{Tooltip|If you've got questions, ask. Otherwise, try to stay out of our way. Sir.|Coldly, intense, leaning in towards the player. Player is a superior officer; he's just shy of being insubordinate. / Defiant}}"''<br />([[Gavil's dialogue]])</ref>
+
+The airport under Brotherhood control hosts the remains of [[Liberty Prime]], which the faction plans to rebuild and use against the Institute. The Brotherhood's best soldiers are stationed at the complex as the last line of defense for both Prime and the airport itself, with even Star Paladins patrolling the fortified concourse surrounding Prime. Behind Prime's building platform in the terminal building is the supply depot, where [[Gavil|Knight Sergeant Gavil]] stores all rations and provides gear to field soldiers. Above the depot is a [[Vertibird (Fallout 4)|vertibird]] helipad and a general recreational area, where benches, vending machines, and food items afford the Brotherhood's soldiers and agents some relaxation before heading out. There is a vertibird here that can be interacted with to ascend to the ''Prydwen'', provided the player character is a member of the Brotherhood.
+
+One important feature of the Brotherhood's occupation are a series of generators that constantly emit a powerful electromagnetic field to scatter complex transmission signals. These included the [[Classical Radio (Fallout 4)|radio waves]] utilized by [[the Institute]]'s [[Teleportation#The Institute|Molecular Relay]] teleportation technology, inadvertently serving to safeguard the airport from being immediately swarmed by an invasion force of [[synth]] attackers.<ref>[[Rosalind Orman]]: ''"Okay, thanks. Is this really exciting, or is it just me? So, you know that the Brotherhood's main operation is at the airport, right?"''<br/ >The [[Sole Survivor]]: ''"I'm aware of that, yes."''<br />Rosalind Orman: ''"Okay, good. If they were a little less intelligent, we wouldn't even be talking about this. We'd have just swarmed them with synths. But they're not idiots. They've managed to generate an EM field that's messing with our ability to Relay in."''<br />The Sole Survivor: ''"What sort of EM field? What's it doing?"''<br />Rosalind Orman: ''"Basically just scattering any suitably complex signals - like the ones from our Relay - preventing us from getting close. So the immediate area around their encampment is a no-go. They don't, however, have the entire airport covered. We can relay you in to a point at the edge of the airport, and then you can get in and take down the generators."''<br />([[RosalindOrman.txt|Rosalind Orman's dialogue]])</ref>
+
+==Layout==
+Before the war, the airport featured a large terminal, a parking garage, and several runways and support buildings.<ref name="guide"  group="Non-game" /> Struck by rising sea levels after the war, most of the runways and other low-lying buildings were submerged by the adjacent ocean.
+
+The severely damaged central terminal building runs northwest to southeast, with a central exterior concourse on the east side and the control tower to the south. A parking garage is north of the concourse, and a rusted warehouse is northeast of the concourse near the water. The remains of the runway east of the concourse hold the wreckage of several [[Airplane (Fallout 4)|airplanes]]. The airliners are completely destroyed, with the wings and fuselages torn into parts and the interiors stripped bare, and the area is strewn with derelict vehicles.
+
+The entire site is inhabited by [[Feral ghoul (Fallout 4)|feral ghouls]], with a [[glowing one]] on the top floor of the terminal, and [[Mirelurk (Fallout 4)|mirelurks]] inhabit the shore by the sunken runway. Two police [[Protectron (Fallout 4)|Protectrons]] can be activated on the ground floor of the parking garage using the nearby Novice-locked terminal. 
+
+After completing the quest [[Reunions]], the Brotherhood of Steel will establish a base at the airport, erecting a supply depot and vertibird helipad in the terminal and a gantry to hold the remains of [[Liberty Prime]] in the concourse, and there will be no enemies at the airport (including the settlement, though it cannot be claimed until after th BoS arrive). The ''Prydwen'' will also be anchored to the control tower unless destroyed.
+
+After completing the quest [[Ad Victoriam]], Liberty Prime will be found patrolling just outside the settlement (the sound of it stomping around dominates the audio at the settlement thereafter).
+
+===Settlement===
+The settlement is used during several main quests for the Brotherhood of Steel, including for the construction of parts for the quest [[Liberty Reprimed]] and the construction of the [[signal interceptor]] for the Brotherhood quest [[the Molecular Level]].
+
+If the Sole Survivor makes enemies of the Brotherhood of Steel, Boston Airport is lost as a player settlement. The settlement can be automatically regained if the ''Prydwen'' is destroyed through [[Airship Down]], [[Rockets' Red Glare]], or [[With Our Powers Combined]]. The area must also be cleared of feral ghouls when first claiming it.<ref group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]]'' Collector's Edition pp. 324-325: ''"'''[01] Arrivals Terminal'''''<br />''The workshop here allows you to build a settlement in relative safety, unless you decide not to ally yourself with the Brotherhood of Steel. Behind the two inaccessible security doors is an airport warehouse—a secret construction shop where a war machine is being built. This eventually is moved to Location 05. Attempt to access this airport warehouse from Location 06, and the wall terminal is inaccessible (only Proctor Ingram can access it). Don't forget to check the ruined "open air" upper floor above the workshop for a Mini Nuke.''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref> However, the ghouls may not spawn after the Brotherhood take control of the airport, removing this requirement. Any settlement defenses built and in range of Brotherhood troops will remain allied with the Sole Survivor and hostile to the Brotherhood even after control of the settlement is lost.<ref>[https://www.reddit.com/r/fo4/comments/rglcma/just_completed_mass_fusion_for_the_institue_lost/ Boston Airport rocket turrets attacking Brotherhood guards after the completion of Mass Fusion]</ref> 
+
+The settlement zone covers the exterior waiting area at the northwestern end of the terminal, with the [[Workshop (Fallout 4)|workshop]] against the terminal's outer wall. A small portion of the upper level overhanging the workshop can also be developed. When initially reached there are a large number of airport benches available for scrapping or storing (and a few more accessible in the front portion of the upper level). 
+
+The settlement is subject to significant restrictions, as several [[Fallout 4 settlement objects|settlement objects]] cannot be built:
+* A [[recruitment radio beacon]] cannot be built.
+* Crops cannot be planted, nor can [[garden plot]]s be built.
+* [[Water purifier (Fallout 4)|Water purifiers]] cannot be built, as the settlement radius does not extend to the water. Only pumps can be used to provide a water supply, which can be built only on certain patches of the ground.
+* [[Guard post (Fallout 4)|Guard posts]] and [[artillery piece (Fallout 4)|artillery pieces]] cannot be built. The only way to improve settlement defense is to use [[Automated turret (Fallout 4)#Settlement turrets|turrets]]. However, Vault-Tec-type guard posts can be built if the ''[[Vault-Tec Workshop]]'' [[Fallout 4 add-ons|add-on]] is installed.
+* Stores and [[scavenging station]]s cannot be built, but [[trade caravan post]]s can. However, with the [[Coffee and Donuts Workshop Pack]] [[Creation Club]] add-on installed, a [[Slocum's Joe Shop]] can be constructed.
+
+==Inhabitants==
+* [[Gavil|Knight Sergeant Gavil]]
+* [[Lucia (Fallout 4)|Knight Lucia]]
+* [[D. Clarke|Initiate Clarke]]
+* [[Ingram|Proctor Ingram]]
+* [[Madison Li]] (optional)
+* [[Professor Scara]] (optional)
+
+==Notable loot==
+===Pre-Brotherhood arrival===
+* [[Fusion core (Fallout 4)|Fusion core]] - On the first floor of the terminal, in the generator at the southeastern end.
+* [[Fat Man (Fallout 4)|Fat Man]] - On the runway, in a van near the water. From the Boston Airport fast travel location, proceed east. The fuselage of a crashed Skylanes Air flight will be ahead; the Fat Man is in a van near the water's edge on the far side of the flight wreckage.
+* [[Mini nuke (Fallout 4)|Mini nuke]] - On the second floor of the terminal, initially guarded by a [[Glowing one (Fallout 4)|glowing one]] just above the workshop in the northwestern section and just outside the build boundary. The mini nuke respawns frequently.
+* [[Bottle message - Need a Hand]] - Note, located in the sand at the southeast point of Boston Airport peninsula, on the beach facing [[Fort Strong]] between a giant piece of driftwood and three wooden pallets. Near the thin trees when viewed from the airport.
+
+===Post-Brotherhood arrival===
+* [[Supply log]] - On the first floor of the terminal, on the desk next to the supply depot terminal in the southeastern section. Only present during the quest [[Duty or Dishonor]].
+* [[Fallout 4 keys#Lucia's personal key|Lucia's personal key]] - On [[Lucia (Fallout 4)|Lucia]]. Opens her footlocker aboard the ''Prydwen''.
+* Three sets of [[T-60 power armor (Fallout 4)|BOS II T-60 power armor]] - Worn by sentries. The sentries will maintain their posts even after their armor is stolen, but if they are killed, they will eventually respawn with new sets of armor.
+
+==Related quests==
+{{columns|2|
+* [[Airship Down]]
+* [[Duty or Dishonor]]
+* [[Learning Curve]]
+* [[Liberty Reprimed]]
+* [[Reveille]]
+* [[Rockets' Red Glare]]
+* [[The Molecular Level]]
+* [[With Our Powers Combined]]
+}}
+
+==Notes==
+* The door to the left of the workshop cannot be disabled with console commands as it has an enable parent, but the door to the right can be disabled.
+* If one idles for a certain amount of time in the area cell of the airport with [[Cait]] as an active companion, she may comment on the belief that the site received a direct hit during the [[Great War]].<ref>[[Cait]]: ''"Looks like the airport took a direct hit during the war."''<br />([[CompanionCait.txt/COM|Cait's companions dialogue]])</ref>
+* If [[X6-88]] is brought to the airport, the spotlights will lock onto him and begin beeping, but the Brotherhood of Steel soldiers will do nothing. In contrast, if [[Danse|Paladin Danse]] is brought along, the lights will not lock onto him, despite him being a synth. However, if Danse is sent to the airport after sparing him in [[Blind Betrayal]], an endless battle between Danse and the Brotherhood personnel and their automated turrets will result. If [[Liberty Prime]] was reactivated during [[Liberty Reprimed]] and [[Ad Victoriam]] was completed for the Brotherhood, Prime will also engage Danse in battle. Because Prime's programming forces him to use his nukes more often than his lasers in combat, this will usually result in the Brotherhood forces on the ground being annihilated while the immortal Danse is still firing at Prime.
+* There are two unique Brotherhood soldiers at the airport whose level and rank correspond with the Sole Survivor's level. The first is patrolling in full combat armor around Prime's fortified concourse, and the second is the soldier in power armor guarding the northwest entrance to the fortified area. At level 56, the patrolling soldier is a level 68 star paladin, while the soldier guarding the entrance is a level 61 paladin-commander.
+* When the ''Prydwen'' crashes down onto the airport in the relevant quest(s), it may look as though the ensuing explosion will destroy everything present. However, both the control tower and terminal building remain standing. The most severely damaged area is the concourse between the terminal building and the pre-War aircraft wreckage, due to the overwhelming presence of the ''Prydwen'' and the destruction caused by its abrupt landing. The airship's rear section has become partially embedded in the earth or submerged in the ocean, while the front half has been blown open, with only the bent metal framework of the craft intact. Approaching the front section will result in taking damage from the flames.
+* Following the completion of the Brotherhood version of [[The Nuclear Option (Brotherhood of Steel)|The Nuclear Option]], Liberty Prime will patrol an area near the settlement permanently.
+
+===Companion comments===
+* When at this location [[Fallout 4 companions|companions]] make comments, which are activated before the concourse barricades. Some companions have a second set of comments that activate after [[Shadow of Steel]] when the airport is taken over by the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]. [[X6-88]] has no unique comments.
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Location comments
+|-
+! style="width: 15%; colspan=2" | Character
+! style="width: 10%;" | Specific location
+! style="width: 75%;" | Comment
+|-
+| [[Cait]]
+| Barricades
+| "Would be nice to fly away and leave the Commonwealth behind... but is there anythin' worth seein' out there?"
+|-
+| [[Codsworth]]
+| Barricades
+| "{{Tooltip|Ah the airport. Once a bustling hub of activity... now a glorified scrap yard.|Neutral}}"
+|-
+| [[Curie]]
+| Barricades
+| "Ahh, the airport. Can we fly to Los Angeles? I hear it is most lovely there."
+|-
+| [[Danse]]
+| Barricades <!-- Does this have a quest relation? ie a quest and/or before/after BoS arrival -->
+| "{{Tooltip|Having the Prydwen moored above the airport keeps the Brotherhood within striking distance of the city.|Confident}}"
+|-
+| [[Deacon]]
+| Barricades
+| "The airport. One of Tinker's favorite salvaging spots."
+|-
+| rowspan=2 | [[John Hancock]]
+| Barricades
+| "{{Tooltip|The airport, huh? Really seein' the sights, aren't we.|Sarcastic. / Sarcastic}}"
+|-
+| Barricades, after the Brotherhood arrive
+| "{{Tooltip|Brotherhood of Steel thinks Ghouls are all monsters. Let's see 'em make a move. I'll show 'em who the monster is.|Walking into the base of an enemy who loathes you. / Confident}}"
+|-
+| [[Robert MacCready]]
+| Barricades
+| "It's not the flying that would make me nervous, it's the crashing part."
+|-
+| rowspan=2 | [[Nick Valentine]]
+| Barricades
+| "{{Tooltip|If you're looking to do some salvage, you've come to the right place.|Neutral}}"
+|-
+| Barricades, after the Brotherhood arrive
+| "{{Tooltip|The airport, huh? You sure you want to waltz through Brotherhood HQ with a Synth at your side?|Concerned}}"
+|-
+| rowspan=2 | [[Piper Wright]]
+| Barricades
+| "{{Tooltip|The mystery. The intrigue. The airport.|Sarcastically making fun of the player taking her to the airport. / Sarcastic}}"
+|-
+| Barricades, after the Brotherhood arrive
+| "{{Tooltip|Cold steel, angry scowls, lousy hair cuts. All the touches I've come to expect from the Brotherhood.|Sarcastic. / Sarcastic}}"
+|-
+| [[Preston Garvey]]
+| Barricades
+| "{{Tooltip|Man... just look at all these old planes... it's hard to believe they could actually fly.|Surprised}}"
+|-
+| [[Strong]]
+| Barricades, after the Brotherhood arrive
+| "Strong hates Steel Brotherhood."
+|}
+
+==Appearances==
+Boston Airport appears only in ''[[Fallout 4]]''.
+
+==Behind the scenes==
+* Boston Airport is based on Boston's [[Wikipedia:Boston Airport|Logan International Airport]], which has the same international code, "BOS."
+* The airport's international code could be a double entendre, due to the relation between the international code and the resident faction's acronym.
+
+==Bugs==
+* {{Platforms|pc}} If ''[[Wasteland Workshop]]'' is installed and aggressive creatures have been trapped and controlled by a [[beta wave emitter]], and/or if crafted robots are present, the start of Liberty Reprimed may allow these creatures or robots to clip through the workshop wall into the previously locked Prime workshop area and kill the attendant scribes. This apparently has no effect on the quest beyond temporarily interrupting [[Ingram|Proctor Ingram]]'s initial speech when she runs to defend the scribes.{{Verify|verified}}
+* {{Platforms|ps4}}. The ''Prydwen'' nearby is marked on the Pip-Boy map as a settlement, complete with population and happiness gauge, but it has no functions as a settlement (no workshop, etc.). If a supply line is set to connect to Boston Airport, the map will show it connecting to The ''Prydwen''{{'}}s icon instead.
+* {{Platforms|ps4}}. Despite the settlement not allowing food production (requiring it to be linked to a supply line), settlers will still complain about lack of food.
+
+==Gallery==
+<gallery widths="200" captionalign="center">
+EastBostonRoadsign-Fallout4.jpg|Road sign
+BostonAirport-Sign-Fallout4.jpg|Welcome sign
+FO4 Boston Airport TV 1.png|Overview
+BostonAirport1-Fallout4.jpg|Terminal and control tower
+FO4_Boston_Airport_Arrivals_Terminal.jpg|Terminal
+FO4_Boston_Airport_Control_Tower.jpg|Control tower
+FO4_Boston_Airport_Main_Concourse.jpg|Brotherhood concourse
+BostonAirport-Defenses-Fallout4.jpg|Brotherhood concourse
+BostonAirport-Depot-Fallout4.jpg|Brotherhood supply depot
+BostonAirport-Vertibird-Fallout4.jpg|Brotherhood vertibird helipad
+BostonAirport-FiringRange-Fallout4.jpg|Brotherhood firing range
+Boston Airport.png|The ''Prydwen''
+BostonAirportRuins-Fallout4.jpg|Settlement area
+FO4_Boston_Airport_Departure_Terminal_Parking_Lot.jpg|Parking garage
+FO4_Boston_Airport_Maintenance_Warehouse.jpg|Warehouse
+FO4_Boston_Airport_Aircraft_Wreckage.jpg|Airplane wreckage
+FO4 Airline BOS 1.jpg|[[Skylanes Air]] wreckage
+FO4 Airline BOS 3.jpg|Skylanes Air wreckage
+HorizonAirlinesWreck-Fallout4.jpg|[[Horizon Airlines]] wreckage
+FO4 Airline BOS 2.jpg|Horizon Airlines wreckage
+Supply_Log.png|[[Supply log]]
+Mini_nuke_Boston_Airport.jpg|[[Mini nuke (Fallout 4)|Mini nuke]]
+Boston_Airport_Fat_Man.jpg|[[Fat Man (Fallout 4)|Fat Man]]
+FO4 Bottle message - Need a Hand.jpg|[[Bottle message - Need a Hand]]
+Armed frag mines Boston Airport.jpg|Armed [[Fragmentation mine (Fallout 4)|frag mines]]
+AWB and WWB Boston Airport.jpg|[[Armor workbench (Fallout 4)|Armor workbench]] and [[Weapons workbench (Fallout 4)|weapons workbench]]
+Workshop Boston Airport.jpg|[[Workshop (Fallout 4)|Workshop]]
+FO4 Road sign texture 19.png|Road sign
+Boston Logan Airport E3 concept art.png|Concept art
+Art of Fo4 Airport 1.jpg|''[[The Art of Fallout 4]]''
+Art of Fo4 Airport 2.jpg|''The Art of Fallout 4''
+Fallout magic Skycloud Expanse.png|''[[Magic: The Gathering]]'' card
+Fallout magic Skycloud Expanse Extended Art.png|Extended Art
+FOSO Ingram wallpaper.jpg|Control tower shown in the background of [[Ingram|Proctor Ingram's]] ''[[Fallout Shelter Online]]'' wallpaper
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+<References group="Non-game" />
+
+{{Navbox locations FO4}}
+{{Navbox settlement FO4}}
+
+[[Category:Fallout 4 settlements]]
+[[Category:Brotherhood of Steel locations (Fallout 4)]]
+[[Category:East Boston]]
+[[Category:Airports]]
+
+[[de:Flughafen Boston]]
+[[es:Aeropuerto de Boston]]
+[[fr:Aéroport de Boston]]
+[[pt:Aeroporto de Boston]]
+[[ru:Бостонский аэропорт]]
+[[uk:Бостонський аеропорт]]
+[[zh:波士頓機場]]

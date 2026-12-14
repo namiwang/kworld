@@ -1,0 +1,59 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/glory
+  kind: wiki
+  title: Glory
+  work: falloutwiki
+  text: sources/falloutwiki/glory.wikitext
+  url: https://fallout.fandom.com/wiki/Glory
+  license: CC BY-SA 3.0
+  revision: "4678708"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Glory
+    id: glory
+    type: Person
+    summary: Glory, originally G7-81, is a synth member of the Railroad in 2287. She is a "heavy" for the Railroad, sent on their most dangerous and combat-heavy missions. Despite this, she prefers not to engage in assignments where she must kill synths, even Generation 1 or 2 models.
+    payload:
+      falloutwiki:
+        quests: Road to Freedom; Tradecraft; Emergent Behavior; Memory Interrupted; Precipice of War; Tactical Thinking; End of the Line
+        level: 22 → 38
+        derived: "Hit Points: 250 → 550"
+        aggression: Aggressive
+        confidence: Average
+        assistance: Helps Allies
+        hair color: Silver
+        eye color: Brown
+        hairstyle: HairFemale31
+        height: "1.00"
+        class: CourserClass
+        categories:
+          - Fallout 4 synth characters
+          - Fallout 4 Railroad characters
+          - "Fallout: Wasteland Warfare characters"
+          - Fallout Shelter Online characters
+        infobox: character
+claims:
+  - subject: Glory
+    prop: race
+    value: Synth
+    quote: "[[Synth]]"
+  - subject: Glory
+    prop: gender
+    value: Female
+    quote: Female
+  - subject: Glory
+    prop: memberOf
+    ref: The Railroad
+    soft: true
+    quote: "[[The Railroad]]"
+  - subject: Glory
+    prop: occupation
+    value: Heavy agent
+    quote: Heavy agent
+  - subject: Glory
+    prop: foundAt
+    ref: Railroad HQ
+    soft: true
+    quote: "[[Railroad HQ]]"

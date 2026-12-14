@@ -1,0 +1,238 @@
+{{Infobox location
+|games            =FO4
+|type             =Vault
+|image            =Vault 111.png
+|map marker       ='''Vault 111'''
+|map marker image =FO4 map Vault 111.jpg
+|local map        =Vault_111_local_map.png
+|factions         =
+|part of          =[[The Commonwealth]]
+|doctors          =
+|leaders          =[[Vault 111 overseer]] (formerly)
+|owners           =[[Vault-Tec Corporation|Vault-Tec]] (pre-War)
+|creatures        =[[Radroach (Fallout 4)|Radroaches]]
+|quests           ='''[[War Never Changes]]<br />[[Out of Time]]<br />[[Dangerous Minds]]'''
+|terminal         =[[Vault 111 terminal entries]]
+|cell name        =PrewarVault111Ext (pre-War)<br />Vault111Ext (post-War)<br />PrewarVault111 (interior pre-War)<br />Vault111Cryo (interior post-War)<br />POIJoel07 (southwest)
+|refid            ={{ID|000a8031}} (pre-War)<br />{{ID|0000dd41}} (post-War)<br />{{ID|000ca260}} (interior pre-War)<br />{{ID|000016d8}} (interior post-War)<br />{{ID|00dd63}} (southwest)
+}}
+
+{{Quotation|No need to worry, folks! We'll get everyone situated in your new home. Vault 111! A better future. Underground!|[[Vault 111 overseer]]|sound=FO4 Vault 111 overseer NoNeedToWorry.ogg}}
+
+'''Vault 111''' is a [[Vault-Tec Corporation|Vault-Tec]] [[Vault]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]], and a [[Fallout 4 locations|location]] in ''[[Fallout 4]]''.
+
+==Background==
+Overlooking [[Sanctuary Hills]], Vault 111 was designed by Vault-Tec to observe the effects of long-term [[Cryonics|cryonic stasis]] on unsuspecting test subjects. Vault 111's staff consisted of an [[Vault 111 overseer|overseer]] and a small team of scientists, security guards and facility maintenance personnel employed on a short-term basis. Test subjects were lured to Vault 111 from the nearby neighborhoods of Sanctuary Hills and [[Concord]].
+
+[[File:FO4 Vault 111 gate.png|thumb|250px|left|The residents of Sanctuary Hills desperate to get past the security checkpoint]]
+
+On the morning of the [[Great War]], many of the residents fled to Vault 111. However, a security team prevented unauthorized residents from entering, including the [[Vault-Tec rep]] who advertised the Vault to the Sole Survivor. Those who were allowed to pass waited on a gear-shaped platform to descend, including the Sole Survivor, their spouse, and their son [[Shaun]]. A nuke on the horizon caused a blast that reached all the way to Vault 111 with the surviving residents barely making it inside. Soon after, the residents were given their [[Vault 111 jumpsuit|jumpsuits]] and were placed into stasis pods after being told that the pods were decontamination pods.<ref>[[Vault 111 terminal entries#VAULT 111 SECURITY INSTRUCTIONS|Vault 111 terminal entries; security terminal, VAULT 111 SECURITY INSTRUCTIONS]]</ref><ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"Those who reserved spots in Vault 111 had no idea they would be cryogenically frozen. In fact, almost every Vault was actually a secret social experiment conducted by Vault-Tec."''</ref>
+
+[[File:Fo4 V111 TV 15.png|thumb|250px|The cryo-stasis pod room built for the experiment]]
+
+According to Vault-Tec standard operating procedures, Vault 111 was to remain sealed for a minimum of 180 days, after which the Vault could be opened upon receipt of an "all-clear signal" from Vault-Tec, or at the overseer's discretion. However, after the 180-day mandatory shelter period elapsed, Vault 111 received no signal, and its staff faced dwindling supplies. Despite requests from the security staff, the overseer refused to unseal the Vault door, concerned that the radiation outside the Vault had not declined enough to be survivable.<ref>[[Vault 111 terminal entries#Preparations|Vault 111 terminal entries; overseer's terminal, Preparations]]</ref><ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"Vault 111, constructed by Vault-Tec, was built to serve the residents of Sanctuary Hills and Concord in the event of an atomic war."''</ref><ref>[[Vault 111 terminal entries#Mandatory Shelter Period|Vault 111 terminal entries; security terminal, Mandatory Shelter Period]]</ref>
+
+Shortly after, a faction led by the Vault's security engaged in mutiny against the overseer and science team in an effort to unseal the Vault door and leave the Vault. In response, the overseer placed the Vault on lockdown and demanded all staff to hand over any food, weapons, and medicine. There is no further account of events to be found, as the logs end here on both the [[Vault 111 terminal entries|security terminal and the overseer's terminal]].<ref>[[Vault 111 terminal entries#All-Clear Message|Vault 111 terminal entries; security terminal, All-Clear Message]]</ref><ref>[[Vault 111 terminal entries#LAST ENTRY|Vault 111 terminal entries; security terminal, LAST ENTRY]]</ref>
+
+[[File:FO4 Kidnapping Shaun.jpg|thumb|250px|A version of Shaun's abduction in which [[Nora]] is killed]]
+
+In [[Timeline (2200-2249)#2227|2227]], the Institute discovered the location of the Vault, along with the fact that it contained [[Shaun|an infant]] whose DNA would be completely uncorrupted by post-War radiation. This infant was Shaun, the son of the Sole Survivor. Seeking a source of pure human DNA to form the basis of their [[generation 3 synth]]s, they sent their agent [[Conrad Kellogg]] and two scientists to retrieve the infant. However, the child was in a cryo-stasis pod with the Sole Survivor's spouse. When said spouse wouldn't hand over their son, Kellogg murdered them while the [[Sole Survivor]] watched helplessly, trapped in their own pod, before being placed into stasis once again. 
+
+In [[Timeline (2250-2300)#2287|2287]], the Sole Survivor awoke in Vault 111 after being held in cryogenic stasis for 210 years.<ref group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]] Collector's Edition'' p. 257: '''''"[1.01] VAULT 111'''<br />Vault-Tec Calling! We are pleased to reveal your new home underground. Despite an initially chilly reception, you may find this location to be the safest around, especially as the population has thinned out quite considerably since you were frozen."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map Zone 1]])</ref> Upon accessing the Vault 111 monitoring terminal, they learned that all of the other subjects that had entered the Vault, except for themselves, their spouse and their child, had died of "asphyxiation due to life support failure." The Sole Survivor discovers that Kellogg had been directed not to reactivate the life support for the other residents and not to release them. Sixty years later, due to an "error" in Vault 111, the Sole Survivor was released from their cryo-stasis pod and escaped. However, it is later revealed that the release was a personal choice made by Shaun, now director of the Institute, and not a Vault system error as initially thought.
+
+{{CCC}}
+([[FEVer Dreams]]) In [[Camp Jefferson]], the Sole Survivor may hallucinate an [[Vault 111 hallucination|idealized version of Vault 111]] due to mutations brought on by [[Forced Evolutionary Virus]] exposure.
+{{CCC|end}}
+
+==Layout==
+Unlike other Vaults, the entrance to Vault 111 not only has an atypical pneumatic hull but also acts as a hatch which gives way to an interior elevator. The inner door opens first, followed by the hatch opening. While painted in the prelude, the Vault door is rusted and dull after the Great War. There was also a security checkpoint, a feature that most other Vaults lacked. Most of the other rooms in Vault 111 include a reactor room, a recreational area for Vault staff and the overseer's office. The Vault is significantly smaller as compared to other Vault-Tec Vaults, due to the nature of the experiment.
+
+After the release of the Sole Survivor, the Vault shows obvious signs of neglect. Frozen mummified corpses are in the pods, skeletal remains of some of the killed occupants are scattered around the interior with signs of violence and much of the machinery is no longer in proper working order. [[Radroach (Fallout 4)|Radroaches]] have also invaded the Vault and serve as the Sole Survivor's first encountered enemies. However, despite the complete lack of maintenance for nearly 210 years, the Vault interior is in good condition compared to other abandoned/fallen Vaults encountered in the [[Capital Wasteland]], the [[Mojave Wasteland]] and even some of the other Vaults within [[the Commonwealth]].
+
+==Inhabitants==
+;Test subjects:
+{{Columns|3|
+* [[Nate]]
+* [[Nora]]
+* [[Shaun]]
+* [[Able (male)|Mr. Able]]
+* [[Able (female)|Mrs. Able]]
+* [[Callahan (male)|Mr. Callahan]]
+* [[Callahan (female)|Mrs. Callahan]]
+* [[Cofran (male)|Mr. Cofran]]
+* [[Cofran (female)|Mrs. Cofran]]
+* [[Cindy Cofran]]
+* [[DiPietro]]
+* [[Russell]]
+* [[Whitfield (male)|Mr. Whitfield]]
+* [[Whitfield (female)|Mrs. Whitfield]]
+}}
+;Staff:
+* [[Vault 111 overseer]]
+* [[Vault-Tec doctor]]
+* [[Vault-Tec security]]
+* [[Stanley (Fallout 4)|Stanley]]
+* [[Vault-Tec scientist]]
+* [[Vault-Tec staff]]
+* [[Nordhagen]]
+
+==Notable loot==
+* [[Cryolator (Fallout 4)|Cryolator]] - In a display case in the overseer's office behind a Master lock.
+* [[Pip-Boy 3000 Mark IV]] - On the skeletal remains of a Vault 111 scientist next to the Vault door.
+* [[Red Menace (Fallout 4)|Red Menace]] - [[Fallout 4 holotape games|Minigame]] holotape, in the recreation area terminal.
+* [[Vault 111 jumpsuit]] - On a table to the right in the second cryo pod room and another near the skeleton in the entrance hall (where they were handed out upon entry).
+* [[Wedding ring (Fallout 4)|Wedding ring]] - On the corpse of the Sole Survivor's spouse.
+* [[Baton (Fallout 4)|Security baton]] - On a crate across from the generators, and on a table outside the cafeteria.
+* [[10mm pistol (Fallout 4)|10mm pistol]] - Near the overseer's terminal, and on a shelf next to the [[Cryolator (Fallout 4)|Cryolator]].
+* [[Stimpak (Fallout 4)|Stimpaks]] - In the security office across from the generators, and on the overseer's desk, left side. 
+
+==Notes==
+* Re-entering the Vault is done by pressing the red button within the command station next to the Vault entrance. From here stand on the platform again.
+* In [[Survival mode]], the water fountain can be used to fill any type of empty bottles with purified water.
+* The pool of water near the entrance is irradiated. The water that comes out of the sinks and fountain, however, is radiation-free.
+* Two [[Baton (Fallout 4)|security batons]] and two [[10mm pistol (Fallout 4)|10mm pistols]] can be found in Vault 111. What makes these weapons unique is that they will always automatically be equipped when picked up, even if they are modified and renamed at a weapon modding station.
+* Four [[Stimpak (Fallout 4)|stimpaks]] can be found in Vault 111. What makes these stimpaks unique is that they will automatically be favorited immediately when picked up.
+* Attempting to open any of the cryo pods other than the [[Sole Survivor]]'s spouse's pod or attempting to close the Sole Survivor's pod will cause the Vault 111 computer to say "Malfunction in cryo pod manual release override."
+* Items that are placed in Vault 111 will save, so the location may be used as another home. However, the beds and seats in this location cannot be used to sleep or wait in this location.
+* When returning to Vault 111, one can still interact with the skeletons and pods and the Sole Survivor will act like they did the moment exiting the cryo pod, still making the same comments, such as ''Am I the only one left?'' or ''What happened here?''.
+* Vault 111 is very small compared to other Vaults and lacks many design features that are standard in other Vaults. As dwellers were placed in cryogenic stasis, less space was needed for the additional supplies and amenities needed had the dwellers been awake.
+* There is actually an empty cryo pod in the same room the Sole Survivor and their family were cryogenized, besides the one in which the Sole Survivor was frozen. It is the first one on the left from the entrance of the room. The terminal next to it states "Occupant Status: Not Applicable" regarding it, and all the other pods were already occupied before their inhabitants died. However, the [[Vault 111 terminal entries#Overseers log|overseer's terminal]] states all enrolled residents made it to the shelter before the bombs dropped.<ref>[[Vault 111 terminal entries#October 23|Vault 111 terminal entries; overseer's terminal, October 23]]</ref>
+* In the second cryo chamber, the pods are numbered C9 - C14 but the occupation status in the terminal has entries on B1 - B6.
+* On the overseer's terminal, the occupant of pod C3 is listed as a female. However, pod C3 actually holds [[Callahan (male)|Mr. Callahan]].
+* There is a small makeshift observation post to the southwest of the Vault that has a [[Railsign]] indicating the presence of a nearby ally.
+* Vault 111 uses a different design for its corridors giving them a more tube-like appearance, and the doors look bulkier than the doors in other Vaults. [[Vault 4|Vaults 4]], [[Vault 32|32]], and [[Vault 33|33]] also use these rounded corridors in some areas.
+* During the pre-War portion of the game, the news anchor on the TV notes that there are still openings in Vault 111.
+* When opening the Vault door debris can be seen getting sucked towards the door, which seems to indicate a pressure imbalance.
+* Vault 111 is the only Vault in the game that can be seen opening from the inside.
+* Vault 111 is one of four Vaults to include cryogenic stasis pods, the others being [[Vault 96]], [[Vault 31]], and Vault 4. The pods in 111 and 96 follow a different visual design than those in 31 and 4.
+
+===Companion comments===
+* When at this location, [[Fallout 4 companions|companions]] make comments, which are activated near the pod containing the body of [[Nate]]/[[Nora]] in the cryonic stasis room. [[Curie]], [[Deacon]], and [[Strong]] have no unique comments.
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Location comments
+|-
+! style="width: 15%;" | Character
+! style="width: 85%;" | Comment
+|-
+| [[Cait]]
+| "{{Tooltip|I know this must be difficult for you... I... I'm here if you need to talk.|Rare moment of tenderness / Somber}}"
+|-
+| [[Codsworth]]
+| "{{Tooltip|Oh dear, is that... mum?|Worried at first... Then realizes it's the body of the player's spouse. "Mum" addresses the corpse. Very upset, almost shaken at seeing the body. / Sad}} {{Tooltip|Sir, I'm... I'm so sorry.|Very sad and apologetic. Seeing the player's dead spouse. / Sad}}" (Male PC)<br />"{{Tooltip|Oh dear, is that... sir?|Worried at first... Then realizes it's the body of the player's spouse. "Sir" addresses the corpse. Very upset, almost shaken at seeing the body. / Sad}} {{Tooltip|Mum, I'm... I'm so sorry.|Very sad and apologetic. Seeing the player's dead spouse. / Sad}}" (Female PC)
+|-
+| [[Danse]]
+| "{{Tooltip|Take as long as you need, soldier.|Respect, a touch of regret. A rare moment of feeling. / Somber}}"
+|-
+| [[John Hancock]]
+| "{{Tooltip|Damn. Hey, look, if you wanna get outta here...|Looking at the corpse of the player's spouse. / Concerned}}"
+|-
+| [[Robert MacCready]]
+| "{{Tooltip|Hey, I'm really sorry. We don't have to be here if you don't want to... I... I'll leave you alone.|Rare moment of tenderness. Falter at end / Somber}}"
+|-
+| [[Nick Valentine]]
+| "{{Tooltip|Now that's not... oh. Oh, I'm so sorry.|Looking at the corpse of the player's spouse. Initially confused, then realizing who it is. / Concerned}}"
+|-
+| [[Piper Wright]]
+| "{{Tooltip|Is, is that who I think it is? You okay?|Looking at the corpse of the player's spouse. / Concerned}}"
+|-
+| [[Preston Garvey]]
+| "{{Tooltip|Is this...? Oh. I'm really sorry, General. Take all the time you need.|looking at the player's spouse's body / Somber}}"
+|-
+| [[X6-88]]
+| "{{Tooltip|This was your spouse? My condolences.|Respect, a touch of regret. A rare moment of feeling.}}"
+|}
+
+==Appearances==
+Vault 111 appears {{In|FO4}} and {{In|FORPG|noin}}. It is also mentioned in descriptions of ''[[Bethesda Pinball]]''{{'}}s ''Fallout'' table, which is heavily based on ''Fallout 4''.
+
+==Behind the scenes==
+* The Top Ten list on the recreation terminal in Vault 111 contains a list of shorthand versions of some of the [[Fallout 4 console commands|console commands]] that are available to use in game.
+* The cryogenic experiment for Vault 111 was first conceived when [[Emil Pagliarulo]] visited the [[wikipedia:Massachusetts Institute of Technology|Massachusetts Institute of Technology]] and saw a cryogenics lab with giant cryotanks in a side tunnel. He sent selfies to [[Todd Howard]] posing with them, and described that as the point where "the story started to take a life of its own."<ref group="Non-game">[https://youtu.be/QKn9yiLVlMM?t=4231 The History of Bethesda Game Studios] - [[Emil Pagliarulo]]: ''"Y'know, the whole cryo hook of Fallout 4 - I was wandering in a side tunnel down this corridor in MIT, there's this cryo lab with these giant cryotanks. And I sent these, like, selfies and sent them to Todd and was like [thumbs up and a smile]. And then I knew back then, the story just started to take on a life of its own..."''</ref>
+* Developer [[Daniel T. Lee]] worked on visual effects featured in Vault 111, including the opening of the [[Vault door]], the elevator, the cryo pods and the [[Sole Survivor]]'s hand against the sunlight when emerging from the Vault.<ref group="Non-game">[https://www.youtube.com/watch?v=n_vxm8svHko Bethesda Game Studios Developer Spotlight - Dan Lee]</ref>
+* Vault 111 also appears in ''Minecraft'' as a location in the cross-promotional [[Fallout Mash-Up (Minecraft)|Fallout Mash-Up Pack]].
+* {{cut}} There is an unused asset for a Vault 111 security guard [[Skeleton (Fallout 4)|skeleton]]. Based on its [[editor ID]] (<tt>MQ102V111GuardSkeletonContainer</tt>), it was intended to be used in the post-War version of Vault 111 during [[Out of Time]], and its inventory indicates it was intended to hold weapons obtained during the quest.
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} If [[Nora]]'s/[[Nate]]'s pod isn't opened and their wedding ring not retrieved before leaving the Vault during [[Out of Time]], going back will still trigger the same dialogue ("I'll find [[Shaun]]") even after completion of the main game. This is the same with all the dialogue from activating the pods, and the Sole Survivor shouting if they're the only one alive, why Vault-Tec would do this, etc.{{verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} The vault door may not open. The alarm will come on and lights flash but nothing else happens.
+** {{Platforms|pc}} This can be fixed using this console command: {{console|000330c3.SendAnimEvent "Stage2"}}. Occasionally, leaving the game right before or after taking the Pip-Boy (but before trying to open the door) and launching it again will suffice to correct it.{{verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Dogmeat may grab the Cryolator when tasked to fetch any useful items in the overseer's room, even if the case is still locked. It may take several attempts for him to get it.{{verify|verified}}
+* {{Platforms|PC,xboxone}} The Vault elevator may not open. Using console commands to teleport outside Vault 111 and walking to the elevator point will start the starting animation, but you will not be able to edit your character, name, SPECIAL Stats or use V.A.T.S. There is no known fix for the bug.{{Verify|verified}}
+* Sometimes, the pipboy will vanish from your arm after activating the door. Using the console commands "additem 21b3b" and/or "equipitem 21b3b" will allow you to use it again, but it will not reappear on your arm in third person.
+* {{Platforms|xboxone}} The outside Vault elevator may have a black dome over it and entering it will result in an infinite loading screen. {{Verify|type=bug|19:56, 5 June 2026 (UTC)}}
+
+==Gallery==
+<gallery widths=200>
+Vault 111 pre war.png|Vault 111 hatch pre-War
+Vault111PeopleOutside.png|Vault 111 hatch right before the nuclear detonation
+Vault111-Fallout4.jpg|Vault 111, elevator descending just after the nuclear detonation
+Vault111WideOpen.png|Vault 111 hatch opened (post-War)
+FO4 Pre War billboard Sanct Hills.jpg|Sign outside of the gate
+Vault111Opening.png|Vault 111 door opening (as seen from the inside of the Vault)
+Vault 111 door opened.png|Vault 111 door opened
+Vault111ElevatorRising.png|Vault 111 hatch opening
+The Commonwealth vault.png|View of the wasteland after opening the Vault door
+FO4 Pre War Vault 111 supplies.jpg|Traveling to the cell reveals some supplies
+FO4 Pre War Vault 111 van.jpg|Vault Tec van
+FO4 Pre War Vault 111 vehicle.jpg|Pre-War machinery
+Fo4 V111 TV 21.png
+Fo4 V111 TV 20.png
+Fo4 V111 TV 19.png
+Fo4 V111 TV 18.png
+Fo4 V111 TV 17.png
+Fo4 V111 TV 16.png
+Fo4 V111 TV 14.png
+Fo4 V111 TV 11.png
+Fo4 V111 TV 10.png
+Fo4 V111 TV 9.png
+Fo4 V111 TV 8.png
+Fo4 V111 TV 7.png
+Fo4 V111 TV 6.png
+Fo4 V111 TV 5.png
+Fo4 V111 TV 4.png
+Fo4 V111 TV 3.png
+Fo4 V111 TV 2.png
+Fo4 V111 TV 1.png
+Fo4 V111 TV 6.png
+VSignWelcome01 d.png|Texture file
+Fo4 Sanct Hills cncpt 1.jpg|Concept art
+Cryopod_abduction_scene.jpg|Cryo pod abduction scene concept art
+FO4 Artof Get to vault.png|''[[The Art of Fallout 4]]''
+FO4 Artof V111 entrance.png|Vault entrance in ''The Art of Fallout 4''
+FO4 V111 Cryopods.png|Cryo pods in Vault 111
+FO4 V111 cryopods2.png
+FO4 V111 SS cryopod.png|Sole Survivor's cryo pod post-War
+FO4 Vault gear door 111.png
+Vault_111_main_entrance_unused.jpg|{{cut}} Unused main entrance interior and map
+Fo4_Art_Thanksgiving_2017_Vault_111.jpg|Concept art celebrating Thanksgiving Day in Vault 111, [https://twitter.com/Fallout/status/933745792489226242 Twitter]
+V111ElevPlatform01 d.png|Texture file
+Secret Lair x Fallout Winter Orb.png|''[[Magic: The Gathering]]''
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group=Non-game}}
+
+{{Navbox locations FO4}}
+{{Navbox Vault 111}}
+{{Navbox vaults}}
+
+[[Category:Vault 111| ]]
+[[Category:Fallout 4 locations]]
+[[Category:Fallout: The Roleplaying Game locations]]
+
+[[cs:Vault 111]]
+[[de:Vault 111]]
+[[es:Refugio 111]]
+[[fi:Vault 111]]
+[[fr:Abri 111]]
+[[hu:Vault 111]]
+[[it:Vault 111]]
+[[ja:Vault 111]]
+[[ko:볼트 111]]
+[[pl:Krypta 111]]
+[[pt:Refúgio 111]]
+[[ru:Убежище 111]]
+[[uk:Сховище 111]]
+[[zh:111号避难所]]

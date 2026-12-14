@@ -1,0 +1,190 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/diamond-city
+  kind: wiki
+  title: Diamond City
+  work: falloutwiki
+  text: sources/falloutwiki/diamond-city.wikitext
+  url: https://fallout.fandom.com/wiki/Diamond_City
+  license: CC BY-SA 3.0
+  revision: "4758135"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Diamond City
+    id: diamond-city
+    type: Place
+    names:
+      - Fenway Park
+    summary: Diamond City, also referred to as the "Great Green Jewel," is a fortified post-War settlement in the Fens neighborhood of Boston in the Commonwealth, built within the structure of Fenway Park, a pre-War baseball stadium.
+    payload:
+      falloutwiki:
+        type: diamond city
+        buildings: See all
+        crafting: Armor workbench (outside, east)
+        creatures: Brahmin; House cats
+        robots: Eyebots; Mister Handy; Protectrons; Takahashi
+        quests: "Quests: Confidence Man; Diamond City Blues; Getting a Clue; In Sheep's Clothing; Jewel of the Commonwealth; Out in Left Field; Painting the Town; Powering Up; Story of the Century; The Big Dig; The Devil's Due; The Disappearing Act; The Gilded Grasshopper; The Marowski Heist; Unlikely Valentine; ..."
+        population: 700-900 (as of 2086)
+        categories:
+          - Diamond City
+        infobox: location
+claims:
+  - subject: Diamond City
+    prop: containedIn
+    ref: The Fens
+    soft: true
+    quote: "[[The Fens]]"
+  - subject: Diamond City
+    prop: resident
+    ref: Crocker
+    soft: true
+    quote: "[[Crocker|Doc Crocker]]<br />[[Sun|Doctor Sun]]"
+  - subject: Diamond City
+    prop: resident
+    ref: Sun
+    soft: true
+    quote: "[[Crocker|Doc Crocker]]<br />[[Sun|Doctor Sun]]"
+  - subject: Diamond City
+    prop: leader
+    ref: Henry Roberts
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Henry Roberts]] (formerly)<br />[[McDonough|Mayor McDonough]] (2282-2288)<br />City council"
+  - subject: Diamond City
+    prop: leader
+    ref: McDonough
+    soft: true
+    from: "2282"
+    to: "2288"
+    quote: "[[Henry Roberts]] (formerly)<br />[[McDonough|Mayor McDonough]] (2282-2288)<br />City council"
+  - subject: Diamond City
+    prop: resident
+    ref: Arturo Rodriguez
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Becky Fallon
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Moe Cronin
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Myrna
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Percy (Fallout 4)
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Polly (Fallout 4)
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Scarlett (Fallout 4)
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Sheng Kawolski
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Solomon
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Takahashi
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Vadim Bobrov
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Wellingham
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Henry Cooke
+    soft: true
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: resident
+    ref: Paul Pembroke
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
+  - subject: Diamond City
+    prop: faction
+    ref: Diamond City security
+    soft: true
+    quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"
+  - subject: Diamond City
+    prop: faction
+    ref: Publick Occurrences
+    soft: true
+    quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"
+  - subject: Diamond City
+    prop: faction
+    ref: Valentine Detective Agency
+    soft: true
+    quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"
+  - subject: Diamond City
+    prop: faction
+    ref: Triggermen
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"
+  - subject: Diamond City
+    prop: faction
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"
+  - subject: Diamond City
+    prop: faction
+    ref: The Institute
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"
+  - subject: Diamond City
+    prop: faction
+    ref: Commonwealth Minutemen
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"
+  - subject: Diamond City
+    prop: faction
+    ref: The Railroad
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"

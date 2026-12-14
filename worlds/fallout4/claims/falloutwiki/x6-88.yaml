@@ -1,0 +1,82 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/x6-88
+  kind: wiki
+  title: X6-88
+  work: falloutwiki
+  text: sources/falloutwiki/x6-88.wikitext
+  url: https://fallout.fandom.com/wiki/X6-88
+  license: CC BY-SA 3.0
+  revision: "4761829"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: X6-88
+    id: x6-88
+    type: Person
+    names:
+      - X
+      - X6
+    summary: X6-88 is a Generation 3 synth and member of the Coursers in service to the Institute in 2287, operating in the Commonwealth to hunt down other synths trying to escape their creators. He is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        quests: Dangerous Minds (cameo); The Nuclear Option; Synth Retention
+        level: 10 → Player character level
+        aggression: Aggressive
+        confidence: Average
+        assistance: Helps Allies
+        hair color: Jet Black
+        eye color: None
+        hairstyle: Dishonorable discharge
+        height: "1.00"
+        categories:
+          - Fallout 4 synth characters
+          - Fallout 4 companions
+          - "Fallout: Wasteland Warfare characters"
+          - Institute characters
+          - Fallout Shelter Online characters
+          - "Fallout: The Roleplaying Game characters"
+        infobox: character
+claims:
+  - subject: X6-88
+    prop: race
+    value: Synth
+    quote: "[[Synth]]"
+  - subject: X6-88
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: X6-88
+    prop: memberOf
+    ref: The Institute
+    soft: true
+    quote: "[[The Institute]]<br />[[Synth Retention Bureau]]<br />[[Sole Survivor]] (optional)"
+  - subject: X6-88
+    prop: memberOf
+    ref: Synth Retention Bureau
+    soft: true
+    quote: "[[The Institute]]<br />[[Synth Retention Bureau]]<br />[[Sole Survivor]] (optional)"
+  - subject: X6-88
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[The Institute]]<br />[[Synth Retention Bureau]]<br />[[Sole Survivor]] (optional)"
+  - subject: X6-88
+    prop: occupation
+    value: Courser
+    quote: "[[Courser]]<br />[[Fallout 4 companions|Companion]] (optional)"
+  - subject: X6-88
+    prop: occupation
+    value: Companion
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Courser]]<br />[[Fallout 4 companions|Companion]] (optional)"
+  - subject: X6-88
+    prop: foundAt
+    ref: The Institute (location)
+    soft: true
+    quote: "[[The Institute (location)|The Institute]]"

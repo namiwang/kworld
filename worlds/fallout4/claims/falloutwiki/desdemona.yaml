@@ -1,0 +1,63 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/desdemona
+  kind: wiki
+  title: Desdemona
+  work: falloutwiki
+  text: sources/falloutwiki/desdemona.wikitext
+  url: https://fallout.fandom.com/wiki/Desdemona
+  license: CC BY-SA 3.0
+  revision: "4748689"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Desdemona
+    id: desdemona
+    type: Person
+    names:
+      - Dez
+      - Big D
+    summary: Desdemona, also known by her nickname Dez, is the leader of the secretive underground movement known as the Railroad in the Commonwealth in 2287. Believing synths to be sentient beings who deserve freedom and respect, the Railroad's mission is to help them flee the Institute, as well as protect them from the Brotherhood of Steel.
+    payload:
+      falloutwiki:
+        quests: Road to Freedom; Tradecraft; The Molecular Level; Boston After Dark; Memory Interrupted; Operation Ticonderoga; Underground Undercover; The Battle of Bunker Hill; Precipice of War; Rockets' Red Glare; The Nuclear Option; Burning Cover; Tactical Thinking; End of the Line; To the Mattresses
+        hair color: Red
+        hairstyle: Evening out
+        eye color: Hazel
+        special: →0
+        modspecial: →0
+        level: 8→94
+        aggression: Aggressive
+        confidence: Brave
+        assistance: Helps Friends and Allies
+        class: raiderClass
+        categories:
+          - Fallout 4 human characters
+          - Fallout 4 Railroad characters
+          - Fallout Shelter characters
+          - Fallout Shelter Online characters
+          - "Fallout: Wasteland Warfare characters"
+        infobox: character
+claims:
+  - subject: Desdemona
+    prop: race
+    value: Human
+    quote: "[[Human]]"
+  - subject: Desdemona
+    prop: gender
+    value: Female
+    quote: Female
+  - subject: Desdemona
+    prop: memberOf
+    ref: The Railroad
+    soft: true
+    quote: "[[The Railroad]]"
+  - subject: Desdemona
+    prop: occupation
+    value: Leader
+    quote: Leader
+  - subject: Desdemona
+    prop: foundAt
+    ref: Railroad HQ
+    soft: true
+    quote: "[[Railroad HQ]]"

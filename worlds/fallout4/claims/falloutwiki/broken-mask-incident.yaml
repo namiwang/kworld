@@ -1,0 +1,66 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/broken-mask-incident
+  kind: wiki
+  title: Broken Mask incident
+  work: falloutwiki
+  text: sources/falloutwiki/broken-mask-incident.wikitext
+  url: https://fallout.fandom.com/wiki/Broken_Mask_incident
+  license: CC BY-SA 3.0
+  revision: "4661287"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Broken Mask incident
+    id: broken-mask-incident
+    type: Event
+    names:
+      - Broken Mask Incident
+    summary: The Broken Mask incident is a mentioned-only event .
+    payload:
+      falloutwiki:
+        date: May 2229
+        casualties1: Mr. Carter
+        casualties2: Henry; Parents of Roslyn Chambers; Seven other individuals
+        next: CPG Massacre; Anti-ghoul decree of 2282
+        previous: Battle of Diamond City
+        categories:
+          - Diamond City
+          - Institute conflicts
+          - Events
+        infobox: event
+claims:
+  - subject: Broken Mask incident
+    prop: foundAt
+    ref: Diamond City
+    soft: true
+    quote: "[[Diamond City]], [[The Commonwealth|Commonwealth]]"
+  - subject: Broken Mask incident
+    prop: foundAt
+    ref: The Commonwealth
+    soft: true
+    quote: "[[Diamond City]], [[The Commonwealth|Commonwealth]]"
+  - subject: Broken Mask incident
+    prop: result
+    value: Deaths of Diamond City denizens
+    quote: "* Deaths of Diamond City denizens"
+  - subject: Broken Mask incident
+    prop: result
+    value: Synth infiltration paranoia begins
+    quote: "* Deaths of Diamond City denizens"
+  - subject: Broken Mask incident
+    prop: participant
+    ref: The Institute
+    soft: true
+    quote: "[[File:Fo4-institute-logo-orange.png|x14px]] [[The Institute]]"
+  - subject: Broken Mask incident
+    prop: participant
+    ref: Diamond City security
+    soft: true
+    quote: "[[File:Diamond City icon Recreated.png|x14px]] [[Diamond City security|Diamond City]]"
+events:
+  - type: historical
+    title: Broken Mask incident
+    time: "2229"
+    about: Broken Mask incident
+    quote: "[[Timeline (2200-2249)#2229|May 2229]]"

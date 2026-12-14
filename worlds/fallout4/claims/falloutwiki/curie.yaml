@@ -1,0 +1,99 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/curie
+  kind: wiki
+  title: Curie
+  work: falloutwiki
+  text: sources/falloutwiki/curie.wikitext
+  url: https://fallout.fandom.com/wiki/Curie
+  license: CC BY-SA 3.0
+  revision: "4761115"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Curie
+    id: curie
+    type: Person
+    summary: The Contagions Vulnerability Robotic Infirmary Engineer (CVRIE), typically shortened to Curie, is a robot residing within a secret wing of Vault 81 in the Commonwealth. By 2287, she is the sole working physician in the secret wing, trying to develop a universal cure long after her human colleagues have died. She is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        name: Curie
+        languages: English; French; Japanese
+        quests: Hole in the Wall; Emergent Behavior
+        level: 10→
+        special: "Miss Nanny:; Synth:"
+        derived: "{{derived stats|hp=440 (Miss Nanny); 670 (Synth)|dr=0|er=0}}"
+        aggression: Unaggressive (Miss Nanny); Aggressive (Synth)
+        confidence: Average (Miss Nanny); Brave (Synth)
+        assistance: Helps Allies
+        hair color: Deep Brown (Synth)
+        eye color: Hazel Blue (Synth)
+        hairstyle: HairFemale03 (Synth)
+        height: "1.00"
+        categories:
+          - Fallout 4 companions
+          - Fallout 4 doctors
+          - Fallout 4 robots and computers
+          - Miss Nanny characters
+          - Fallout 4 synth characters
+          - Fallout Shelter characters
+          - Fallout Shelter Online characters
+        infobox: character
+claims:
+  - subject: Curie
+    prop: race
+    value: Miss Nanny
+    quote: "[[Miss Nanny (Fallout 4)|Miss Nanny]]<hr />'''''Complete Emergent Behavior:'''''<br />[[Synth]]"
+  - subject: Curie
+    prop: gender
+    value: Female programming
+    qualifiers:
+      note: Miss Nanny
+    quote: Female programming (Miss Nanny)<br />Female (Synth)
+  - subject: Curie
+    prop: memberOf
+    ref: Vault-Tec Corporation
+    soft: true
+    qualifiers:
+      note: pre-War
+    quote: "[[Vault-Tec Corporation]] (pre-War)<br />[[Sole Survivor]] (optional)"
+  - subject: Curie
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Vault-Tec Corporation]] (pre-War)<br />[[Sole Survivor]] (optional)"
+  - subject: Curie
+    prop: occupation
+    value: Scientist
+    quote: "[[Fallout 4 scientists|Scientist]]<br />Physician<br />[[Fallout 4 companions|Companion]]"
+  - subject: Curie
+    prop: occupation
+    value: Physician
+    quote: "[[Fallout 4 scientists|Scientist]]<br />Physician<br />[[Fallout 4 companions|Companion]]"
+  - subject: Curie
+    prop: occupation
+    value: Companion
+    quote: "[[Fallout 4 scientists|Scientist]]<br />Physician<br />[[Fallout 4 companions|Companion]]"
+  - subject: Curie
+    prop: relative
+    ref: Kenneth Collins
+    soft: true
+    quote: "[[Kenneth Collins]] - AI creator<br />Sole Survivor - companion, potential [[Fallout 4 companions#Romance|romantic partn"
+  - subject: Curie
+    prop: relative
+    ref: Fallout 4 companions
+    soft: true
+    quote: "[[Kenneth Collins]] - AI creator<br />Sole Survivor - companion, potential [[Fallout 4 companions#Romance|romantic partn"
+  - subject: Curie
+    prop: foundAt
+    ref: Vault 81
+    soft: true
+    quote: "[[Vault 81]]"
+  - subject: Curie
+    prop: foundAt
+    ref: Vault 81
+    soft: true
+    quote: "[[Vault 81]]"

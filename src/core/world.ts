@@ -160,12 +160,22 @@ export class World {
     for (const e of this.events) this.applyEffects(e);
   }
 
-  /** Lower is more trusted. Order: position in `sources.ranking`, then work and chapter. */
+  /**
+   * Lower is more trusted. `sources.ranking` lists source ids, works, or source
+   * kinds (such as `authored`); the first entry that matches decides. Inside one
+   * rank, sources keep the order of their position in the work.
+   */
   sourceOrder(src: Source): number {
     const ranking = this.config.sources?.ranking ?? [];
-    let i = ranking.indexOf(src.id);
-    if (i < 0 && src.work) i = ranking.indexOf(src.work);
-    if (i < 0) i = ranking.length;
+    const keys = [src.id, src.work, src.id.split("/")[0], src.kind];
+    let i = ranking.length;
+    for (const key of keys) {
+      const at = key ? ranking.indexOf(key) : -1;
+      if (at >= 0) {
+        i = at;
+        break;
+      }
+    }
     return i * 1e6 + (src.position ?? 0);
   }
 

@@ -1,0 +1,198 @@
+{{Infobox location
+|games            =FO4
+|type             =church
+|image            =Old North Church.jpg
+|map marker       ='''Old North Church'''
+|map marker image =FO4 map Old North Church.jpg
+|local map        =Old North Church local map.png
+|part of          =[[North End]]
+|sections         =
+|connects to      =[[Railroad HQ]]
+|creatures        =[[Feral ghoul (Fallout 4)|Feral ghouls]]
+|crafting         =[[Cooking station (Fallout 4)|Cooking station]] (outside, northeast)
+|robots           =
+|leaders          =[[Desdemona]]
+|factions         =[[The Railroad]]<br />[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]] (optional)
+|owners           =[[National Park Service]] (pre-War)<ref name="plaque">[[:File:Bunker Hill Plaque.png|Bunker Hill placard]]</ref>
+|quests           =[[Road to Freedom]]
+|terminal         =
+|cell name        =OldNorthChurchExt<br />OldNorthChurch01 (interior)
+|refid            ={{ID|0000e019}}<br />{{ID|00066ef3}} (interior)
+|designer         =[[Justin Schram]]
+}}
+
+The '''Old North Church''' is a [[Fallout 4 locations|location]] in the [[North End]] of [[Boston]] in [[Timeline (2250-2300)#2287|2287]].
+
+==Background==
+Built in 1723, the Old North Church is the oldest standing church in Boston.<ref name="placard" /> It is also the tallest church, its steeple reaching 191 feet.<ref name="placard" /> On the night of April 18, 1775, British [[Smith (colonel)|Lieutenant Colonel Smith]] marched with 700 British soldiers to [[Concord]] on a mission to disarm the rebels. Using a plan devised by [[Paul Revere]], [[Robert Newman]] climbed to the top of this church and lit two lanterns to alert patriots that the Redcoats were coming up the [[Charles River]], thus inspiring [[Henry Wadsworth Longfellow|Longfellow's]] famous verse, "One if by land, two if by sea." The battles of Lexington and Concord that followed were the first of the [[American Revolutionary War]].<ref name="placard">[[Boston landmark inscriptions#Old North Church|Boston landmark inscriptions; Old North Church]]</ref><ref name="FO4GG">''[[Fallout 4 Vault Dweller's Survival Guide]] Collector's Edition'' p. 466-467: ''"[13.02] OLD NORTH CHURCH''<br />''Built in 1723, the Old North Church is the oldest standing church in Boston. Its 191-foot-tall steeple also makes it the tallest church in Boston. On the night of April 18, 1775, Lieutenant Colonel Smith marched with 700 British soldiers to Concord on a mission to disarm the rebels. Using a plan devised by Paul Revere, Robert Newman climbed to the top of this church and lit two lanterns to alert patriots that the Redcoats were coming up the Charles River. This inspired Longfellow's famous verse 'One if by land, two if by sea.' The battles of Lexington and Concord that followed would start the American Revolution.''<br />''This is part of the Freedom Trail. The number '1' is daubed on the circular ground plaque pointing at the letter 'R.' The insignia of the Railroad can be seen above the information plaque at the entrance.''<br />''The Railroad Headquarters is the base of operations for this faction. It contains their senior members (two of whom offer excellent trading opportunities). There’s a wall showing the 'code' the Railroad uses for marking stashes and areas they’ve investigated. Be sure to utilize the escape tunnel, which allows quicker access to and from this location in the future. It brings you out by the river, northwest of the Old North Church."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref> 
+
+Recognizing its historic significance, the church was organized under the [[National Park Service]] as part of Boston National Historical Park.<ref name="plaque" />
+
+In the 23rd century, the church has been overrun by feral ghouls. The [[Railroad HQ|secret headquarters]] of the [[synth]]-liberating [[The Railroad|Railroad]] is hidden in the catacombs beneath the historic site;<ref name="FO4GG" /> they deliberately lured the ferals into nesting inside the old structure as additional security on the suggestion of [[Glory]].<ref>[[Deacon]]: ''"Glory came up with the bright idea of putting ferals in the catacombs. Not a fan."''<br />([[CompanionDeacon.txt/COM#882|Deacon's companion dialogue]])</ref> The tombs in the crypt used as the Railroad HQ include those of [[John Pitcairn|Major John Pitcairn]] and [[William Shippard]].
+
+==Layout==
+Outside the building is a pre-War plaque and a [[Freedom Trail]] marker. The location is the eighth and final stop on the Freedom Trail, with the code "1:R." Also outside near the marker is a [[Paul Revere Monument|monument]] in remembrance of Paul Revere's "midnight ride", a crucial part of American folklore and Revolutionary War history.
+
+The entrance leads to a small entry room with some broken display cases. Through a pair of holes in the back wall is the main interior of the church, with two partially destroyed balconies reachable by stairs at the back or a collapsed section to the right. A door in the northeast corner near the entrance leads to the tunnels and catacombs beneath the church.
+
+At the western end of the main floor is a short staircase up to a door exiting to the Old North Church steeple in the exterior environment. The door exits into the bottom of the steeple stairwell, which can be used to reach the rooftop of the church. The steeple and roof feature a [[Caps stash (Fallout 4)|caps stash]], a sniper rifle, and excellent views of the Boston skyline and [[Atlantic Ocean]].
+
+Returning inside, the fairly long basement tunnel ends at a golden Freedom Trail marker on the wall. The marker consists of the phrase "The Freedom Trail - Boston" on a spinnable wheel, with a fixed arrow in the center on a button that may be pressed to select the indicated letters in sequence. Using the marker in this way to spell the word "railroad" will open a secret door and allow progress in the quest [[Road to Freedom]]. After completing additional quests, the [[Railroad HQ]] will become accessible past another nearby secret door opened by [[Desdemona]].
+
+===Plaque===
+{{Quotation|Built in [[Timeline (pre-1800s)#1723|1723]], the Old North Church is the oldest standing church in Boston. Its 191-foot-tall steeple also makes it the tallest church in Boston. On the night of April 18, [[Timeline (pre-1800s)#1775|1775]], Lieutenant Colonel [[Smith (colonel)|Smith]] marched with 700 British soldiers to [[Concord]] on a mission to disarm the rebels. Using a plan devised by [[Paul Revere]], [[Robert Newman]] climbed to the top of this church and lit two lanterns to alert patriots that the Redcoats were coming up the [[Charles River]].{{sic}} Thus inspiring [[Henry Wadsworth Longfellow|Longfellow]]’s famous verse "One if by land, two if by sea." The battles of [[Lexington]] and Concord that followed would start the [[American Revolutionary War|American Revolution]].|[[Boston landmark inscriptions]]}}
+
+==Notable loot==
+{{See|Railroad HQ}}
+
+==Related quests==
+* [[Road to Freedom]]: The [[Sole Survivor]] has heard of a group that aims to take on [[the Institute]] and only has the clue "Follow the Freedom Trail." To find [[the Railroad]], they have to start at Boston Common.
+
+==Notes==
+* If the player character sides with the Brotherhood of Steel and destroys the Railroad, several Brotherhood soldiers will occupy the building.
+
+=== Companion comments ===
+* When at this location, [[Fallout 4 companions|companions]] make comments, which are activated at two locations: at the nave and in the catacombs. [[Strong]] has no unique comments.
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Location comments
+|-
+! style="width: 15%; colspan=2" | Character
+! style="width: 10%;" | Specific location
+! style="width: 75%;" | Comment
+|-
+| rowspan=2 | [[Cait]]
+| nave
+| "{{Tooltip|This church is fallin' apart at the seams.|Walking through a crumbling church. / Neutral}}"
+|-
+| catacombs
+| "{{Tooltip|This better lead somewhere. I don't fancy spendin' the rest of the week wanderin' in circles.|Walking through the crypt under a nice church. / Irritated}}"
+|-
+| rowspan=2 | [[Codsworth]]
+| nave
+| "{{Tooltip|It's sad to see the Old North Church in such devastation. Although few may still be able to appreciate it.|Sad - In the Old North Church that's in pretty bad shape. / Sad}}"
+|-
+| catacombs
+| "{{Tooltip|I can't imagine anything friendly is hiding down here.|Nervous - In the catacombs of the Old North church. / Nervous}}"
+|-
+| rowspan=2 | [[Curie]]
+| nave
+| "The Old North Church. Such history."
+|-
+| catacombs
+| "Is anyone famous buried here, you think?"
+|-
+| rowspan=2 | [[Danse]]
+| nave
+| "{{Tooltip|For a location that holds historical significance, it's severly{{sic}} lacking in technology.|Walking through a crumbling church. / Neutral}}"
+|-
+| catacombs
+| "{{Tooltip|These crypts would make an excellent place to seek shelter during a bombardment.|Walking through the crypt under a nice church. / Neutral}}"
+|-
+| rowspan=2 | [[Deacon]]
+| nave
+| "No place like home."
+|-
+| catacombs
+| "Part of me still feels its wrong using this place as a base. But we didn't have a lot of options."
+|-
+| rowspan=2 | [[John Hancock]]
+| nave
+| "{{Tooltip|Old girl's seen better days.|Walking through a crumbling church. / Neutral}}"
+|-
+| catacombs
+| "{{Tooltip|Fanciest crypt in Boston.|Walking through the crypt under a nice church. / Neutral}}"
+|-
+| rowspan=2 | [[Robert MacCready]]
+| nave
+| "{{Tooltip|I wonder how many people came here seeking absolution when the bombs started falling.|Walking through a crumbling church. / Neutral}}"
+|-
+| catacombs
+| "{{Tooltip|Tunnel snakes rule! *Laugh* Sorry, heard that a long time ago.|Walking through the crypt under a nice church. - first part is a shout / Amused}}"
+|-
+| rowspan=2 | [[Nick Valentine]]
+| nave
+| "{{Tooltip|Even after all these years, it still feels sacred.|Walking through a crumbling church. / Neutral}}"
+|-
+| catacombs
+| "{{Tooltip|People have been down here. Recently.|Walking through the crypt under a nice church. / Neutral}}"
+|-
+| rowspan=2 | [[Piper Wright]]
+| nave
+| "{{Tooltip|Real shame to see a place like this neglected.|Walking through a crumbling church. / Neutral}}"
+|-
+| catacombs
+| "{{Tooltip|How far down you think these go?|Walking through the crypt under a nice church. / Question}}"
+|-
+| rowspan=2 | [[Preston Garvey]]
+| nave
+| "{{Tooltip|You ever heard of Paul Revere? One of the original Minutemen. One if by land, two if by sea - right here in the Old North Church.|reverent at the history / Happy}}"
+|-
+| catacombs
+| "{{Tooltip|I had no idea these crypts were under here.|Puzzled}}"
+|-
+| rowspan=2 | [[X6-88]]
+| nave
+| "{{Tooltip|I suppose people stopped caring about churches and religion after the bombs fell.|Cold, unsympathetic}}"
+|-
+| catacombs
+| "{{Tooltip|Good place for a synth to hide.|Cold, predatory, the words of a man who hunts synths}}"
+|}
+
+==Appearances==
+The Old North Church appears only in ''[[Fallout 4]]''.
+
+==Behind the scenes==
+* The Old North Church was created by level designer [[Justin Schram]]. In designing the layout of the in-game location, he wanted to honor the history and space of the real-world church, but also make it fun to explore for the player. In particular, he recalled the [[wikipedia:Controversy surrounding Resistance: Fall of Man|controversy]] surrounding ''[[wikipedia:Resistance: Fall of Man|Resistance: Fall of Man]]'' (mistakenly referencing it as a ''Call of Duty'' game in a Q&A session) for its depiction of [[wikipedia:Manchester Cathedral|Manchester Cathedral]], and wanted to avoid such issues with the Old North Church. He also watched [[wikipedia:History (American TV network)|History Channel]] specials exploring the Revolutionary War catacombs under the real-world church for inspiration.<ref>[https://youtu.be/p7Eacj6ZX_k?t=3737 Alumni Guest: Justin Schram From Bethesda Game Studios (reference starts at 1:02:17)]<br />[[Justin Schram]]: ''"One of the spaces I worked on on Fallout 4 was the Old North Church, so I tried as much as I could to get the feel for what that actual space was, and to honor the history that was there. I was really worried, because I remember, I think it was a Call of Duty game that like, also used a church and they got all this hate mail from the church and the people that went there. I was really worried about that happening here, so I was just trying as much as I could to honor what the space was and the history there. Another interesting thing about that is that there are these, like, Revolutionary War catacombs under the Old North Church, and I watched a lot of, like, History Channel specials of them walking through to get a lot of inspirations for what the feel is there."''</ref>
+* At the top of the church steeple, there are two lit lanterns, a reference to the historical use of this church to signal British troop movements on April 18, 1775, which later came to be remembered by the phrase "[[wikipedia:Old North Church#History|One if by land, two if by sea]]."<ref name="FO4GG" /> [[Preston Garvey]] comments on this if he is taken into the church, and explains its connection to the Minutemen of Massachusetts.
+* The tombs of Major [[John Pitcairn]] and [[William Shippard]] can be found in the crypt inside Railroad HQ. Pitcairn was a Scottish Marine who was interred in the Old North Church after being killed in the assault of [[Bunker Hill]] in 1775, while Shippard was a resident of the British colony of Massachusetts, passing away in 1744. There is also another tomb for Samuel Watts and Peter Dickerman. All of these tombs can also be found in the real-world Old North Church. 
+* Other plaques that appear in the crypt also correspond to tombs found in the real-world Old North Church:
+** No. 26: John Jutau, Peter St. Medard, George Clark
+** No. 8: Heirs of the Rev. Dr. Walter - Lynde Walter, Wm. Walter, Nath'l Smith, John Odin
+** No. 9: Shubael Bell and Robert Fennelly
+** No. 14: Strangers Tomb, 1813
+** Sam Weekes and Eliz. Wheelwright (also listed as Samuel and Elizabeth Weekes)
+
+==Bugs==
+* {{Platforms|pc}} In some cases, the game will freeze when attempting to enter certain buildings in Boston, including the Old North Church, making the quest Road to Freedom impossible to complete. The console command {{Console|command=coc OldNorthChurch01}} will teleport the player character into the Old North Church, just past the puzzle door. The console command {{Console|command=tcl}} must then be used to return through the wall and solve the puzzle properly. Exiting through the front entrance will then work as expected.{{Verify|verified}}
+* {{Platforms|pc}} Sometimes the Old North Church's entrance can't be accessed, making it impossible to proceed. Saving/quicksaving and then reloading should restore the door to functionality. Otherwise, reload a previous save from before entering the Old North Church's general area, or use the console command {{Console|command=coc OldNorthChurch01}} to teleport directly inside.{{Verify|verified}}
+
+==Gallery==
+<gallery widths=200 captionalign=center>
+Boston Old North Church.png|Exterior
+FO4 ONC TV 1.png|Entrance
+FO4_Old_North_Church.png|Entrance
+OldNorthChurch-Interior-Fallout4.jpg|Interior
+FO4 Old North Church Interior 02.png|Interior
+OldNorthChurch-Tunnels-Fallout4.jpg|Tunnels
+PitcairinGrave.jpg|Pitcairn's tomb
+ShippardGrave.jpg|Shippard's tomb
+Cooking station Old North Church.jpg|[[Cooking station (Fallout 4)|Cooking station]]
+FO4 Museum Freedom Int 14.jpg|Depicted in the [[Museum of Freedom]] exhibit
+Old_North_Church_plaque.jpg|Old North Church plaque
+FO4_Beacon_Hill_street_sign.jpg|Old North Church road sign
+FO4 ONC Placard.png|Old North Church plaque
+FO4 Road sign texture 31.png|Sign texture
+FreedomTrailMarker-Fallout4.png|Freedom Trail puzzle marker
+BuiltIn1723 d.png|Texture file
+Stoneplaques01 d.png|Texture file
+</gallery>
+
+==References==
+{{References}}
+
+{{Navbox The Railroad‎‎}}
+{{Navbox locations FO4}}
+
+[[Category:Railroad safehouses]]
+[[Category:North End]]
+[[Category:Pre-War religious institutions]]
+[[Category:Freedom Trail locations]]
+
+[[de:Old North Church]]
+[[es:Old North Church]]
+[[fr:Old North Church]]
+[[it:Old North Church]]
+[[pt:Old North Church]]
+[[ru:Старая Северная церковь]]
+[[uk:Стара Північна церква]]
+[[zh:老北教堂]]

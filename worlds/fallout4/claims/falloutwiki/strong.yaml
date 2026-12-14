@@ -1,0 +1,82 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/strong
+  kind: wiki
+  title: Strong
+  work: falloutwiki
+  text: sources/falloutwiki/strong.wikitext
+  url: https://fallout.fandom.com/wiki/Strong
+  license: CC BY-SA 3.0
+  revision: "4761713"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Strong
+    id: strong
+    type: Person
+    summary: Strong is an Institute super mutant residing in Trinity Tower in the Commonwealth in 2287, thrown in a cell with wasteland poet Rex Goodman because he wants to obtain the power of the "milk of human kindness" from humans. He is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        quests: Curtain Call
+        level: 10→
+        derived: "Hit Points: 245+ ([Player Level - 10] x 5); Carry Weight: 270 .lbs"
+        aggression: Aggressive
+        confidence: Foolhardy
+        assistance: Helps Allies
+        eye color: Green
+        hairstyle: None
+        height: "1.00"
+        categories:
+          - Fallout 4 super mutant characters
+          - Fallout 4 companions
+          - "Fallout: Wasteland Warfare characters"
+          - Fallout Shelter Online characters
+        infobox: character
+claims:
+  - subject: Strong
+    prop: race
+    value: Institute super mutant
+    quote: "[[Super mutant (Fallout 4)|Institute super mutant]]"
+  - subject: Strong
+    prop: memberOf
+    ref: Super mutant (Fallout 4)
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Super mutant (Fallout_4)#Fist's clan|Fist's clan]] (formerly)<br />[[Rex Goodman]]<br />[[Sole Survivor]] (optional)"
+  - subject: Strong
+    prop: memberOf
+    ref: Rex Goodman
+    soft: true
+    quote: "[[Super mutant (Fallout_4)#Fist's clan|Fist's clan]] (formerly)<br />[[Rex Goodman]]<br />[[Sole Survivor]] (optional)"
+  - subject: Strong
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Super mutant (Fallout_4)#Fist's clan|Fist's clan]] (formerly)<br />[[Rex Goodman]]<br />[[Sole Survivor]] (optional)"
+  - subject: Strong
+    prop: occupation
+    value: Protector
+    quote: Protector<br />Bodyguard<br />[[Fallout 4 companions|Companion]]
+  - subject: Strong
+    prop: occupation
+    value: Bodyguard
+    quote: Protector<br />Bodyguard<br />[[Fallout 4 companions|Companion]]
+  - subject: Strong
+    prop: occupation
+    value: Companion
+    quote: Protector<br />Bodyguard<br />[[Fallout 4 companions|Companion]]
+  - subject: Strong
+    prop: foundAt
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Strong
+    prop: foundAt
+    ref: Trinity Tower
+    soft: true
+    quote: "[[The Commonwealth]]"

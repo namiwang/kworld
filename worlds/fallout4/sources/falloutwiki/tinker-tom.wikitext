@@ -1,0 +1,131 @@
+{{Infobox character
+|games       =FO4, FWW, FOSO
+|image       =Tinker Tom.jpg
+|race        =[[Human]]
+|gender      =Male
+|affiliation =[[The Railroad]]
+|role        =Quartermaster<br />Repairman
+|location    =[[Railroad HQ]]
+|quests      =[[The Molecular Level]]<br />[[Weathervane (quest)|Weathervane]]<br />[[Rockets' Red Glare]]<br />[[The Nuclear Option (Railroad)|The Nuclear Option]]
+|level       =
+|aggression  =Aggressive
+|confidence  =Average
+|assistance  =Helps Allies
+|special     =
+|derived     =
+|actor       =[[Byron Marc Newsome]]
+|dialogue    =[[TinkerTom.txt]]
+|voice type  =NPCMTinkerTom
+|edid        =TinkerTom
+|formid      ={{ID|00045acb}}
+|refid       ={{ID|000508ea}}
+}}
+
+{{Quotation|There is a million ways we could be monitored right now. By the Brotherhood, or... you know.|sound=Tinker Tom 0002D139 1.ogg}}
+
+'''Thomas Weatherby''', colloquially known as '''Tinker Tom''' (or '''TT''' in code),<ref>[[Encrypted message holotape]]</ref> is the quartermaster and primary repairman for [[the Railroad]], operating in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]].
+
+==Background==
+Tinker Tom is the engineer, inventor, weapons expert and the holder of the third-highest position of leadership in the Railroad. As the quartermaster of the organization, he is in charge of maintaining equipment for agents as well as researching new weapons and gadgets for them to use in their operations in the field. Tom joined the Railroad under the leadership of [[Desdemona]] in [[Timeline (2250-2300)#2279|2279]] after an [[The Institute|Institute]] grenade wiped out his family farm.<ref>[[Railroad HQ terminal entries#2279|Railroad HQ terminal entries; PAM mainframe terminal, 2279]]</ref> Given his intellect, he was assigned to the HQ and became an essential member of the team; by 2280, he became absolutely indispensable to the Railroad's operations, despite his growing eccentricity.<ref>[[Railroad HQ terminal entries#2280|Railroad HQ terminal entries; PAM mainframe terminal, 2280]]</ref>
+
+As time passed, he developed severe psychological problems, suspected to be caused by the extreme stress he was under, also beginning to develop chem addictions.<ref>Tinker Tom: ''"Everyone's all, 'You're been hitting the chems way too hard.' But I got my eyes wide open, I see."''<br />([[TinkerTom.txt|Tinker Tom's dialogue]])</ref> When the [[Defense Intelligence Agency|DIA]] facility, named "[[The Switchboard|Switchboard]]," was discovered in [[Timeline (2250-2300)#2281|2281]], Tom was reassigned to it. It was there he discovered [[Predictive Analytic Machine|P.A.M.]] During his time there, Tom also restored an Old World [[Deliverer|handgun]] for use by newly-promoted heavy agent, [[Tommy Whispers]].<ref>The [[Sole Survivor]]: ''"What's so special about the gun?"''<br />[[Deacon]]: ''"{{Tooltip|Tinker Tom restored it, you'll meet him later. It's cutting edge Old World tech. It's powerful and more importantly quiet.|Bestowing an honor to the player. Has a hard time describing the mad, crazy tinkerer.}} {{Tooltip|You'll never find another weapon like it.|Sincere}}"''<br />([[CompanionDeacon.txt|Deacon's dialogue]])</ref>
+
+In [[Timeline (2250-2300)#2283|2283]], an Institute informant "[[Liam Binet|Patriot]]" began attempting to communicate with the outside world. Tom was assigned the task of decrypting the encoded holotapes that were being sent out with escaped synths. Initially unsuccessful, Tom eventually made a breakthrough in [[Timeline (2250-2300)#2284|2284]] when the coded message was simply two words, "Mass Fusion." He is brilliant and energetic, but also paranoid and constantly fabricates conspiracy theories about the Institute, its [[synth]]s and their machinations around the Commonwealth.<ref>The [[Sole Survivor]]: ''"Why would the Institute terraform the Commonwealth?"''<br />Tinker Tom: ''"It goes back to the Big War. Who set off the first A-bomb? The Institute did. They started the whole war to kill everyone except their own diabolical scientists. Everything, man. You see humanity didn't kick the bucket like they planned. We're still hanging on. So first step - artificial people come to infiltrate, spy, and salvage the metric tons of gizmos they need. And once they get all the parts they need, whammo! The big atmospheric converter inside Blake Tower starts spewing poison into the stratosphere to kill every last one of us."''<br />([[TinkerTom.txt|Tinker Tom's dialogue]])</ref>
+
+He is also the only known individual in the Commonwealth who can decode a [[courser chip]], a requirement for entering [[The Institute (location)|the Institute]].
+
+He has some skill with constructing and improving weaponry, as he had worked on what would become the [[Railway rifle (Fallout 4)|railway rifle]],<ref>[[Railroad HQ terminal entries#Field test log|Railroad HQ terminal entries; Tinker Tom's terminal, Field test log]]</ref> a [[Tinker Tom Special|Railroad hunting rifle]] and the Deliverer pistol, among various other weapons Railroad agents utilize.
+
+==Interactions with the player character==
+===Interactions overview===
+{{Interactions FO4
+|essential       =
+|temp companion  =
+|perm companion  =
+|perk            =
+|wares           =[[Stealth Boy (Fallout 4)|Stealth Boy]], grenades, [[Tinker Tom Special]], [[Combat armor (Fallout 4)|combat armor]]
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =* [[Weathervane (quest)|Weathervane]]
+|quests involved =* [[The Molecular Level]] 
+* [[Rockets' Red Glare]]
+* [[The Nuclear Option]]
+}}
+
+===Quests===
+* [[The Molecular Level]]: Tinker Tom will decipher the [[courser chip]] and optionally can help build the platform.
+* [[Rockets' Red Glare]]: Tom will accompany the Sole Survivor and Deacon as they lead an assault on the [[Cambridge Police Station]] and later pilot the Vertibird.
+* [[The Nuclear Option]]: Tom will be helping the Railroad in their push into the Institute, working on the teleports.
+* [[Weathervane (quest)|Weathervane]]: Tom will give the Sole Survivor one of his [[MILA]] atmospheric sensors to be placed at a random location in order to attempt to prove one of his theories.
+
+===Other interactions===
+* By progressing the [[Jackpot (quest)|Jackpot]] quests, Tinker Tom will begin to sell high-end weapons, such as [[Gauss rifle (Fallout 4)|Gauss rifles]], and unique armored clothing items, and will unlock the ability to add [[ballistic weave]] to drastically increase the armors' defensive stats.
+
+==Inventory==
+{{Inventory
+|apparel   =[[Utility coveralls]]<br />[[Tinker headgear]]
+|weapon    =
+|otheritem =
+|ondeath   =empty
+}}
+
+==Notes==
+* If deciding to take Tinker Tom's serum, the Sole Survivor's health will significantly drop. If one accepts the shot, [[Deacon]] will like it while [[Piper Wright|Piper]], [[Robert MacCready|MacCready]], [[Cait]], [[Curie]] and [[Strong]] will dislike it. If one refuses the shot, Deacon, MacCready, Strong, Curie and Cait will like it.
+* He suspects Deacon to be a time traveler as noted in one of his terminal entries.
+* He strongly believes that aliens exist, according to what Deacon says if he accompanies the Sole Survivor during the alien ship crash and to what Tom himself has written in his personal terminal in the Railroad headquarters. However, there is no dialogue option or other possibility to tell Tom about the crash or even the encounter with an actual [[Alien (Fallout 4)|alien]], should the player character have been able to track it down afterward.
+* Tinker Tom appears to be working on a prototype railway rifle. It explodes while a generic Railroad agent and Tom are testing it. It only does 1 [[damage]], is not upgradeable, and weighs the same as a normal one if looted.
+* Whenever one finishes one of the Weathervane quests (except the last), he will automatically give a MILA for the next randomized location. When bartering with him, he will have a number of MILAs for sale, but this number does not reflect how many incomplete MILA quests remain.
+
+==Appearances==
+Tinker Tom appears {{In|FO4}}, {{In|FWW|noin}}, and {{In|FOSO|noin}}.
+
+==Behind the scenes==
+Tinker Tom is voiced by [[Byron Marc Newsome]], for whom ''Fallout 4'' was his first video game voice acting role. In localized versions of the game, Tom's voice is dubbed by Martin Sabel in German.
+
+==Bugs==
+* {{Platforms|pc,xboxone}} Upon completing the first Jackpot quest for P.A.M., [[Drummer Boy]] will tell the Sole Survivor to speak to Tinker Tom. Tinker Tom should mention [[ballistic weave]] and have some armored under-apparel for sale but doesn't. This bug will prevent one from applying ballistic weave modifications.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} If the Weathervane quests aren't complete and the Sole Survivor sides with the Institute during [[End of the Line]], the quest will still be active, but reporting back to Tinker Tom won't allow the player to turn in the quest.{{Verify|verified}}
+
+==Gallery==
+===''Fallout 4''===
+<gallery widths=200>
+Fo4 Tinker Tom CA.jpg|Concept art
+</gallery>
+
+===Other===
+<gallery widths=200>
+FOWW,TinkerTom.webp|Tinker Tom {{In|FWW}}
+FOWW,TinkerTomUnitCard.jpg|''Fallout: Wasteland Warefare'' Unit card
+Fallout wasteland warfare Railroad core box.png
+UI C ShopIcon Tom01.png|Tinker Tom's hero card {{In|FOSO}}
+FSO UI C ShopIcon Tom.png|Tinker Tom's hero card in ''Fallout Shelter Online''
+FSO UITex YS C Bg HeroShare gongjiangtangmu.png|Tinker Tom's maxed hero card in ''Fallout Shelter Online''
+UI C ShopIcon Tom03.png |Shop icon
+Tinker Tom SGB.png|In the ''[[Settler's Guide Book]]''
+</gallery>
+
+==References==
+{{References}}
+
+{{Navbox The Railroad}}
+{{Navbox characters FO4}}
+
+[[Category:Fallout 4 human characters]]
+[[Category:Fallout 4 merchants]]
+[[Category:Fallout 4 Railroad characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Fallout Shelter Online characters]]
+[[Category:Fallout: The Roleplaying Game characters]]
+
+[[de:Tüftel-Tom]]
+[[es:Tom el Chapuzas]]
+[[fr:Tom La Bricole]]
+[[pt:Tom]]
+[[ru:Техник Том]]
+[[uk:Технік Том]]
+[[zh:工匠汤姆]]

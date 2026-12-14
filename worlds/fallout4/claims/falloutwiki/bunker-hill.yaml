@@ -1,0 +1,113 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/bunker-hill
+  kind: wiki
+  title: Bunker Hill
+  work: falloutwiki
+  text: sources/falloutwiki/bunker-hill.wikitext
+  url: https://fallout.fandom.com/wiki/Bunker_Hill
+  license: CC BY-SA 3.0
+  revision: "4738757"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Bunker Hill
+    id: bunker-hill
+    type: Place
+    names:
+      - The Hill
+    summary: Bunker Hill is a town and trading hub in the Charlestown neighborhood of Boston in the Commonwealth, built around the Bunker Hill Monument on Breed's Hill. It serves as a potential player-owned settlement.
+    payload:
+      falloutwiki:
+        type: bunker hill
+        sections: Utility basement
+        crafting: Armor workbench (southeast); Workshop
+        population: "11"
+        creatures: Brahmin; Periodically:; Idiot; Ol' Girl; Spot; Pack brahmin
+        quests: Boston After Dark; Special Delivery; The Battle of Bunker Hill; Fallen Hero; Traffic Jam; Prep School; Way Back Home
+        categories:
+          - Bunker Hill
+          - Charlestown
+        infobox: location
+claims:
+  - subject: Bunker Hill
+    prop: containedIn
+    ref: Charlestown
+    soft: true
+    quote: "[[Charlestown]]"
+  - subject: Bunker Hill
+    prop: resident
+    ref: Kay
+    soft: true
+    quote: "[[Kay]]"
+  - subject: Bunker Hill
+    prop: leader
+    ref: Kessler
+    soft: true
+    quote: "[[Kessler]]"
+  - subject: Bunker Hill
+    prop: resident
+    ref: Deb
+    soft: true
+    qualifiers:
+      note: general
+    quote: "[[Deb]] (general)<br />[[Joe Savoldi]] (drinks)<br />Kay (chems)<br />[[Tony Savoldi]] (beds/rooms)"
+  - subject: Bunker Hill
+    prop: resident
+    ref: Joe Savoldi
+    soft: true
+    qualifiers:
+      note: drinks
+    quote: "[[Deb]] (general)<br />[[Joe Savoldi]] (drinks)<br />Kay (chems)<br />[[Tony Savoldi]] (beds/rooms)"
+  - subject: Bunker Hill
+    prop: resident
+    ref: Tony Savoldi
+    soft: true
+    qualifiers:
+      note: beds/rooms
+    quote: "[[Deb]] (general)<br />[[Joe Savoldi]] (drinks)<br />Kay (chems)<br />[[Tony Savoldi]] (beds/rooms)"
+  - subject: Bunker Hill
+    prop: owner
+    ref: National Park Service
+    soft: true
+    quote: "''Pre-War'':<br/>[[National Park Service]]"
+  - subject: Bunker Hill
+    prop: owner
+    ref: Stockton's caravan company
+    soft: true
+    quote: "''Pre-War'':<br/>[[National Park Service]]"
+  - subject: Bunker Hill
+    prop: owner
+    ref: Fallout 4 merchants
+    soft: true
+    quote: "''Pre-War'':<br/>[[National Park Service]]"
+  - subject: Bunker Hill
+    prop: faction
+    ref: Stockton's caravan company
+    soft: true
+    quote: "[[Stockton's caravan company]]<br/>[[The Railroad]]<br/>[[Raiders (Fallout 4)#Wire's gang|Raiders]]"
+  - subject: Bunker Hill
+    prop: faction
+    ref: The Railroad
+    soft: true
+    quote: "[[Stockton's caravan company]]<br/>[[The Railroad]]<br/>[[Raiders (Fallout 4)#Wire's gang|Raiders]]"
+  - subject: Bunker Hill
+    prop: faction
+    ref: Raiders (Fallout 4)
+    soft: true
+    quote: "[[Stockton's caravan company]]<br/>[[The Railroad]]<br/>[[Raiders (Fallout 4)#Wire's gang|Raiders]]"
+  - subject: Bunker Hill
+    prop: faction
+    ref: Commonwealth Minutemen
+    soft: true
+    quote: "[[Stockton's caravan company]]<br/>[[The Railroad]]<br/>[[Raiders (Fallout 4)#Wire's gang|Raiders]]"
+  - subject: Bunker Hill
+    prop: faction
+    ref: Church of the Children of Atom
+    soft: true
+    quote: "[[Stockton's caravan company]]<br/>[[The Railroad]]<br/>[[Raiders (Fallout 4)#Wire's gang|Raiders]]"
+  - subject: Bunker Hill
+    prop: faction
+    ref: Nuka-World raiders
+    soft: true
+    quote: "[[Stockton's caravan company]]<br/>[[The Railroad]]<br/>[[Raiders (Fallout 4)#Wire's gang|Raiders]]"

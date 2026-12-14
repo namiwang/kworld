@@ -1,0 +1,319 @@
+{{Infobox character
+|games       =FO3, FO4, FOS, FOSO, FOWW
+|label       =FO4
+|image      =Madison Li Fallout4.png
+|image desc  =Appearance {{in|FO4}}
+|label2      =FO3
+|image2      =Madison Li.jpg
+|image desc2 =Appearance {{in|FO3}}
+|label3      =FSO
+|image3      =UI C ShopIcon Madison01.png
+|image desc3 =Hero card {{In|FOSO}}
+|label4      =FOWW
+|image4      =FOWW,MadisonLi.webp
+|image desc4 =Figurine {{in|FWW}}
+|displayname =Doctor Li {{Icon|FO3}}<br />Madison Li {{Icon|FO4}}
+|shortname   =Dr. Li {{Icon|FO4}}
+|race        =[[Human]]
+|gender      =Female
+|titles      =Doctor
+|age         =48 {{Icon|FO3}}<ref name="FO3OGGGYE" group="Non-game" /><br />c. 58 {{Icon|FO4}}
+|age verified=yes
+|dob         =c. 2229
+|dob verified=yes
+|affiliation =[[Project Purity]] {{Icon|FO3}}<br />[[Rivet City Council]] {{Icon|FO3}}<br />[[The Institute]] {{Icon|FO4|link=Fallout 4}}<br />[[Brotherhood of Steel]] {{Icon|FO3|link=Fallout 3}} (optional {{Icon|FO4|link=Fallout 4}})
+|role        =Council member {{Icon|FO3}}<br />Scientist<br />Head of Advanced Systems {{Icon|FO4}}
+|rank        =[[Brotherhood of Steel ranks#Journeyman scribe|Scribe]] (optional)
+|location    ={{Icon|FO3}}<br />[[Rivet City science lab|Science lab]], [[Rivet City]]<br />[[Jefferson Memorial]]<br />[[The Citadel]]<hr />{{Icon|FO4}}<br />[[The Institute (location)|The Institute]], Advanced Systems<br />[[The Prydwen|The ''Prydwen'']] (optional)<br />[[Boston Airport]] (optional)
+|quests      ={{Icon|FO3}}<br />'''[[Scientific Pursuits]]'''<br />'''[[The Waters of Life]]'''<br />'''[[Take it Back!]]'''<hr />{{Icon|FO4}}<br />'''[[Institutionalized]]'''<br />'''[[From Within]]'''<br />'''[[Liberty Reprimed]]'''<br />'''[[Ad Victoriam]]'''<br />[[Airship Down]]<br />[[Powering Up (Fallout 4)|Powering Up]]
+|karma       =Good
+|actor       =[[Jennifer Massey]]
+|dialogue    =[[DoctorLi.txt]] {{Icon|FO3}}<br />[[MadisonLi.txt]] {{Icon|FO4}}
+|voice type  =FemaleUniqueDrLi {{icon|FO3}}<br />NPCFMadisonLi {{icon|FO4}}
+|special     ={{SPECIAL|3,6,3,4,8,6,5|icon=FO3}}<br />{{SPECIAL|0,0,0,0,0,0,0|icon=FO4}}<br />{{SPECIAL|4,6,6,7,9,4,4|icon=FOS}}
+|modspecial  ={{SPECIAL|0,1,0,0,1,0,0|icon=FO4}}<br />{{SPECIAL|4,6,6,7,9,4,4|inmod=7|icon=FOS}}
+|tag skills  ={{tag skills|explosives=32|medicine=36|science=61}}
+|level       =1
+|derived     ={{Icon|FO3}} {{derived stats|carry weight=180|hp=510|dr=0|drmod=3|crit chance=5|unarmed damage=1.05|poison resist=10|rad resist=4}}<hr />{{Icon|FO4}} {{Derived stats FO4|hp=40|ap=6}}
+|rarity      ={{FOS Rarity|Legendary}}
+|aggression  =Unaggressive {{Icon|FO3}} {{Icon|FO4}}
+|confidence  =Cowardly (labor ward) {{Icon|FO3}}<br />Brave {{Icon|FO3}}<hr />Average {{Icon|FO4}}
+|assistance  =Helps Nobody {{Icon|FO3}}<br />Helps Friends and Allies {{Icon|FO4}}
+|hair color  =Dark gray {{Icon|FO3}}<br />{{tooltip|Steel gray|HairColor10SteelGray}} {{Icon|FO4}}
+|eye color   =Dark brown {{Icon|FO3}}<br />{{tooltip|Brown|FemaleEyesHumanBrown}} {{Icon|FO4}}
+|hairstyle   =HairDrLi {{Icon|FO3}}<br />{{tooltip|So Sultry|HairFemale09}} {{Icon|FO4}}
+|head add ons=EyebrowF {{Icon|FO3}}
+|height      =1.00
+|factions    =None (labor ward)<br />DoctorLiLab {{Icon|FO3}}<br />MQNPCFaction {{Icon|FO3}}<br />RCCityCouncil {{Icon|FO3}}<br />RCResidentFaction {{Icon|FO3}}<hr />CrimeInstitute {{Icon|FO4}}<br />InstituteFaction {{Icon|FO4}}
+|class       =Scientist {{Icon|FO3}}<br />BloatflyClass {{Icon|FO4}}
+|combat style=Default {{Icon|FO3}} {{Icon|FO4}}
+|GECK race   =AsianOld {{Icon|FO3}}<br />Asian (labor ward) {{Icon|FO3}}
+|CK race     =HumanRace {{Icon|FO4}}
+|edid        =CG00DoctorLi {{Icon|FO3}}<br />DoctorLi {{Icon|FO3}}<hr />MadisonLi {{Icon|FO4}}
+|formid      ={{ID|0290a3}} (labor ward) {{Icon|FO3}}<br />{{ID|0156cc}} {{Icon|FO3}}<hr />{{ID|0005e63f}} {{Icon|FO4}}
+|refid       ={{ID|000290a5}} (labor ward) {{Icon|FO3}}<br />{{ID|00019fc5}} {{Icon|FO3}}<hr />{{ID|00061c39}} {{Icon|FO4}}
+}}
+
+{{Rotating content
+|content1={{Quotation|I... It's you. My heavens, you look so much like him...|sound=FO3 MadisonLi HeavensItsYou.ogg}}
+|content2={{Quotation|The plan was to build a facility that could purify all the water in the Tidal Basin at once. No radiation, no muck, just clear water.|sound=FO3 DrLi NoRadiationNoMuck.ogg}}
+|content3={{Quotation|Damn you, James. When this is all over, you owe me a drink. I'll get the team together.|sound=Fo3 MadisonLi DamnYouJames.ogg}}
+|content4={{Quotation|Lyons! I know you're in there! I know you can hear me! You open this goddamn door right now!|sound=Fo3 MadisonLi OpenThisGoddamnDoor.ogg|Madison at the Citadel's door}}
+|content5={{Quotation|The Enclave. They've attacked Project Purity. James is dead... there may be more. I don't know. You have to do something!|sound=Fo3 MadisonLi HaveToDoSomething.ogg}}
+}}
+
+'''Doctor Madison Li''' is the lead scientist and [[Rivet City Council|council]] representative for the [[Rivet City science lab|science lab]] of [[Rivet City]] in the [[Capital Wasteland]] in [[Timeline (2250-2300)#2277|2277]].
+
+By [[Timeline (2250-2300)#2287|2287]], she had travelled to [[the Commonwealth]], where she resides in [[the Institute]]'s [[The Institute (location)|underground facility]] and serves as the incumbent head of the [[Institute Advanced Systems|Advanced Systems]] division ([[Institute Central Network|Institute username]] '''Li.M''').<ref>[[Institute Advanced Systems terminal entries#Research Proposals|Institute Advanced Systems terminal entries; terminal, Research Proposals]]</ref> 
+
+==Background==
+===Early life===
+Madison was born around the year 2229.<ref name="FO3OGGGYE" group="Non-game" /> She was a young, idealistic scientist when she met [[James (Fallout 3)|James]] and [[Catherine (Fallout 3)|Catherine]]. Upon learning of their plan, she fully devoted herself to the eventual success of [[Project Purity]] like the rest of the scientists who joined them, working tirelessly to see it through.<ref>The Lone Wanderer: ''"What was my father like back then?"''<br />Doctor Li: ''"James? He was very driven. Determined to change the world. Well, we all were back then, I suppose. When she died, I think... I think he gave up. I know he wanted to keep you safe, but I think part of what he did was run away. He was focused on two things, really. Making Project Purity work, and your mother. But it seems that he never really was able to get over the idea. I'm frankly shocked that he waited all this time, and wants to try again."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref><ref name="life">The Lone Wanderer: ''"Where's my father? Tell me now!"''<br />Doctor Li: ''"{{Tooltip|Calm down, calm down!|mildly annoyed}} What are you doing here? James said you were still in the Vault. Look, this is all terribly irrational. Your father just shows up here as if nothing happened... He walked out on us. I know he had his reasons, I know it was to protect you, but still. Project Purity was our life. It was the only thing that mattered, and then he just gave up. He abandoned us, and we were forced to move on. I've already told him that it's over. There's no going back. Project Purity was a failure, and he needs to move on."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref><ref>[[Project Purity journals#Project Purity Journal: Entry 1|Project Purity journal: entry 1]]</ref><ref name="FO3OGGGYE" group="Non-game">[[Fallout 3 Official Game Guide]] Game of the Year Edition p.69-70: ''"[[Fallout 3 Official Game Guide Game of the Year Edition Wasteland Census#Doctor Madison Li|Doctor Madison Li]]''<br />''Doctor Madison Li, 48, was a young, idealistic scientist who fully bought into the notion of Project Purity. She worked tirelessly with your father, and hid her growing romantic feelings while respecting his marriage to another scientist. When your mother was killed, Doctor Li was filled with remorse, but when the player's father decided to abandon Project Purity to keep his child safe, her sadness was replaced with a powerful sense of betrayal. Eighteen years later, she is older, wiser, and much more cynical."''</ref> Her admiration for James later developed into romantic feelings over the course of their work, but she kept them hidden out of respect for James' marriage to Catherine. Though it strained her personal relationship with them, her professional relationship never changed.<ref>The Lone Wanderer: ''"So you knew my mother?"''<br />Doctor Li: ''"Yes, I did. I'm sorry that you never had time with her. She was... She was a good woman. We didn't always agree, but I respected her work as a scientist. Your father... He loved her very much."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref>
+
+The progress of the project faced numerous complications, not the least of which were frequent [[Super mutant (Fallout 3)|super mutant]] attacks, but the martial support of [[Brotherhood of Steel (Fallout 3)|Lyons' Brotherhood of Steel]] allowed them to continue in relative safety, though Madison personally did not trust the organization's motives for lending their aid. Even with the Brotherhood's help, however, the researchers' efforts soon took a downturn, with super mutant attacks intensifying and work to adapt the water purification technology for large-scale deployment hitting snags. Catherine's pregnancy, which had previously inspired the team to work harder, became the breaking point. When Catherine went into labor, Madison personally was able to deliver [[Lone Wanderer|her child]] safely, but Catherine suffered cardiac arrest and died shortly after the birth. Afterwards, James chose to abandon Project Purity in favor of his child's safety. Madison's grief for Catherine's death turned into a feeling of betrayal by James, whom she still loved, and things quickly splintered apart amongst the remaining members, not least because of Madison's dislike for the Brotherhood. Eventually, the Brotherhood also left, taking their protective support with them. The team soon dissolved and went their separate ways, leaving Project Purity unfinished.<ref name="FO3OGGGYE" group="Non-game" /><ref name="life" /><ref>The Lone Wanderer: ''"You know my father? Have you seen him?"''<br />Doctor Li: ''"Well yes, of course I do. Don't you know who I am? I suppose James never told you. Typical. I am Doctor Madison Li. I worked with your father many years ago. Your mother as well, in fact. You'll have to forgive me. This has all been very stressful, what with your father suddenly showing up here after being gone for so long. You have to understand that I... We put all of that behind us. Project Purity, our work, all of it. We've moved on, even if your father hasn't."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref><ref>The Lone Wanderer: ''"What was my father like back then?"''<br />Doctor Li: ''"{{Tooltip|You happened.|mildly annoyed}} It wasn't just you; we had more problems than we could handle already, but your birth is what finally pushed it over the edge. Your father decided that you were more important than everything we'd been working for, and he left. He left all of us. Once he was gone, the Brotherhood decided we weren't worth their time anymore. Without their protection, we had to abandon the purifier."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref><ref>[[Project Purity journals#Project Purity Journal: Entry 8|Project Purity journal: entry 8]]</ref>
+
+===Rivet City===
+After leaving Project Purity around [[Timeline (2250-2300)#2259|2259]], Madison headed to [[Rivet City]], having heard about the thriving scientific community set up there by [[Horace Pinkerton]]. Despite leaving the project behind unfulfilled, she had not given up on its mission, and continued her research into water purification, though on a smaller scale. It soon became clear that Pinkerton did not share her vision, seeing it as a waste of time. After numerous arguments and disagreements with Madison, he left Rivet City to take up residence in the bow of the aircraft carrier, with the city at large believing he had disappeared.<ref>The Lone Wanderer: ''"You ever hear of someone named Pinkerton?"''<br />Doctor Li: ''"{{Tooltip|That idiot? He left so long ago, most folk don't even remember him.|Surprise}} {{Tooltip|He claimed to have found a secret stash of technology somewhere in the ship. Then he just disappeared.|Sad}}"''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref> With his departure, Madison took his place on the [[Rivet City Council]] and became the settlement's lead scientist,<ref>The [[Lone Wanderer]]: ''"So, you used to be in charge? How did you end up here?"''<br />Horace Pinkerton: ''"That lasted until 'bout 18 years ago, when those ambitious backbiters like Li and her little team showed up. She came in with her big "Purity Project" pipe dream, and my whole staff started working with her, those traitors! She even took my seat on the council. By then, I was glad to leave it behind. But hell if I'm leaving the city I made great!"''<br />([[Pinkerton.txt#12|Horace Pinkerton's dialogue]])</ref> organizing the remaining scientists and directing them to work on projects such as hydroponics, water purification, and portable fusion power.<ref>The Lone Wanderer: ''"What is this lab? What are you doing here?"''<br />Doctor Li: ''"This is the Rivet City Science lab. It's taken many long years to put together, but we've done well for ourselves. Our work on portable fusion power and hydroponics are coming along quite nicely, if not quite according to schedule."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref> Through their work, Rivet City was able to grow healthy, radiation-free produce like [[Fresh apple (Fallout 3)|fresh apples]] and [[Fresh pear (Fallout 3)|pears]]. Madison remained in her position for the next 18 years, over which time she grew "older, wiser, and much more cynical."<ref name="FO3OGGGYE" group="Non-game" />
+
+It was in her position serving Rivet City that Madison had her first exposure to the Institute when [[Zimmer|Dr. Zimmer]], then the director of the [[Synth Retention Bureau]], came to the city in [[Timeline (2250-2300)#2277|2277]] requesting help from Madison's team to track down an escaped [[Synth|android]]. However, his refusal to elaborate any further, coupled with a condescending attitude towards their work, earned him no favors. Madison herself refused to acknowledge his requests, seeing him as a distraction.<ref>The Lone Wanderer: ''"What do you know about Zimmer?"''<br />Doctor Li: ''"{{Tooltip|Sigh. That man doesn't have you looking for his pet android, does he? I've already told him to lay off it. He's distracting my entire team.|Disgust}}"''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref>
+
+===Return to Project Purity===
+Later in 2277, Madison's life took a drastic turn once more. She received an unexpected visit from James, who had escaped from [[Vault 101]] and traveled to Rivet City hoping to enlist Madison's support in reviving Project Purity. However, this caused old emotions to resurface, and Madison angrily refused to help him, claiming that she had moved on and too much time had passed. Secretly, she later regretted her outburst and hoped to see James again. She saw a chance when, soon after their confrontation and James' departure to find [[Vault 112]] and [[Stanislaus Braun]], she met the grown-up [[Lone Wanderer]] and eventually agreed to help them find James, pointing them in the direction of their old laboratory at the [[Jefferson Memorial]].<ref name="life" /><ref>The Lone Wanderer: ''"I'm looking for my father. I know he was here."''<br />Doctor Li: ''"Well, yes... He was, but he left. He made some rather ridiculous requests of me, and I told him I couldn't help him. He said he'd work alone if he had to, and went back to the lab. You haven't seen him?"''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref><ref>The Lone Wanderer: ''"His notes said something about Vault 112. Do you know where it is?"''<br />Doctor Li: ''"No, I don't. I'm sorry. Is this something to do with Dr. Braun? He kept talking about it while he was here. I told him it was a lost cause. The whole project is a lost cause. I wish he could see that. It's been too long. It's too late to go back."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref>
+
+Following James' rescue from the [[Tranquility Lane simulation]] by the Lone Wanderer, father and child returned to Rivet City, where Madison was very happy to see James again (even though she wouldn't admit it).<ref>The Lone Wanderer: ''"You seem very happy. Is there anything I should know?"''<br />Doctor Li: ''"{{Tooltip|No, of course not. I am simply glad that our work can continue. James is essential to the project. That's all. Really.|flustered, embarrassed but trying to cover it up}}"''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref> She agreed to help him restart their work on Project Purity, substituting her team from Rivet City as additional manpower.
+
+Shortly into the revived work on the project, the Jefferson Memorial was invaded by the [[Enclave (Fallout 3)|Enclave]] under [[Augustus Autumn|Colonel Augustus Autumn]]. He demanded for the scientists to hand over control of Project Purity in order to cement the Enclave's dominance in the Capital Wasteland. James, still caring for Madison, pretended to comply with Autumn's demand, though not before making sure that she would be out of harm's way.<ref>Doctor Li: ''"{{Tooltip|James, this is wrong. You can't do this.|losing her cool}}"''<br />[[James (Fallout 3)|Dad]]: ''"{{Tooltip|Madison, please. Now's not the time. I'll get the information the Colonel needs, but I need you to...|calm, reassuring}}"''<br />Doctor Li: ''"I won't help you do this James. Not after everything it took to get here."''<br />Dad: ''"{{Tooltip|I need you to monitor the output levels on pumps three and four. Please step over to the panel and keep an eye on them, will you?|calm, reassuring. speaking to someone who's bordering on hysterical, trying to get her to listen}}"''<br />Doctor Li: ''"{{Tooltip|What? What are you talking about? That doesn't even make any sense...|stressed out, confused}}"''<br />Dad: ''"{{Tooltip|Madison, please. It's very important that you do this right now. Just step over to the panel while I access the computer in the control booth.|calm, reassuring, trying to get his point across to someone who's not listening}}"''<br />Doctor Li: ''"{{Tooltip|James, I...|confused, but starting to understand}}"''<br />Dad: ''"{{Tooltip|Please. Just monitor the pumps.|calm, reassuring. Basically saying goodbye to someone he cares about.}}"''<br />{{Small|'''Note''': ''This is a conversation between James and Dr. Li inside Project Purity during [[The Waters of Life]].''}}<br />([[DoctorLi.txt|Madison Li]]'s and [[MQDad.txt|James' dialogue]] in ''Fallout 3'')</ref> In the ensuing events, Madison's assistant [[Janice Kaplinski]] was killed while James flooded the control chamber with deadly amounts of [[radiation]], sacrificing his life to avert the Enclave's takeover (though Autumn ultimately survived).<ref>The [[Lone Wanderer]]: ''"What the hell just happened?"''<br />Doctor Li: ''"James... Your father caused an overload. He sacrificed himself to keep the Enclave from getting the purifier, and to buy us time to escape. There'll be more of them coming. We need to get out of here before they find us, or else your father died in vain."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref> Madison, despite her shock, managed to take charge and escaped with the Lone Wanderer and the surviving scientists. They fled to [[the Citadel]], taking refuge with the Brotherhood of Steel. Despite their past enmity, her continued distrust,<ref>Doctor Li: ''"{{Tooltip|I... I need to rest. Lie down, or something. This is just too much.|exhausted, shaken / Fear}} Rothchild should help you. But don't forget that he's Brotherhood. I've never trusted them. Be careful what you tell them."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref> and her displeasure for working on weapons of mass destruction, Madison helped the Brotherhood prepare for war against the Enclave, applying her knowledge of portable fusion power to assist [[Reginald Rothchild|Scribe Rothchild]] in restoring the military [[robot]] [[Liberty Prime]].<ref>The [[Lone Wanderer]]: ''"What are you doing now?"''<br />Doctor Li: ''"I'm assisting Rothchild with some of his research. I've worked with portable generators more extensively than he has. I don't really care for the idea that this is supporting some gigantic military robot, but given the state of things, I recognize the need for it."''<br />([[DoctorLi.txt|Madison Li's dialogue in ''Fallout 3'']])</ref><ref name="whyleave">The [[Sole Survivor]]: ''"Why did you leave the Brotherhood in the first place?"''<br />Dr. Li: ''"{{Tooltip|I was tired of being stepped on and used by the Brotherhood.|Irritated}} {{Tooltip|First there was the water purification project, designed to freely benefit the entire Capital Wasteland.|Confident}} {{Tooltip|Even though the Brotherhood allowed it to be activated, they wanted to control it.|Irritated}} {{Tooltip|Then there were other, more classified projects. Always using my work as weapons of war. I simply had enough.|Disgust}}"''<br />{{Small|'''Note''': ''This dialogue option appears during [[From Within]] when talking to Dr. Li after bringing her evidence of Virgil's fate.''}}<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref>
+
+During the [[Battle of Project Purity]], Madison accompanied the Brotherhood, coming in behind Liberty Prime and the Lone Wanderer as they broke through the Enclave blockade around the Jefferson Memorial. After the Enclave's defeat, she arrived to monitor the status of the purifier, finding it to be badly damaged. She informed the Lone Wanderer and [[Sarah Lyons]] via intercom that the purifier would need to be manually activated from the heavily irradiated control room or else the entire facility would explode.<ref>[[Sarah Lyons|Sentinel Lyons]]: ''"Doctor Li? It's Sarah Lyons. I'm in the control room; we're both here. What's going on?"''<br />Doctor Li: ''"I've been monitoring the equipment remotely, and we have a serious problem. The facility has been damaged during the fighting. Some of it looks accidental; some of it may have been sabotage. There's pressure building up in the holding tanks. It needs to be released now, or else the whole facility could explode. To release the pressure, you're going to have to turn the purifier on. Do you understand me? It has to be turned on NOW. If I'm reading this right, I'm afraid there are lethal levels of radiation inside the chamber. I'm sorry. I wish there were some other way, but there's just no time. It has to be done now, or the damage will be catastrophic."''<br />{{Small|'''Note''': ''This is a conversation between Sentinel Lyons and Doctor Li (over an intercom) inside Project Purity during [[Take it Back!]].''}}<br />([[MQ01SarahLyons.txt|Sarah Lyons]]' and [[DoctorLi.txt|Madison Li's dialogue]] in ''Fallout 3'')</ref>
+
+===Heading north===
+[[Broken Steel|Some time]] after helping the Brotherhood to restart operations at Project Purity but before the Lone Wanderer awoke from the coma they were in as a result of activating the purifier and being hit with radiation, Madison ended up leaving the Capital Wasteland. She still distrusted the Brotherhood, and she further disagreed with their military occupation of the Capital Wasteland and exclusive control of the purifier as well as their attempts to control and weaponize her research.<ref name="whyleave" /><ref>The [[Lone Wanderer]]: ''"Where's Doctor Li?"''<br />[[Bigsley|Scribe Bigsley]]: ''"{{Tooltip|Tch. She apparently decided to pursue 'more interesting projects' up north in the Commonwealth.|belittling, exhausted}} {{Tooltip|The real reason is that she couldn't handle us Scribes 'improving' upon her work. She's the kind of woman who needs to be in charge of EVERYTHING.|talking about someone he doesn't like (exhausted)}} {{Tooltip|Good luck to her out there in the Wasteland; it's a long walk to the Commonwealth. Can't say she'll be missed.|exhausted and sarcastic}}"''<br />([[DLC03Bigsley.txt#8|Scribe Bigsley's dialogue]])</ref> Though [[Owyn Lyons|Elder Lyons]] permitted her departure, Madison realized that other voices in the Brotherhood saw her as a security risk due to her status as an outsider with access to Brotherhood secrets, and she feared they would attempt to silence her.<ref>The Sole Survivor: ''"Why would we want you dead?"''<br />Dr. Li: ''"{{Tooltip|I did some pretty sensitive work for the Brotherhood of Steel.|Confident}} {{Tooltip|Even though Lyons let me go, there were a few others in the ranks that thought I knew too much.|Irritated}} {{Tooltip|That's why I came to the Institute. It was only place that I thought I'd be out of the Brotherhood's reach and still be able to do my research.|Confident}}"''<br />{{Small|'''Note''': ''This is part of a dialogue choice when meeting Madison during [[From Within]].''}}<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref> Her destination was [[the Commonwealth]] to the north, where she hoped to take refuge with the Institute, believing that their rumored technological advancement would keep her safe from the Brotherhood's exploitation and retribution.<ref>The Lone Wanderer: ''"Where's Doctor Li?"''<br />[[Daniel Agincourt]]: ''"You haven't heard? I guess I shouldn't be surprised. She basically folded. After the purifier was started, she decided she'd had enough, and headed up north. Said she was looking for the Commonwealth. Like she'd ever make it on her own."''<br />([[ProjectPurityDanielAgincourt.txt|Daniel Agincourt's dialogue]])</ref><ref>The Lone Wanderer: ''"Where's Doctor Li?"''<br />[[Alex Dargon]]: ''"{{Tooltip|Oh. Well, she... After what happened to you when the purifier started, I think she just kind of had enough. It was really hard on her, you know? First losing your dad, and then the Enclave, and then the Brotherhood taking over here. It was really just too much for her. So I guess she packed up a few things and headed off north, towards the Commonwealth. Rumor has it there's a scientific community up there. I sure hope she finds what she's looking for.|pleasant, but slightly sad.}}"''<br />([[ProjectPurityAlexDargon.txt|Alex Dargon's dialogue]])</ref>
+
+===The Institute===
+Madison was successful in reaching the Commonwealth, where she later made contact with the Institute. When [[Shaun|Father]] extended an offer for her to join them, she was only too happy to accept, wanting nothing more than peace from the Brotherhood and room to pursue her research. The Institute's scientific resources and intellectual community were above anything Madison had ever seen before, and she quickly dedicated herself to expanding her research and scientific expertise under the Institute's wing.<ref name="mankind">Dr. Li: ''"{{Tooltip|They... lied to me. They lied to me, and I didn't even realize how far it went.|shock... realization (the spunky facade fades) / Surprised}} {{Tooltip|All those years of loyalty... for nothing.|shock... realization (the spunky facade fades) / Somber}}"''<br />The Sole Survivor: ''"Now you know that Father is a liar. He doesn't deserve to have you here."''<br />Dr. Li: ''"{{Tooltip|And I'll never forgive him for it.|Irritated}} {{Tooltip|I came to the Institute to get away from the Brotherhood... from the whole world. I just wanted to do my research in peace. Father took me in and gave me access to cutting edge technology that I only dreamed existed.|Somber}} {{Tooltip|I became jaded. I thought that the Institute cared. That they wanted to better mankind. Maybe in their own twisted way, they still do. But now I realize if you can't trust the people you're working for, then it's all pointless.|Confident}} {{Tooltip|If they lied about Doctor Virgil, who knows what else they've been lying about... or what their plans are for my work.|Concerned}}"''<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref> Though she has faced distrust for being an outsider,<ref>[[Institute Advanced Systems terminal entries#Personal Notes 3|Institute Advanced Systems terminal entries; terminal, Personal Notes]]</ref> Madison persevered, rising through the ranks and becoming privy to some of the Institute's most sensitive projects. Sometime before 2287, she was selected to become the head of the [[Institute Advanced Systems|Advanced Systems division]].
+
+Madison came to genuinely believe that the Institute wants the best for all humanity.<ref name="mankind" /> Her cynicism over her past with the Brotherhood meant she was initially willing to overlook the organization's selfishness, isolation, and lack of transparency,<ref name="suspect">The Sole Survivor: ''"Father trusts me, and so should you."''<br />Dr. Li: ''"{{Tooltip|He trusts you because you're family. I'm not. I can't just take your word for it... I need more than that.|Concerned}}"''<br />The Sole Survivor: ''"The Brotherhood has always been straight with you."''<br />Dr. Li: ''"{{Tooltip|I am getting a bit tired of all the secrets here.|Thinking}} {{Tooltip|Sometimes I feel like Father isn't being straight with me... like there are things I'm not supposed to know about. I don't like that.|Suspicious}} {{Tooltip|But still, how can I turn my back on all of this?|Question}}"''<br />The Sole Survivor: ''"Your work could be instrumental in freeing the Commonwealth."''<br />Dr. Li: ''"{{Tooltip|*Sigh* You really know how to push my buttons, don't you.|Disgust}} {{Tooltip|You know, I never understood why the Institute was so damn selfish.|re-record / Irritated}} {{Tooltip|All those innocent people up there... dying. And here I am surrounded by technology that could make their lives better. Yet we hide down here and insulate ourselves from everything and everyone.|realize player is right... almost a soliloquy / Somber}} {{Tooltip|It's not right... it's not right.|light sadness... shaking head to self / Somber}} {{Tooltip|I'll make my way back to the Brotherhood, but I'm going to have to do it on my own. I can't take any chances being seen with you.|direct to player now / Confident}} {{Tooltip|Tell whoever sent you that they've just regained the services of Doctor Madison Li.|Confident}}"''<br />{{Small|'''Note''': ''These are the successful responses in a series of persuasion checks which occur when meeting Madison Li during From Within.''}}<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref> as well as Father's irrational behavior; she was privately disgusted by the director's pet project to create a [[Shaun (synth)|child synth]] but offered her assistance with it anyway.<ref>[[Advanced system notes]]</ref><ref>[[Institute Advanced Systems terminal entries#Personal Notes|Institute Advanced Systems terminal entries; terminal, Personal Notes]]</ref> She also began suspecting that Father was keeping secrets from her, but doesn't see that as enough of an issue to turn her back on the group she had devoted the rest of her life to.<ref name="suspect" /><ref>The Sole Survivor: ''"Are you happy here?"''<br />Dr. Li: ''"[SUCCESS] {{Tooltip|You'd think being surrounded by cutting edge laboratory equipment and some of the greatest minds the world's ever known would be enough.|Somber}} {{Tooltip|Only problem is the lack of transparency. I don't think we get the full story on everything that occurs down here.|Suspicious}} {{Tooltip|What does that have to do with why we're talking?|Question}}"''<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref> Eventually, though, one incident managed to rattle her and shake her allegiance to the Institute: Madison was friends with [[Brian Virgil|Doctor Brian Virgil]], the lead researcher of the Institute's [[FEV lab]], when he was declared to have been killed in an accident that shut down the FEV lab. The lab was sealed off despite Madison's insistence on a thorough investigation, with Father deflecting all of her concerns on the topic. This time, she couldn't ignore the lack of transparency. She refused to believe what occurred was an accident, though the suspicious circumstances did not afford her any solid proof to back it up. However, the truth is out of her expectation: Virgil had grown disillusioned and fled the Institute, and is still alive and in hiding somewhere in the Commonwealth.<ref>The Sole Survivor: ''"I give up. What would it take to convince you?"''<br />Dr. Li: ''"{{Tooltip|All right, I'll play your game.|re-record not necessary / Confident}} {{Tooltip|I had a colleague down here... a Doctor Virgil.|Confident}} {{Tooltip|Several months ago, there was an accident in his lab, and he was killed.|Somber}} {{Tooltip|I wanted to help with the investigation, but Father had the laboratory sealed saying that it was contaminated. The incident never sat right with me. The more I asked about it, the more I felt like Father was deflecting my questions.|Suspicious}} {{Tooltip|If you bring me solid information on what killed him, I'll take it as a favor from the Brotherhood, and consider your offer.|Confident}} {{Tooltip|Do we have a deal?|Question}}"''<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref><ref>The Sole Survivor: ''"I know this may come as a shock, but Doctor Virgil is still alive. I met him myself."''<br />Dr. Li: ''"{{Tooltip|Oh, please. Do you really think a cheap tactic like that is going to work on someone like me?|sarcastically amused / Amused}} {{Tooltip|Stop trying to avoid the legwork by lying. Either you get me the evidence or we have nothing else to talk about.|Irritated}} {{Tooltip|Deal?|Question}}"''<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref>
+
+Despite her misgivings over the Institute's policies and Virgil's "death," Madison continued working towards the organization's goals. Though she generally avoids socializing,<ref>The Sole Survivor: ''"Is everything okay, Doctor Li? You seem pretty tense."''<br />Dr. Li: ''"Yes, things are... it's fine. I'm sorry. I don't socialize much. I prefer to focus on my work. {{Tooltip|I hope you appreciate the responsibility that will come with being the director of the Institute. Now, what do you need?|Professional, even stern}}"''<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref> she has good relationships with many colleagues and even has a protégé, [[Rosalind Orman]], whom she considers the best physicist (and overall one of the greatest talents) in the entire Institute. Her opinion of [[Evan Watson]], another of her subordinates, is more neutral.<ref>[[Rosalind Orman|Rosalind]]: ''"{{Tooltip|I've been thinking about unified field theory and I had a few insights that I wanted to discuss.|Eager}}"''<br />Dr. Li: ''"{{Tooltip|I have to admit, you're the fastest learner I've ever known. At the rate you're going, it'll be you that's teaching all of us.|Pleased, proud of your pupil}}"''<br />Rosalind: ''"{{Tooltip|Oh, I plan to do a lot more than that. I intend to be running the Institute before I'm forty.|Cocky}}"''<br />Dr. Li: ''"{{Tooltip|I'm sure you will. Maybe you can change the motto to "Womankind - redefined."|Amused, chuckle at the end.}}"''<br />Rosalind: ''"{{Tooltip|I like it!|Said with a chuckle, enjoying a joke}}"''<br />{{Small|'''Note''': ''This is one randomized set of lines in the AdvSys5 dialogue scene.''}}<br />([[RosalindOrman.txt|Rosalind Orman's]] and [[MadisonLi.txt|Madison Li's dialogue]])</ref><ref>The Sole Survivor: ''"Tell me about the people in your division."''<br />Dr. Li: ''"{{Tooltip|I'm not sure what there is to say.|Exposition}} {{Tooltip|Doctor Watson is the Specialist Projects Lead Scientist. He's... how to put it... very organized and precise.|Choosing words carefully}} {{Tooltip|Doctor Orman is the youngest scientists in the Institute, and she's something of a prodigy when it comes to physics.|Hint of pride (you trained this woman)}}"''<br />([[MadisonLi.txt|Madison Li's dialogue in ''Fallout 4'']])</ref>
+
+==Interactions with the player character==
+===''Fallout 3''===
+====Interactions overview====
+{{Interactions FO3
+|essential       =yes
+|enslave         =
+|ear             =yes
+|finger          =
+|temp companion  =yes
+|perm companion  =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|quests started  =* [[Scientific Pursuits]]
+|quests involved =* [[The Waters of Life]]
+* [[Project Purity]]
+}}
+
+====Quests====
+* [[Scientific Pursuits]]: Madison points the Lone Wanderer in the direction of the Jefferson Memorial to further the search for James.
+* [[The Waters of Life]]: Shaken by the death of James at the Jefferson Memorial, Madison enlists the Lone Wanderer to escort the remaining scientists to the Citadel and the Brotherhood of Steel.
+
+====Effects of player's actions====
+* If the Lone Wanderer has killed [[Three Dog]] before completing [[Galaxy News Radio (quest)|Galaxy News Radio]], the player character will need to talk to Madison to resume the main questline.
+
+====Other interactions====
+* If the Lone Wanderer passes a [[Speech (Fallout 3)|Speech]] check before going to Project Purity, Madison rewards them with five [[Stimpak (Fallout 3)|stimpaks]].
+* After escaping to the Citadel, Madison will be unavailable for conversation as she asks the Lone Wanderer to leave her alone. Entering [[Vault 87]] and starting [[Finding the Garden of Eden]] will make her available for conversation again.
+
+===''Fallout 4''===
+====Interactions overview====
+{{Interactions FO4
+|essential       =
+|enslave         =
+|ear             =
+|finger          =
+|temp companion  =
+|perm companion  =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|quests started  =
+|quests involved =* [[Institutionalized]]
+* [[Mankind - Redefined]]
+* [[Powering Up (Fallout 4)|Powering Up]]
+* [[Airship Down]]
+* [[From Within]]
+* [[Liberty Reprimed]]
+}}
+
+====Quests====
+=====Institute=====
+* [[Institutionalized]]: [[Shaun|Father]] sends the Sole Survivor to speak to the Institute's division heads, including Madison. She upgrades their [[Pip-Boy 3000 Mark IV|Pip-Boy]] to allow them to use the Institute's Molecular Relay to enter and leave, which completes the quest.
+* [[Mankind - Redefined]]: Madison is present at the Directorate meeting when Father reveals he is dying and names the Sole Survivor as his successor.
+* [[Powering Up (Fallout 4)|Powering Up]]: Madison is present at the Directorate meeting when the decision is made to destroy the Brotherhood of Steel.
+* [[Airship Down]]: Madison will inform the Sole Survivor about the mission to destroy the ''Prydwen'' and direct them to Rosalind Orman for further details.
+
+=====Brotherhood=====
+* [[From Within]]: [[Arthur Maxson|Elder Maxson]] knows Madison is working for the Institute and wants her to work alongside the Brotherhood once again. One can pass a successive series of persuasion checks or give her the holotape [[Brian Virgil personal log 0176]] in order to convince her to leave the Institute.
+** If Madison is convinced to leave, Evan Watson will take her place in any further Institute quests that she would have appeared in (see the list above for reference).
+* [[Liberty Reprimed]]: The Sole Survivor will assist Madison and [[Ingram|Proctor Ingram]] in their mission to reconstruct [[Liberty Prime]] by gathering the materials necessary for the robot's reactivation.
+
+====Effects of player's actions====
+* After destroying the Institute during [[The Nuclear Option (Brotherhood of Steel)|The Nuclear Option]] with the Brotherhood, talking to Madison will cause her to angrily confront the Sole Survivor, condemning them and the Brotherhood for betraying her again and refusing to speak with them further.
+* Madison can be informed about Virgil's fate dependent on the outcomes of [[A Loose End]] and ''[[Virgil's Cure]]''. If he was cured, she will express gratitude for letting her know. If killed, she will ask what happened, and will condemn the Sole Survivor unless told that he committed suicide.
+
+====Other interactions====
+* After completing Mankind - Redefined, Madison will have ambient dialogue commenting sternly on Father's decision to appoint the Sole Survivor his successor.
+* After completing Powering Up, Madison will have ambient dialogue regarding the Institute reactor and her (preliminary) approval of the Sole Survivor as director.
+* After completing [[Nuclear Family]], Madison will have ambient dialogue expressing sympathy for Father's death and her expectations for a stable change of leadership.
+
+==Inventory==
+{{Inventory
+|game      =FO3
+|title     =yes
+|apparel   =[[Doctor Li's outfit]]
+|weapon    =[[Knife (Fallout 3)|Knife]]
+|otheritem =[[Fallout 3 keys#Doctor Li's key|Doctor Li's key]]<br />misc items
+|ondeath   =empty
+}}
+{{Inventory
+|game      =FO4
+|title     =yes
+|apparel   =[[Blue Institute division head coat]]<br />[[Science scribe's armor]] (if From Within is completed)
+|weapon    =[[Institute laser|Institute laser pistol]]
+|otheritem =
+|ondeath   =empty
+}}
+{{Inventory
+|game      =FOS
+|title     =yes
+|image     =FoS Madison Li.png
+|apparel   =[[Expert lab coat]]
+|weapon    =
+}}
+
+==Notes==
+===''Fallout 3''===
+* Madison has a unique hairstyle that is unused by any other NPC, in the same vein as [[Cherry]]. Unlike Cherry, her hairstyle, "The Sophisticate," is one that can be selected for a female Lone Wanderer during character creation.
+* The door to her quarters is always locked and must be picked to gain entry. 
+* Unlike most beds in the personal quarters of Rivet City residents, Madison's bed is classified as unowned. This sometimes results in NPCs appearing at her door fruitlessly attempting to gain access to the open bed, or spawning in her room during their assigned sleeping hours (trapping them inside).
+
+===''Fallout 4''===
+* It is possible to kill Madison. However, killing her will turn the Brotherhood hostile towards the player character even if they sided with the Brotherhood at the end.
+* Madison will not become hostile when Institute personnel are attacked, as long as she is not attacked herself.
+* Madison Li is one of the few characters who previously appeared in ''Fallout 3'' to make a reappearance in ''Fallout 4'', along with [[Arthur Maxson]] and [[Robert MacCready]].
+
+==Notable quotes==
+===''Fallout 3''===
+{{Notable content
+|{{Inline quote|I... It's you. My heavens, you look so much like him...|sound=FO3 MadisonLi HeavensItsYou.ogg}}
+|{{Inline quote|The plan was to build a facility that could purify all the water in the Tidal Basin at once. No radiation, no muck, just clear water.|sound=FO3_DrLi_NoRadiationNoMuck.ogg}}
+|{{Inline quote|Damn you, James. When this is all over, you owe me a drink. I'll get the team together.|sound=Fo3_MadisonLi_DamnYouJames.ogg}}
+|{{Inline quote|Lyons! I know you're in there! I know you can hear me! You open this goddamn door right now!|sound=Fo3_MadisonLi_OpenThisGoddamnDoor.ogg|Madison at the Citadel's door}}
+|{{Inline quote|The Enclave. They've attacked Project Purity. James is dead... there may be more. I don't know. You have to do something!|sound=Fo3_MadisonLi_HaveToDoSomething.ogg}}
+}}
+
+===''Fallout 4''===
+{{Notable content
+|{{Inline quote|You know, I never understood why the Institute was so damn selfish. All those innocent people up there...dying. And here I am surrounded by technology that could make their lives better. Yet we hide down here and insulate ourselves from everything and everyone. It's not right.|sound=Li_FO4_Selfish.ogg}}
+|{{Inline quote|I knew it was just a matter of time before your people would track me down. I've been looking over my shoulder for almost a decade, waiting for them to send someone like you to kill me.|sound=Li_FO4_Kill_me.ogg}}
+|{{Inline quote|You'd think being surrounded by cutting edge laboratory equipment and some of the greatest minds the world's ever known would be enough. Only problem is the lack of transparency. I don't think we get the full story on everything that occurs down here.|sound=Li_FO4_Cutting_edge.ogg}}
+}}
+
+==Appearances==
+Madison Li appears {{In|FO3}}, {{In|FO4|noin}}, {{In|FOS|noin}}, {{In|FOSO|noin}}, and {{In|FWW|noin}}. Li is also mentioned {{In|FO3BS}}.
+
+==Behind the scenes==
+* Madison Li is voiced by [[Jennifer Massey]] in the English versions of ''Fallout 3'' and ''Fallout 4''.
+** In the German version of ''Fallout 3'', her voice dub is uncredited and unknown. However, in the German version of ''Fallout 4'', her voice is dubbed by Christine Pappert.
+** In the Japanese versions of both games, her voice is dubbed by Yuko Kaida, who also voiced [[Veronica Santangelo]] in the Japanese version of ''[[Fallout: New Vegas]]''.
+** In the Spanish version of ''Fallout 3'', her voice is dubbed by Yolanda Mateos, who also voiced [[Christine Royce]] in the Spanish version of ''[[Dead Money]]''. Mateos did not reprise the role for ''Fallout 4'', in which the Spanish dub for Madison is uncredited.
+** In the Italian version of ''Fallout 3,'' her voice is dubbed by [https://it.wikipedia.org/wiki/Chiara_Colizzi Chiara Colizzi]<ref>https://it.wikipedia.org/wiki/Chiara_Colizzi</ref> 
+
+==Bugs==
+{{Platforms|pc,ps4}} If the player convinces her to join the Brotherhood but then destroys both the Institute and the Brotherhood, along with the ''Prydwen'' and the airport, she can be found standing in the ''Prydwen''{{'}}s burnt-out carcass, wearing her BoS attire and acting like she never left the Institute and the Sole Survivor was made its director.{{Verify|verified}}
+
+==Gallery==
+===''Fallout 3''===
+<gallery widths=200>
+DoctorLiCA1.jpg|Concept art by [[Adam Adamowicz]]
+Young Madison Li .jpg|Madison in the birthing scene (labor ward)
+FO3 Madison rifle.png|Madison fighting the Enclave using a hunting rifle during [[The Waters of Life]] 
+WoLCitadel.png|A very tired Madison outside the Citadel
+FO3 Madison Li endslide.jpg|Madison appearing with Good Karma during the [[Fallout 3 endings|ending slides]]
+Doctor Li image note.png|[[Photo of Doctor Li]]
+</gallery>
+
+===''Fallout 4''===
+<gallery widths=200>
+Madison li concourse.jpg|Madison in her Institute uniform {{In|FO4}}
+Madison Li Scribe.png|Madison after joining the Brotherhood of Steel in ''Fallout 4''
+</gallery>
+
+===''Fallout Shelter'' series===
+<gallery widths=200>
+FoS Madison Li in-game.jpg|Madison Li {{In|FOS}}
+UI C ShopIcon Madison01.png|Madison Li's hero card {{In|FOSO}}
+FSO UI C ShopIcon Madison-Li.png|Madison Li's hero card in ''Fallout Shelter Online''
+FSO UITex YS C Bg HeroShare liyisheng.png|Madison Li's maxed hero card in ''Fallout Shelter Online''
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery widths=200>
+Fallout wasteland warfare Brotherhood of steel Citadel command.png
+FOWW,MadisonLi.webp
+FOWW,MadisonLiUnitCard.jpg|Unit card
+</gallery>
+
+===''[[Magic: The Gathering]]''===
+<gallery widths=200>
+Fallout Magic Science! Blue-White-Red deck.png|Science! Blue-White-Red deck
+Fallout Magic Science! Packaging Art.jpg|Packaging Art
+Fallout Magic Dr. Madison Li.png|Dr. Madison Li
+Fallout Magic Dr. Madison Li (Etched Foil).jpg|(Etched Foil)
+Fallout Magic Dr. Madison Li (Showcase Pip-Boy).png|(Showcase Pip-Boy)
+Fallout Magic Glimmer of Genius.png|Glimmer of Genius
+</gallery>
+
+==References==
+{{Ref box}}
+;Non-game
+{{References|group="Non-game"}}
+
+{{Navbox characters FO3}}
+{{Navbox characters FO4}}
+{{Navbox Rivet City}}
+{{Navbox The Institute}}
+{{Navbox The Prydwen}}
+{{Navbox characters FOS}}
+
+[[Category:Fallout 3 human characters]]
+[[Category:Fallout 3 scientists]]
+[[Category:Broken Steel mentioned-only characters]]
+[[Category:Project Purity]]
+[[Category:Rivet City characters]]
+[[Category:Jefferson Memorial characters]]
+[[Category:Fallout 4 human characters]]
+[[Category:Fallout 4 scientists]]
+[[Category:Institute characters]]
+[[Category:Fallout Shelter characters]]
+[[Category:Fallout Shelter Online characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Characters who appear in multiple Fallout games]]
+
+[[de:Madison Li]]
+[[es:Madison Li]]
+[[fr:Madison Li]]
+[[it:Madison Li]]
+[[pl:Madison Li]]
+[[ru:Доктор Ли]]
+[[uk:Доктор Лі]]
+[[zh:麥蒂森·黎]]

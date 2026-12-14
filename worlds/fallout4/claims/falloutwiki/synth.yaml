@@ -1,0 +1,49 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/synth
+  kind: wiki
+  title: Synth
+  work: falloutwiki
+  text: sources/falloutwiki/synth.wikitext
+  url: https://fallout.fandom.com/wiki/Synth
+  license: CC BY-SA 3.0
+  revision: "4727522"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Synth
+    id: synth
+    type: Creature
+    summary: Synth (short for synthetic humanoids, also called androids or artificial humans) is a common term used to refer to the robotic and biomechanical beings manufactured by the Institute. While Generation (Gen) 1 and 2 synths are entirely mechanical designs using simplistic artificial intelligence, Generation 3 synths produced from the late 2220s onward are biological constructs near-indistinguishable from humans, and are frequently sent to abduct and replace residents of the Commonwealth for espi...
+    payload:
+      falloutwiki:
+        type: robot
+        variants: Synth; Synth strider; Synth leader; Synth patroller; Synth seeker; Synth trooper; Synth assaulter; Synth stormer; Synth eradicator; Courser
+        location: Capital Wasteland; The Commonwealth; The Island; East Coast
+        categories:
+          - Fallout 3 robots and computers
+          - Fallout 4 robots and computers
+          - "Fallout: Wasteland Warfare robots and computers"
+          - Technology
+        infobox: creature
+claims:
+  - subject: Synth
+    prop: memberOf
+    ref: The Institute
+    soft: true
+    quote: "[[The Institute]]<br />[[Acadia (faction)|Acadia]]<br />[[The Railroad]]<br />[[Freeques]]"
+  - subject: Synth
+    prop: memberOf
+    ref: Acadia (faction)
+    soft: true
+    quote: "[[The Institute]]<br />[[Acadia (faction)|Acadia]]<br />[[The Railroad]]<br />[[Freeques]]"
+  - subject: Synth
+    prop: memberOf
+    ref: The Railroad
+    soft: true
+    quote: "[[The Institute]]<br />[[Acadia (faction)|Acadia]]<br />[[The Railroad]]<br />[[Freeques]]"
+  - subject: Synth
+    prop: memberOf
+    ref: Freeques
+    soft: true
+    quote: "[[The Institute]]<br />[[Acadia (faction)|Acadia]]<br />[[The Railroad]]<br />[[Freeques]]"

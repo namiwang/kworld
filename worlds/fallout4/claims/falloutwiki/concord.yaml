@@ -1,0 +1,53 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/concord
+  kind: wiki
+  title: Concord
+  work: falloutwiki
+  text: sources/falloutwiki/concord.wikitext
+  url: https://fallout.fandom.com/wiki/Concord
+  license: CC BY-SA 3.0
+  revision: "4740731"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Concord
+    id: concord
+    type: Place
+    summary: Concord is a location in the Commonwealth .
+    payload:
+      falloutwiki:
+        type: ruins
+        sections: Concord Civic Access; Municipal plutonium wells
+        buildings: "See all: Concord Church; Concord Savings and Loan; Concord Speakeasy; Fallon's (Concord); Hardware store; Museum of Freedom; Northwest house; Pinelli's Bakery (Concord); Walden Drugs (Concord); Workhouse; Wright's Inn (Concord)"
+        creatures: Bloodbugs; Deathclaw; Brahmin
+        quests: Out of Time; When Freedom Calls
+        categories:
+          - Concord
+        infobox: location
+claims:
+  - subject: Concord
+    prop: containedIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Concord
+    prop: faction
+    ref: Commonwealth Minutemen
+    soft: true
+    quote: "[[Commonwealth Minutemen]]<br />[[Raiders (Fallout 4)#Jared's gang|Jared's gang]]"
+  - subject: Concord
+    prop: faction
+    ref: Raiders (Fallout 4)
+    soft: true
+    quote: "[[Commonwealth Minutemen]]<br />[[Raiders (Fallout 4)#Jared's gang|Jared's gang]]"
+  - subject: Concord
+    prop: leader
+    ref: Preston Garvey
+    soft: true
+    quote: "[[Preston Garvey]]<br/>[[Gristle]]"
+  - subject: Concord
+    prop: leader
+    ref: Gristle
+    soft: true
+    quote: "[[Preston Garvey]]<br/>[[Gristle]]"

@@ -1,0 +1,135 @@
+{{Infobox character
+|games       =FO4, FOSO, FOWW
+|label       =FO4
+|image       =FO4 Sturges Infobox.png
+|label2      =FOSO
+|image2      =UI C ShopIcon Sturges01.png
+|image desc2 =Hero card {{in|FOSO}}
+|race        =[[Synth]]{{Ref|Note}}<!--Don't change the race, confirmed dropping a synth component in the CK.-->
+|gender      =Male
+|affiliation =[[Quincy ruins|Quincy]] (formerly)<br />[[Commonwealth Minutemen]]
+|role        =Handyman<br />[[Settler (Fallout 4)|Settler]] (optional)
+|location    =[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hills]] (optional)
+|quests      ='''[[When Freedom Calls]]'''<br />[[Sanctuary]]<br />'''[[The Molecular Level]]''' (optional)<br />'''[[Inside Job]]''' (optional)<br />'''[[The Nuclear Option (Minutemen)]]''' (optional)
+|level       =6
+|derived     =[[Hit Points]]: 190
+|CK race   =HumanRace
+|class       =Citizen
+|actor       =[[Philip Anthony-Rodriguez]]
+|dialogue    =[[Sturges.txt|Sturges' dialogue]]
+|voice type  =NPCMSturges
+|edid        =Sturges
+|formid      ={{ID|00019fda}}
+|refid       ={{ID|0001a4d8}}
+}}
+
+{{Quotation|My old man taught me that [[Duct tape (Fallout 4)|duct tape]] could fix anything. I don't think he was talking about bullet holes.|sound=Sturges DuctTapeFixAnything.ogg}}
+
+'''Sturges''' is a handyman and former resident of [[Quincy ruins|Quincy]] in [[the Commonwealth]] before being forced to flee with [[Preston Garvey]]'s [[Commonwealth Minutemen|Minutemen]] group after the town was destroyed by the [[Gunners]] during the [[Quincy Massacre]] in [[Timeline (2250-2300)#2287|2287]], becoming one of the few surviving group members by the time they were forced to shelter from a [[Raiders (Fallout 4)|raider]] attack in the [[Museum of Freedom]] at [[Concord]]. He [[Fallout 4 characters|appears]] {{In|FO4}}.
+
+==Background==
+A talented repairman, capable of fixing anything that passes through his hands, Sturges was a long-time handyman serving the people of the town of Quincy, primarily responsible for purchasing [[power armor frame]]s from the [[Atom Cats]] at their [[Atom Cats garage|garage base]] and restoring them to full functionality.<ref>[[Quincy ruins terminal entries#Got a new project|Quincy ruins terminal entries; Sturges's terminal, Got a new project]]</ref> After the [[Jackson (Fallout 4)|town mayor]]'s request for aid to the [[Commonwealth Minutemen]] bore fruit with the arrival of [[Ezra Hollis|Colonel Ezra Hollis]]'s group and their routing the initial Gunner offensive, Sturges lamented on his personal terminal that the frame he had on hand at the time couldn't be used to lift lumber to fortify the defenses across the city to prepare for subsequent attacks.<ref>[[Quincy ruins terminal entries#The Minutemen|Quincy ruins terminal entries; Sturges's terminal, The Minutemen]]</ref>
+
+Following the collapse of the Minutemen defensive and the destruction of Quincy in what became known as the [[Quincy Massacre]], Sturges was among those who escaped the mercenaries and followed [[Preston Garvey]]'s group of remaining Minutemen across the Commonwealth. After shaking their pursuers at [[Jamaica Plain]], then losing more of their number to [[Feral ghoul (Fallout 4)|feral ghouls]] at [[Lexington]], the smaller group was finally brought to ground at [[Concord]], sheltering in the [[Museum of Freedom]] from an attack by raiders sent by the raider boss [[Jared]].
+
+Looking for a saving grace, Preston assigned Sturges to the task of breaking the encrypted security lock protecting the museum's [[Generator (Fallout 4)|fusion generator]] in order to get its [[Fusion core (Fallout 4)|fusion core]] to power up an old suit of [[T-45 power armor (Fallout 4)|T-45 power armor]] abandoned on the museum roof since the [[Great War]] and give them a fighting chance against the raiders.
+
+==Interactions with the player character==
+===Interactions overview===
+{{Interactions FO4
+|essential       =yes
+|temp companion  =
+|perm companion  =
+|perk            =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =* [[Sanctuary]]
+* [[Inside Job]]
+|quests involved =* [[The Molecular Level]]
+* [[Outside the Wire]]
+* [[The Nuclear Option (Minutemen)]]
+}}
+
+===Quests===
+* [[When Freedom Calls]]: Sturges explains the plan to get the fusion core in the museum and acquire the T-45 power armor, offering the use of the Novice-locked terminal he's been working on to open its security gate.
+* [[Sanctuary]]: Sturges tasks the [[Sole Survivor]] with building the basic needs for the new [[Fallout 4 settlements|settlement]] to survive.
+* [[The Molecular Level]]: If the Sole Survivor decides to build the Relay Interceptor with the help of the Minutemen, Sturges will aid in the construction and operation of the machine.
+* [[Inside Job]]: The Sole Survivor is tasked by Sturges to upload a [[Network scanner|special holotape]] into an Institute computer, so he can download information from their mainframe.
+* [[The Nuclear Option (Minutemen)|The Nuclear Option]]: Sturges accompanies the Sole Survivor, Preston, and the Minutemen during the attack on the Institute. After completing the quest, he will reward the player character with a unique [[Laser musket (Fallout 4)|automatic laser musket]].
+
+===Other interactions===
+* If one defeats the raiders and the deathclaw during [[When Freedom Calls]], Sturges will relocate with the other survivors to Sanctuary, helping to serve as mediator in the group. He is optimistic that Sanctuary could serve as their new home, and tasks the player with helping build up the basic necessities, introducing them to the [[Fallout 4 settlements|settlement]] system.
+* If one completes the Minutemen faction quests [[The First Step]] and [[Taking Independence]] beforehand, during the main quest [[The Molecular Level]], asking the Minutemen to help build the [[Signal interceptor|molecular relay]] to infiltrate the Institute will lead to Sturges taking on the role of planning its construction, just as [[Tinker Tom]] for [[the Railroad]] and [[Ingram|Proctor Ingram]] for the [[Commonwealth Brotherhood of Steel|Brotherhood of Steel]].
+
+==Inventory==
+{{Inventory
+|apparel   =[[Utility coveralls]]
+|weapon    =[[Pipe gun (Fallout 4)|Pipe gun]] or<br />[[Pipe bolt-action (Fallout 4)|Pipe bolt-action]] or<br />[[Pipe revolver (Fallout 4)|Pipe revolver]]
+|otheritem =
+|ondeath   =[[Synth component]]
+}}
+
+==Notes==
+* {{Note|Note}}Although Sturges cannot be killed in normal gameplay, as he is essential, if he is killed with the use of [[Fallout 4 console commands|console commands]], he will drop a [[synth component]]. His status as a [[synth]] is never alluded to or mentioned in dialogue in the entire game.
+** Sturges also has the Synth trait in ''[[Fallout Shelter Online]]'' and his biography claims he is a Gen 3 synth created by [[the Institute]] but who does not know his origins.
+* If helped to settle at Sanctuary, Sturges can occasionally be seen encouraging [[Jun Long]] and telling him that he will be fine, concerned about his depression. Jun Long then will apologize for being a burden. This interaction is repeatable.
+* Sturges' personal terminal can be located in the Quincy ruins, inside the church which served as his workshop.
+* Sturges can be assigned to normal settler tasks in Sanctuary Hills.
+* Although Sturges can be ordered to move to a new settlement, the command does not work correctly. Sturges does not physically move to the other settlement. Instead, he is unassigned from any current job and idles in Sanctuary (hammering house walls). His population count is removed from Sanctuary and added to the intended settlement. If he is then assigned from idle activity to a work assignment, his population count is removed from the intended destination and added back to Sanctuary.
+* If one accompanies the survivors to Sanctuary during When Freedom Calls, Sturges makes a remark when passing the [[Red Rocket truck stop]], indicating that he would prefer to reside there and turn it into his new workshop.
+* Sturges' name in [[#Gallery|concept art]] is spelled with two of the letter 's' at the end.
+
+==Appearances==
+Sturges appears {{In|FO4}}, {{In|FWW|noin}} and {{In|FOSO|noin}}. He is mentioned in the quest [[Game Show Gauntlet]] {{In|FOS}}.
+
+==Behind the scenes==
+* Sturges is voiced by [[Philip Anthony-Rodriguez]], who also voiced [[Scott Edwards]].
+* In localized versions of the game, Sturges' voice is dubbed by [[wikipedia:Bruno Choël|Bruno Choël]] (French), Alessandro Testa (Italian) and Roberto Cuenca Rodríguez (Spanish).
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} Sturges, as well as other Sanctuary settlers, will sometimes teleport onto the roof of the house with the workbenches, and the only way to reach him is by making a staircase. The cause seems to be from the game spawning two characters in the same location (one will stand on the other's head) upon fast-traveling to Sanctuary, then one character trying to climb in place, which teleports one of them straight up and they land on the roof. {{verify|verified}}
+** Fast traveling can sometimes fix this issue.
+** Leaving a stairway to the roof, then a 2nd 2-step stairs from the roof to eve will allow him and others that get teleported up there to climb down.
+** Any character who gets stuck on a roof can be pushed down without being attacked by going into build mode, picking up a turret, and using it to push the character off the edge of the roof.
+* {{Platforms|pc,xboxone}} After The Molecular Level is complete, Sturges will be non-assignable, and if the teleporter is built in another place, he will automatically teleport to Sanctuary Hills. {{Verify|verified}}
+** This may be fixed on PC by opening the console and type in: {{console|command=prid 0001a4d8}}.{{console|command=moveto player}} while on the desired settlement, {{console|command=setpv bcommandable 1}} and fast travel as far away as possible from the settlement and fast travel back to it.
+* {{Platforms|ps4}} Sturges may relocate to the Castle after destroying the Institute with the help of the Minutemen and will stand in the courtyard near the radio tower. He will not move or sleep and cannot be assigned to any jobs, but will count as 1 settler in the player's population.{{Verify|verified}}
+
+==Gallery==
+<gallery widths=200>
+Sturges.jpg
+FO4 Art Sturges.jpg|From ''[[The Art of Fallout 4]]''
+Fo-promo-sturges.png|Sturges' model for [[Fallout: Wasteland Warfare]]
+UI C ShopIcon Sturges01.png
+FSO_UI_C_ShopIcon_Sturges.png|Sturges' hero card in ''[[Fallout Shelter Online]]''
+FSO UITex YS C Bg HeroShare siteji.png|Sturges' maxed hero card in ''Fallout Shelter Online''
+FSO Sturges dialogue.png|Sturges' dialogue icon in ''Fallout Shelter Online''
+2d20 Survivor.png|Face of the Survivor/Wastelander origin in ''[[Fallout: The Roleplaying Game]]''
+</gallery>
+
+==References==
+{{References}}
+
+{{Navbox Concord}}
+{{Navbox characters FO4}}
+
+[[Category:Fallout 4 synth characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Concord characters]]
+[[Category:Commonwealth Minutemen characters]]
+[[Category:Fallout Shelter Online characters]]
+
+[[es:Sturges]]
+[[fr:Sturges]]
+[[it:Sturges]]
+[[pl:Sturges]]
+[[pt:Sturges]]
+[[ru:Стурджес]]
+[[uk:Стерджес]]
+[[zh:司特吉]]

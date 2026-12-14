@@ -1,0 +1,100 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/dogmeat-fallout-4
+  kind: wiki
+  title: Dogmeat (Fallout 4)
+  work: falloutwiki
+  text: sources/falloutwiki/dogmeat-fallout-4.wikitext
+  url: https://fallout.fandom.com/wiki/Dogmeat_(Fallout_4)
+  license: CC BY-SA 3.0
+  revision: "4744014"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Dogmeat (Fallout 4)
+    id: dogmeat-fallout-4
+    type: Person
+    names:
+      - Pooch
+    summary: Dogmeat, initially named just Dog, is a dog residing around the Red Rocket truck stop in the Commonwealth in 2287. He is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        perks: Attack Dog
+        quests: Getting a Clue; Reunions; <!--
+        special: -->
+        str: "4"
+        per: "14"
+        end: "4"
+        chr: "4"
+        int: "8"
+        agi: "14"
+        lck: "4"
+        level: 1→100
+        tag skills: Immobilize
+        aggression: Aggressive
+        confidence: Foolhardy
+        assistance: Helps Allies
+        categories:
+          - Dog characters
+          - Fallout 4 animal characters
+          - Fallout 4 companions
+          - Fallout Shelter characters
+          - "Fallout: Wasteland Warfare characters"
+          - Fallout Shelter Online characters
+        infobox: character
+claims:
+  - subject: Dogmeat (Fallout 4)
+    prop: race
+    value: Dog
+    qualifiers:
+      note: German Shepherd
+    quote: "[[Dog (Fallout 4)|Dog]] (German Shepherd)"
+  - subject: Dogmeat (Fallout 4)
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Dogmeat (Fallout 4)
+    prop: memberOf
+    ref: Nick Valentine
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Nick Valentine]] (formerly)<br />[[Preston Garvey]] (temporary)<br />[[Sole Survivor]] (optional)"
+  - subject: Dogmeat (Fallout 4)
+    prop: memberOf
+    ref: Preston Garvey
+    soft: true
+    qualifiers:
+      note: temporary
+    quote: "[[Nick Valentine]] (formerly)<br />[[Preston Garvey]] (temporary)<br />[[Sole Survivor]] (optional)"
+  - subject: Dogmeat (Fallout 4)
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Nick Valentine]] (formerly)<br />[[Preston Garvey]] (temporary)<br />[[Sole Survivor]] (optional)"
+  - subject: Dogmeat (Fallout 4)
+    prop: occupation
+    value: Tracker
+    quote: Tracker<br />Good boy<br />[[Fallout 4 companions|Companion]]
+  - subject: Dogmeat (Fallout 4)
+    prop: occupation
+    value: Good boy
+    quote: Tracker<br />Good boy<br />[[Fallout 4 companions|Companion]]
+  - subject: Dogmeat (Fallout 4)
+    prop: occupation
+    value: Companion
+    quote: Tracker<br />Good boy<br />[[Fallout 4 companions|Companion]]
+  - subject: Dogmeat (Fallout 4)
+    prop: foundAt
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Dogmeat (Fallout 4)
+    prop: foundAt
+    ref: Red Rocket truck stop
+    soft: true
+    quote: "[[The Commonwealth]]"

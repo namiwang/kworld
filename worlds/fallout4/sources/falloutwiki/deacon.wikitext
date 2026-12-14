@@ -1,0 +1,3854 @@
+{{Infobox character
+|games       =FO4, FOWW, FOSO
+|name        ="Deacon"
+|displayname =Deacon<br />Drifter<br />Caravan Worker<br />Diamond City Security
+|shortname   =Deacon<br />Drifter<br />Caravan Worker<br />Diamond City Security
+|label       =FO4
+|image       =Fallout-4-deacon.jpg
+|image desc  =Appearance {{In|FO4}}
+|label2      =FOSO
+|image2      =FSO UI C ShopIcon deacon.png
+|image desc2 =Hero card in [[Fallout Shelter Online]]
+|race        =[[Human]]<!-- CK HumanRace -->
+|gender      =Male{{Ref|(Note)}}
+|age         =
+|affiliation =[[University Point Deathclaws]] (formerly)<br />[[The Railroad]]<br />[[Sole Survivor]] (optional)
+|role        =Spy<br />Field operative<br />[[Fallout 4 companions|Companion]]
+|location    =[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'''''Meet Desdemona:'''''<br>[[Old North Church]]<hr>'''''Raid the Switchboard:'''''<br>[[Railroad HQ]]
+|family      =[[Barbara]] - wife {{Icon|dead}}
+|quests      ='''[[Road to Freedom]]'''<br />'''[[Tradecraft]]'''<br />'''[[Precipice of War]]'''<br />'''[[Rockets' Red Glare]]'''<br />'''[[The Nuclear Option (Railroad)|The Nuclear Option]]'''<br />'''[[Tactical Thinking]]'''<br />'''[[End of the Line]]'''
+|level       =10→
+|derived     ={{Derived stats|hp=185}}
+|actor       =[[Ryan Alosio]]
+|dialogue    =[[CompanionDeacon.txt]]<br />[[CompanionDeacon.txt/COM]]<br />[[CIS ChatWithNPC Deacon.txt]] (talks with Railroad)
+|designer    =[[Ferret Baudoin]]
+|aggression  =Aggressive
+|confidence  =Foolhardy
+|assistance  =Helps Allies
+|hair color  =Default
+|eye color   ={{tooltip|Blue|MaleEyesHumanBlue}}
+|hairstyle   ={{tooltip|Boot camp|HairMale20}}
+|height      =1.00
+|special     ={{SPECIAL|5,10,7,9,8,10,8}}
+|factions    =CrimeRailroadHQ<br />RailroadFaction
+|combat style=csCompDeacon
+|facial hair ={{tooltip|Lazy morning|Beard01}}
+|CK race     =HumanRace
+|voice type  =NPCMDeacon
+|edid        =CompanionDeacon<br />DeaconAtDiamondCity (Diamond City security)
+|formid      ={{ID|00045ac9}}<br />{{ID|001a0413}} (Bunker Hill caravan worker)<br />{{ID|001a0422}} (Goodneighbor drifter)<br />{{ID|001a041e}} (Memory Den drifter)<br />{{ID|001a041a}} (Diamond City security)
+|refid       ={{ID|00050976}}<br />{{ID|001a0415}} (Bunker Hill caravan worker)<br />{{ID|001a0424}} (Goodneighbor drifter)<br />{{ID|001a041f}} (Memory Den drifter)<br />{{ID|001a041b}} (Diamond City security)
+}}
+
+{{Quotation|My job's mainly intel, so the more places I go, the better I'm doing it.|Deacon regarding his position in the Railroad.|sound=Deacon Dialogue JobIntel.ogg}}
+
+'''Deacon''' is a member of [[the Railroad]] and master of disguise, acting as a spy while performing field reconnaissance for [[Synth abolitionism|their war]] against [[the Institute]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]]. He is a possible [[Fallout 4 companions|companion]] of the [[Sole Survivor]].
+
+==Background==
+===Past===
+Little is known about Deacon's past prior to joining the Railroad; even his real name is unknown,<ref name="dec2273">[[Railroad HQ terminal entries#2273 Dec|Railroad HQ terminal entries; PAM mainframe terminal, 2273 Dec]]</ref> and he admits he is frequently dishonest about himself to even his fellow Railroad members.<ref name=lies>Deacon: ''"I lied. I do that."''<br />([[CompanionDeacon.txt/COM#1727|Deacon's dialogue]])</ref> Among other things, he claims that he was among the first wave of liberated [[Generation 3 synth|Gen 3 synths]]; that he helped found the Railroad alongside [[John D.]] and [[Victoria Watts|Watts]] sometime around 2217 to 2227; and that he is the true leader of the organization, while [[Desdemona]] merely serves as a figurehead.<ref name=leader>The [[Sole Survivor]]: ''"You? You founded the Railroad?"''<br />Deacon: ''"Sure. Me and Johnny D and Watts. Hell, that was 60? 70 years ago? After awhile you lose count."''<br />The [[Sole Survivor]]: ''"Do you really think I'm going to fall for this?"''<br />Deacon: ''"Fall for what? Haven't you noticed when I say the word Desdemona does a 180."''<br />([[CompanionDeacon.txt/COM#373|Deacon's dialogue]])</ref> Privately, Desdemona suspects that Deacon and the equally mysterious John D., credited in the Railroad's records with pioneering many of the organization's clandestine practices, are one and the same.<ref name="y2284">[[Railroad HQ terminal entries#2284|Railroad HQ terminal entries; PAM mainframe terminal, 2284]]</ref>
+
+The most detailed account of his past that Deacon shares holds that when he was younger, he was a member of the [[University Point Deathclaws|University Point (UP) Deathclaws]], a gang from the eponymous [[University Point]] that harassed people accused of being [[synth]]s. The gang's antagonism eventually escalated to the point of lynching a man suspected of being a Gen 3, an act that left Deacon shaken.<ref name="DeaconPast">Deacon: ''"A mistake or two, yeah. But what I did. I ran with a gang in University Point. We called ourselves the UP Deathclaws. For kicks we'd terrorize anyone that we thought was a synth. We kept egging each other on. Started with some property damage graduated to some beat downs. Then, inevitably, a lynching. The Claw's leader was convinced we'd finally found and killed a synth. Looking back, I'm not so sure."''<br />The [[Sole Survivor]]: ''"I'll withhold judgment until you finish."''<br />Deacon: ''"Thanks. So I turned my back on my "brothers" - broke all contact. Time passed, I became a farmer, if you can believe that. Then one day I found someone. She saw something in me I didn't know was there. Barbara, well, she was... She just was."''<br />The Sole Survivor: ''"Leaving the Deathclaws took a lot of courage."''<br />Deacon: ''"Leaving wasn't free - they took it out on my sad hide. But by the time I met Barbara, they'd moved on. We were trying for kids, ekeing out a living. Then one day... It turns out my Barbara... She was a synth. She didn't know that. I certainly didn't. I don't know how the Deathclaws found out. But... there was blood."''<br />The Sole Survivor: ''"So they killed her?"''<br />Deacon: ''"Yes. I don't remember much clearly after that. I know I killed most of the Claws. I must've made a big impression. The Railroad contacted me, figuring I'd be sympathetic. Seeing that I lost my wife. And, well, what I did afterwards."''<br />The Sole Survivor: ''"Is this the part where you admit it's a lie? And try teaching some stupid lesson?"''<br />Deacon: ''"I deserve that. But no. That's the end of the story. I don't even know why I lie any more. But I can't tell the truth. Everyone - Tom, Dez, you, even that asshole Carrington - they deserve to be in the Railroad. I don't. I'm everything wrong with this whole fucking Commonwealth. You're the only friend I got. I don't deserve you being OK with this. Hell, I'm not even asking for it. But I figured you should know."''<br />([[CompanionDeacon.txt/COM#407|Deacon's dialogue]])</ref>
+
+Unwilling to continue down such a violent path, Deacon left the gang to settle down as a farmer, eventually marrying a woman named [[Barbara]]. They intended to start a family, but the UP Deathclaws reemerged and attacked the farm out of revenge for his desertion. During the attack, it was apparently uncovered, to both Deacon's and Barbara's surprise, that Barbara was actually a synth herself. Barbara was killed in the attack, and Deacon says he slaughtered the gang in retaliation.<ref name="DeaconPast"/>
+
+In the aftermath, he was contacted by the Railroad, who were unaware of his prior affiliation with the gang. Despite believing himself undeserving, Deacon swore himself to their cause as a way to make amends. Though there is no direct evidence that this story is any more honest than his other claims, Deacon insists when pressed that it is the truth for once.<ref name="DeaconPast"/>
+
+===Spying for the Railroad===
+By December [[Timeline (2250-2300)#2273|2273]], the allegedly reformed gang member had taken the codename "Deacon" (though he had seemingly already been with the Railroad under some other name before that). Around that time, he survived an Institute raid on what was then the Railroad's headquarters, with [[Pinky Thompson]] crediting him for the survival of many in the headquarters thanks to an escape route he had readily planned.<ref name="dec2273" /> Despite this, Pinky eventually began to view Deacon as a "pain in the ass" due to his constant lying and propensity for changing his appearance, enough that Pinky briefly banned him from the Railroad's headquarters in 2275.<ref name="jun2275">[[Railroad HQ terminal entries#2275 Jun|Railroad HQ terminal entries; PAM mainframe terminal, 2275 Jun]]</ref> This was not exclusive to him, though, as Pinky also came to view [[Stanley Carrington|Doctor Carrington]] and Desdemona as equally bad, if not worse nuisances.<ref>[[Railroad HQ terminal entries#2276 Sep|Railroad HQ terminal entries; PAM mainframe terminal, 2276 Sep]]</ref>
+
+When Pinky stepped down from leadership in 2277, Deacon aided Doctor Carrington and Desdemona in revising the organization's policies to put a focus on operational security. Deacon subsequently became one of Desdemona's top men, trusted with vital reconnaissance missions and keeping an eye on the broader Commonwealth.<ref name="dec2277">[[Railroad HQ terminal entries#2277 Dec|Railroad HQ terminal entries; PAM mainframe terminal, 2277 Dec]]</ref> By 2284, amidst the Railroad's rapid progress with the discovery of [[the Switchboard]] and [[Predictive Analytic Machine|P.A.M.]] and the establishment of contact with Institute insider [[Liam Binet|PATRIOT]], Deacon chose to turn his attention to the past, claiming to be looking for a "solution" of some kind by gathering information of all known Institute sightings from previous decades. This was also what led Desdemona to suspect that Deacon knew more of the Railroad's history than anyone else.<ref name="y2284" /> By 2286, this had become his top priority, and he spent much of the year away from HQ "chasing ghosts."<ref>[[Railroad HQ terminal entries#2286|Railroad HQ terminal entries; PAM mainframe terminal, 2286]]</ref>
+
+By [[Timeline (2250-2300)#2287|2287]], most of Deacon's field work consists of gathering intel on persons of interest for the Railroad.<ref>Deacon: ''"In our little outfit, it's my job to know things."''<br />([[CompanionDeacon.txt#1645|Deacon's dialogue]])</ref> It was in his capacity as a spy that Deacon developed a secret project which he code-named "Wanderer," as well as a "wild theory" and a "wilder plan" which he called "Operation Tea Party," which Desdemona chose to reserve judgement on for the time being.<ref>[[Railroad HQ terminal entries#2287|Railroad HQ terminal entries; PAM mainframe terminal, 2287]]</ref> The details of this plan are unclear, but they seem to hinge on having a Railroad operative successfully infiltrate the Institute—and possibly even specifically the [[Sole Survivor]].<ref>[[Predictive Analytic Machine]]: ''"Systems locked. Building statistical model for Operation Tea Party."''<br />([[PAM.txt|PAM's dialogue]]) {{Small|This is PAM's default hello line after completing [[The Molecular Level]] but before finishing the main quest line for any faction.}}</ref><ref>[[Railroad HQ conversations#ConvRailroadGenericPAM03|Railroad HQ conversations; ConvRailroadGenericPAM03]]<br />{{Small|In this conversation, Desdemona and PAM note that the potential success of Operation Tea Party is only possible because of the Sole Survivor's presence as their "rogue variable."}}</ref>
+
+Whether related to this or not, Deacon began tracking the progress of the Sole Survivor after they left [[Vault 111]]. Deacon considers them to be a useful potential asset to the Railroad, one who he would readily vouch for if they ever manage to contact the Railroad.<ref>[[Desdemona]]: ''"I need intel. Who is this?"''<br />Deacon: ''"Wow. News flash, boss, this [guy/lady] is kind of a big deal out there."''<br />([[CompanionDeacon.txt#1590|Deacon's dialogue]])</ref> He is willing to do so even if they do not make any impact whatsoever on the affairs of the Commonwealth, claiming that he would trust them simply because of a "real good feeling" he has about them.<ref name="complete unknown">[[Desdemona]]: ''"I need intel. Who is this?"''<br />Deacon: ''"Well, [he's/she's] got to be someone. [He/She] made it down here, right? Normal people just don't do that."''<br />The [[Sole Survivor]]: ''"What, normal people can't figure your decoder ring out front?"''<br />Deacon: ''"These days being able to even spell "Railroad" is cause for celebration."''<br />Desdemona: ''"So you got nothing. He's a complete unknown."''<br />Deacon: ''"{{Tooltip|What are our options? Shoot him? C'mon.|Defusing the situation - voice of reason / Defiant}} {{Tooltip|We need friends, Dez. Now more than ever.|Voice of reason - persuasive / Defiant}} {{Tooltip|And I got a *real* good feeling about him.|Overselling his confidence}}"''<br />([[Desdemona.txt|Desdemona's]] and [[CompanionDeacon.txt|Deacon's dialogue]]) {{Small|This is Deacon's default conversation with Desdemona during [[Road to Freedom]], which is used if the player character is low level and has not completed any main quests or side quests which Deacon may comment on prior to finding the Railroad.}}</ref>
+
+==Interactions with the player character==
+Deacon is first encountered, formally, in the catacombs beneath the [[Old North Church]] after the Sole Survivor follows the [[Freedom Trail]] and uses it to reach the Railroad, whether out of their own initiative or because they need the Railroad's expertise to decode a [[courser chip]]. Whereas the other Railroad leadership are guarded and wary of the outsider, Deacon quickly vouches for them to join the Railroad, either applauding for their feats throughout the Commonwealth or simply claiming that he has a hunch that they will prove useful for the organization.
+
+===Interactions overview===
+{{Interactions FO4
+|essential       =Until [[Road to Freedom]]
+|temp companion  =yes
+|perm companion  =yes
+|perk            =[[Cloak & Dagger]]
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =[[Tradecraft]]
+|quests involved =[[Road to Freedom]]<br/>Tradecraft<br/>[[Precipice of War]]<br/>[[Rockets' Red Glare]]<br/>[[The Nuclear Option (Railroad)]]<br>[[End of the Line]]/[[Tactical Thinking]]
+}}
+
+====Companion====
+* Deacon becomes available as a companion after finding the Railroad during [[Road to Freedom]], followed by completing [[Tradecraft]].
+* Deacon is one of two human companions in the game who cannot be romanced, along with [[Old Longfellow]] from the ''[[Far Harbor (add-on)|Far Harbor]]'' [[Fallout 4 add-ons|add-on]].
+* As a companion, Deacon is marked as Essential and cannot be killed by anything. However, when dismissed to a settlement, he may be downgraded to Protected, meaning that he can be killed by the player character but not by any other damage source.{{verify|type=det|15:25, 1 November 2026 (UTC)}}<!--If we could get the exact conditions that would be good. It's probably buried in one of the general companion quests/scripts-->
+
+====Effects of player's actions====
+;Road to Freedom
+* If Road to Freedom is progressed before killing [[Z2-47|the courser]] at [[Greenetech Genetics]] during [[Hunter Hunted (Fallout 4)|Hunter/Hunted]], when meeting Desdemona below the [[Old North Church]], Deacon will vouch for them to join the Railroad based on the Sole Survivor's achievements, possibly mentioning prior in-game events, but only if any of three conditions are fulfilled: the player character must either be [[level]] 9 or higher; have completed [[Taking Independence]] for the [[Commonwealth Minutemen|Minutemen]]; or have completed [[The Silver Shroud]].<ref>Quest stage script fragment for stage 600 of [[Road to Freedom]].</ref>
+** If none of these conditions is fulfilled, Deacon will default to a "low-level player" conversation where he vouches for the Sole Survivor simply based on their ability to reach the Railroad, the Railroad's need for new "friends," and his own gut feeling.<ref name="complete unknown" />
+** If any of these conditions is fulfilled, Deacon will call the Sole Survivor a "big deal" and praise them for two of their feats semi-randomly, based on the options which are available. The table below lists all events he may mention within the setup of the conversation scene. He will say a single line in each phase at random, depending on whichever ones are available.
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Road to Freedom potential "big deal" player accomplishments
+
+|-
+! Phase within scene
+! Requirement(s)
+! Line
+
+|-
+| rowspan="9" | Phase 16
+| Complete [[The First Step]] and [[Sanctuary]] and agree to become the general of the [[Commonwealth Minutemen|Minutemen]]
+| ''"{{tooltip|You're the one rebuilding the Minutemen out of Sanctuary, right?|Recounting the players achievements, impressed}}"''
+
+|-
+| {{cut}} Related to the cut quest [[20 Leagues Under the Sea]]
+| ''"{{Tooltip|A Chinese nuclear sub. An undersea vault. And a daring rescue. That ring any bells?|Recounting the players achievements, impressed & being a little coy}}"''
+
+|-
+| Complete [[Shadow of Steel]] and agree to join the [[Brotherhood of Steel (Fallout 4)|Brotherhood]].
+| ''"{{tooltip|The Brotherhood of Steel let you into their ranks. That's a hell of thing, there.|Recounting the players achievements, impressed}}"''
+
+|-
+| Rescue [[Amelia Stockton]] from the [[Compound]] during [[Human Error]]; Amelia does not need to survive
+| ''"{{tooltip|You saved Amelia Stockton from those maniacs at Covenant. That earns you points in my book.|Recounting the players achievements, impressed}}"''
+
+|-
+| {{BugOut}} Save [[Nick Valentine]] and kill [[Skinny Malone]] during [[Unlikely Valentine]]. Does not work, as it is conditioned on a nonexistent quest stage.
+| ''"{{tooltip|Nick Valentine was in a jam. But word is you bailed him out. Rubbed out Skinny Malone in the process, too.|Recounting the players achievements, impressed}}"''
+
+|-
+| {{BugOut}} Save [[Nick Valentine]] and leave without turning Skinny Malone hostile during [[Unlikely Valentine]]. Does not work, as it is conditioned on a nonexistent quest stage.
+| ''"{{tooltip|Nick Valentine was in a jam, as usual. But word is you bailed him out. And talked your way past Skinny Malone, too.|Recounting the players achievements, impressed}}"''
+
+|-
+| Kill [[Sinjin]] during [[The Silver Shroud]]
+| ''"{{tooltip|Does the Silver Shroud mean anything to you? I heard he took out Sinjin's Gang all by himself. Pretty remarkable, huh?|Recounting the players achievements, impressed, playing coy}}"''
+
+|-
+| {{cut}} Related to cut content around [[Salem]]
+| ''"{{tooltip|Rumor had it Salem was about to go nova. Then some stranger brokered a peace. Sound familiar?|Recounting the players achievements, impressed}}"''
+
+|-
+| Rescue [[Billy Peabody]] from [[Billy's fridge|the fridge]] during [[Kid in a Fridge]], and do not sell him to [[Bullet]]
+| ''"{{tooltip|You're the good Samaritan. Helping out that little ghoul boy, Billy. Not many people would do that.|Recounting the players achievements, impressed}}"''
+
+|-
+| Phase 17
+| N/A; default transition line
+| {{Tooltip|And as if that wasn't enough...|Even more impressed}}
+
+|-
+| rowspan="8" | Phase 18
+
+|-
+| Kill [[Conrad Kellogg]] during [[Reunions]] and retrieve the [[cybernetic brain augmenter]] from his body
+| ''"{{tooltip|The Railroad owes you a crate, hell a truckload, of Nuka-Cola for what you did to Kellogg. He was our public enemy number one.|Recounting the players achievements, impressed}}"''
+
+|-
+| Recruit at least four [[Fallout 4 settlements|settlements]] for the Minutemen (so that [[Taking Independence]] can begin)
+| ''"{{tooltip|Dez, seriously, you haven't heard of [him/her]? [He's/She's] the leader of the Minutemen. It seems like the whole Commonwealth is flying [his/her] flag.|Recounting the players achievements, impressed}}"''
+
+|-
+| Complete [[Taking Independence]]
+| ''"{{tooltip|You're the leader of the Minutemen. I hear you cleared out the Castle. Everyone's talking about that.|Recounting the players achievements, impressed}}"''
+
+|-
+| {{cut}} Related to cut content for the [[Combat Zone]]
+| ''"{{tooltip|This here is the champion of the Combat Zone. That's a hell of a feat.|Recounting the players achievements, impressed}}"''
+
+|-
+| Help [[Ironsides]] launch the [[USS Constitution|USS ''Constitution'']] during [[Last Voyage of the U.S.S. Constitution]]
+| ''"{{tooltip|Everyone saw that ship, the USS Constitution, fly into the Baxter building. Craziest thing. You wouldn't know anything about that, would you?|Recounting the players achievements, impressed, being coy}}"''
+
+|-
+| Complete [[Show No Mercy]]
+| ''"{{tooltip|Dez, [he's/she's] the one that cleared Fort Strong for the Brotherhood. [He's/She's] one of their main knights or something.|Recounting the players achievements, impressed}}"''
+
+|-
+| N/A; always available
+| ''"{{tooltip|You've left a trail of destruction in your wake. Gone places no sane person would go alone.|Recounting the players achievements, impressed}}"''
+
+|}
+
+;Other
+* Reaching maximum [[affinity]] with Deacon grants the [[Cloak & Dagger]] perk, which offers a permanent 40% increase to the duration of [[Stealth Boy (Fallout 4)|Stealth Boys]] and a permanent 20% damage bonus to [[Sneak (Fallout 4)|sneak attacks]].
+* Deacon will instantly become hostile if the player character kills a settler or anyone involved in the Railroad, unless he is an active companion. He will also become immediately hostile along with the rest of the Railroad if the player character travels to the HQ or in the vicinity of the Old North Church with [[X6-88]] as an active companion.
+* If completing The Nuclear Option with the Minutemen, and one does not issue the evacuation order to complete the optional objective, the Railroad and Deacon will turn hostile when the player character next speaks to Desdemona. They may still speak to other Railroad characters and complete quests for them.
+
+====Other interactions====
+* Prior to entering the Old North Church, one may come across Deacon working incognito in some major settlements. His appearance will be changed save for the only constant in his disguises being the sunglasses which he never removes.
+** He is present for the argument between [[Piper Wright|Piper]] and [[McDonough|Mayor McDonough]] during [[Jewel of the Commonwealth]], disguised as a member of [[Diamond City security]].
+** He can be found wandering around [[Goodneighbor]] disguised as an unnamed [[Drifter (Fallout 4)|drifter]]. He will also join in Hancock's speech about the Institute when the event triggers. He can also be found in one of the pods in the [[Memory Den]].
+** He may be spotted in [[Bunker Hill]] disguised as a [[caravan worker]].
+*** When spoken to in these disguised roles, Deacon will often have unique dialogue that differs from the dialogue used by the other unnamed NPC residents.
+*** Deacon is marked as "essential" in all of the above disguises. If cheats or mods are used to kill him in any of the disguises before one reaches the Railroad, he will still appear alive during [[Road to Freedom]] and will act as if nothing happened. This is due to his disguised appearances being considered separate characters by the game.
+* If Deacon is the active companion upon completing the initial dialogue with [[Kells|Lancer Captain Kells]] during [[Tactical Thinking]], he will turn hostile but also immediately disappear from the ''Prydwen''{{'}}s main deck, teleporting to the Railroad HQ or the last settlement he was sent to.<ref group="Non-game">[https://www.youtube.com/shorts/yul4LjVv4fg What If Deacon Hears the Brotherhood’s Plan to Attack the Railroad in Fallout 4? #fallout #fallout4] - YouTube</ref> However, there is unused dialogue related to this quest where Deacon expresses disgust that the Sole Survivor sold the Railroad out to the Brotherhood of Steel.<ref group="Non-canon">{{cut}} Deacon: ''"{{Tooltip|You sold us out to the Brotherhood. The fucking holier-than-thou Brotherhood.|Incredibly angry / Angry}} {{Tooltip|Why would you betray us? Betray me?|Raw, the personal betrayal is very deep / Angry}}"''<br />([[CompanionDeacon.txt|Deacon's dialogue]])</ref>
+* Even after being recruited as a companion, if one doesn't equip any clothing to Deacon, his appearance will dynamically change while traveling with the player as they move between zones. Taking him to certain areas will cause him to put on specific disguises, such as disguising himself as a security guard when taken into the Diamond City market or putting on a [[Vault jumpsuit (Fallout 4)|Vault jumpsuit]] inside [[Vault 81]].
+* Deacon will not comment if taken to [[Nate]]/[[Nora]]'s corpse in [[Vault 111]].
+* He claims to have visited the [[Capital Wasteland]], including observing how the Brotherhood of Steel was different prior to [[Arthur Maxson]]'s ascension to elder,<ref>Deacon: ''"The Brotherhood... well, I met them on an op in Capital Wasteland a few years back. But now with Elder Maxson... Let's just say, not a fan."''<br />([[CompanionDeacon.txt/COM#394|Deacon's dialogue]])</ref> as well as how the region has drinkable water.<ref>Deacon: ''"I miss{{sic}} Capital Wasteland. You can actually drink the water there."''<br />([[CompanionDeacon.txt/COM#639|Deacon's dialogue]])</ref> This appears to indicate that the [[Lone Wanderer]] canonically did not use the [[modified FEV]] to sabotage [[Project Purity]] in ''[[Fallout 3]]''.
+* Deacon makes negative comments when brought to elevated locations such as [[Trinity Tower]],<ref>Deacon: ''"Let's just stay away from the... ledge. I feel dizzy."''<br />([[CompanionDeacon.txt#131|Deacon's dialogue]])</ref> implying a fear of heights.
+* One of Deacon's comments when traveling around naked is to remark that such an act takes "chutzpah," derived from the Hebrew word ''ḥuṣpāh'', meaning "insolence", "cheek," or "audacity."<ref>Deacon: ''"Your fashion choice there, that takes some chutzpah."''<br />([[CompanionDeacon.txt/COM#1095|Deacon's companion dialogue]])</ref>
+* Like other companions, while idling near certain [[Fallout 4 merchants|merchants]] around the Commonwealth, Deacon may start a unique conversation:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Bartender/Merchant conversations
+|-
+! style="width: 25%;" | Character and Location
+! style="width: 75%;" | Conversation
+
+|-
+| [[Henry Cooke]] - [[Colonial Taphouse]]
+| Deacon: ''"Hey. Order on table 3."''<br>Cooke: ''"What? Who are you?"''<br>Deacon: ''"Listen, table 3 is not happy. Just get the vodka on ice, pronto."''<br>Cooke: ''"Hey, stop that. You don't work here."''<br>Deacon: ''"At this rate it'd be easier just buying a drink. Sheesh."''
+|-
+| [[Deezer]] - [[Covenant]]
+| Deacon: ''"Let me try something. Override code. Gamma 3 Delta Tango Cinnamon."''<br>Deezer: ''"Psst. Hey, mister. Do you want a cold delicious... lemonade?"''<br>Deacon: ''"Command override. Vocal audio House, Robert. 'Access core programming.'"''<br>Deezer: ''"You're really missing out. Enjoy a longer, healthier life with: Deezer's Lemonade."''<br>Deacon: ''"Ah, too bad. I won those codes in a poker game once. Hasn't worked yet."''
+|-
+| [[Settler (Fallout 4)|Settler]]-run [[drink stand]] - Various [[Fallout 4 settlements|settlements]]
+| Deacon: ''"Ah, good. A place to kick my feet up. Hey you. I'm close personal friends with the owner, so can you set me up?"''<br>Settler: ''"Right. The owner. Tell you what, just for you, you pay caps and I'll serve drinks."''<br>Deacon: ''"You built this place, right? You'd think that'd get you a discount or something."''<br>Settler: ''"You don't like it, you can leave."''<br>Deacon: ''"Wow. That's a really generous offer."''
+|-
+| [[Joe Savoldi]] - [[Bunker Hill]]
+| Deacon: ''"Hey, barkeep. I need a little something to shake the dust off me. What do you recommend?"''<br>Savoldi: ''"Top shelf item's moonshine. But if you're a few caps shy, we got something with kick all right. But I wouldn't recommend it."''<br>Deacon: ''"Moonshine. Here's a little extra if you let me loiter a spell."''<br>Savoldi: ''"Much obliged. Loiter all you like. If you need a place to stay the night, talk to my boy."''<br>Deacon: ''"We'll see where the bottle takes me."''
+|-
+| [[Takahashi]] - [[Diamond City market]]
+| Deacon: ''"Takahashi. What's the good word today?"''<br>Takahashi: ''"Nan-ni shimasho-ka?"''<br>Deacon: ''"Really? No, shit. What happened then?"''<br>Takahashi: ''"Nan-ni shimasho-ka?"''<br>Deacon: ''"'''*laugh*''' That is one hell of story. Stay you, T-bot."''
+|-
+| [[Vadim Bobrov]] - [[Dugout Inn]]
+| Deacon: ''"Hey Vadim. That swill you call alcohol kill anyone yet?"''<br>Vadim: ''"Ah, the mysterious John Doe. Last time I see you, you were in uniform. But, strangely, the other guards don't know anything about you."''<br>Deacon: ''"I work the midnight shift, you know. Barely even see the other shifts."''<br>Vadim: ''"It is almost like you are not a guard at all. Crazy, I know. But also curious."''<br>Deacon: ''"You know what they say about curiosity. See you around."''
+|-
+| [[Wellingham]] - Colonial Taphouse
+| Deacon: ''"{{tooltip|If it isn't my good friend Wellington. Still thumbing your nose at the rest of us rabble?|Dripping with sarcasm}}"''<br>Wellingham: ''"Do I know you, sir? Surely not. I would recognize the aroma."''<br>Deacon: ''"Thanks, Mr. Cooke for reprogramming a useful robot into an electronic jerk."''<br>Wellingham: ''"You are not fit to disparage the slightest part of the great Henry Cooke."''<br>Deacon: ''"I keep trying to like Diamond City, but sometimes they don't make it easy."''
+|-
+| [[Whitechapel Charlie]] - [[The Third Rail]]
+| Deacon: ''"Hey, Charlie. I'd like my usual. From off the menu. Way off."''<br>Charlie: ''"Listen, mate, I don't know you. And the menu's been set for years."''<br>Deacon: ''"C'mon, Charlie. I've been ordering off the menu since that business with... Tightrope."''<br>Charlie: ''"Mister Deacon. Changed your face again. I can accommodate your usual, if the payment is right."''<br>Deacon: ''"You'll find this sufficient. Pleasure doing business."''
+|}
+* Unique to Deacon, while idling in settled areas with generic and certain named NPCs around the Commonwealth, he may start one of several conversation variants:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Field agent conversations
+|-
+! style="width: 25%;" | Character and Location
+! style="width: 75%;" | Conversation
+
+|-
+| [[Meg]] - [[Bunker Hill]]
+| Meg: ''"Mr. D."''<br>Deacon: ''"{{tooltip|Hey, lil' sis.|Friendly}}"''<br>Meg: ''"I'm not your sister."''<br>Deacon: ''"{{tooltip|Right you are.|Disarming}}"''<br>Meg: ''"Gary's wife is *missing*. Real suspicious middle of the night stuff."''<br>Deacon: ''"{{tooltip|Who did it? You think it's... well, you know.|At attention, doesn't want to say "Institute"}}"''<br>Meg: ''"That's what everyone says. Gary quit. He was super angry."''<br>Deacon: ''"{{tooltip|Huh. Maybe we should pay him a visit.|Thinking aloud - talking about getting Gary to join the Railroad}}"''<br>Meg: ''"Until he cools off - bad idea."''<br>Deacon: ''"{{tooltip|Keep it up, sis, and I'll double this next time.|Impressed}}"''<br>Meg: ''"'''*chuckle*''' Easy caps."''
+|-
+| [[Arturo Rodriguez]] - [[Diamond City market]]
+| Arturo: ''"Geiger counter, bud?"''<br>Deacon: ''"{{tooltip|Mine is in the shop.|Non chalant}}"''<br>Arturo: ''"You the guy about the [[The Synthetic Truth|article]]?"''<br>Deacon: ''"{{tooltip|The one and only.|Flippant}}"''<br>Arturo: ''"I'd be careful around here. The [[McDonough|target]] keeps late hours with strange visitors."''<br>Deacon: ''"{{tooltip|That's not proof.|Considering, hoping to get more info}}"''<br>Arturo: ''"Hey, not even Piper's dug up anything more yet."''<br>Deacon: ''"{{tooltip|Got it. Keep your head down and no heroics.|Serious, compassionate}}"''
+|-
+| Bunker Hill [[caravan worker]]s
+| Worker: ''"Do you got a... Oh."''<br>Deacon: ''"{{tooltip|You been looking into... What we talked about.|Quiet, conversational}}"''<br>Worker: ''"Yeah, yeah. Their... uh... [[Arthur Maxson|boss]]. Hard liner."''<br>Deacon: ''"{{tooltip|Is he the full problem?|Deacon's proposing assassinating someone in spy double talk}}"''<br>Worker: ''"No. [[Brotherhood of Steel (Fallout 4)|The whole... outfit...]] has got it in for 'abominations.'"''<br>Deacon: ''"{{tooltip|Anybody reasonable in the top brass?|On to Plan B, urgent}}"''<br>Worker: ''"Listen, man, details are hard to get from their patrols. But... I wouldn't hold my breath."''<br>Deacon: ''"{{tooltip|Keep digging. [[Tinker Tom|Tom]] needs all the information you can get.|Sighing in tone, no easy solution}}"''<br>Worker: ''"On it."''
+|-
+| [[Goodneighbor]] [[Drifter (Fallout 4)|drifters]]
+| Drifter: ''"Deacon."''<br>Deacon: ''"Got a lost package I'm following up on."''<br>Drifter: ''"Sorry. Got destroyed in shipping."''<br>Deacon: ''"'''*sigh*''' How'd it happen?"''<br>Drifter: ''"Raiders."''<br>Deacon: ''"Let me guess. [[L&L Gang|L&L]]?"''<br>Drifter: ''"Yeah. Listen, that's all I got."''<br>Deacon: ''"Stay safe."''
+|-
+| Various 1
+| Deacon: ''"I used to like listening to a radio station, they played country songs. Randolph station?"''<br>Other: ''"Yeah, man. I know that station. I heard it's rebroadcasting music now. And I'm not 100%, but I'm almost positive the DJ is the same. More later."''
+|-
+| Various 2
+| Deacon: ''"Heya, you. You got a geiger counter?"''<br>Other: ''"Mine is in the shop. That's you, right? Here's what we talked about. Now leave me alone."''
+|-
+| Various 3
+| Deacon: ''"I've been looking for a package. An old one."''<br>Other: ''"It took some doing, but I finally tracked it down. Raiders intercepted it. Not the other guy. Package destroyed."''
+|-
+| Various 4
+| Deacon: ''"Just act natural. Yada yada geiger counter. It's me. Mr. Doe."''<br>Other: ''"Mr. Doe? New face, got it. The lady we talked about. She checks out. Not sure about #3, though. That's all I got."''
+|-
+| Various 5
+| Deacon: ''"Heard you had a... friend. Saw some action. Curious how it went down."''<br>Other: ''"D? He's real shook up. I got him good and drunk and he spilled his guts. The farmers fired first. Our girl had no choice. It was self-defense."''
+|-
+| Various 6
+| Deacon: ''"Psst. You do that thing... about the doctor."''<br>Other: ''"I just got sback.{{sic}} I asked about [[Stanley Carrington|Carrington]] and the old timers know him. Said he was a real ass. Definitely our guy."''
+|-
+| Various 7
+| Deacon: ''"Don't mind me. About... [[Dutchman]]?"''<br>Other: ''"No rumor, I'm afraid. Dutchman's gone. Understand? Package sent back to the sender. Sorry I don't got better news."''
+|-
+| Various 8
+| Deacon: ''"Hey. I was looking for a... switchblade."''<br>Other: ''"Yeah, man. For protection. I know some people that sell them. I looked into each and every one of them. And all their merchandise is clean. When the switchblade broke, I think it was an act of You-Know-Who. No one on the inside."''
+|-
+| Various 9
+| Deacon: ''"What's up?"''<br>Other: ''"D. I heard something... disturbing. Details are at... our usual place."''
+|-
+| Various 10
+| Deacon: ''"I've been waiting to hear from you. You don't call, you don't write."''<br>Other: ''"After [[The Switchboard|the Switch]], you know, right? Just being extra careful. I'll send something soon. About the thing... and the other thing. It is what it is. "''
+|}
+
+====Range of interests====
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2"| Range of interests
+
+|-
+! Approvals
+! Disapprovals
+|-style="vertical-align:top;"
+| width=50% |
+; Likes
+* Lock-picking.
+* [[Hacking (Fallout 4)|Hacking]] terminals.
+* Accepting radiant settler requests.
+* Using a stimpak on [[Dogmeat (Fallout 4)|Dogmeat]].
+* Being peaceful in dialogue.
+* Helping and speaking positively of synths.
+* Agreeing (or disagreeing) to take the shot from Tinker Tom in the [[Railroad HQ]].
+* Joining the [[Commonwealth Minutemen|Minutemen]].
+* Suggesting to [[Stanley Carrington|Doctor Carrington]] that [[Old Man Stockton]] has a good reason to be paranoid or picking "this mission is important" during [[Boston After Dark]].
+* Asking Dr. Carrington if there is anyone he likes in Boston After Dark.
+* Telling Dr. Carrington that Deacon has already informed the player character about the countersign.
+* Speaking covertly to Old Man Stockton during Boston After Dark.
+* Using the Railroad code phrase when meeting [[High Rise]] during Boston After Dark.
+* Completing Boston After Dark.
+* Successfully setting up [[Mercer Safehouse]].
+* Telling Travis he did pretty good after rescuing Vadim in [[Confidence Man]].
+* Telling Dr. Carrington he must be the head of the unwelcoming committee.
+* Humoring [[Tinker Tom]]'s paranoia.
+* Destroying the ''[[The Prydwen|Prydwen]]'' with [[Artillery piece (Fallout 4)|artillery]] during [[With Our Powers Combined]].
+* Agreeing to go with [[Paul Pembroke]] during [[Diamond City Blues]].
+* Telling Paul Pembroke to put the gun away during Diamond City Blues.
+* Dividing the spoils 50/50 with Paul Pembroke during Diamond City Blues.
+* Using the "Misunderstanding" option with the [[First mate (robot)|first mate]] or ask him to calm down during [[Last Voyage of the U.S.S. Constitution]]
+* Siding with Ironsides against the [[Scavenger]]s during Last Voyage of the U.S.S. Constitution.
+* Telling Joe at [[Bunker Hill]] that helping synths is a good thing.
+* Giving the serum to [[Brian Virgil]].
+* Agreeing to help [[Bobby De Luca]] get off of chems during [[Dependency]].
+* Teaming up with [[Glory]] by letting her decide what to do or asking her to do it during [[Memory Interrupted]].
+* Defending the freedom of the press to [[Piper Wright|Piper]] and [[McDonough|Mayor McDonough]] during [[Jewel of the Commonwealth]].
+* Bribing Brother Thomas or saying that Sole Survivor is a friend of Emogene's family during [[Emogene Takes a Lover]].
+* Killing [[Lorenzo Cabot]] during [[The Secret of Cabot House]].
+* Saying sorry about Lorenzo to [[Jack Cabot|Jack]] during The Secret of Cabot House.
+* Refusing Jacob’s bribe during Human Error.
+* Killing [[Chambers|Doctor Chambers]] during [[Human Error]].
+* Telling [[John Hancock|Hancock]] that [[Pickman Gallery]] was "horrific" during ''[[Art Appreciation]]''.
+* Telling [[Kent Connolly]] to keep fighting after rescuing him during [[The Silver Shroud]].
+* Giving [[Danny Sullivan]] a stimpak during [[In Sheep's Clothing]].
+* Siding with the Railroad when speaking with Desdemona during [[End of the Line]].
+* Choosing any dialogue option when speaking to [[Maria (Fallout 4)|Maria]] during [[Special Delivery]].
+* Calling [[the Slog]] impressive when talking to [[Wiseman]] as well as calling it a great idea further into the conversation.
+* Telling [[D. Clarke|Initiate Clarke]] that he should just run during [[Duty or Dishonor]].
+* Telling [[X6-88]] that you don't need his help during [[Synth Retention]].
+* Telling [[Finn (Fallout 4)|Finn]] to back off when first entering [[Goodneighbor]].
+* Saying "I feel you" to Hancock after he kills Finn when first entering Goodneighbor.
+* Telling [[Skinny Malone]] that [[Darla (Fallout 4)|Darla]] is the problem during [[Unlikely Valentine]].
+* Encouraging violence against Darla during Unlikely Valentine.
+* Convincing [[Brandis|Paladin Brandis]] to rejoin the Brotherhood during [[The Lost Patrol]].
+* Telling [[Supervisor White]] that robots need humans when first meeting her at [[Graygarden]].
+* Keeping [[Drinkin' Buddy]] instead of sending him to the [[Hotel Rexford]] during [[Trouble Brewin']].
+* Persuading [[Bobbi No-Nose]] to flee during [[The Big Dig]].
+* Freeing Initiate Clarke from the [[Cambridge Police Station]] during [[Precipice of War]].
+* Picking "sorry for your loss" when talking with [[Ada]] during [[Mechanical Menace]]. {{Icon|FO4AUT}}
+* Defending the [[The Railroad|Railroad]]'s ideals to [[DiMA]] during [[Where You Belong]]. {{Icon|FO4FH}}
+* Promising to reserve judgement about [[Acadia (location)|Acadia]] when telling [[DiMA]] about the [[Brotherhood of Steel]] during [[Where You Belong]]. {{Icon|FO4FH}}
+* Being sarcastic to [[DiMA]] during [[Where You Belong]]. {{Icon|FO4FH}}
+* Persuading [[Gwyneth|Sister Gwyneth]] to leave the Island during [[The Heretic]]. {{Icon|FO4FH}}
+* Giving [[Aubert|Sister Aubert]] her note back during [[Witch Hunt]]. {{Icon|FO4FH}}
+* Responding sarcastically to [[Brian Richter|Grand Zealot Richter]] during The Heretic. {{Icon|FO4FH}}
+* Saying that what [[Devin (Far Harbor)|Brother Devin]] does is nuts when asked by [[Ware|Zealot Ware]]. {{Icon|FO4FH}}
+* Agreeing to talk to Brother Devin when asked by Zealot Ware, starting [[The Trial of Brother Devin]]. {{Icon|FO4FH}}
+* Saying that one does not want trouble when talking to the trapper during [[The Arrival]]. {{Icon|FO4FH}}
+* Saying sorry and agreeing to keep [[Olympia Avery|Captain Avery's]] secret after giving her the [[Avery's locket|locket]] and [[Avery's skull|skull]].{{Icon|FO4FH}}
+* Saying [[Howard Dunbar]] gave his life when talking to Captain Avery during [[Safe Passage]]. {{Icon|FO4FH}}
+* Saying that the people of [[Far Harbor (location)|Far Harbor]] are good people when asked by [[Teddy Wright]]. {{Icon|FO4FH}}
+* Helping [[Andre Michaud]] after talking to Teddy Wright. {{Icon|FO4FH}}
+* Helping [[Small Bertha]] for free and saying that she is remarkable, starting [[Turn Back the Fog]]. {{Icon|FO4FH}}
+* Saying anything for the family when talking to [[Mitch (Far Harbor)|Mitch]], starting [[The Hold Out]]. {{Icon|FO4FH}}
+* Telling [[Valery Barstow]] that [[Vault-Tec Corporation|Vault-Tec]] can burn during [[Vault-Tec Calling]]. {{Icon|FO4VW}}
+* Offering [[Harvey (Nuka-World)|Harvey]] a [[Stimpak (Fallout 4)]] during [[All Aboard]]. {{Icon|FO4NW}}
+* Cracking a joke to [[Porter Gage]] after defeating [[Colter]] during [[Taken for a Ride]]. {{Icon|FO4NW}}
+* Telling [[Nisha]] that the Gauntlet should be shut down during [[An Ambitious Plan]]. {{Icon|FO4NW}}
+* Convincing [[Oswald the Outrageous]] to stand down and leave [[Kiddie Kingdom]] during [[A Magical Kingdom]]. {{Icon|FO4NW}}
+* Keeping the [[Hubologists]] alive during [[Trip to the Stars]].{{Icon|FO4NW}}
+; Loves
+* Giving [[Austin Engill]] the cure during [[Hole in the Wall]].
+* Keeping [[Kent Connolly]] alive during [[The Silver Shroud]]. He also likes if one tries to frighten [[Sinjin]] and his men (pass or fail).
+* Threatening as the Shroud when talking to Sinjin during The Silver Shroud.
+* Choosing the sympathetic response when [[Blake Abernathy]] mentions the death of his daughter Mary during [[Returning the Favor]].
+* Refusing to join the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]] during [[Call to Arms]].
+* Telling [[Arthur Maxson|Elder Maxson]] that [[Danse|Paladin Danse]] needs a chance to explain himself during [[Blind Betrayal]].
+* Sparing Danse during Blind Betrayal.
+* Agreeing to attempt to communicate with Patriot during [[The Molecular Level]].
+* Joining the Railroad during [[Tradecraft]].
+* Picking "Whisper" as a codename when asked by [[Desdemona]] during Tradecraft.
+* Telling [[Desdemona]] to protect the Railroad during [[End of the Line]].
+* Informing Desdemona about [[the Institute]]'s plans before joining [[The Battle of Bunker Hill]].
+* Telling Glory "I promise" when she asks the Sole Survivor to save the synths during [[Precipice of War]].
+* Telling Desdemona about missing Glory.
+* Arguing against the genocide of Synths during [[Human Error]].
+* Rejecting [[Chambers|Doctor Chambers]]' deal during Human Error.
+* Completing the launch of the ship during [[Last Voyage of the U.S.S. Constitution]].
+* Lying to save the suspect after successfully interrogating them during the [[Suspected Synth]] radiant settler quest.
+* Promising that the Sole Survivor won't tell betray [[D. Clarke|Initiate Clarke]] during [[Duty or Dishonor]].
+* Telling [[Amari|Doctor Amari]] that you lost your chance to say goodbye to H2-22 during [[Memory Interrupted]].
+* Telling [[Rei Nakano]] that even if her daughter is a synth, she needs help during [[Far From Home]]. {{Icon|FO4FH}}
+* Telling [[Kasumi Nakano]] that [[Acadia (location)|Acadia]] is worth protecting. {{Icon|FO4FH}}
+* Pretending to be Atom's messenger when talking to [[Devin (Far Harbor)|Brother Devin]] during [[The Trial of Brother Devin]]. {{Icon|FO4FH}}
+* Embellishing the tale of the [[Red Death]] during [[The Great Hunt]]. {{Icon|FO4FH}}
+* Completing [[Open Season]]. {{Icon|FO4NW}}
+* Killing the [[Hubologists]] by inserting a fourth fusion core during [[Trip to the Stars]]. {{Icon|FO4NW}}
+| width=50% |
+; Dislikes
+* Passing [[Charisma (Fallout 4)|Charisma]] checks to ask for more money in dialogue.
+* Using chems.
+* [[Cannibal (Fallout 4)|Cannibalism]].
+* Giving drugs to [[Mama Murphy]] during ''[[The Sight]]''.
+* Saving [[Pickman]].
+* Speaking indiscreetly to [[Old Man Stockton]] during [[Boston After Dark]].
+* Saying to Tinker Tom that the Institute's plan to "terraform" the Commonwealth is crazy.
+* Entering Lorenzo's cell after killing him or if he was freed during [[The Secret of Cabot House]].
+* Helping the [[Commonwealth Minutemen|Minutemen]] retake [[the Castle]] during [[Taking Independence]].
+* Entering the town of [[Covenant]].
+* Accepting Jacob’s bribe or finding a compromise during Human Error.
+* Returning the egg to the deathclaw during [[The Devil's Due]].
+* Saying it was an honor to work with [[Abbot]] during [[Painting the Town]].
+* Telling [[Brandis|Paladin Brandis]] the rest of his team is dead during [[The Lost Patrol]].
+* Threatening [[Thomas (Fallout 4)|Brother Thomas]] in [[Emogene Takes a Lover]].
+* Bringing a [[HalluciGen gas canister (Fallout 4)|HalluciGen gas canister]] to [[Fred Allen]] during ''[[Hazardous Material]]''.
+* Betraying and killing Bobbi No-Nose during The Big Dig.
+* Telling Initiate Clarke to turn himself in during [[Duty or Dishonor]].
+* Choosing to kill Initiate Clarke in [[Duty or Dishonor]].
+* Telling Glory that Sole Survivor doesn't need her help during [[Memory Interrupted]].
+* Threatening the [[First mate (robot)|first mate]] when first aboard the [[USS Constitution|USS ''Constitution'']].
+* Telling [[Ironsides]] to abandon ship during [[Last Voyage of the U.S.S. Constitution]].
+* Siding with the scavengers during Last Voyage of the U.S.S. Constitution.
+* Telling [[Ada]] that it's "not my fight". {{Icon|FO4AUT}}
+* Asking [[Aubert|Sister Aubert]] to pay up. {{Icon|FO4FH}}
+* Saying "Glory to Atom" to [[Brian Richter|Grand Zealot Richter]] during [[The Heretic]]. {{Icon|FO4FH}}
+* Encouraging [[Devin (Far Harbor)|Devin]] or admiring his devotion when asked by [[Ware|Zealot Ware]]. {{Icon|FO4FH}}
+* Saying [[Howard Dunbar]] is mirelurk food when talking to [[Avery (Fallout 4)|Captain Avery]] during [[Safe Passage]]. {{Icon|FO4FH}}
+* Saying caps is the reason to help the people of [[Far Harbor (location)|Far Harbor]] when asked by [[Teddy Wright]]. {{Icon|FO4FH}}
+* Telling [[Mags Black]] that killing Colter was a thrill. {{Icon|FO4NW}}
+* Going along with [[Cleansed]]'s explanation of Hubology. {{Icon|FO4NW}}
+; Hates
+* Killing Paladin Brandis at [[Recon bunker Theta]], regardless of whether he attacked first during [[The Lost Patrol]].
+* Joining the Brotherhood of Steel.
+* Telling Blake Abernathy that his daughter "got what she deserved."
+* Assassinating [[Shelly Tiller]] during [[The Silver Shroud]].
+* Killing [[Settler (Fallout 4)|settlers]] and innocent people (this will turn him hostile).
+* Executing Paladin Danse during [[Blind Betrayal]].
+* Surrendering one's possessions to [[Thomas (Fallout 4)|Brother Thomas]] at the [[Charles View Amphitheater]].
+* Activating [[Liberty Prime]] during [[Liberty Reprimed]].
+* Killing the Railroad when speaking with Desdemona in [[End of the Line]] (this will turn him hostile).
+* Giving [[Ingram|Proctor Ingram]] the [[network scanner]] during [[Outside the Wire]].
+* Killing [[Marowski]], after being offered caps by [[Malcom Latimer]] during [[The Marowski Heist]].
+* Siding with [[Bobbi No-Nose]] during [[The Big Dig]].
+* Killing [[Trish (Fallout 4)|Trish]] during [[Diamond City Blues]].
+* Describing Pickman Gallery as beautiful when turning the quest into Hancock during ''[[Art Appreciation]]''.
+* Killing the accused settler in the [[Suspected Synth]] radiant settler quest.
+* Killing [[Brian Virgil]] during [[A Loose End]].
+* Killing the Cabots except for Lorenzo during [[The Secret of Cabot House]].
+* Telling [[High Rise]] that the Sole Survivor is not signed up to babysit him during [[Boston After Dark]].
+* Killing [[Machete Mike]] during [[Hull Breach]]. {{Icon|FO4FH}}
+* Saying "You did the right thing" to [[DiMA]] during [[Best Left Forgotten]]. {{Icon|FO4FH}}
+|}
+
+====Reaction comments====
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Reaction comments
+
+|-
+! width:50%| Context
+! width:50%| Comment(s)
+
+|-
+| rowspan="9"| Waiting for response
+|''"So here we are. Just soaking in the moment. Nice."''
+|-
+|''"Awkward silence or quality time? You be the judge."''
+|-
+|''"Formulate that response. Lives are depending on it. Well, not really."''
+|-
+|''"So... you watch the game last night?"''
+|-
+|''"I know I'm not that boring. Right? Don't leave me hanging."''
+|-
+|''"Now let's practice our 1000 yard stares."''
+|-
+|''"I like to fill long silences like this with my poetic musings."''
+|-
+|''"Maybe being on ice that long knocked a few of your marbles around? No offense."''
+|-
+|''"This meditation break brought to you by Hubris Comics."''
+
+|-
+| rowspan="3"| [[Dogmeat (Fallout 4)|Dogmeat]] incapacitated<ref name="DeaconReactDogmeat" group="Note">This reaction trigger is difficult to achieve in normal gameplay due to it being impossible to have both [[Dogmeat (Fallout 4)|Dogmeat]] and Deacon as companions simultaneously. The only possible way is to intentionally injure Dogmeat or place him in a situation where he fully depletes his [[Hit Points|HP]] while Deacon is nearby.</ref>
+|''"Hey, puppy's not looking good."''
+|-
+|''"Help the mutt."''
+|-
+|''"Hang in there, Dogmeat."''
+
+|-
+| rowspan="3"| Dogmeat healed<ref name="DeaconReactDogmeat" group="Note"/>
+|''"Nothing sadder than a hurt dog. Thanks, pal."''
+|-
+|''"Glad you're taking care of the mutt."''
+|-
+|''"Aww, who's a good doggy?"''
+
+|-
+| rowspan="9"| PC's limb(s) became [[Crippled Limbs#Fallout 4|crippled]]
+|''"Oh. Can you move?"''
+|-
+|''"Oh, that doesn't look good."''
+|-
+|''"Did it hit an artery?"''
+|-
+|''"Shit. You OK in there?"''
+|-
+|''"Woah. I thought I lost you there."''
+|-
+|''"Goddamned headshots."''
+|-
+|''"Oh, that's got to hurt."''
+|-
+|''"Your arm OK?"''
+|-
+|''"Eww... That's got to sting."''
+
+|-
+| rowspan="15"| Limb(s) became crippled
+|''"I'm drifting... Feeling a little... Is that a white light?"''
+|-
+|''"I, uh, need a little... yeah."''
+|-
+|''"Vision's going a little... Keep it together, Deacon."''
+|-
+|''"Bastard got my arm."''
+|-
+|''"I'm winged, dammit."''
+|-
+|''"Arm's out of commission, boss."''
+|-
+|''"Son of a bitch. Leg's hit."''
+|-
+|''"Goddamit. If we're running, you're doing it without me."''
+|-
+|''"My leg. Ow."''
+|-
+|''"Shit. Got blood in my eyes."''
+|-
+|''"'''*groan*''' Headshot. Receiving end."''
+|-
+|''"Oww. Hit my noggin', boss."''
+|-
+|''"Oof. Need... a minute... catch breath."''
+|-
+|''"Took one... to the chest."''
+|-
+|''"I... oof... Chest."''
+
+|-
+| rowspan="3"| Shooting outside combat
+|''"Easy, tiger. Not everything needs to be shot up."''
+|-
+|''"How Wild West of you."''
+|-
+|''"And we're shooting at what exactly?"''
+
+|-
+| rowspan="3"| Murdered a non-combatant
+|''"You didn't just do that? Are you insane?"''
+|-
+|''"Is there something wrong with you?"''
+|-
+|''"Those people weren't hurting anyone."''
+
+|-
+| rowspan="5"| Picking locks
+|''"No lock will stand before us."''
+|-
+|''"Now I'm feeling all sorts of uncomfortable about my locker back at HQ."''
+|-
+|''"Take that, lock."''
+|-
+|''"That is some precision picking there."''
+|-
+|''"With skills like that, remind me to show you a couple places."''
+
+|-
+| rowspan="2"| Picking owned locks
+|''"Now things are getting interesting."''
+|-
+|''"You're pretty handy with that bobby pin."''
+
+|-
+| rowspan="6"| Hacking terminals
+|''"That looks technical."''
+|-
+|''"I never had the patience to much around with terminals."''
+|-
+|''"You done with that yet?"''
+|-
+|''"Try '1234.' That's hacking gold, there."''
+|-
+|''"You and Tinker Tom should compare notes."''
+|-
+|''"Ahh, terminals. It's like the Old World flipping us off all over again."''
+
+|-
+| rowspan="3"| Building via the [[Workshop (Fallout 4)|workshop]]
+|''"What we building today?"''
+|-
+|''"Can you build me a mansion? Casa del Deacon."''
+|-
+|''"You've got a real knack for construction."''
+
+|-
+| rowspan="6"| Modding armor/weapons
+|''"You can do that? You got to tinker with my guns next."''
+|-
+|''"That was some fine work there. It even looks deadlier."''
+|-
+|''"I could spend hours fiddling with my gun like that. It could save your life."''
+|-
+|''"That'll add some extra oomph to your armor."''
+|-
+|''"Hey, the more firepower you can absorb the better."''
+|-
+|''"Fixing up your armor's always a wise investment."''
+
+|-
+| rowspan="3"| Entering [[Power armor (Fallout 4)|power armor]]
+|''"Now there's a fashion statement."''
+|-
+|''"I guess subtlety just went out the window."''
+|-
+|''"My, how armored you look."''
+
+|-
+| rowspan="3"| Entering a [[Vertibird (Fallout 4)|vertibird]] 
+|''"Yeah. Heights. This'll be 'fun.'"''
+|-
+|''"You know, there's a lot to be said about good old terra firma, right? Right?"''
+|-
+|''"This thing is safe, right?"''
+
+|-
+| rowspan="3"| Drinking [[alcohol]]
+|'"Everything looks better at the bottom of a glass, right?"''
+|-
+|''"I've been known to partake of that, myself."''
+|-
+|''"That'll take the edge off."''
+
+|-
+| rowspan="3"| Using [[chems]]
+|''"Now, isn't that just fun to watch. Feeling peppy now?"''
+|-
+|''"Didn't they have those PSAs back in the day? About drugs and the wacky awesome lifestyle they promote?"''
+|-
+|''"You may want to go easy on that."''
+
+|-
+| rowspan="3"| Having an [[addiction]]
+|''"I hope your little habit doesn't interfere with things. Right?"''
+|-
+|''"There was a time I was on a first name basis with chems. It's better to kiss them goodbye, trust me."''
+|-
+|''"Been partying a little hard, have we? Might want to lay off."''
+
+|-
+| rowspan="6"| Taking [[radiation]] damage
+|''"Ahh, radiation, you unbelievable bastard."''
+|-
+|''"That's not a good sound. Let's move it."''
+|-
+|''"We're sucking up rads here."''
+|-
+|''"Unless you want me to stick you on top of the Railroad's christmas tree, let's go."''
+|-
+|''"Great. I didn't need to have more children."''
+|-
+|''"You know that staticky sound. It means we should get the hell out of here."''
+
+|-
+| rowspan="3"| Having high rads
+|''"It's Rad Away time."''
+|-
+|''"Rad sickness. That's a good look."''
+|-
+|''"Check in with Carrington. The bastard will charge you for it, but he can decontaminate you."''
+
+|-
+| Traveling at sunrise
+|''"The sun's coming. Keep an eye out for the Watchers. Party time's over."''
+
+|-
+| Traveling at sunset
+|''"C'mon, sun. You can't stay up forever."''
+
+|-
+| rowspan="2"| Traveling at day
+|''"Keep an eye to the sky. Never know when the Watchers are around."''
+|-
+|''"All this sunlight. I just feel exposed."''
+
+|-
+| rowspan="2"| Traveling at night
+|''"Ah, the cover of night. My dear friend."''
+|-
+|''"Night time is the only time I feel I can breathe easy."''
+
+|-
+| Traveling in a rainstorm
+|''"You know what, rain gets a bad rap. It's not so bad. Now, mud on the otherhand..."''
+
+|-
+| rowspan="5"| Stealing owned items
+|''"Find anything interesting?"''
+|-
+|''"Whatcha find?"''
+|-
+|''"As long as you don't get caught, game on, my friend."''
+|-
+|''"I've been known to peek in a few pockets. From time to time."''
+|-
+|''"Don't get too greedy or you'll get caught."''
+
+|-
+| [[Pickpocket (Fallout 4)|Picking pockets]]
+|''"Nice moves there."''
+
+|-
+| rowspan="8"| PC giving orders
+|''"Hmm?"''
+|-
+|''"Whatcha need?"''
+|-
+|''"Yeah?"''
+|-
+|''"What is it?"''
+|-
+|''"You called?"''
+|-
+|''"What's the word?"''
+|-
+|''"Sure, I can help you out."''
+|-
+|''"Tell me what you want."''
+
+|-
+| rowspan="3"| Asked to wait
+|''"Absolutely. And my eagerness is totally unrelated to wanting a smoke break."''
+|-
+|''"Come grab me when you need me."''
+|-
+|''"Sure, I'll hang out here."''
+
+|-
+| rowspan="3"| Asked to follow
+|''"Then, lead on."''
+|-
+|''"Don't worry, I got your back."''
+|-
+|''"Just don't go wandering off any cliffs."''
+
+|-
+| rowspan="5"| Asked to do something that is disliked
+|''"I thought about it, and no."''
+|-
+|''"There's things I'll do and things I won't. This is in the latter category."''
+|-
+|''"You really think I'm going to do that?"''
+|-
+|''"Not happening, pal."''
+|-
+|''"That would be a negatory. That is a word, right?"''
+
+|-
+| rowspan="5"| Asked to do something that is impossible
+|''"Would if I could."''
+|-
+|''"Naah."''
+|-
+|''"Not happening, sorry."''
+|-
+|''"No, sorry."''
+|-
+|''"No can do."''
+
+|-
+| rowspan="3"| Asked to go to an unreachable spot
+|''"No can do."''
+|-
+|''"How would I even get there?"''
+|-
+|''"Can't reach that, boss."''
+
+|-
+| rowspan="5"| PC stopped giving orders<ref group="Note">This reaction trigger is conditioned to not occur and will not appear in normal gameplay.</ref>
+|''"Is that it?"''
+|-
+|''"TTFN, then."''
+|-
+|''"Done already?"''
+|-
+|''"Another time, then."''
+|-
+|''"Whatever you say."''
+
+|-
+| rowspan="3"| Entering a beautiful area
+|''"I miss the Old World."''
+|-
+|''"She would've liked this."''
+|-
+|''"Sometimes when we're knee deep in the fight... You can forget places like this exist."''
+
+|-
+| rowspan="3"| Choosing nice dialogue options
+|''"Going for the whole 'hearts and minds' bit?"''
+|-
+|''"Now doesn't that just give me the warm fuzzies."''
+|-
+|''"That's so sweet it hurts."''
+
+|-
+| rowspan="3"| Choosing peaceful dialogue options
+|''"Well, I'll be. We're not going to leave a trail of corpses. Great."''
+|-
+|''"Situation resolved and no one's lying in a pool of blood. Don't tell Glory."''
+|-
+|''"And here I was wearing my ass-kicking boots. Oh well."''
+
+|-
+| rowspan="3"| Failing peaceful dialogue checks
+|''"Well, you tried. Can't blame you for that."''"''
+|-
+|''"And here I thought I was getting out of one more bloodbath. Surprise."''
+|-
+|''"Door A: certain bloody death. Door B: everyone still breathes. You'd think door B would win every now and then."''
+
+|-
+| rowspan="3"| Choosing mean/rude dialogue options
+|''"People got a long memory for being wronged. Just saying."''
+|-
+|''"So, it's big stick time?"''
+|-
+|''"Might makes right, you think?"''
+
+|-
+| rowspan="3"| Choosing violent dialogue options
+|''"Shocker. Another fight. Didn't see that coming."''
+|-
+|''"And time for people to bleed. Great."''
+|-
+|''"Hello, hammer, you know there's another solution to those pesky nails, right?"''
+
+|-
+| rowspan="5"| Demanding higher caps rewards
+|''"You think they'd pay more?"''
+|-
+|''"Take them for all they're worth."''
+|-
+|''"Ask for a pony, too. That would be cool."''
+|-
+|''"Hey, take what the market'll bear, right?"''
+|-
+|''"I'd call it there. I'm not sure if we're going to get more."''
+
+|-
+| rowspan="6"| Receiving quest rewards
+|''"Cha-Ching."''
+|-
+|''"So the next beer's on you, right?"''
+|-
+|''"Keep racking up your bank account and I might need to teach you a little game I call 'poker.'"''
+|-
+|''"Not a bad payout."''
+|-
+|''"You ever want to fill a bathtub with caps?"''
+|-
+|''"It's refreshing getting paid. The stoic attaboys from Dez, really not as much fun."''
+
+|-
+| rowspan="3"| Walking around naked
+|''"Seriously, you're not cold?"''
+|-
+|''"Your fashion choice there, that takes some chutzpah."''
+|-
+|''"You might want to cover up. Or not."''
+
+|-
+| rowspan="3"| Swimming in water
+|''"Let's get the dog paddling over with."''
+|-
+|''"Yay. Slime."''
+|-
+|''"C'mon in, the water's glowing."''
+
+|-
+| Landing from a tall jump
+|''"I can't believe you survived that jump. You got thrill issues."''
+
+|-
+| rowspan="3"| [[Cannibal (Fallout 4)|Eating corpses]]
+|''"{{tooltip|There goes my appetite.|Joking, but queasy}}"'
+|-
+|''"{{tooltip|Yeah, sure, dig in, pal.|Joking, but queasy}}"''
+|-
+|''"{{tooltip|You aren't seriously...? Yes, yes, you are.|Joking, but queasy}}"''
+
+|-
+| rowspan="6"| Looting corpses
+|''"You might want to wipe off the blood on anything you find there."''
+|-
+|''"You're really thorough, you know that?"''
+|-
+|''"Whenever you're done corpse squatting, I'm good to go."''
+|-
+|''"Ahh, the time honored tradition of looting."''
+|-
+|''"We could always use some more ammo."''
+|-
+|''"Anything interesting on 'em?"''
+
+|-
+| rowspan="3"| Picking up [[Fallout 4 magazines|magazines]]
+|''"That issue's one of my favorites."''
+|-
+|''"Any good?"''
+|-
+|''"I'm a fan of Grognak myself. What will that wacky barbarian do next?"''
+
+|-
+| rowspan="3"| Donating items to others
+|''"You know you can write that off as a tax deduction?"''
+|-
+|''"Ahem. If you're giving stuff away, you know, there's a few things I'd like. A jumbo jet, a solid gold machinegun, my own talk radio station."''
+|-
+|''"Nice thought. Hope we don't wind up needing it, though."''
+
+|-
+| rowspan="3"| Triggering a [[land mine]]
+|''"That right there is what we in the business call a land mine. Ouch."''
+|-
+|''"It generally works better if you avoid those."''
+|-
+|''"Who doesn't like mines, right?"''
+
+|-
+| rowspan="5"| Becoming [[Encumbered|overencumbered]]
+|''"Are you trying to impress someone? C'mon, drop some of that."''
+|-
+|''"I'm surprised you can even walk with all that."''
+|-
+|''"I could, I guess, carry some of that for you."''
+|-
+|''"How can you even walk like that?"''
+|-
+|''"With you overloaded and all, let me take this chance to read my unabridged copy of 'War and Peace' at you."''
+
+|-
+| rowspan="3"| Dropping an item from [[inventory]]
+|''"Pass it my way, I happen to like caps."''
+|-
+|''"You know that's worth something, right?"''
+|-
+|''"Hey, boss, you mean to drop that?"''
+
+|-
+| rowspan="3"| Trading items from inventory
+|''"What's mine is yours, pal."''
+|-
+|''"Loading up or loading off?"''
+|-
+|''"Let's see what I got in my pockets."''
+
+|-
+| Picking up pre-War items
+|''"I love Old World widgets. Worth a fair amount, too."''
+
+|-
+| Picking up rare items
+|''"Whew. Now that's impressive."''
+
+|-
+| rowspan="3"| Picking up junk items
+|''"That's not even worth picking up, boss."''
+|-
+|''"I don't know if even a scavver would take that."''
+|-
+|''"You might want to focus on the valuable salvage. You'll break your back carrying worthless scrap."''
+|}
+
+====Combat comments====
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Combat comments
+
+|-
+! width:50%| Context
+! width:50%| Comment(s)
+
+|-
+| rowspan="4"| Attacking
+|''"Now, insert slot A into tab B, right?"''
+|-
+|''"I so prefer a gun."''
+|-
+|''"Directions: apply repetitively until dead."''
+|-
+|''"This is a little close for comfort."''
+
+|-
+| rowspan="8"| Damaged in combat
+|''"Oww."''
+|-
+|''"Son of a bitch."''
+|-
+|''"Got me."''
+|-
+|''"Ahh."''
+|-
+|''"Oof."''
+|-
+|''"Mmph."''
+|-
+|''"Ouch."''
+|-
+|''"Umpfh."''
+
+|-
+| rowspan="3"| Incapacitated in combat
+|''"Oww."''
+|-
+|''"Son of a bitch."''
+|-
+|''"Got me."''
+
+|-
+| rowspan="3"| [[Stimpak (Fallout 4)|Healed]] in combat
+|''"That... feels... better. Thanks, pal."''
+|-
+|''"That'll fix me right up."''
+|-
+|''"Better living through chemistry."''
+
+|-
+| Killed in combat<ref group="Note">This reaction trigger is difficult to achieve in normal gameplay due to companions typically being [[Fallout 4 companions#Essential status|essential]] while active and will merely be incapacitated if their [[Hit Points|HP]] is reduced to zero, even in [[survival mode]]. Some companions can lose their essential status once they reach the lowest [[affinity]] threshold and leave permanently.</ref>
+|''"Ahh... hell..."''
+
+|-
+| rowspan="3"| Delivering power attacks
+|''"Ahhhhhh!"''
+|-
+|''"Mmmmmmph."''
+|-
+|''"Yyyaaahh!"''
+
+|-
+| rowspan="2"| Using [[Thrown explosive|grenades]]
+|''"Present for you."''
+|-
+|''"Care package for you."''
+
+|-
+| rowspan="3"| Enemy using grenades
+|''"Company incoming."''
+|-
+|''"Look out."''
+|-
+|''"Incoming."''
+
+|-
+| rowspan="10"| Combat taunts
+|''"The trick to this is don't die."''
+|-
+|''"I was hoping they'd be all dead by now."''
+|-
+|''"You know, running away is always an option. I won't shoot. Promise."''
+|-
+|''"This is the part where you're supposed to die."''
+|-
+|''"Fighting is so 2077."''
+|-
+|''"Now, this, this is a workout."''
+|-
+|''"And here I was wanting to spend the day reading Proust. And then you have to ruin it."''
+|-
+|''"Everyone stop. I got a splinter."''
+|-
+|''"This is only going to end one way."''
+|-
+|''"Yeah, so this is happening."''
+
+|-
+| rowspan="5"| <u>AlertToCombat</u><br/>Found enemy during search, starting combat
+|''"There you are."''
+|-
+|''"Got 'em."''
+|-
+|''"We're back in business."''
+|-
+|''"You almost got away."''
+|-
+|''"Really? So close."''
+
+|-
+| rowspan="5"| <u>AlertToNormal</u><br/>Enemy vanished/ran away, back to normal
+|''"Lost 'em."''
+|-
+|''"Hopefully they'll stay gone."''
+|-
+|''"Sneaking off is supposed to be my thing."''
+|-
+|''"Standing down, I guess."''
+|-
+|''"Aww, how are we going to kill 'em now?"''
+
+|-
+| rowspan="5"| <u>CombatToLost</u><br/>Enemy vanished/ran away during combat, starting search
+|''"They were just here, dammit."''
+|-
+|''"Where'd they go?"''
+|-
+|''"Hey, that's my trick."''
+|-
+|''"Lost 'em. So that's how it feels."''
+|-
+|''"You won't get far."''
+
+|-
+| rowspan="11"| <u>CombatToNormal</u><br/>Finished combat, back to normal
+|''"We live to fight another day. And night. And day. Et cetera."''
+|-
+|''"Well, that got the blood pumping."''
+|-
+|''"We sure do a lot of that. Winning, that is."''
+|-
+|''"Let's see if they left anything useful for us."''
+|-
+|''"Traveling with you ain't dull, I'll say that."''
+|-
+|''"You know, you're really good at this. Too good."''
+|-
+|''"Back before I met you I'd go whole days without massacring a bunch of things. Honest."''
+|-
+|''"So, new business model. We team up with a mortuary. You see where I'm going with this, right?"''
+|-
+|''"We made that look easy."''
+|-
+|''"We win. Again."''
+|-
+|''"Tell your friends, you dead bastard. We'll be here all week."''
+
+|-
+| rowspan="5"| <u>LostToCombat</u><br/>Found escaped enemy, starting/continuing combat
+|''"Well, howdy there."''
+|-
+|''"You almost got away with that."''
+|-
+|''"The trick to being hidden is not letting this happen."''
+|-
+|''"Aww, too bad for you."''
+|-
+|''"We got a live one."''
+
+|-
+| rowspan="5"| <u>LostToNormal</u><br/>Enemy vanished/ran away during search, back to normal
+|''"They're probably long gone now."''
+|-
+|''"Yeah, keep running, pal."''
+|-
+|''"We were fighting just a moment ago, right? We should tell them that."''
+|-
+|''"You check your pockets? Enemies are always the last place you look."''
+|-
+|''"I got bored of fighting, anyway."''
+
+|-
+| rowspan="5"| <u>NormalToAlert</u><br/>Detected an unseen enemy, starting search
+|''"Don't mean to make you nervous. But I don't think we're alone."''
+|-
+|''"Seems we have a tail."''
+|-
+|''"Don't look, but I think we're being watched."''
+|-
+|''"I heard something."''
+|-
+|''"We got fun time incoming."''
+
+|-
+| rowspan="5"| <u>NormalToLost</u><br/>Cannot find an attacking enemy, starting search
+|''"Now that's just annoying."''
+|-
+|''"Go ahead, run. I need a break, anyway."''
+|-
+|''"Aww, we were having such a good firefight."''
+|-
+|''"You won't stay hidden for long."''
+|-
+|''"That wasn't in the script."''
+
+|-
+| rowspan="10"| <u>NormalToCombat</u><br/>Starting combat (generic)
+|''"It's fighting time."''
+|-
+|''"Fighting again. Great."''
+|-
+|''"I should have a battle cry."''
+|-
+|''"Wrong move, pal."''
+|-
+|''"You know ammo isn't cheap. Can we just pay you to play dead?"''
+|-
+|''"You're going down. Grrr. That's menacing, right?"''
+|-
+|''"Insert something Shakespearian involving death and your inevitable doom here."''
+|-
+|''"I'm ready for 'em."''
+|-
+|''"You know I do like long, lazy, dull days, right?"''
+|-
+|''"Time to earn our paychecks. I'm getting paid, right?"''
+
+|-
+| rowspan="2"| Starting combat against [[Assaultron (Fallout 4)|Assulatrons]]
+|''"Assaultron. Not good."''
+|-
+|''"God damned, robots. Tough sons-of-bitches."''
+
+|-
+| rowspan="2"| Starting combat against [[Bloatfly (Fallout 4)|bloatflies]]
+|''"Do we waste bullets on these guys, or not?"''
+|-
+|''"I don't like bugs. But these guys... Kinda cute, right?"''
+
+|-
+| rowspan="2"| Starting combat against [[Bloodbug (Fallout 4)|bloodbugs]]
+|''"God damned blood bugs. Keep him off me."''
+|-
+|''"Yeah, because you won't haunt my nightmares, you giant mosquito asshole."''
+
+|-
+| rowspan="2"| Starting combat against [[Deathclaw (Fallout 4)|deathclaws]]
+|''"Ahh. Deathclaw."''
+|-
+|''"Don't let it get close. Pop a Stealth Boy if you got one."''
+
+|-
+| rowspan="2"| Starting combat against [[Feral ghoul (Fallout 4)|feral ghouls]]
+|''"We got ferals."''
+|-
+|''"Anyone got some holy water? I always wanted to try that on them."''
+
+|-
+| rowspan="2"| Starting combat against [[Mirelurk (Fallout 4)|mirelurks]]
+|''"Time for crab cakes."''
+|-
+|''"Great. How many clips is it going to take to kill those things?"''
+
+|-
+| rowspan="2"| Starting combat against [[Mirelurk (Fallout 4)#Mirelurk king|mirelurk kings]]
+|''"Oh no, it's a big one."''
+|-
+|''"Just once I want radiation to turn something into a giant fluffy bunny instead of the Grand Poobah of all Mirelurks. Hail."''
+
+|-
+| rowspan="2"| Starting combat against [[Mister Handy (Fallout 4)|Mister Handys]]
+|''"Time to terminate you. Jolly good and all that."''
+|-
+|''"The butler's going down."'' 
+
+|-
+| rowspan="2"| Starting combat against [[Mole rat (Fallout 4)|mole rats]]
+|''"Do we have to kill these guys?"''
+|-
+|''"Burrow deep and run away, little buddies."''
+
+|-
+| rowspan="2"| Starting combat against [[Mongrel (Fallout 4)|mongrels]]
+|''"Keep the dogs off me."''
+|-
+|''"Time to put the bitch down. Get it? Because, it's a dog."''
+
+|-
+| rowspan="2"| Starting combat against [[Protectron (Fallout 4)|Protectrons]]
+|''"A Protectron. They're not so bad."''
+|-
+|''"Time to slag another bot."''
+
+|-
+| rowspan="2"| Starting combat against [[Radroach (Fallout 4)|radroaches]]
+|''"This will be our finest hour. Tales shall be told of our fight versus the rad roaches."''
+|-
+|''"Rad Roaches. Oh, scary."''
+
+|-
+| rowspan="2"| Starting combat against [[Radscorpion (Fallout 4)|radscorpions]]
+|''"These guys have a hell of a sting."''
+|-
+|''"Do not let the Radscorps close on you."''
+
+|-
+| rowspan="2"| Starting combat against [[Radstag (Fallout 4)|radstags]]
+|''"Big game hunting Commonwealth-style."''
+|-
+|''"Don't underestimate these guys. These ain't your Old World bucks."''
+
+|-
+| rowspan="2"| Starting combat against [[Sentry bot (Fallout 4)|sentry bots]]
+|''"Sentrybot. Be on your toes."''
+|-
+|''"EMP 'em if you got 'em. Sentrybots are dangerous."''
+
+|-
+| rowspan="2"| Starting combat against [[Stingwing (Fallout 4)|stingwings]]
+|''"Flittery little bastards."''
+|-
+|''"You know this would go a hell of a lot better if you just stood still."''
+
+|-
+| rowspan="2"| Starting combat against [[Super mutant (Fallout 4)|super mutants]]
+|''"Let's see how many head shots you take, mutie."''
+|-
+|''"Time for a Super Mutant show down."''
+
+|-
+| rowspan="2"| Starting combat against [[Super mutant (Fallout 4)#Behemoth|super mutant behemoths]]
+|''"Because Super Mutants needed a giant bigger brother."''
+|-
+|''"Oh. Boy."''
+
+|-
+| rowspan="2"| Starting combat against [[synth]]s
+|''"Killing these old synths always... Well, if we gotta do it."''
+|-
+|''"Glory's going to lecture me when I get home. Sorry, pal."''
+
+|-
+| rowspan="2"| Starting combat against enemy [[Automated turret (Fallout 4)|turrets]]
+|''"God damned, turrets."''
+|-
+|''"{{tooltip|Hey you! How do you taunt a turret? Your mother was a pea shooter? See, I got nothing.|Talking back and forth with yourself}}"''
+
+|-
+| rowspan="2"| Starting combat against [[Yao guai (Fallout 4)|yao guai]]
+|''"You're going down... Yow Gee? You Guys? Whatever you are, you're going down."''
+|-
+|''"These bastards are vicious."''
+|}
+
+====Location comments====
+{{Missing data|Requirements|FO4}}
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Specific location comments
+
+|-
+! Location/Requirement
+! Comment
+
+|-
+| [[Diamond City]], entrance
+| {{Inline quote|Diamond City. Watch what you say. If the Institute chose one place to infiltrate - we're walking right into it.}}
+|-
+| [[Goodneighbor]], entrance
+| {{Inline quote|Hancock turns a blind eye to our... activities. Makes Goodneighbor a great place to lay low.}}
+|-
+| [[Combat Zone]], exterior
+| {{Inline quote|{{Tooltip|Used to be wannabe gladiators bashed each other's skulls in here. Now it's full of raiders. So, no change.|Sarcastic}}}}
+|-
+| Combat Zone, front row
+| {{Inline quote|Cage fighting. Not my cup of tea.}}
+|-
+| [[Boston Airport]], before the barricades
+| {{Inline quote|The airport. One of Tinker's favorite salvaging spots.}}
+|-
+| [[Cabot House]], exterior by the shrubbery
+| {{Inline quote|Anything that looks that pristine's got to be bad news.}}
+|-
+| Cabot House, living room
+| {{Inline quote|Whoever their maid service is I want their number.}}
+|-
+| Cabot House, laboratory
+| {{Inline quote|Great. Another crazy scientist. Did someone order them in bulk?}}
+|-
+| [[Parsons State Insane Asylum]], entrance foyer just past the front door during [[The Secret of Cabot House]].
+| {{Inline quote|Something about this place. Be careful.}}
+|-
+| Parsons State Insane Asylum, cell corridor 
+| {{Inline quote|This has bad idea written all over it.}}
+|-
+| [[Jamaica Plain]], northwest road entrance, by the diner
+| {{Inline quote|Jamaica Plain. Treasure hunters, corpses, and hard luck stories. Isn't the Commonwealth grand?}}
+|-
+| Jamaica Plain, security room before the hallway
+| {{Inline quote|With this much security, maybe there is something to this whole treasure hunt.}}
+|-
+| Jamaica Plain, treasure room
+| {{Inline quote|All right, you got me. You Jamaica Plain bastards you got me.}}
+|-
+| [[Vault 81]], entrance walkway
+| {{Inline quote|Vault 81. The mad hermits as I like to call them. It's usually sealed up, although you find the occasional patrol.}}
+|-
+| Vault 81; secret Vault, entrance
+| {{Inline quote|Vault-Tec's up to its usual tricks.}}
+|-
+| Vault 81; secret Vault, observation room
+| {{Inline quote|No, this isn't creepy.}}
+|-
+| ''[[Yangtze-31]]'', outside the vessel
+| {{Inline quote|It's my job to know things. And... Well, I had no idea about all of this. Wow.}}
+|-
+| ''Yangtze-31'', engine room, after restarting the engine during [[Here There Be Monsters]]
+| {{Inline quote|Woah. Hey, it's working. Damn.}}
+|-
+| ''Yangtze-31'', engine room
+| {{Inline quote|God, you Pre War types could do some amazing things.}}
+|-
+| ''Yangtze-31'', bridge
+| {{Inline quote|I can't believe it's still working.}}
+|-
+| [[Libertalia]], entrance
+| {{Inline quote|Best stay clear of Libertalia. A lot of raiders and not much else.}}
+|-
+| Libertalia, near beached boat
+| {{Inline quote|Libertalia. It's a tough nut to crack. Raiders have dug in there hard.}}
+|-
+| Libertalia, at the top of the main structure
+| {{Inline quote|I'm usually not a fan of wanton slaughter. But I feel pretty good about this. Enjoying the moment.}}
+|-
+| [[Trinity Tower]], the roof
+| {{Inline quote|All right. You got me up here. Let's go down. Now.}}
+|-
+| Trinity Tower, the base of the tower
+| {{Inline quote|I can't believe so many skyscrapers are still standing.}}
+|-
+| <!--- [[Trinity Tower]], equivalent comment by Nick Valentine is "Trinity Tower. Thirty stories of Super Mutants." --->
+| {{Inline quote|Ah, skyscrapers. People were packed in like sardines up there in the old days. Crazy, right?}}
+|-
+| [[Sentinel site]], exterior entrance
+| {{Inline quote|What the hell's that?}}
+|-
+| Sentinel site, gantry
+| {{Inline quote|And we still have these damned missiles hidden all over the place.}}
+|-
+| Sentinel site, bomb storage room entrance
+| {{Inline quote|That's a lot of... whatever the hell it is.}}
+|-
+| <!--- Sentinel site, interior? --->
+| {{Inline quote|Our favorite wacky cultists love this place. And if its good in the Cult of Atom's book you know what that means, right? Yeah, me neither.}}
+|-
+| [[The Castle]], near the truck parked by [[Sullivan's]]
+| {{Inline quote|When I was here last, oh, sixty or so years ago, this whole place was just crawling with Minutemen. You could smell the smugness a mile away.}}
+|-
+| The Castle, near the main gate
+| {{Inline quote|Mirelurk goo. Anyone else hungry?}}
+|-
+| The Castle, in the courtyard before [[Taking Independence]]
+| {{Inline quote|Great. The Minutemen are back. Let's just hope you can keep the redneck element in check.}}
+|-
+| The Castle, in the courtyard after Taking Independence
+| {{Inline quote|Wow, this place looks a hell of a lot better. Pat yourself on the back.}}
+|-
+| [[Covenant]], gate exterior
+| {{Inline quote|Covenant. For a new settlement, it's looking pretty good. I've been meaning to pay a visit.}}
+|-
+| [[Bunker Hill]], before the stairs leading to the front gate
+| {{Inline quote|Diamond City thinks it's got a lock on trade in the Commonwealth. But watch out for Bunker Hill. It has a lot of potential.}}
+|-
+| Bunker Hill, base of the monument
+| {{Inline quote|You can go all the way to the top. Quite a view up there.}}
+|-
+| [[Parking garage (Glowing Sea)]] after entering the garage
+| {{Inline quote|That's a lot of parking. Make sure you put your money in the meter.}}
+|-
+| [[Public works maintenence area]], during [[The Nuclear Option (Minutemen)]]
+| {{Inline quote|I've been in some tunnels like this... Oh right, way back when we were looking for the Institute.}}
+|-
+| [[Parking garage (Lexington)]] after entering the garage
+| {{Inline quote|Watch your fire. It doesn't take much to set off a car.}}
+|-
+| [[Ticonderoga]], penthouse foyer
+| {{Inline quote|Good old Ticon. High Rise is one of the best.}}
+|-
+| [[Old North Church]], catacombs
+| {{Inline quote|Part of me still feels its wrong using this place as a base. But we didn't have a lot of options.}}
+|-
+| Old North Church, nave
+| {{Inline quote|No place like home.}}
+|-
+| [[Hubris Comics (Fallout 4)|Hubris Comics]], shop floor
+| {{Inline quote|Hubris Comics. Fun reading. Been trying to complete my Grognak the Barbarian set.}}
+|-
+| Hubris Comics, top floor studio
+| {{Inline quote|Is this really how those TV shows were made?}}
+|-
+| [[Starlight Drive In (Fallout 4)|Starlight Drive In]], in the projection room
+| {{Inline quote|We should schedule a group outing for the Railroad. Watch a movie, catch a bite to eat, and get home before the Institute wipes us out.}}
+|-
+| Starlight Drive In, at the screen
+| {{Inline quote|I'll grab the popcorn.}}
+|-
+| [[Wilson Atomatoys corporate HQ]], [[Arlen Glass]]' office
+| {{Inline quote|So this is what it was like. Huh.}}
+|-
+| Wilson Atomatoys corporate HQ, foyer display
+| {{Inline quote|Oh, that Giddyup isn't a trap. No way it could be.}}
+|-
+| [[Wildwood Cemetery]]
+| {{Inline quote|Not a bad place to take the long nap.}}
+|-
+| [[Weston water treatment plant]]
+| {{Inline quote|Water, water, everywhere.}}
+|-
+| [[West Everett Estates]], backyard bunker
+| {{Inline quote|West Everrett. Another town swallowed up by the Super Mutants.}}
+|-
+| West Everett Estates, entrance
+| {{Inline quote|Super Mutant behavior is most interesting.}}
+|-
+| [[Walden Pond]], near the cabin exhibit
+| {{Inline quote|Somethings off around here. Don't know what.}}
+|-
+| [[Milton General Hospital]], basement morgue
+| {{Inline quote|We go to the most interesting places.}}
+|-
+| Milton General Hospital, waiting foyer
+| {{Inline quote|Automated surgery. What could go wrong?}}
+|-
+| [[Vault 95]], Overseer's office
+| {{Inline quote|Hi, I'm Deacon. 'Hi Deacon."'}}
+|-
+| [[Museum of Witchcraft]], just after seeing a corpse dragged away during [[The Devil's Due]]
+| {{Inline quote|Wha... Jesus.}}
+|-
+| Museum of Witchcraft, just after entering the basement during The Devil's Due
+| {{Inline quote|Shit... Deathclaw.}}
+|-
+| {{Cut}} Museum of Witchcraft
+| {{Inline quote|That beast is very powerful.}}
+|-
+| [[Vault 75]], in the combat training room
+| {{Inline quote|Deja vu. We are still in a vault, right?}}
+|-
+| Vault 75, at the entrance
+| {{Inline quote|I thought there was a Vault in the area.}}
+|-
+| [[Vault 114]], exterior tunnel construction
+| {{Inline quote|Vault 114. It's been pretty thoroughly looted, but sometimes you can find something that's been overlooked.}}
+|-
+| [[Trinity Church]], theatrical rigging
+| {{Inline quote|The Railroad lives in places like this. Always behind the curtain.}}
+|-
+| [[Trinity Church]], nursery
+| {{Inline quote|When you're done here, I'd like to leave.}}
+|-
+| [[Thicket Excavations]], before [[Pull the Plug]]
+| {{Inline quote|Always wondered what's at the bottom of the quarry.}}
+|-
+| Thicket Excavations, 2-3 in-game days after Pull the Plug
+| {{Inline quote|How about that. Scavengers will pick it clean in a year, but for right now what a sight.}}
+|-
+| [[The Shamrock Taphouse]], basement during [[Trouble Brewin']]
+| {{Inline quote|This robot is a national treasure.}}
+|-
+| [[Gwinnett Brewery]], brewing floor
+| {{Inline quote|Ah, for the lack of a brewer.}}
+|-
+| Gwinnett Brewery, entrance
+| {{Inline quote|Gwinnett Brewery. Now that's the stuff.}}
+|-
+| [[Taffington boathouse]], second floor near [[Mary Sutton]]'s corpse
+| {{Inline quote|That's a hell of a way to go.}}
+|-
+| [[Boston Common]], just in front of the [[armored personnel carrier]]
+| {{Inline quote|The Common looks peaceful, but no one sane goes inside.}}
+|-
+| [[Cambridge Police Station]], during [[Shadow of Steel]]
+| {{Inline quote|A Brotherhood of Steel base is up ahead. At the police station.}}
+|-
+| [[Sunshine Tidings co-op]] <!-- Specific location please -->
+| {{Inline quote|Do not open the cabins. The Co-Op is perfectly safe as long as you keep the hippies locked up.}}
+|-
+| [[Spectacle Island]] <!-- Specific location please -->
+| {{Inline quote|I've heard some crazy stories about Spectacle Island. Nobody's been there and back in ages.}}
+|-
+| [[Finch farm]] <!-- Specific location please -->
+| {{Inline quote|Finch Farm. Our runners sometimes crash here. They're good people.}}
+|-
+| [[South Boston military checkpoint]]
+| {{Inline quote|Thanks for the tip, Pre War guy.}}
+|-
+| <!--- [[Slocum's Joe (Fallout 4)|Slocum's Joe]] in Lexington? --->
+| {{Inline quote|Mmm... Donuts.}}
+|-
+| [[Skylanes Flight 1981]]
+| {{Inline quote|And those things flew in the air? No thanks.}}
+|-
+| 
+| {{Inline quote|Good place if you're in the market for junk.}}
+|-
+| [[Saugus Ironworks]], smelting floor
+| {{Inline quote|I'm all for saunas, but this is something else.}}
+|-
+| Saugus Ironworks, blast furnance
+| {{Inline quote|Now the raiders got Power Armor. God damn it.}}
+|-
+| [[Sandy Coves Convalescent Home]], captain's room
+| {{Inline quote|Well, at least they died in bed.}}
+|-
+| <!--- [[Rotten landfill]] perhaps --->
+| {{Inline quote|Scavvers love this landfill. They can get pretty territorial.}}
+|-
+| [[Rocky Narrows Park]], at the playground
+| {{Inline quote|I hate playgrounds.}}
+|-
+| [[Ranger cabin]], exterior
+| {{Inline quote|Remember kids, only you can put out nuclear hell fire.}}
+|-
+| Ranger cabin, interior
+| {{Inline quote|After awhile, I've stopped reading the notebooks and terminals of the people from before. Their stories... they never end well.}}
+|-
+| [[Robotics disposal ground]], near the [[Sentry bot (Fallout 4)|MK IV sentry prototype]]
+| {{Inline quote|Those are some hard core military robots. Prudence, better parts, yata yata.}}
+|-
+| [[Robotics Pioneer Park]]
+| {{Inline quote|The Old World sure did love their robots.}}
+|-
+| <!--- [[Roadside Pines Motel]], cut dialogue? --->
+| {{Inline quote|Something... Hmm... I can't put my finger on it. But there's something going on in the motel.}}
+|-
+| <!--- [[Revere satellite array]]? --->
+| {{Inline quote|Super Mutants and satellites. I wonder if they're planning their own space launch.}}
+|-
+| [[Revere Beach station]], exterior
+| {{Inline quote|Sometimes I close my eyes and imagine... Ocean waves, people... I just can't picture it.}}
+|-
+| Revere Beach Station, end tunnel raider encampment
+| {{Inline quote|God damn it. Raiders. And here I just wanted a quiet day at the beach.}}
+|-
+| [[Reeb Marina]], warehouse interior
+| {{Inline quote|Here's to brotherly love.}}
+|-
+| 
+| {{Inline quote|Pit stop time? I've been holding it in for miles.}}
+|-
+| [[Quincy ruins#Freeway stronghold|Quincy ruins]], bridge to rooftop catwalks
+| {{Inline quote|Let's get back to the ground, OK? Sometimes you can see pieces of the freeway fall off.}}
+|-
+| Quincy ruins, southeast entrance
+| {{Inline quote|Gunners have overrun Quincy. Great.}}
+|-
+| 
+| {{Inline quote|Sometimes you find Institute synths salvaging in quarries and the like. No idea what they're looking for, but they've been at it for years.}}
+|-
+| [[Boston Police rationing site]], near trailer kiosk
+| {{Inline quote|Civilization back then was something else. But you take away its infrastructure... That's what really killed people.}}
+|-
+| 
+| {{Inline quote|If we could get rid of the raiders, Propsect Hill would make a good place for a settlement.}}
+|-
+| [[Poseidon Energy Turbine 18-F]], interior
+| {{Inline quote|The places we go.}}
+|-
+| [[Poseidon Energy (Fallout 4)|Poseidon Energy]], generator room past raider defenses
+| {{Inline quote|Hard rads throughout the reservoir.}}
+|-
+| 
+| {{Inline quote|They sure needed an awful lot of power back then.}}
+|-
+| [[HalluciGen, Inc.]], demonstration control room
+| {{Inline quote|Look at all those buttons. Go ahead. You know you want to...}}
+|-
+| HalluciGen, Inc., foyer
+| {{Inline quote|Shit. '''*cough*''' Strange gases. Never good.}}
+|-
+| [[Pickman's Gallery]]
+| {{Inline quote|Look at the brush work. And the bold use of color. Oh, and how bat shit crazy the painter was. Don't forget that.}}
+|-
+| <!--- [[Old Gullet sinkhole]]? --->
+| {{Inline quote|Look out. There's a sinkhole up ahead. Get near it and that'll be all she wrote.}}
+|-
+| 
+| {{Inline quote|Smell that. Ancient sewer treatment plant. That's the stuff.}}
+|-
+| [[Fiddler's Green Trailer Estates]], entrance
+| {{Inline quote|Trailer parks are a decent place to shack up for the night.}}
+|-
+| [[Neponset Park]], close to [[Charles Dieter Jr.]]'s cabin
+| {{Inline quote|If we got rid of the Mirelurks, Neponset Park would be a pretty nice place.}}
+|-
+| <!--- [[National Guard training yard]], cut dialogue? --->
+| {{Inline quote|Ghouls have been spotted near the Yard.}}
+|-
+| [[Natick power station]]
+| {{Inline quote|I wonder if that thing's got any juice.}}
+|-
+| [[Natick Banks]], at the east gate
+| {{Inline quote|In another hundred years, I wonder what'll be left of the Commonwealth...}}
+|-
+| [[Nahant Oceanological Society]], second floor
+| {{Inline quote|Thank god these robots are still functioning to properly educate our children about the ocean.}}
+|-
+| [[Nahant Oceanological Society]], research laboratory
+| {{Inline quote|And this is why we can't have nice things.}}
+|-
+| [[Compound|The Compound]], Subject 12 torture chamber
+| {{Inline quote|These assholes have to be stopped.}}
+|-
+| <!--- Cut dialogue for [[Museum of Freedom]]? --->
+| {{Inline quote|I grew up around here. I used to do the museum tour every Memorial Day. This brings it all back.}}
+|-
+| [[Gorski Cabin]], root cellar workshop
+| {{Inline quote|Jesus. They were playing with that? All right, I am officially a fan of the way you do exploration. If that thing went off...?}}
+|-
+| {{cut}} The Slog
+| {{Inline quote|The Slog. Nice place. I used to work the farms for Murphy for awhile. Not a bad boss.}}
+|-
+| [[The Slog]], in front of the pool
+| {{Inline quote|Come on in, the water's deadly.}}
+|-
+| [[Medford Memorial Hospital]], operating room
+| {{Inline quote|What, did they televise surgery back then? Those wacky Old Worlders.}}
+|-
+| [[University Credit Union]], inside the vault
+| {{Inline quote|Robbing banks is pretty easy these days. You'll never catch me alive, you dirty coppers.}}
+|-
+| [[Mass Pike Interchange]]
+| {{Inline quote|That's a Gunner stronghold. Little better than raiders, if you ask me.}}
+|-
+| [[University Point]], just inside the gate
+| {{Inline quote|A very long time ago, Mass State was one of the big players in the Commonwealth. Without them we'd have lost the Battle of Charles River. Look at it now...}}
+|-
+| 
+| {{Inline quote|Got to love snipers.}}
+|-
+| 
+| {{Inline quote|I see they went with the premiere solution to handling industrial waste. Classy.}}
+|-
+| [[Mass Fusion disposal site]]
+| {{Inline quote|A geyser of radioactive sludge. Good times.}}
+|-
+| {{cut}} [[Mass Fusion building]], reactor room
+| {{Inline quote|Wait, something in the Commonwealth actually still works? I'm going to write my Congressman.}}
+|-
+| [[Mass Fusion building]], atrium before [[Spoils of War]]/[[Mass Fusion (quest)|Mass Fusion]]
+| {{Inline quote|Now that's a view, huh?}}
+|-
+| <!--- Cut dialogue for [[Lynn Woods]]? --->
+| {{Inline quote|Used to be settlers around here. Then the Deathclaws came. And there went the neighborhood.}}
+|-
+| [[Malden Center]], raider camp
+| {{Inline quote|Generally a fan of being undergroud, but Malden's got a lot of bad sight lines.}}
+|-
+| [[Mahkra Fishpacking]], basement store room
+| {{Inline quote|A properly cooked fish is pretty good eats. As long as it hasn't mutated too much.}}
+|-
+| 
+| {{Inline quote|I haven't heard about this place. Hmm... What's inside?}}
+|-
+| [[Longneck Lukowski's Cannery]], basement; just past the elevator
+| {{Inline quote|Damn it. He got us.}}
+|-
+| Longneck Lukowski's Cannery, canning floor 
+| {{Inline quote|Theodore Collins lives in there. Not the nicest guy, but he sells food to some of the settlements nearby.}}
+|-
+| 
+| {{Inline quote|An actual bank job. Kind of cool, really.}}
+|-
+<!--- Idle line in the area of Lexington? --->
+| {{Inline quote|Lexington's changed hands a lot of times. Raiders last I heard.}}
+|-
+| [[Lake Quannapowitt]], north shoreline
+| {{Inline quote|Lake Q has hard rads. Unless we're planning on chugging RadAway, let's not.}}
+|-
+| <!--- Cut dialogue for [[Lake Cochituate]]? --->
+| {{Inline quote|Lake Coch...it...wait. Lake Coke-itua... Lake Tons and Tons of Mirelurks.}}
+|-
+| [[Kingsport Lighthouse]], lightroom hut
+| {{Inline quote|Were lighthouses just as spooky in your time? This place gives me the creeps.}}
+|-
+| [[WRVR broadcast station]], control room
+| {{Inline quote|Opinions are mixed, but I happen to like the Charles River Trio.}}
+|-
+| [[Jalbert Brothers Disposal]], at the barn with the barrels
+| {{Inline quote|I could totally see why they chose this magnificent location for a shrine. I feel closer to Division already.}}
+|-
+| [[Super-Duper Mart (Fallout 4)|Super-Duper Mart]], front counters
+| {{Inline quote|Let me get my list out. Bread, eggs, and cilantro. You can never have enough cilantro.}}
+|-
+| [[Irish Pride Industries shipyard]], at the corpse of [[Rory Rigwell]]
+| {{Inline quote|Dogmeat, don't get any ideas.}}
+|-
+| 
+| {{Inline quote|All in the name of good science.}}
+|-
+| [[Cambridge crater]], in the irradiated pool
+| {{Inline quote|Yeah, there's the friendly neighborhood ferals. Hi, guys.}}
+|-
+| Cambridge crater, edge
+| {{Inline quote|That crater's hot. Ferals nearby, too. Maybe we can pick our way around it.}}
+|-
+| [[Hyde Park]], observation hut
+| {{Inline quote|Let's just stay away from the... ledge. I feel dizzy.}}
+|-
+| [[Suffolk County Charter School]], on the second floor in the library
+| {{Inline quote|Another kiddie prison. Nice view, though.}}
+|-
+| [[Hub City Auto Wreckers]], walking on the crane walkway
+| {{Inline quote|That crane is awfully high. We're not going up there are we? Of course we are, because we're insane.}}
+|-
+| [[Hester's Consumer Robotics]], showroom floor
+| {{Inline quote|If this is the home of tomorrow, I'll keep what I got. I'm good.}}
+|-
+| [[College Square station]]
+| {{Inline quote|Aw, did the poor raiders get eaten by Ferals? For once, the Ferals did something right.}}
+|-
+| [[College Square]]
+| {{Inline quote|Raiders used to be in this area. Can't say I miss them.}}
+|-
+| [[Hardware Town]], basement near the pile of bodies
+| {{Inline quote|Decent salvage here. Most hardware stores are stripped to the studs.}}
+|-
+| Hardware Town, entrance
+| {{Inline quote|All right. The other shoe is about to drop.}}
+|-
+| [[Fort Hagen Command Center]], outside the gated computer room
+| {{Inline quote|The good old American military. Destroying the world since 2077.}}
+|-
+| [[Greater Mass Blood Clinic]], basement storage
+| {{Inline quote|{{Tooltip|Want to top off? I'm full on blood, but if you're a quart low we can fix you up.|At a blood bank}}}}
+|-
+| {{cut}} [[Atom Cats garage]]
+| {{Inline quote|All right, I don't say this often, but that is bad ass.}}
+|-
+| <!--- Cut comment for [[rocky cave]] perhaps? --->
+| {{Inline quote|Grade A real estate here. Secluded, the crazy neighbors, oh, and tons and tons of radiation.}}
+|-
+| [[Gunners plaza]]; cafeteria, before the staircase
+| {{Inline quote|The Old World must've been something else back in its prime.}}
+|-
+| Gunners plaza, at the atrium entrance
+| {{Inline quote|This just in, world explodes. News at 11.}}
+|-
+| [[General Atomics factory]], in the test chamber
+| {{Inline quote|And people wonder why all the robots around are nuts. Garbage in, garbage out.}}
+|-
+| [[Back Alley Bowling]], at the lanes
+| {{Inline quote|I'd totally bowl, except I have a thing about bowling shoes. And I hurt my back. A lot.}}
+|-
+| [[General Atomics Galleria]], at the gate
+| {{Inline quote|This was built to immortalize our robotic overlords. True story.}}
+|-
+| [[Fraternal Post 115]], in the main hall
+| {{Inline quote|Load up. The Railroad's always looking for more weapons and ammo.}}
+|-
+| 
+| {{Inline quote|Want a fish head? Special sale just for you.}}
+|-
+| [[Fort Strong]]; sublevel in the generator chamber just before the mini nuke storage room
+| {{Inline quote|The lair of the Fat Man. Nice. Who we going to blow up?}}
+|-
+| [[West Roxbury station]], platform
+| {{Inline quote|All aboard. Yeah, I know, I couldn't think of anything better. Hey, they can't all be gems, right?}}
+|-
+| [[Forest Grove marsh]]
+| {{Inline quote|A flooded town. The Commonwealth really can't catch a break.}}
+|-
+| 
+| {{Inline quote|This playground could be worse. I can't think of how right now, but trust me, it could.}}
+|-
+| 
+| {{Inline quote|Centuries of sewer smell. Oh, I bet everyone back at HQ is jealous.}}
+|-
+| [[Federal Surveillance Center K-21B]], gantry overlook
+| {{Inline quote|I think what we have here is a failure of intelligence. Would've been good to know about this.}}
+|-
+| [[Faneuil Hall]], the hall
+| {{Inline quote|Really? You see why we don't attract tourists. Who wants to see the famous landmark covered in blood, right?}}
+|-
+| [[Concord Civic Access]], main pipe room
+| {{Inline quote|I think we're right under Concord.}}
+|-
+| Concord Civic Access, near tunnel before [[When Freedom Calls]]
+| {{Inline quote|Shit. Deathclaw. Don't wake it.}}
+|-
+| [[Fairline Hill Estates]], at the fortified house
+| {{Inline quote|It might be a good idea to be on the other side of those defenses.}}
+|-
+| Fairline Hill Estates, at the entrance to the cul-de-sac
+| {{Inline quote|This doesn't look right. Not right at all.}}
+|-
+| [[Egret Tours Marina]]
+| {{Inline quote|I sailed the ocean for a few months. Made it to Greenland. Crazy story, I'll tell you about it later.}}
+|-
+| [[Easy City Downs]], northern corner fence hole to the racetrack, next to the stands
+| {{Inline quote|Put your money on Black Velvet. That pony's gonna win for sure.}}
+|-
+| [[East Boston Preparatory School]], third floor torture chamber
+| {{Inline quote|Mankind can be such bastards at times. We're freeing the people, right?}}
+|-
+| [[Dunwich Borers]], near the flooded pit
+| {{Inline quote|Railroad Tip #113: Don't go diving in creepy swimming holes. That is all.}}
+|-
+| Dunwich Borers, at the edge
+| {{Inline quote|You old timers really liked digging tunnels.}}
+|-
+| [[Cutler Bend]], near the boat bridge
+| {{Inline quote|Whoever the valet is for those boats I am not going to tip him. OK, maybe one cap.}}
+|-
+| [[USS Constitution|USS ''Constitution'']], after [[Last Voyage of the U.S.S. Constitution]]
+| {{Inline quote|Huh? Wasn't the Constitution over there? My old age is catching up to me.}}
+|-
+| [[Weatherby Savings and Loan]], before Last Voyage of the U.S.S. Constitution
+| {{Inline quote|Oh, that? That's the USS Constitution. I hear it's parked up there for tax purposes.}}
+|-
+| [[D.B. Technical High School]], basement, either near the throne or recently killing [[Bosco]]
+| {{Inline quote|Man, what I'd give for a picture of that.}}
+|-
+| D.B. Technical High School, generator room
+| {{Inline quote|That's one way to catch the L-train.}}
+|-
+| [[Croup Manor]], basement
+| {{Inline quote|You go first next time we storm a Ghoul infested basement. I'll be behind you. Very, very far behind you.}}
+|-
+| [[Crater House]], edge of crater
+| {{Inline quote|Hold onto your geiger counter. Craters are the best.}}
+|-
+| [[Mass Pike Tunnel east]] 
+| {{Inline quote|Raiders control the tunnel. It's bad news.}}
+|-
+| [[Corvega assembly plant]], entrance of the assembly line room
+| {{Inline quote|And you got to drive these babies around. Lucky devil.}}
+|-
+| {{cut}} [[Coast Guard Pier]]
+| {{Inline quote|Well, this is happening. You do see them, right?}}
+|-
+| [[Wreck of the USS Riptide|Wreck of the USS ''Riptide'']]
+| {{Inline quote|Did that tugboat even have a license? Must be from Pennsylvania.}}
+|-
+| [[Chestnut Hillock Reservoir]]
+| {{Inline quote|Hmm. Wonder what's under the rowboat.}}
+|-
+| [[Shaw High School]], cafeteria
+| {{Inline quote|Popular place. And look at me, I forgot my lunchbox.}}
+|-
+| [[Charles View Amphitheater]]
+| {{Inline quote|I wonder what tonight's show is. Oh, us.}}
+|-
+| 
+| {{Inline quote|What the hell were those things even for?}}
+|-
+| {{cut}} [[Billy's fridge]], south of [[University Point]]
+| {{Inline quote|Huh. Maybe we should let him out.}}
+|-
+| [[Cambridge Polymer Labs]], laboratory during [[Cambridge Polymer Labs (quest)|Cambridge Polymer Labs]]
+| {{Inline quote|Boston used to be a hub for high tech companies. You can find places like this tucked away all over the place.}}
+|-
+| 
+| {{Inline quote|I wish everyone cared for their homes like this.}}
+|-
+| [[Breakheart Banks]], shack
+| {{Inline quote|Damned Super Mutants.}}
+|-
+| [[Boston Public Library]], main hall
+| {{Inline quote|That's just a waste. All those books.}}
+|-
+| [[Boston Public Library]], main entrance
+| {{Inline quote|Look out. There's crazy robots inside there. Or were they in the library in your day, too?}}
+|-
+| [[Boston mayoral shelter]], basketball court
+| {{Inline quote|You up for some hoops? I could've gone pro, you know.}}
+|-
+| {{cut}} [[Bedford Station]], control tower
+| {{Inline quote|No life signs here.}}
+|-
+| [[Beantown Brewery]], bottling room floor
+| {{Inline quote|Beantown Brewery. Now we're talking.}}
+|-
+| [[Fallon's department store]], by the escalators
+| {{Inline quote|Nothing like the smell of commerce.}}
+|-
+| [[Joe's Spuckies sandwich shop]], speakeasy stairway
+| {{Inline quote|Any port in a storm, I guess.}}
+|-
+| [[BADTFL regional office]], evidence lockup
+| {{Inline quote|All the makings for one hell of a party.}}
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | General location comments
+
+|-
+! Location/Requirement
+! Comment
+
+|-
+| rowspan="3"| Entering a watery/flooded area
+|''"I miss Capital Wasteland. You can actually drink the water there."''
+|-
+|''"Is now a good time to mention I don't know how to swim? I kid."''
+|-
+|''"Nine times out of ten, water means radiation poisoning."''
+
+|-
+| rowspan="3"| Entering a high-tech area
+|''"I can positively feel the science oozing around here."''
+|-
+|''"If you ever need to feel sleepy, ask Tinker Tom what they were doing here."''
+|-
+|''"Look at all the gizmos. That's my term for them. Patent pending."''
+
+|-
+| rowspan="3"| Entering a creepy area
+|''"This is not the time to tell ghost stories."''
+|-
+|''"Didn't I see this set in a horror film once?"''
+|-
+|''"This is downright creepy."''
+
+|-
+| rowspan="3"| Entering a dark area
+|''"Did you make that noise? Sorry. A little jumpy."''
+|-
+|''"I like shadows. But this is taking it a little too far."''
+|-
+|''"Can you see anything?"''
+
+|-
+| rowspan="3"| Entering a bright area
+|''"Sure is bright."''
+|-
+|''"I'm telling you it's all about sunglasses. Best 10 cap investment you'll ever make."''
+|-
+|''"I'm noticing the profound lack of darkness here."''
+
+|-
+| rowspan="3"| Entering a smelly area
+|''"Whew. That's an odor."''
+|-
+|''"This place reeks."''
+|-
+|''"Thanks, nose. I really need this feedback."''
+
+|-
+| rowspan="3"| Entering a quiet area
+|''"I like it here."''
+|-
+|''"Anyone up for some meditation?"''
+|-
+|''"I wonder what the acoustics are like here."''
+
+|-
+| rowspan="3"| Entering a noisy area
+|''"God, I'm getting a headache."''
+|-
+|''"Can you hear me?"''
+|-
+|''"I want earphones. Damn it!"''
+
+|-
+| rowspan="3"| Entering a messy area
+|''"It takes a real slob to achieve this level of filth. It's almost impressive."''
+|-
+|''"When I retire, I am totally going to set up a maid service. Talk about demand."''
+|-
+|''"What a mess. And for me to say that, you know it means something."''
+
+|-
+| rowspan="3"| Entering a cleaned area
+|''"Someone has too much time on their hands. This place is spotless."''
+|-
+|''"Was the Old World this clean? I really can't imagine it."''
+|-
+|''"To whoever is cleaning here, thanks for making the rest of us look bad."''
+
+|-
+| rowspan="3"| Entering a deserted area
+|''"I hope whoever was here didn't know something we don't."''
+|-
+|''"Whoever lived here, ain't here now."''
+|-
+|''"I don't think they left too long ago."''
+
+|-
+| rowspan="3"| Entering an abandoned area
+|''"No one's been in here for ages."''
+|-
+|''"It takes a long time for this much dirt to gather."''
+|-
+|''"Where does all this dust even come from? The dust faeries?"''
+
+|-
+| rowspan="3"| Entering a safe area
+|''"It '''*might*''' be safe. Just maybe."''
+|-
+|''"Never let your guard completely down. Even in a place like this."''
+|-
+|''"The safer I'm supposed to feel, the more paranoid I get."''
+
+|-
+| rowspan="3"| Entering a fortified area
+|''"I wonder who or what they're protecting against?"''
+|-
+|''"If someone builds defenses like that, they're building it for a damned good reason."''
+|-
+|''"Somebody had security issues."''
+
+|-
+| rowspan="3"| Entering an open/exposed area
+|''"Right now, where we are, totally a sniper's dream. I should know."''
+|-
+|''"If I were a sniper I'd be... there... or there. Or even there. Isn't this fun?"''
+|-
+|''"Big open spaces. '''*shudder*'''"''
+
+|-
+| rowspan="3"| Entering a gory area
+|''"I don't have a weak stomache. But... Damn."''
+|-
+|''"That... '''*gag*''' I didn't need to see that."''
+|-
+|''"Suddenly I regret eating that mole rat meatloaf."''
+
+|-
+| rowspan="3"| Entering a disgusting area
+|''"This is some particularly high-calibre disgusting shit here."''
+|-
+|''"I used to run a steam cleaner store before the bombs fell. So I see this and I think dollar signs."''
+|-
+|''"Have you no pride, wastelanders? Yuck."''
+
+|-
+| rowspan="3"| Idling in [[Boston Airport]]
+| {{Inline quote|So let me get this straight. You used to propel big metal birds in the sky and fly in them for thousands of miles? You're braver than I thought.}}
+|-
+| {{Inline quote|Why did they make these airports so big? You could have a whole city in one of them.}}
+|-
+| {{Inline quote|Good salvage in airports.}}
+
+|-
+| rowspan="3"| Idling in a brewery
+| {{Inline quote|One day I'm going to find myself an unlooted brewery and go on one hell of a bender.}}
+|-
+| {{Inline quote|If you find any bottles, let me know. It's party time.}}
+|-
+| {{Inline quote|When you're covered in Super Mutant blood, coming off the Jet DTs, and you're one step ahead of the Institute - it's Beantown Brown time!}}
+
+|-
+| rowspan="5"| Idling in a cave
+| {{Inline quote|If you got the Institute on your ass a nice cave can be your friend.}}
+|-
+| {{Inline quote|Nice and dark in here. I like it.}}
+|-
+| {{Inline quote|The one thing you can count on in a nice comfy cave is company. It's prime real estate.}}
+|-
+| {{Inline quote|I prefer cave fighting to a shoot out up top. Fewer attack vectors.}}
+|-
+| {{Inline quote|Practically every cave in the Commonwealth has been used by the Railroad at one point or another.}}
+
+|-
+| rowspan="4"| Idling in a campsite
+| {{Inline quote|A nice comfy campsite. You bring the marshmellows?}}
+|-
+| {{Inline quote|How inviting.}}
+|-
+| {{Inline quote|I don't usually make camp in the wild. Attracts all the wrong sort of attention.}}
+|-
+| {{Inline quote|I wonder what they left us.}}
+
+|-
+| rowspan="5"| Idling in a factory
+| {{Inline quote|Ahh, the smell of industry.}}
+|-
+| {{Inline quote|I saw a vid once of a RobCo factory back in the day. And this is what's left of that world. Sad, really.}}
+|-
+| {{Inline quote|Factories give me the creeps. Never know when some robot's going to say, hello.}}
+|-
+| {{Inline quote|Imagine what this place was like back then.}}
+|-
+| {{Inline quote|Probably some good salvage in here.}}
+
+|-
+| rowspan="3"| Idling in the [[Glowing Sea]]
+| {{Inline quote|{{Tooltip|Remind me why we're crawling around this god-forsaken place?|Trying to crack wise, but he's seriously unsettled}}}}
+|-
+| {{Inline quote|{{Tooltip|I can't believe I followed you here.|bantery but he's seriously unsettled}}}}
+|-
+| {{Inline quote|{{Tooltip|If I keep tromping around here, guess there won't be any little Deacons scurrying around in the future.|Trying to crack wise, but he's seriously unsettled}}}}
+
+|-
+| rowspan="4"| Idling in a hospital
+| {{Inline quote|Scalpel. T Clamp. Chainsaw. I totally should've been a surgeon.}}
+|-
+| {{Inline quote|Paging Dr. Feelgood. Your car's parked under an A-Bomb.}}
+|-
+| {{Inline quote|You can usually find a few stimpacks in a place like this.}}
+|-
+| {{Inline quote|If you're not careful Carrington will send you to places like this. Looking for aceda-whozit-whatzit.}}
+
+|-
+| rowspan="4"| Idling in a laboratory
+| {{Inline quote|Tinker Tom would have a field day here.}}
+|-
+| {{Inline quote|Who knows what atrocities they dreamed up here.}}
+|-
+| {{Inline quote|It's time for science. Yay.}}
+|-
+| {{Inline quote|There's got to be some lab somewhere that was working to, you know, help people. I haven't found it yet.}}
+
+|-
+| rowspan="5"| Idling in a subway station or tunnels
+| {{Inline quote|Train stations make good hidey holes.}}
+|-
+| {{Inline quote|Back in the day, places like this would've been completely packed. Hard to imagine so many people.}}
+|-
+| {{Inline quote|All aboard. Rad roach station.}}
+|-
+| {{Inline quote|Trains. Everyone likes trains, right?}}
+|-
+| {{Inline quote|Choo choo. That's what they sounded like, right?}}
+
+|-
+| rowspan="5"| Idling at a pre-[[Great War|War]] military site
+| {{Inline quote|Military bases can be dangerous but well worth the risk.}}
+|-
+| {{Inline quote|All the fighting, all the training, and did any of it matter?}}
+|-
+| {{Inline quote|I was a soldier once. Way back west. I'll tell you about it some day.}}
+|-
+| {{Inline quote|A whole country. Unified. Fighting together. Crazy stuff.}}
+|-
+| {{Inline quote|Heads up. Military sites almost always got baddies.}}
+
+|-
+| rowspan="3"| Idling at a pre-War monument
+| {{Inline quote|Can't you just feel the history? Feels sandy to me.}}
+|-
+| {{Inline quote|Another monument. Neat.}}
+|-
+| {{Inline quote|All these monuments around. Boston must've been real important. Or thought it was, at least.}}
+
+|-
+| rowspan="5"| Idling at an office
+| {{Inline quote|What did people do here? PAM once tried telling me and I still have no idea.}}
+|-
+| {{Inline quote|What the hell's a TPS report anyway?}}
+|-
+| {{Inline quote|Desperation, petty politics, and watercoolers. Joy.}}
+|-
+| {{Inline quote|So people seriously spent 9-10 hours a day in places like this?}}
+|-
+| {{Inline quote|Offices usually are kind of lacking on salvage. Every now and then you get lucky, though.}}
+
+|-
+| rowspan="5"| Idling at a park
+| {{Inline quote|Now we just need a picnic basket.}}
+|-
+| {{Inline quote|Open space. Fun.}}
+|-
+| {{Inline quote|Maybe we should get some mirelurk steaks, Nuka-Cola, Fancy Lads, and have a cookout.}}
+|-
+| {{Inline quote|Must've been nice to hang out here without worrying about being sniped.}}
+|-
+| {{Inline quote|Do we have to enter the big open spaces? Should I just wear my Bullseye jacket to make it easier for them?}}
+
+|-
+| rowspan="3"| Idling at a quarry
+| {{Inline quote|Look at all that rock.}}
+|-
+| {{Inline quote|Is now a good time to mention I don't like heights. Getting near the edge around here. Ahh.}}
+|-
+| {{Inline quote|Maybe we should stay away from the ledges here? That'd be good.}}
+
+|-
+| rowspan="5"| Idling in a ruined town
+| {{Inline quote|This is my element. Civilization.}}
+|-
+| {{Inline quote|If we find people just act like you belong. Works for me.}}
+|-
+| {{Inline quote|So many little towns all over the place. There must've been thousands of people that lived in the Commonwealth back then.}}
+|-
+| {{Inline quote|We come across anyone, remember, you do the talking. I can be your mute friend Dingo.}}
+|-
+| {{Inline quote|I was raised just over there. True story. Lots of fond memories over there by that... uh, thing. Yeah.}}
+
+|-
+| rowspan="5"| Idling in urban ruins
+| {{Inline quote|This is more like it. Limited site lines, debris. Easy to lose yourself here.}}
+|-
+| {{Inline quote|One day we'll take back this city.}}
+|-
+| {{Inline quote|Maybe I should change my outfit. I want to be wearing my Sunday best if we meet people, after all.}}
+|-
+| {{Inline quote|Plenty of good places to go around here. The city's full of people.}}
+|-
+| {{Inline quote|You know, I happen to be in possession of the deed to a bridge around here. I'll make you a great deal for it.}}
+
+|-
+| rowspan="3"| Idling in a junkyard
+| {{Inline quote|So much junk. So many possibilities.}}
+|-
+| {{Inline quote|It's a scavvers paradise here.}}
+|-
+| {{Inline quote|Remember, fill your pockets with all the goodies. Then we can slowly crawl out. Good times.}}
+
+|-
+| rowspan="4"| Idling in a school
+| {{Inline quote|So, what did we learn in school today, Timmy? Nuclear war sucks.}}
+|-
+| {{Inline quote|So teachers, all they did was teach, right? They didn't farm or run shops or run guns on the side? Wow.}}
+|-
+| {{Inline quote|I've read a few textbooks. Did everyone seriously learn calculus back then? Were you guys planning for an invasion of math-letes?}}
+|-
+| {{Inline quote|Ah, another kiddie prison. 13 year sentences for everyone.}}
+
+|-
+| rowspan="4"| Idling in a wrecked ship
+| {{Inline quote|Yo ho, ho, right?}}
+|-
+| {{Inline quote|Mirelurks and raiders favor hunks of junk like this.}}
+|-
+| {{Inline quote|After we beat the Institute and free all the synths, we need to take to the seas in an epic adventure. You can have the cool hat.}}
+|-
+| {{Inline quote|So people used to take tubs like this into the ocean? Crazy.}}
+
+|-
+| rowspan="4"| Idling in a ruined skyscraper
+| {{Inline quote|Oh, hello itty bitty world. I feel sick.}}
+|-
+| {{Inline quote|You know, the ground's a pretty sensible place to be. Right?}}
+|-
+| {{Inline quote|Why'd they make this place so tall?}}
+|-
+| {{Inline quote|And people lived up here? Were they nuts?}}
+
+|-
+| rowspan="5"| Idling in a store
+| {{cut}} {{Inline quote|Let's see his selection.}}<ref group="Note">This line is conditioned on an incorrect parameter and will never play</ref>
+|-
+| {{Inline quote|I call dibs on any hats. I love a good hat.}}
+|-
+| {{Inline quote|We have a few friends that own shops. Good luck getting a discount, though.}}
+|-
+| {{Inline quote|Ooh, sale.}}
+|-
+| {{Inline quote|See anything cool?}}
+
+|-
+| rowspan="2"| Idling in utility tunnels
+| {{Inline quote|Deep underground, far away from the Watcher's, uh, watching eyes.}}
+|-
+| {{Inline quote|Every base we've had has been deep underground. PAM says its safer that way.}}
+
+|-
+| rowspan="5"| Idling in a warehouse
+| {{Inline quote|Another fabulous warehouse. Exciting.}}
+|-
+| {{Inline quote|In a pinch, you can crash in a warehouse for a night.}}
+|-
+| {{Inline quote|Not a bad place for a rendezvous.}}
+|-
+| {{Inline quote|Boxes, boxes, everywhere.}}
+|-
+| {{Inline quote|So much junk.}}
+
+|-
+| rowspan="5"| Idling at a beach or waterfront
+| {{Inline quote|This is nice. True, the water's irradiated and there's probably 'lurks everywhere. But still nice.}}
+|-
+| {{Inline quote|You got a surf board?}}
+|-
+| {{Inline quote|At one time, Tinker hatched a plan to ship synths overseas. For some reason, we went with plan B.}}
+|-
+| {{Inline quote|This must've been a hell of a place to vacation back in the day.}}
+|-
+| {{Inline quote|Watch out for Mirelurks in the water. They can sneak up on you.}}
+
+|-
+| rowspan="5"| Idling in a [[Vault]]
+| {{Inline quote|You came from one of these, right?}}
+|-
+| {{Inline quote|I grew up in a Vault. I was a morale officer. How am I doing, boss?}}
+|-
+| {{Inline quote|Rumor is Vault-Tec was running experiments on their residents. That'll get you some customer satisfaction.}}
+|-
+| {{Inline quote|Alright, Vault's are now my new favorite place.}}
+|-
+| {{Inline quote|It's hard not to feel safe here. Thick door, buried forever. The Institute, who?}}
+
+|-
+| rowspan="6"| Idling in a location controlled by, or recently fought members of the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]
+|''"Ah, the Brotherhood. Elitism, Power Armor, xenophobia, and racial purging. What's not to like?"''
+|-
+|''"Those Brotherhood assholes are tough."''
+|-
+|''"I wonder if the name 'Brotherhood of Bigots' was already taken?"''
+|-
+|''"That bastard Maxson really screwed them up. The Brotherhood used to be the good guys. Well, goodish."''
+|-
+|''"Well, it looks like a lowly mortal took out one of the Brotherhood. I'm waiting for that bolt of lightning to hit us now."''
+|-
+|'''Completed [[Spoils of War]]:'''<br />''"{{tooltip|Whatever you do - do not help get Liberty Prime online. Desdemona - hell '''*I*''' - won't take kindly to giving those power armored bigots a super weapon.|Very serious warning}}{{Inline quote|sound=Deacon 0018B122_1.ogg}}
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought mutated insects
+|''"Whatever egghead came up with giant bugs should've been nuked."''
+|-
+|''"What I'd give for an industrial sized tub of Bug Be Gone."''
+|-
+|''"You know if the little bug bastards just stood still, it wouldn't be that big a deal."''
+|-
+|''"I hate those little blood suckers."''
+|-
+|''"Bugs, bugs, and more bugs."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Church of the Children of Atom|Children of Atom]]
+|''"All the comforts of a cult without leaving your irradiated crater. Join the Children of Atom."''
+|-
+|''"Capital Wasteland. Exports: purified water, some decent tech, oh, and an insane suicidal cult that worships radiation. Thanks, guys."''
+|-
+|''"Why would anyone ever join the Children? That's what I want to know."''
+|-
+|''"I always feel unclean killing those Atom guys. That's probably just the radiation poisoning talking, though."''
+|-
+|''"Great more Children of Atom."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Deathclaw (Fallout 4)|deathclaws]]
+|''"I do not like 'Claws. Those fast, car flipping, ahh... They just get to me."''
+|-
+|''"Brr... Deathclaws."''
+|-
+|''"Another Deathclaw down, and another of my 9 lives burned. Yay."''
+|-
+|''"If we're hunting Deathclaws, care to tag in Glory? Please?"''
+|-
+|''"Deathclaws, love them or leave them, they'll still tear your face off."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Feral ghoul (Fallout 4)|feral ghouls]]
+|''"More ferals. Great."''
+|-
+|''"Bet you crapped your pants the first time you saw a feral. I know I did."''
+|-
+|''"Glory came up with the bright idea of putting ferals in the catacombs. Not a fan."''
+|-
+|''"Some jackasses call ferals 'ghouls'.{{sic}} Like ghouls don't have enough problems."''
+|-
+|''"I avoid ferals if I can help it."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Gunners]]
+|''"Gunners are one step above raiders in my book."''
+|-
+|''"Gunner's{{sic}} have had bounties on me. Well, me under different names and faces. I want to see how many slots I can fill on their most wanted list."''
+|-
+|''"Gunners give mercs a bad name. And that's saying something."''
+|-
+|''"Don't underestimate the Gunners."''
+|-
+|''"Who's pulling the Gunners' strings? No one knows."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Mirelurk (Fallout 4)|mirelurks]]
+|''"I hate 'lurks. Piercing their shell is a bitch, let me tell you."''
+|-
+|''"I would've paid 50 caps to be with you the first time you saw one of the crabs. Must've thought you'd walked into a B movie."''
+|-
+|''"Hit the 'lurks in their soft spot, if you can. Then grab butter. Yum."''
+|-
+|''"Can we just steer clear of the Mirelurks next time? They chew through my ammo."''
+|-
+|''"Because, you know, the world wasn't screwed enough. So sure, bring on the giant nearly indestructible crabs. That'll be good."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Mole rat (Fallout 4)|mole rats]]
+|''"I always feel a little bad shooting mole rats. Not bad enough not to eat them, though."''
+|-
+|''"Mole rat. The other white meat."''
+|-
+|''"You know, I've always wanted a pet mole rat. I'd call him, 'Ziggy.'"''
+|-
+|''"One mole rat is kinda cute. A swarm of them, though, that's trouble."''
+|-
+|''"When I retire I want to be a mole rat farmer. That'd be the life."''
+
+|-
+| rowspan="6"| Idling in a location controlled by, or recently fought [[Raiders (Fallout 4)|raiders]]
+|''"God damned raiders."''
+|-
+|''"If there's one thing the Minutemen did that I was OK with, it's curbing the damned raiders."''
+|-
+|''"The lowest level of Hell is reserved for Raiders. And liars. Uh oh."''
+|-
+|''"Any time you want to take on more Raiders, I'm in."''
+|-
+|''"Raiders, raiders, and yet more damned raiders."''
+|-
+|''"I know those raider{{sic}} can seem like idiots, but you should see their handiwork. We've done some good clearing them out."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[robot]]s
+|''"Thanks for all those wacky Old World robots, pal. Just, thanks."''
+|-
+|''"It takes a lot of clips to waste tin cans."''
+|-
+|''"You can make some decent caps salvaging robots."''
+|-
+|''"Boston had a thriving tech industry. Which means we get a double helping of robots."''
+|-
+|''"You should see what Tinker Tom can do with a robot. It's pretty amazing."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Super mutant (Fallout 4)|super mutants]]
+|''"I think of Super Mutants as toddlers on steroids."''
+|-
+|''"The FEV Virus. Helping demolish walls and kill civvies since 2077."''
+|-
+|''"Head shots work best against Super Mutants. A lot a lot of head shots."''
+|-
+|''"Sometimes it's best to just sidestep the 'Muties. They don't have the best eyesight."''
+|-
+|''"Super Mutants hit like a mac truck."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Synth|Institute synths]]
+|''"More synths. Great."''
+|-
+|''"EMP works well against synths. Well, the early models."''
+|-
+|''"I understand why Glory hates wasting Gen 1s and 2s. A very fuzzy line."''
+|-
+|''"I'm alright if we have to take out the Gen 1s and 2s. Barely, but alright."''
+|-
+|''"Tinker records every place we find the early gen synths. He says it'll reveal the Institute's 'Master Plan'. Yeah, right."''
+|}
+
+====Quest comments====
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Main quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| [[When Freedom Calls]]
+| Killed the [[Deathclaw (Fallout 4)|deathclaw]] in [[Concord]]; chose ''"Thoughts?"''
+| ''"{{tooltip|'''*shudder*''' Deathclaws. That could've gone very, very badly.|Heebie-jeebies}}"''
+
+|-
+| rowspan="2"| [[Jewel of the Commonwealth]] - [[Diamond City]] exterior
+| Tell [[Piper Wright|Piper]] you believe in freedom of the press
+| ''"How constitutional of you."''
+
+|-
+| Tell Piper newspapers only cause more trouble
+| ''"{{tooltip|I hear that. Keep me out of the front pages, thank you.|Agreeing with the player / Happy}}"''
+
+|-
+| [[Unlikely Valentine]]
+| Exited [[Vault 114]] with [[Nick Valentine]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Valentine's not a bad guy to owe you a favor. Hopefully we can cash it in to find your boy.|Solemn / Amused}}"''
+
+|-
+| rowspan="5"| [[Reunions]]
+| Gave the [[San Francisco Sunlights]] to [[Dogmeat (Fallout 4)|Dogmeat]] to track down [[Conrad Kellogg|Kellogg]]; chose ''"Thoughts?"''
+| ''"{{tooltip|If the dog can find him, we'll get what we need from Kellogg. Promise.|Intense - this is a big deal to Deacon / Happy}}"''
+
+|-
+| Stopping at various spots during the search for Kellogg
+| ''"Looks like the mutt's on the right track."''<br>''"That is, in the espionage business, what we call a clue."''<br>''"What do you got there, Dogmeat?"''<br>''"Kellogg means business. No surprise there."''<br>''"Kellogg's close. Very close."''
+
+|-
+| Discovered the wrecked [[Assaultron (Fallout 4)|Assaultron]] near [[Forest Grove marsh]]
+| ''"We're still on track. Hopefully he's not much further."''
+
+|-
+| Led to Kellogg's base at [[Fort Hagen]] by Dogmeat
+| ''"{{tooltip|That little mutt's going to put Nick out of business with that nose of his. Now for Kellogg.|Approving, amused - then turns business / Amused}}"''
+
+|-
+| Killed Kellogg in the [[Fort Hagen Command Center]]; chose ''"Thoughts?"''
+| ''"{{tooltip|We always knew someone was coordinating the Institute's efforts to find the Railroad. Glad we ended the bastard.|Vindictive / Confident}}"''
+
+|-
+| rowspan="2"| ''[[The Enemy of My Enemy]]''
+| Witnessed [[The Prydwen|the ''Prydwen'']]'s arrival
+| ''"Would you look at that? Damn."''
+
+|-
+| Witnessed the ''Prydwen''{{'}}s arrival; chose ''"Thoughts?"''
+| ''"{{tooltip|Back in Capital Wasteland{{sic}} the Brotherhood was a force to be reckoned with. But them plus a giant airship...|Nervous, "I got a bad feeling about this" / Impressed}}"''
+
+|-
+| [[Dangerous Minds]] - [[Memory Den]]
+| Exited the [[memory lounger]] after viewing Kellogg's memories; chose ''"Thoughts?"''
+| ''"{{tooltip|You OK, boss? You're still you, right? You never know, Amari can really do a number on people's noggins.|A little unsteady, concerned / Concerne}}"''
+
+|-
+| [[The Glowing Sea]]
+| Encountered the [[Super mutant (Fallout 4)|mutated]] [[Brian Virgil]] in the [[rocky cave]]; chose "Thoughts?"
+| ''"{{tooltip|An actual Institute scientist. Albeit, a huge ugly green one. Beggars can't be choosers, I guess.|Tongue-in-cheek, with some real wonder / Impressed}}"''
+
+|-
+| [[Hunter Hunted (Fallout 4)|Hunter/Hunted]]
+| Killed the [[courser]] [[Z2-47]] at [[Greenetech Genetics]] to obtain the [[courser chip]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Desdemona would kill to have that chip, boss. We need to get it to the Railroad.|Urgent / Concerned}}"''
+
+|-
+| [[The Molecular Level]]
+| Built and powered on the [[signal interceptor]]; chose ''"Thoughts?"''
+| ''"{{tooltip|You'll be fine, boss. Tinker Tom's devices usually work. If not, uh, can I have your stuff?|A little nervous, masking it with a joke / Impressed}}"''
+
+|-
+| [[Institutionalized]]
+| [[Fast travel]]ed out of [[The Institute (location)|the Institute]] for the first time; chose ''"Thoughts?"''
+| ''"{{tooltip|Yes! You made it to the Institute and back in one living, breathing peace. And I'm 100 caps richer. Drummer Boy's going to be so pissed.|Genuinely relieved / Relieved}}"''
+
+|-
+| The Nuclear Option
+| Observed the destruction of the Institute with a chosen faction; chose ''"Thoughts?"''
+| ''"{{tooltip|Not many people get to be here. Living history as its{{sic}} written. For the first time possibly ever the Commonwealth's got a blank page to write.|Introspective, awe-struck / Thinking}} {{tooltip|Thanks to you.|Solemn}}{{Inline quote|sound=Deacon 0021C9DE 1.ogg}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[Commonwealth Minutemen|Minutemen]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[The First Step]] - [[Sanctuary Hills]]
+| Listen to [[Preston Garvey|Preston's]] request to become Minutemen General
+| ''"Man, he's really laying it on thick."''
+
+|-
+| Join the Minutemen
+| ''"Just don't let it go to your head, boss."''
+
+|-
+| Refuse to join the Minutemen
+| ''"We got a full plate and all. I'm sure you can understand."''
+
+|-
+| rowspan="7"| [[Taking Independence]] - [[The Castle]]
+| Agreed to retake the Castle; chose ''"Thoughts?"''
+| ''"{{tooltip|All right, I admit it. Kind of getting the chills here. Taking back Castle{{sic}} for the Minutemen would be pretty cool.|Sarcastic, not sure if he means it}}"''
+
+|-
+| Choose the "all-out attack" battle plan
+| ''"Or as I like to call it, 'Glory Standard Operating Procedure.'"''
+
+|-
+| Choose the "pincer move" battle plan
+| ''"Been reading your Sun Tzu, huh?"''
+
+|-
+| Choose the "firing line" battle plan
+| ''"Oh no. My guess is you mean, 'we'll draw them out'. Yay."''
+
+|-
+| Cleared the Castle courtyard of [[Mirelurk (Fallout 4)|mirelurks]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Those mirelurks didn't stand a chance. Whose ready for an epic clam bake?|Bravado}}"''
+
+|-
+| Go with Preston to clear out the remaining mirelurk eggs
+| ''"I can't believe I'm doing this."''
+
+|-
+| Killed the [[Mirelurk (Fallout 4)#Mirelurk queen]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Did you see that? With the claws? And the... size? I'm definitely going to need a change of clothes.|Just fought Godzilla, seriously coming off the adrenaline}}"''
+
+|-
+| rowspan="5"| [[Old Guns]] - The Castle
+| Apologize to [[Ronnie Shaw]] after questioning her Minutemen ties
+| ''"{{tooltip|Hey, everyone thought you guys were permanently out of the picture.|Apologetic}}"''
+
+|-
+| Incite Ronnie Shaw into a fistfight
+| ''"{{tooltip|Oh boy.|SinisterSmile}}"''
+
+|-
+| Agreed to unlock the armory with Ronnie; chose "Thoughts?"
+| ''"{{tooltip|It's been a lot of years. Who knows if there's anything in the armory any more.|Skeptical}}"''
+
+|-
+| Acquired the [[artillery schematic]]s from the Castle armory; chose "Thoughts?"
+| ''"{{tooltip|Well, Shaw was right. Who knew the Minutemen had such fun toys?|Gossip}}"''
+
+|-
+| Completed the test fire of the Castle's new [[Artillery piece (Fallout 4)|artillery]]; chose "Thoughts?"
+| ''"{{tooltip|All right, the Railroad's got to get some of that. I'd love to rain down some destruction on the Institute.|Impressed}}"''
+
+|-
+| [[Sanctuary]] - Sanctuary Hills
+| Agree to help [[Sturges]]
+| ''"Work? If I wanted steady work I would've stayed a teacher."''
+
+|-
+| rowspan="2"| [[Returning the Favor]] - [[Abernathy farm]]
+| Tell [[Blake Abernathy]] you know the pain of losing a child
+| ''"An all-too-common tale in the Commonwealth, I'm afraid."''
+
+|-
+| Tell Blake that [[Mary Abernathy|Mary's]] death was her own stupid fault
+| ''"Great. Just great."''
+
+|-
+| rowspan="3"| [[Troubled Waters]] - [[Graygarden]]
+| Tell [[Supervisor White]] the use of robots as gardeners is ingenious
+| ''"Which is not creepy at all."''
+
+|-
+| Tell Supervisor White that robots still follow a human's orders
+| ''"Or at least a sane decision. No offense, but some robots these days... are really colorful."''
+
+|-
+| Listen to Supervisor White remarking about the robots' unique personalities
+| ''"Real personalities or just clever programming. Kind of the age old dilemma in my line of work."''
+
+|-
+| rowspan="2"| [[Greenskins|Warwick Homestead: Greenskins]] - [[Warwick homestead]]
+| Tell [[Roger Warwick]] you're amazed that the family's crops have grown so well in old sewage
+| ''"But boy... that smell. But Warwick's food is some of the best."''
+
+|-
+| Tell Roger the smell around the farmstead reeks
+| ''"Ditto on that count."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[Brotherhood of Steel (Fallout 4)|Brotherhood]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="4"| [[Fire Support]] - [[Cambridge Police Station]]
+| Agree to help [[Danse|Paladin Danse's]] team
+| ''"Yeah. Tit for tat. Is anyone else a little weirded out by that expression? Sorry."''
+
+|-
+| Refuse to help Paladin Danse's team
+| ''"Here's to lost causes."''
+
+|-
+| Demand payment to help Paladin Danse's team
+| ''"We have plenty of people wanting us to risk our lives for them, so it's a seller's market."''
+
+|-
+| Agreed to help Paladin Danse's team; chose ''"Thoughts?"''
+| ''"{{tooltip|Danse seems like a stand up guy. But trust me, not all of the Brotherhood's people you want to meet.|Cautionary}}"''
+
+|-
+| [[Call to Arms]]
+| Helped Paladin Danse obtain the [[deep range transmitter]] from ArcJet Systems; chose ''"Thoughts?"''
+| ''"{{tooltip|I hope we just didn't do a very bad thing. The Brotherhood's history isn't always pretty.|I've got a bad feeling about this}}"''
+
+|-
+| [[Semper Invicta]]
+| Joined the Brotherhood and met the other members of [[Recon Squad Gladius]]; chose "Thoughts?"
+| ''"{{tooltip|I hope you know what you're doing, boss. Some of our friends might have some strong... thoughts about the Brotherhood.|Cautionary}}"''
+
+|-
+| rowspan="6"| [[Shadow of Steel]]/[[Reveille]] - Cambridge Police Station, [[The Prydwen]]
+| Tell Paladin Danse that the [[Brotherhood of Steel (Fallout 4)|Brotherhood]] will have a "quick war"
+| ''"Yeah, anyone going up against that... Whew boy."''
+
+|-
+| Tell Paladin Danse the Prydwen's arrival means "starting a war"
+| ''"In big bold letters, yeah."''
+
+|-
+| Tell Paladin Danse that [[Arthur Maxson|Elder Maxson]] seems not to favor diplomacy
+| ''"Yeah, but against who?"''
+
+|-
+| Ask Paladin Danse who Elder Maxson is
+| ''"He's a piece of work, is what he is."''
+
+|-
+| Tell Elder Maxson you agree the Brotherhood is needed to help the Commonwealth<sup>{{tooltip|*|Elder Maxson: "Exactly. I just hope we're here in time. I refuse to allow the mistakes of the past to be repeated."}}</sup>
+| {{BugOut}} ''"It's not so easy saving people from themselves."''<ref name="QuestCommBugOut 1" group="Note">A bug causes Deacon not to respond after [[Arthur Maxson|Elder Maxson's]] dialogue during normal gameplay.</ref>
+
+|-
+| Tell Elder Maxson the Commonwealth should be left to its own devices
+| {{BugOut}} ''"Wow, condescend much?"''<ref name="QuestCommBugOut 1" group="Note"/>
+
+|-
+| rowspan="5"| [[Show No Mercy]] - The Prydwen, [[Fort Strong]]
+| Agree to eliminate the [[Super mutant (Fallout 4)|super mutants]] at Fort Strong
+| ''"You make a decent argument."''
+
+|-
+| Tell Maxson that assaulting Fort Strong is a "waste of time"
+| ''"If you're going to do this, boss, I'll come with."''
+
+|-
+| Tell Danse you believe super mutants are "no different" from people<sup>{{tooltip|*|Danse: "Have you taken leave of your senses?"}}</sup>
+| ''"I can think of a few differences. Dental hygiene for one."''
+
+|-
+| Tell Danse it was a pleasure to eradicate the super mutants
+| ''"Muties have been responsible for a lot of pain."''
+
+|-
+| Eliminated the super mutants at Fort Strong; chose ''"Thoughts?"''
+| ''"{{tooltip|No matter who you're working for, ops like this are good all around.|Approving}}"''
+
+|-
+| rowspan="5"| [[Liberty Reprimed]] - The Prydwen, [[General Atomics Galleria]], [[Sentinel site]]
+| Listen to Scara explaining her first name of "Professor"<sup>{{tooltip|*|"My name's Professor Scara. And in answer to what I expect to be your next question, "Professor" is my first name, not my title. The whole thing's rather complicated, perhaps I'll explain it to you sometime."}}</sup>
+| ''"I love me a complicated story. Maybe later."''
+
+|-
+| Tell [[Madison Li|Dr. Li]] to help because the Brotherhood cares about the Commonwealth
+| ''"Yeah, right. Think of the children."''
+
+|-
+| Tell Dr. Li to help by threatening to shoot her
+| ''"Oh, straight to threats. All right."''
+
+|-
+| Listen to [[Henri|Brother Henri]] explaining protecting the [[Mark 28]] bombs.<sup>{{tooltip|*|"Atom has no need of help from non-believers. When He returns to us, these relics will carry his Word and his Glory to all corners of the earth. That is why they must be safeguarded."}}</sup>
+| ''"I'm so convinced right now. Let's go get atomized together."''
+
+|-
+| Helped the Brotherhood start the rebuilding of [[Liberty Prime]]; chose ''"Thoughts?"''
+| ''"{{tooltip|I think we've helped the Brotherhood enough, boss. If they get Liberty Prime operational...|Very serious}}"''
+
+|-
+| rowspan="9"| [[Blind Betrayal]] - The Prydwen, [[Listening Post Bravo]]
+| Tell Maxson Danse deserves a chance to explain himself
+| ''"Danse may have a stick up his backside, but he's our pal."''
+
+|-
+| Tell Maxson there must be "some other way"
+| ''"Maybe a sucker punch and a well-aimed bullet."''
+
+|-
+| Tell Maxson you don't know what to way
+| ''"Hell no and a few choice profanities come to mind."''
+
+|-
+| Tell Maxson you agree to eliminate Danse for his lies
+| ''"Some people may have a problem with missions like this. You know, friends of ours."''
+
+|-
+| Received the mission to hunt down the missing Danse; chose ''"Thoughts?"''
+| ''"{{tooltip|See? This is what the Brotherhood's really about.|Contempt}}"''
+
+|-
+| Tell Maxson to execute Danse himself
+| ''"I can't believe you just did that."''
+
+|-
+| Convince Maxson to spare Danse's life
+| ''"Listen, you can't keep helping these guys."''
+
+|-
+| Observed Danse's execution; chose ''"Thoughts?"''
+| ''"{{tooltip|Another good man killed because of blind prejudice. Will we ever learn.|Bone weary cynicism}}"''
+
+|-
+| Ensured Danse was spared execution; chose ''"Thoughts?"''
+| ''"{{tooltip|I think Danse is better off without these assholes.|Bitter}}"''
+
+|-
+| rowspan="8"| [[Spoils of War]] - The Prydwen, [[Mass Fusion building]]
+| Listen to [[Ingram|Proctor Ingram]] deciding for herself to come on the mission<sup>{{tooltip|*|"That's where we're headed. Hope you don't mind a little company, because I'm coming with you."}}</sup>
+| '''Liberty Prime not built:''' ''"Boss, I think we got it covered. No need for the egghead."''<hr> '''Liberty Prime rebuilt:''' ''"Maybe we should do a few things first. In private, boss?"''
+
+|-
+| Eliminated the synths around the rooftop [[Mass Fusion executive suite|executive suite]]
+| ''"Let's go, then."''
+
+|-
+| Discovered the [[beryllium agitator]] was moved
+| ''"My guess is it'll be on the bottom floor. Nobody ever keeps the good stuff near the entrance."''
+
+|-
+| Got stuck in the powered-down elevator
+| ''"No problem, we could use the exercise."''
+
+|-
+| Listen to Ingram remarking on the design of the reactor seen from the control room<sup>{{tooltip|*|"There it is... Mass Fusion's reactor. Don't make them like that anymore."}}</sup>
+| ''"Let's get this over with."''
+
+|-
+| Listen to Ingram's warning about [[radiation]] before entering the decon room connected to the reactor<sup>{{tooltip|*|"Radiation levels are dangerously high in there. Let me know if you need any radiation protection."}}</sup>
+| ''"Ingram's right. You go in there without protection and it's lights out."''
+
+|-
+| Reaching the lobby floor with sounds of battle nearby
+| ''"Well, let's say 'howdy' then."''
+
+|-
+| Retrieved the beryllium agitator with the Brotherhood; chose ''"Thoughts?"''
+| ''"{{tooltip|Point of no return, boss. You get the Brotherhood that part and there will be serious, unavoidable consequences.|Firm ultimatum}}"''
+
+|-
+| rowspan="4"| [[Tactical Thinking]]
+| Tell Deacon the Brotherhood is the best chance at a better future
+| ''"{{tooltip|And how many innocents will they butcher to get to that glorious future?|Furious, biting / Angry}} {{tooltip|I'm wasting my breath.|Vicious / Disgust}}{{Inline quote|sound=Deacon 0018B0FD_1.ogg}}  {{tooltip|I can't let you get to the Church. This ends now.|At the end of this he attacks his friend / Somber}}"''
+
+|-
+| Tell Deacon "it's complicated"
+| ''"{{tooltip|Well, let me make this nice and simple, traitor.|Cold as death / Angry}} {{tooltip|I can't let you get to the Church. This ends now.|At the end of this he attacks his friend / Somber}}"''
+
+|-
+| Tell Deacon the Brotherhood is the best option to defeat the Institute
+| ''"{{tooltip|So you're just giving up on us? Taking the easy way?|Disgusted, angry / Angry}} {{tooltip|Forget it. I'm wasting my breath.|Vicious / Disgust}}{{Inline quote|sound=Deacon 0018AFA2_1.ogg}} {{tooltip|I can't let you get to the Church. This ends now.|At the end of this he attacks his friend / Somber}}"''
+
+|-
+| Tell Deacon you were deceiving the Brotherhood
+| ''"{{tooltip|The only reason I've been cool with you working with the Brotherhood for so long is I thought you were playing the long con.|Angrily sharing his rationale / Angry}} {{tooltip|But you've got their god-damned super weapon online. For all I know you tipped them off to our HQ's location, too.|Angry, fully thinks the player played him for a fool / Angry}} {{tooltip|If by some miracle this was a game you've played it so well that you leave me no options.|Doesn't believe it, angry / Angry}} {{tooltip|I can't let you get to the Church. This ends now.|At the end of this he attacks his friend / Somber}}"''
+
+|-
+| rowspan="3"| [[The Lost Patrol]]
+| Discovered the attack site near [[Med-Tek Research]]
+| ''"Looks like the bomb took out the building. Bombs can do that, you know."''
+
+|-
+| Found [[Tara Astlin|Knight Astlin's]] body inside the [[National Guard training yard]]
+| ''"Hell of a way to go."''
+
+|-
+| Found [[Faris|Scribe Faris]]'s body at the [[Revere satellite array]]
+| ''"Not a bad place to play sniper. If you're into that sort of thing."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[The Railroad|Railroad]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| [[Underground Undercover]] - [[Railroad HQ]]
+| Listen to [[Desdemona]]'s plan to free all the synths in [[The Institute (location)|the Institute]]
+| ''"{{tooltip|Did I hear you right? All of them?|Surprised}}"''
+
+|-
+| rowspan="5"| [[Precipice of War]] - Railroad HQ
+| You promise [[Glory]] you will protect the Railroad
+| ''"I know my word's worth jack. But I promise, too, Glory."''
+
+|-
+| Ask Glory how bad her injuries are
+| ''"'''*sigh*''' Not good."''
+
+|-
+| Tell Glory you don't have time to listen to her last request
+| ''"That's cold."''
+
+|-
+| Calm Glory saying she can make it through her injuries
+| ''"Yeah, Glory, you can make it. You're indestructible."''
+
+|-
+| Defended the Railroad against the [[Brotherhood of Steel (Fallout 4)|Brotherhood's]] attack; chose ''"Thoughts?"''
+| ''"{{tooltip|I can't believe the Brotherhood found us. Thank god you warned everyone in time.|A little stunned}}"''
+
+|-
+| [[The Nuclear Option (Railroad)]]
+| Preparing to start the attack on the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|This is actually happening. Us, we're attacking the Institute? Are we nuts?|Disbelief, trying to be comical at the end}}"''
+
+|-
+| rowspan="7" | [[Boston After Dark]] - Railroad HQ, [[Bunker Hill]]
+| Tell [[Stanley Carrington|Dr. Carrington]] helping Stockton is an important mission
+| ''"Anything involving Stockton is important."''
+
+|-
+| Ask Dr. Carrington if there's anyone he actually likes
+| ''"What, Carrington? He's just dripping with charm. People are lined up around the block to be his pal."''
+
+|-
+| Ask Dr. Carrington what a dead drop is
+| ''"{{tooltip|Ah, shit. I knew I forgot to tell you something.|Sad}}"''
+
+|-
+| Tell [[Old Man Stockton|Stockton]] no one likes delays
+| ''"Yeah, delays have a habit of creating all sorts of problems."''
+
+|-
+| Ask Stockton bluntly if "cargo" means synths
+| ''"{{tooltip|Jesus.|Irritated}}"''
+
+|-
+| Tell Stockton a trader must move merchandise efficiently
+| ''"And we're all about making good trade routes."''
+
+|-
+| Meeting [[High Rise]]<sup>{{tooltip|*|High Rise: "And my man, Deacon. Still with the same old face? What, it's been three whole months. You're getting slow."}}</sup>
+| ''"{{tooltip|I keep meaning to go to the face doctor but who has the time, right?|Amused}}"''
+
+|-
+| rowspan="4"| [[Memory Interrupted]] - Railroad HQ, [[Malden Center]]
+| Listen to Desdemona explaining about the problem involving [[Amari|Dr. Amari]]
+| ''"{{tooltip|If we're running an op for Amari, you got to spill the beans on what she does for us. [He'll/She'll] find out anyway.|Defiant}}"''
+
+|-
+| Finding Glory outside the Malden Center<sup>{{tooltip|*|Glory: "Well... since we're both here. What do you say the two heavies join forces and rock the heavens a little? Gives me a chance to see what you and Deacon really get up to in the field."}}</sup>
+| ''"{{tooltip|Usually it's spa days and macrame, but hey, I'm up for some mayhem.|Tongue-in-cheek, amused / Amused}}"''
+
+|-
+| Working with Glory to eliminate threats inside the Malden Center<sup>{{tooltip|*|Glory: "You are one ass-kicking machine. And Deacon, you ain't so bad, either."}}</sup>
+| ''"{{tooltip|Well, I aims to please.|Mock graciou}}"''
+
+|-
+| Helped Glory eliminate the synths and raiders inside the Malden Center<sup>{{tooltip|*|Glory: "And Malden is secure. I'll tell Grisworld the package is incoming. It's been a god-damned pleasure. Even you, D-Man."}}</sup>
+| ''"{{tooltip|So group hug? Yes? No?|Knowing it'll get Glory's goat / Amused}}"''
+
+|-
+| [[Butcher's Bill 2]] - Railroad HQ
+| Listen to Dr. Carrington explain the situation with [[Blackbird]]
+| ''"{{tooltip|Ahh, Carrington. Always so classy.|Irritated}}"''
+
+|-
+| [[Jackpot (quest)|Jackpot]] - Railroad HQ
+| Listen to [[Predictive Analytic Machine|P.A.M.]] explain the plan to locate the [[Defense Intelligence Agency|DIA]] caches
+| Deacon: ''"{{tooltip|Seriously? You're giving the 'Rogue Variable' a plum mission like this? C'mon, PAM, what about me? It's like you don't trust me.|Irritated}}"''<br>P.A.M.: ''"Affirmative. Assigning Agent Deacon this mission has an unacceptable margin of error."''<br>Deacon: ''"Ouch. You really know how to hurt a guy. We call these missions milk and cookie runs. Fast and easy. That RFID thingy is pure gold."''
+
+|-
+| [[Mercer Safehouse]] - Railroad HQ
+| Listen to P.A.M. explain the plan to set up a new safehouse
+| Deacon: ''"Before you get into that, PAM. I have an idea. I'm just spit-balling here, let's call it... Casa del Deacon. No? Well, think about it.{{Inline quote|sound=Deacon 00184A16_1.ogg}}"''<br>P.A.M.: ''"Running 'Ignoring Agent Deacon' sub-routine. Resuming mission briefing."''
+
+|-
+| rowspan="2"| [[Operation Ticonderoga]] - Railroad HQ
+| Listen to Desdemona mention sighting a [[courser]] close to the safehouse
+| ''"{{tooltip|Another Courser? Oh man, our number may already be up.|Worried}}"''
+
+|-
+| Tell Desdemona that [[Ticonderoga]] was destroyed by coursers
+| ''"{{tooltip|They got High Rise, too, Dez.|Sad}}"''
+
+|-
+| rowspan="3"| [[Weathervane (quest)|Weathervane]] - Railroad HQ
+| Tell [[Tinker Tom]] he has a great "Institute terraforming" theory
+| ''"It always pays to humor the guy that keeps making the goodies."''
+
+|-
+| Insult Tinker Tom saying it's unbelievable Desdemona greenlit his operation
+| ''"{{tooltip|Because Dez, you know, isn't insane.|Amused}}"''
+
+|-
+| Tell Tinker Tom to share the details of his operation
+| ''"{{tooltip|Tom, I love you like a brother. But the short version, please.|Friendly}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[The Institute|Institute]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="8"| [[Synth Retention]] - [[Libertalia]]
+| Agreed to infiltrate Libertalia and recover the rogue synth; chose ''"Thoughts?"''
+| ''"{{tooltip|So I get to reclaim myself a synth. Desdemona's going to be thrilled with this. But, hey, we got to sell our cover, right?|All sorts of irony, muttery}}""
+
+|-
+| Meeting [[X6-88]] at the [[Nahant Wharf]]
+| ''"I doubt you could keep up with us, trenchcoat. Best you stay on the bench."''
+
+|-
+| Tell X6 you won't use the recall code<sup>{{tooltip|*|"I'm not going to destroy this man's identity and free will. Killing him would be more humane."}}<s/up>
+| ''"Abso-fucking-lutely."''
+
+|-
+| Tell X6 you want to avoid unnecessary violence
+| ''"Boss, you do remember about our friends... And what they might say. Right?"''
+
+|-
+| Tell X6 the recall code is a mouthful
+| ''"I don't know. It kind of rolls off the tongue.'Gamma-7-1-eggsalad.'"''
+
+|-
+| Refuse [[Gabriel (Fallout 4)|Gabriel's]] offer
+| ''"Here comes the fireworks."''
+
+|-
+| Threaten Gabriel with force
+| ''"Just consider it a donation to the You-Get-To-Keep-Your-Sorry-Hide Foundation."''
+
+|-
+| Convince Gabriel you accept his offer
+| ''"This guys{{sic}} no angel, but given the alternative..."''
+
+|-
+| rowspan="2"| [[The Battle of Bunker Hill]] - [[Bunker Hill]]
+| Listened to [[Shaun]] giving the mission at Bunker Hill; chose "Thoughts?"
+| ''"{{tooltip|Isn't infiltration fun? Think too hard and it'll make your head spin.|Wry, muttered to player}}"''
+
+|-
+| Listen to the courser [[X4-18]] explaining the plan to recover the synths
+| ''"This mission is going to be a lot of fun, Courser buddy."''
+
+|-
+| rowspan="6"| [[Mass Fusion (quest)|Mass Fusion]] - [[Mass Fusion building]] 
+| Agreed to [[Allie Filmore]]'s plan to obtain the [[beryllium agitator]] in spite of the [[Brotherhood of Steel (Fallout 4)|Brotherhood]]; chose "Thoughts?"
+| ''"{{tooltip|I've been looking forward to kicking the Brotherhood's teeth in. I owe them.|Vindictive}}"''
+
+|-
+| Listened to Allie Filmore's observation of the [[Brotherhood of Steel (Fallout 4)|Brotherhood]] soldiers on the [[Mass Fusion executive suite|rooftop]]<sup>{{tooltip|*|"Well, you were right. The Brotherhood sure is here. Guess we'll have to go through them."}}</sup>
+| ''"Well, this is going to be exciting."''
+
+|-
+| Discovered the beryllium agitator was moved
+| ''"It'll be at the very bottom. They never keep the good stuff close to the entrance."''
+
+|-
+| Got stuck in the powered-down elevator<sup>{{tooltip|*|"They cut the power to the elevators... It's clever, I'll give them that."}}</sup>
+| ''"Nah. Clever would've been cutting power when we're inside it."''
+
+|-
+| Listen to Allie remarking on the design of the reactor seen from the control room<sup>{{tooltip|*|"There's the reactor. Not a bad piece of work, for its time."}}</sup>
+| ''"Well, it looks pretty. I'll have to take your word on the rest."''
+
+|-
+| Reaching the lobby floor with sounds of battle nearby<sup>{{tooltip|*|"These guys just don't know when they're beaten, do they?"}}</sup>
+| ''"The Brotherhood's famously stubborn."''
+
+|-
+| rowspan="6"| [[Pinned]] - [[Graygarden homestead]]
+| Convince the [[Minuteman|Minutemen soldiers]] the scientist is not in danger
+| ''"There's a lot of... delicate things at play here."''
+
+|-
+| Threaten the Minutemen soldiers to back down or die
+| ''"So do the smart thing and stand down."''
+
+|-
+| Tell the Minutemen soldiers the Institute wants peace too
+| ''"We got this covered, all right? Trust us."''
+
+|-
+| Scold [[Enrico Thompson]] for messing up the negotiation
+| ''"Just own up to your part of the blame, pal."''
+
+|-
+| Tell Enrico Thompson the negotiation must continue
+| ''"{{tooltip|And we'll do whatever we can to help.|Overselling a lie, he's pretending to help the Institute}}"''
+
+|-
+| Recruited [[T.S. Wallace]] for the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Sure, work with the Institute. It'll be great. There's no way that could go wrong.|Full of irony}}"''
+
+|-
+| [[Powering Up (Fallout 4)|Powering Up]]
+| Delivered a broadcast to the Commonwealth from the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Liked your PSA about the great and powerful Institute. You should be a DJ.|Banter}}"''
+
+|-
+| rowspan="4"| [[End of the Line]] - [[Railroad HQ]]
+| Tell [[Desdemona]] you won't destroy the Railroad
+| ''"Well, that's a relief."''
+
+|-
+| Tell Desdemona the Railroad must be destroyed
+| ''"Dez, this wasn't me. What. The. Fuck."''
+
+|-
+| Say "you're alive, so what do you think?"
+| ''"Go easy, Dez. This is a totally messed up situation."''
+
+|-
+| Ask Desdemona what to do
+| ''"Yeah, kinda puts a crimp in infiltrating the Institute, doesn't it?"''
+
+|-
+| rowspan="4"| [[Building a Better Crop]] - [[Warwick homestead]], [[The Third Rail]]
+| Listen to [[Roger Warwick]] explain how [[Bill Sutton]] has worked against him
+| ''"That's the peril of being a Synth out here. Constant fear of discovery."''
+
+|-
+| Tell [[Cedric Hopton]] he's pathetic for demanding a bribe
+| ''"Sadly, that's the way the Commonwealth works."''
+
+|-
+| Convince Cedric he should help for the sake of the Warwick family
+| ''"Working with us it{{sic}} the right call."''
+
+|-
+| Agree to pay Cedric's bribe
+| ''"Sometimes you got to grease some palms."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Side quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[Kid in a Fridge]] - Ruined house near [[University Point]]
+| Agreed to bring [[Billy (Fallout 4)|Billy]] home
+| ''"No arguments here, boss."''
+
+|-
+| Refuse to help Billy
+| ''"Aw, hell. I don't feel so good about this."''
+
+|-
+| Tell Billy his parents are probably dead
+| ''"It sucks, but it's probably true."''
+
+|-
+| rowspan="10"| [[The Silver Shroud]] - [[Goodneighbor]], [[Milton General Hospital]]
+| Tell [[Kent Connolly]] it's good he's trying to improve the world
+| ''"The goal's good at least..."''
+
+|-
+| Tell Kent he's completely nuts
+| ''"That's an understatement."''
+
+|-
+| Chose "Speak like Shroud" with [[Wayne Delancy]]<sup>{{tooltip|*|"Your crimes have gone unpunished for too long."}}</sup>
+| ''"That bit with the voice. Classic."''
+
+|-
+| Chose "Speak like Shroud" the second time with [[AJ]]<sup>{{tooltip|*|"Stop selling to children, miscreant. Or face my wrath."}}</sup>
+| ''"It's about time someone stopped you."''
+
+|-
+| Accepted AJ's bribe 
+| ''"So we line our pockets with human misery."''
+
+|-
+| Completed the contract to kill [[Shelly Tiller]]
+| ''"This whole thing just makes me feel dirty."''
+
+|-
+| Killed Keny Connolly before talking to [[Sinjin]]
+| ''"Woah, I did not see that coming."''
+
+|-
+| Chose "Intimidate as Shroud" with Sinjin
+| ''"You really are putting your neck out for that whack job."''
+
+|-
+| Chose "Threaten as Shroud" with Sinjin
+| ''"Everyone thought he was a myth a legend. Wrong."''
+
+|-
+| {{cut}} Encourage Kent to fight back against Sinjin
+| {{cut}} ''"Way to go, little buddy."''
+
+|-
+| [[The Devil's Due]]
+| Returned the [[pristine deathclaw egg]] to the nest near [[Lynn Woods]]
+| ''"{{tooltip|Remind me again why we're helping out the violent walking tanks?|Puzzled}}"''
+
+|-
+| rowspan="5"| [[The Disappearing Act]] - [[Diamond City]]
+| Say "screw this" and threaten [[Crocker|Doc Crocker]]
+| ''"'''*sigh*''' On it."''
+
+|-
+| Convince Doc Crocker to surrender for arrest<sup>{{tooltip|*|"You've killed a man, doctor. You're going to pay for it. Put the gun down, and come with me."}}</sup>
+| ''"You won't get a better deal anywhere, pal."''
+
+|-
+| Persuade Doc Crocker to do the right thing and surrender
+| ''"Hey, all of us have made mistakes. Big ones, small ones. Don't make it worse here."''
+
+|-
+| Observed Doc Crocker commit suicide by overdose
+| ''"You can lead a horse to water, but sometimes they'll still shoot themselves in the head."''
+
+|-
+| Killed Crocker yourself
+| ''"Justice always leaves a sour taste in my mouth."''
+
+|-
+| rowspan="12" | <u>MS09</u><br />[[Special Delivery]] - [[Parsons State Insane Asylum]]<br />[[Emogene Takes a Lover]] - [[Charles View Amphitheater]]<br />[[The Secret of Cabot House]] - Parsons State Insane Asylum
+| Tell [[Jack Cabot]] his theory about ancient civilizations is interesting
+| ''"Just to let you know, If he invites us to join his super-fun cult, I'm bugging out."''
+
+|-
+| Tell Jack you don't care about his beliefs, just payment
+| ''"Let's just nod our heads and smile to the crazy person."''
+
+|-
+| Ask Jack if he really believes in aliens on Earth
+| ''"Oh, this is going to be good."''
+
+|-
+| Insult [[Maria (Fallout 4)|Maria]] for waiting idly and not dealing with the raiders
+| ''"Yeah, who does that? Oh wait, everyone does that."''
+
+|-
+| Tell Maria thanks for her help finding the raiders
+| ''"We're the ones helping her. Sheesh."''
+
+|-
+| Apologize to Maria for the earlier insult
+| ''"Yeah, don't get your knickers in a twist."''
+
+|-
+| Tell Maria you're not afraid of a few raiders
+| ''"You're not? You've seen raiders, right?"''
+
+|-
+| Taunt Maria saying Edward would not have hired you if her men were competent
+| ''"{{tooltip|I think we just got off her Christmas card list.|Sarcastic}}"''
+
+|-
+| Convince [[Thomas (Fallout 4)|Brother Thomas]] you are a "friend of the family"
+| ''"Yeah, we go way back. You know, from the party about the thing. Oh the stories we could tell."''
+
+|-
+| Bribe Brother Thomas to release [[Emogene Cabot]]
+| ''"Moves like that will keep both of us alive a lot longer."''
+
+|-
+| Threaten the new leader of the Pillars claiming to have killed Thomas
+| ''"So that's our play? Got it."''
+
+|-
+| Agree to hand over the single vial of [[mysterious serum]] to Emogene
+| ''"Eternal life is over-rated. Just ask any ghoul."''
+
+|-
+| rowspan="12"| [[Last Voyage of the U.S.S. Constitution]] - [[USS Constitution]]
+| Ask the [[First mate (robot)|first mate]] if it intends to kill you
+| ''"That is the definition of lethal force."''
+
+|-
+| Tell the first mate you were invited onboard the ship
+| ''"Isn't that against one of your robotic laws? Those exist, right?"''
+
+|-
+| Threaten the first mate
+| ''"This is not the place where I want to pick a fight."''"
+
+|-
+| Attempt to pacify the first mate
+| ''"Negotiating with tin cans is a dicey business."''
+
+|-
+| Ask [[Ironsides]] how the ship became lodged on a building
+| ''"Huh. I never thought about that. Yeah, how did it get up here?"''
+
+|-
+| Tell Ironsides they're in quite a predicament
+| ''"Although I think your boat is really helping the property values around here."''
+
+|-
+| Tell Ironsides the crew should abandon the ship
+| ''"{{tooltip|Hmm. I like what he's done with the place. It's got a retro Revolutionary vibe.|That would be a shame in tone}}"''
+
+|-
+| Tell Ironsides the ship faces a sad state of affairs
+| ''"If I knew how fun this guy was, I would've visited ages ago. Uh, captain."''
+
+|-
+| Tell [[Mandy Stiles|Mandy]] you need to think on her offer
+| ''"I don't like the way these guys are looking at us, boss."''
+
+|-
+| Agree to Mandy's plan to sabotage the Constitution
+| ''"I don't know, boss. I get a bad read here."''
+
+|-
+| Refuse Mandy's offer and side with Ironsides
+| ''"You know the cold logical part of me thinks this is dumb. But... all aboard, mate."''
+
+|-
+| Obtain the [[sabotaged turbopump bearings]] from Mandy
+| ''"It just seems a shame blowing up something like that."''
+
+|-
+| rowspan="14"| <u>MS13</u><br>[[Diamond City Blues]] - [[Colonial Taphouse]]<br>[[The Marowski Heist]] - [[Hotel Rexford]]
+| Refuse [[Paul Pembroke|Paul's]] request to confront [[Henry Cooke|Cooke]]
+| ''"Getting involved in a love triangle? No thanks."''
+
+|-
+| Demand payment from Paul to accept his request
+| ''"Maybe, if the price is right..."''
+
+|-
+| Confront Cooke without Paul - Convince Cooke that Darcy is not worth it
+| ''"No dame is worth it. Other fish in the sea and all that."''
+
+|-
+| Confront Cooke without Paul - Threaten Cooke by counting down from three
+| ''"'''*deep breath*''' Moment of truth."''
+
+|-
+| Confront Cooke with Paul - Convince Paul and Cooke not to let things get out of hand
+| ''"Guns don't solve problems. They just create more."''
+
+|-
+| Confront Cooke with Paul - Convince Paul to put his gun away
+| ''"Think this through before you do something really stupid."''
+
+|-
+| Confront Cooke with Paul - Tell Paul to go ahead and shoot
+| ''"That's one solution, I suppose."''
+
+|-
+| Confront Cooke with Paul - Convince Paul to let Cooke explain himself
+| ''"I have a feeling he might listen to you now. Call it a hunch."''
+
+|-
+| Killed Henry Cooke alone or with Paul
+| ''"Sometimes people need killing."''
+
+|-
+| Intimidate Paul to take a 70-30 split of the loot
+| ''"70-30 and a puppy. Non-negotiable."''
+
+|-
+| Betray Paul by taking all of the loot
+| ''"He's not going to buy what you're selling, boss."''
+
+|-
+| Convince [[Marowski]] to pay more caps for the hit job
+| ''"You know, those extra caps totally solve those pesky moral objections. Am I right?"''
+
+|-
+| Refuse Marowski's hit job
+| ''"Yeah, we don't kill people for money. But, come to think of it, we do kill an awful lot of people. But it's different."''
+
+|-
+| Agree to Marowski's hit job
+| ''"My mom always said I'd wind up in contract assassination. '''*sigh*'''"''
+
+|-
+| rowspan="15"| [[Confidence Man]] - [[Dugout Inn]], [[Diamond City Radio (location)|DCR station]], [[Beantown Brewery]]
+| Agree with [[Vadim Bobrov|Vadim]] that [[Travis Miles|Travis]] must be dealt with<sup>{{tooltip|*|Vadim Bobrov: "All right! Now, it has to be quietly, with no fuss. Maybe lead him out of town..."}}</sup>
+| ''"And what. Buy him dinner, Vadim?"''
+
+|-
+| Remark that Travis disappearing is "one way to handle [the problem]"<sup>{{tooltip|*|Vadim Bobrov: "It would be quick, and probably mostly painless. You just first lead him out of town..."}}</sup>
+| ''"Sounds easier than getting up and changing stations. Who has time for that?"''
+
+|-
+| Telling Vadim his idea is horrible<sup>{{tooltip|*|Vadim Bobrov: "I tell you, it would be easier than you think. You just talk him into following you out of town..."}}</sup>
+| ''"Wait for it."''
+
+|-
+| Admit to Vadim you "haven't met a man [you] couldn't lay out"
+| ''"I bet that's true."''
+
+|-
+| Tell Vadim you are "not some thug"
+| ''"Works for me."''
+
+|-
+| Tell Travis you have his back in the fight<sup>{{tooltip|*|Travis Miles: "Well, if you think it would work..."}}</sup>
+| ''"Sure, pal, it'll all work out."''
+
+|-
+| Tell Travis that nothing changes until he makes it happen
+| ''"Change is tough. It's best to just jump."''
+
+|-
+| Taunt Travis calling him a coward before the fight<sup>{{tooltip|*|Travis Miles: "I'm not a coward!"}}</sup>
+| ''"Then prove it."''
+
+|-
+| Calm Travis saying Vadim's capture was not his fault<sup>{{tooltip|*|Travis Miles: "But if I hadn't gotten into that fight with them, maybe this wouldn't have happened."}}</sup>
+| ''"You do the best with the info you got. It's OK, kid."''
+
+|-
+| Insult Travis saying Vadim's capture was his fault<sup>{{tooltip|*|Travis Miles: "Oh, man. I can't believe this."}}</sup>
+| ''"Sure. That'll help his self-esteem."''
+
+|-
+| Calm Travis saying it'll be fine<sup>{{tooltip|*|Travis Miles: "Okay, okay. Good. I mean, I can do this. Totally."}}</sup>
+| ''"This is going to be good."''
+
+|-
+| Tell Travis to keep a cool head and not think too much<sup>{{tooltip|*|Travis Miles: "Okay, right. Sure. Yeah."}}</sup>
+| ''"You can get yourself out of a lot of scrapes just by maintaining composure."''
+
+|-
+| Tell Travis it's likely someone will die fighting the raiders<sup>{{tooltip|*|Travis Miles: "Oh. Okay... Not, uhh, not exactly the pep-talk I was looking for..."}}</sup>
+| ''"And Santa Claus is totally a fraud. Anything else we can throw at him?"''
+
+|-
+| Tell Travis his epiphany is good to hear
+| ''"Not bad."''
+
+|-
+| Insult Travis saying you're tired of his "shitty, whiny attitude"
+| ''"You're not pulling punches."''
+
+|-
+| rowspan="8"| [[Human Error]] - [[Covenant]], [[Compound|The Compound]]
+| Tell [[Honest Dan]] you won't help him anymore
+| ''"Let's hope this doesn't come back to bite us."''
+
+|-
+| Refuse [[Jacob Orden]]'s bribe
+| ''"You can't buy off everyone, pal."''
+
+|-
+| Accept Jacob's bribe to end the investigation
+| ''"{{tooltip|I got a bad feeling about this.|Muttered under breath}}"''
+
+|-
+| Convince Jacob to accept a compromise
+| ''"{{tooltip|I get a weird vibe off this guy.|Whispered advice to the player}}"''
+
+|-
+| Ask [[Roslyn Chambers|Dr. Chambers]] to spare the life of [[Amelia Stockton]]
+| ''"Or don't. Give us a reason..."''
+
+|-
+| Agree to let Dr. Chambers continue her work and betray Honest Dan
+| ''"Boss, I beg you... she needs to be stopped."''
+
+|-
+| Reject Dr. Chambers' deal
+| ''"Damn straight."''
+
+|-
+| Killed Dr. Chambers in the Compound
+| ''"You did good here. Doctor Chambers deserved that."''
+
+|-
+| rowspan="3"| [[Out in Left Field]] - [[Diamond City market]]
+| Tell [[Moe Cronin]] that baseball was America's pastime and (mostly) nonviolent.
+| ''"And here I thought it was an excuse to get drunk on a week day."''
+
+|-
+| Tell Moe the definition of "spectator sport"
+| ''"And don't even ask about the umpire. That thing gives me nightmares."''"
+
+|-
+| Tell Moe the actual rules of baseball
+| ''"Of all the things you could say, you went with that."''
+
+|-
+| rowspan="3"| [[In Sheep's Clothing]] - Diamond City
+| Attack [[McDonough]]
+| ''"Institute infiltrators are bad news. It's probably better he's gone."''
+
+|-
+| Let McDonough leave unharmed
+| ''"True, the Mayor's a synth. But letting him go..."''
+
+|-
+| Tell McDonough he is going to face a trial of justice
+| ''"For what it's worth, you can never trust a synth infiltrator. They've been specially designed to fool everyone."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Misc. & other quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="2"| ''[[Nuka Cola Needs]]'' - [[Diamond City]]
+| Give [[Sheffield]] a [[Nuka-Cola (Fallout 4)|Nuka-Cola]]
+| ''"Smile for the cameras, Sheffield. This ought to be a commercial."''
+
+|-
+| Tell Sheffield to "Drink. Some. Water."
+| ''"'''*laugh*''' I knew there was a reason I'm traveling with you."''
+
+|-
+| rowspan="2"| ''[[A Pillar of the Community]]'' - [[Charles View Amphitheater]]
+| Listen to [[Thomas (Fallout 4)|Brother Thomas']] speech about giving up your possessions
+| ''"Yeah, right. Like that'll work."''
+
+|-
+| Gave up all your items to the Pillars of the Community
+| ''"Please tell me you're working an angle here."''
+
+|-
+| <u>DN036</u><br>Meeting [[Phyllis Daily]] - [[Egret Tours Marina]]
+| Listen to Phyllis explaining how the Institute might make her go crazy and attack
+| ''"{{tooltip|I'm pretty sure Synth infiltrators know they're Synths. Well, probably.|Gets more uncertain as he talks / Thinking}}"''
+
+|-
+| Attending [[Liam Binet|Patriot's]] funeral - [[Railroad HQ]]
+|  -
+| ''"{{tooltip|All too often the hero doesn't get to live in the future he builds.|Respectful, offering solace to the grieving}}"''
+
+|-
+| rowspan="2"| [[UFO crash site|Crashed UFO]]
+| Observed the UFO fly by
+| ''"What in the hell is that?"''
+
+|-
+| Observed the crash landing
+| ''"We got to get to that crash site. Even if it means Tinker gets to say, 'I told you so.'"''
+|}
+
+====Companion swap comments====
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan="3"| Swapping in Deacon
+
+|- valign="top"
+! Previous companion
+! Comment
+! Deacon's comment
+
+|-
+| [[Cait]]
+| ''"Deacon... Where you been all me life, handsome?"''
+| ''"Waiting for you, beautiful."''
+
+|-
+| [[Codsworth]]
+| ''"And so it goes. Do be mindful out there, Mister Deacon."''{{Inline quote|sound=Codsworth BeMindfulOutThereMrDeacon.ogg}}
+| ''"Always am, Codsworth. That's one thing you can count on."''{{Inline quote|sound=Deacon AlwaysAmCodsworth.ogg}}
+
+|-
+| [[Curie]]
+| ''"Do not get [him/her] into any trouble, Monsieur Deacon."''
+| ''"Me? Get into trouble? I am the very definition of innocence. We're just going to spend all day playing canasta. Promise."''
+
+|-
+| [[Danse]]
+| ''"There's something you're keeping from me, Deacon. If I find out what it is and I don't like it, there will be hell to pay."''
+| ''"Well, good thing I have nothing to hide then."''
+
+|-
+| [[John Hancock|Hancock]]
+| ''"Taking up with this guy, huh? Your funeral."''
+| ''"Funeral? I don't think I packed a disguise for that."''
+
+|-
+| [[Nick Valentine]]
+| ''"Hmm. Deacon. You two taking care of some... official business?"''
+| ''"Nick. I haven't the faintest what you're talking about."''<ref group="Note">For unknown reasons, the spoken dialogue for Deacon's comment when swapping out [[Nick Valentine]] is different from the written dialogue; he instead says a completely different line of "Mister Valentine. You flatter me."</ref>
+
+|-
+| [[Robert MacCready|MacCready]]
+| ''"Alright, Deacon... I guess it's your turn. Stay safe."''
+| ''"Appreciate that, MacCready. You do the same."''
+
+|-
+| [[Piper Wright]]
+| ''"You two are heading out together? Not sure the Commonwealth is ready for that."''
+| ''"What's there to worry about? How much trouble could two people really get into?"''
+
+|-
+| [[Strong]]
+| ''"This puny human instead of Strong? Bah!"''
+| ''"Good things come in small packages. But then you know all about small packages don't you, Strong?"''{{Inline quote|sound=Deacon 00186DC1 1.ogg}}
+
+|-
+| [[X6-88]]
+| ''"I don't know who you are, but if any harm comes to this [man/woman], I will find out, and I will find you."''
+| ''"Me? Oh, I'm nobody. But hey, don't you worry about a thing!"''
+|}
+: {{small|'''Note:''' Deacon does not have unique dialogue when swapping out [[Dogmeat (Fallout 4)|Dogmeat]] or [[Preston Garvey]].}}
+
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan="3"| Swapping out Deacon
+
+|- valign="top"
+! New companion
+! Deacon's comment
+! Comment
+
+|-
+| [[Cait]]
+| ''"And here she is, the one the only… Caaaait. Is that how they used to do it in the Combat Zone?"''
+| ''"I’d be glad to show you how we did things in the Combat Zone, Deacon. Name the time and the place."''
+
+|-
+| [[Codsworth]]
+| ''"Codsworth. it's time."{{Inline quote|sound=Deacon CodsworthIt'sTime.ogg}}
+| ''"Oh, Deacon, your witticisms, as always, are I'm sure quite droll."''{{Inline quote|sound=Codsworth DeaconYourWitticismsDroll.ogg}}
+
+|-
+| [[Curie]]
+| '''Miss Nanny''': ''"Getting traded out for the tin can? How humiliating. Hey, Curie."''<hr />'''Synth''': ''"I like the new look, Curie. And people give me a hard time just for swapping out my face."''
+| '''Miss Nanny''': ''"I assure you, Monsieur Deacon, I am fully equipped and quite capable of dealing with a multitude of situations."''<hr />'''Synth''': ''"Unlike you, I did not undergo such a procedure on a whim."''
+
+|-
+| [[Danse]]
+| ''"You want to travel with him? OK. Just watch your back."''
+| ''"That's an interesting warning coming from someone who dabbles in manipulation and subterfuge."''
+
+|-
+| [[Dogmeat (Fallout 4)|Dogmeat]]
+| {{BugOut}} ''"Being benched for the mutt. Ouch."''<ref name="SwapBugOut 1" group="Note">A bug causes Deacon, [[Dogmeat (Fallout 4)|Dogmeat]], and [[X6-88]] not to respond when the latter two are swapping in during normal gameplay.</ref>
+| {{BugOut}} ''"(playful bark)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[John Hancock|Hancock]]
+| ''"You're traveling with Hancock? Uh, are you sure that's safe?"''
+| {{BugOut}} ''"Safe? Where the hell's the fun in that?"''<ref name="SwapBugOut 2" group="Note">A bug causes [[John Hancock|Hancock]] not to respond to Deacon's comment when swapping in during normal gameplay.</ref>
+
+|-
+| [[Robert MacCready|MacCready]]
+| ''"Still killing people for caps, MacCready?"''
+| ''"I don't know... you still pretending to be anyone but yourself?"''
+
+|-
+| [[Nick Valentine]]
+| ''"Nick, you old dog, good to see you. With him along, I know you're both going to be fine."''
+| ''"Ah, Deacon. We'll keep our eyes peeled. You just make sure your folks all keep doing the same, alright?"''
+
+|-
+| [[Piper Wright]]
+| ''"Oh god, it's Piper. Hi, I'll be going."''
+| ''"Oh, save your {{tooltip|breathe|Spoken as "breath"}},{{sic}} Deacon. I know exactly what you're going to say. 'No comment.'"''
+
+|-
+| [[Preston Garvey]]
+| ''"Oh boy, it's an honest to goodness Minuteman. And here's me without my autograph book."''
+| ''"Deacon. You ever want to fight for a bigger cause than a handful of people, you get back to me."''
+
+|-
+| [[X6-88]]
+| {{BugOut}} ''"So I'll just be going."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"One day you're going to tell me who exactly that is."''<ref name="SwapBugOut 1" group="Note"/>
+|}
+: {{small|'''Note:''' Deacon does not have unique dialogue when swapping in [[Strong]].}}
+
+==Inventory==
+{{Inventory
+|apparel   =[[Undershirt & jeans (Fallout 4)|Undershirt & jeans]] or [[Sunglasses (Fallout 4)|Sunglasses]] or<br />[[Laundered loungewear (Fallout 4)|Laundered loungewear]] or [[Pompadour wig (Fallout 4)|Pompadour wig]] or<br />[[Flannel shirt and jeans (Fallout 4)|Flannel shirt and jeans]] or [[Road leathers (Fallout 4)|Road leathers]] or<br />[[Padded blue jacket (Fallout 4)|Padded blue jacket]] or [[Farmhand clothes (Fallout 4)|Farmhand clothes]] or<br />[[Athletic outfit]] or [[DC guard umpire's pads]] or<br />[[Black vest and slacks (Fallout 4)|Black vest and slacks]] or [[Utility coveralls]] or<br />[[Lab coat (Fallout 4)|Lab coat]] or [[Newsboy cap (Fallout 4)|Newsboy cap]] or<br />[[Battered fedora (Fallout 4)|Battered fedora]] or [[Weathered outfit]] or<br />[[Minuteman outfit]]<br />[[Militia hat]] or<br />[[Vault 81 jumpsuit]]
+|weapon    =[[Pipe gun (Fallout 4)|Pipe gun]]<sup>1</sup><br>[[Hunting rifle (Fallout 4)|Hardened sniper rifle]]
+|otheritem =[[Stimpak (Fallout 4)|Stimpak]]
+|ondeath   =empty
+}}
+: <sup>1</sup> {{small|Equipped prior to completing [[Tradecraft]] and becoming available as a [[Fallout 4 companions|companion]]}}
+
+==Notes==
+* {{Note|(Note)}} While an active [[Fallout 4 companions|companion]], Deacon may reference a time in the past that he got a face change and "was a girl for a few months," which apparently elicited strong reactions from other Railroad members at HQ. Given Deacon's tendency to stretch the truth and don a number of disguises, this may or may not be taken as an interpretation of a genuine past identity.<ref>Deacon: ''"One time, I got a face change and was a girl for a few months. You should've seen the looks back at HQ."''<br />([[CompanionDeacon.txt/COM|Deacon's companion dialogue]])</ref>
+** In a similar vein, a terminal entry in the Railroad HQ states that Deacon was previously kicked out of there by former leader Pinky Thompson because he was "sick of the lying, face-changing son of a bitch," after Deacon had apparently spent a month as a ghoul, which "freaked a lot of people out."<ref name="jun2275" />
+* While in conversation with [[Magnolia]], if the player claims to not like jazz music, Deacon will mention that he prefers polka music.<ref>The [[Sole Survivor]]: ''"I'm not a big fan of jazz."''<br />Deacon: ''"Me, neither. But a polka on the other hand..."''<br />([[CompanionDeacon.txt|Deacon's dialogue]])</ref>
+* Deacon is scripted not to say any of his idle dialogue lines while he is in Railroad HQ or the Old North Church. Specifically, his idle Dialogue Topic has several empty dummy lines conditioned so that they are the only idle lines he can use in Railroad HQ (meaning he will not say anything). Similar idle dialogue conditions are applied to other companions, such as with [[Curie]] when she is in [[Vault 81]].
+
+==Notable quotes==
+{{Notable content
+| {{Inline quote|The big three for predicting people: caps, beliefs, and ego. Get a handle on what's driving someone and you know where you stand.}}
+| {{Inline quote|I really want to know how the Big One started. What idiot fired first? Why? What the hell did they think they'd gain?}}
+| {{Inline quote|I never really much cared for the Minutemen. The idea sounds great. But you give small men big power and sometimes you'll pay for it.}}
+| {{Inline quote|One time, I got a face change and was a girl for a few months. You should've seen the looks back at HQ.}}
+| {{Inline quote|Insert something Shakespearean involving death and your inevitable doom here.}}
+| {{Inline quote|Fighting is so 2077.}}
+| {{Inline quote|Alright. You got me up here... let's go down. Now?|At the top of Trinity Tower}}.
+| {{Inline quote|We got to get to that crash site, even if it means Tinker gets to say "I told you so!".|After witnessing the UFO landing at the [[UFO crash site|crash site]]}}.
+| {{Inline quote|Your wish is my.... strong recommendation}}.
+| {{Inline quote|Got the hang of the Railroad yet? We're just one big dysfunctional family... with guns!}}.
+| {{Inline quote|If I were a sniper I'd be there, or there, or there. Isn't this fun?|When out in the open in enemy territory}}.
+| {{Inline quote|Usually it's spa days and macramé, but hey, I'm up for some mayhem.|During [[Memory Interrupted]] when [[Glory]] asks what he does}}.
+| {{Inline quote|Since we're a team, you think we should use a code name? Red Orchard? Or... Code Violet? Or... the Death Bunnies. That'll confuse them.}}
+| {{Inline quote|But I had a point here. A lesson, if you will. There're other organizations out there. And, in time, I'm sure they're going to spoon-feed you their own patented form of bullshit. Ignore the verbage{{sic}} and look at what they're doing. What they're asking you to do. What sort of world they'd have you build and how they're going to pay for it.}}
+| {{Inline quote|I'm a fan of [[Grognak the Barbarian|Grognak]] myself. What will that wacky barbarian do next?.|When picking up a magazine}}
+| {{Inline quote|We're great. We're fricking fantastic. Songs will be written about our sheer awesome-osity.|At maximum [[affinity]]}}
+| {{Inline quote|Here I was wanting to spend the day reading Proust, then you had to go and ruin it!|When entering combat}}
+| {{Inline quote|This will be our finest hour. Tales shall be told of our fight versus the rad roaches.}}
+| {{Inline quote|Would you look at that? Damn.|When seeing the ''Prydwen''{{'}}s arrival during [[Reunions]].}}
+| {{Inline quote|Back in [[Capital Wasteland]] the Brotherhood was a force to be reckoned with. But them plus [[The Prydwen|that giant airship]]...|When asked his thoughts during Reunions, after seeing the ''Prydwen''.}}
+}}
+
+==Appearances==
+Deacon appears in ''[[Fallout 4]]'', the ''[[Fallout: The Roleplaying Game]]'' supplement book ''[[Settler's Guide Book]]'', ''[[Fallout: Wasteland Warfare]]'', and ''[[Fallout Shelter Online]]''.
+
+==Behind the scenes==
+* Deacon was written by quest designer [[Ferret Baudoin]].<ref group="Non-game">[https://youtu.be/-vS0lrmXjo4?t=120 Bethesda Fallout 76 Interview ~ QuakeCon At Home 2020]:<br />Ferret Baudoin: ''"I was a designer on Fallout 4, I did the Railroad, I did Deacon, I did Curie, I did all sorts of fun quests there. And I was the lead quest designer at launch for all the content for Fallout 76, and then post-launch, I was lead designer."''</ref>
+* In localized versions of the game, Deacon's voice is dubbed by Antonio Domínguez (Spanish), Jiro Saito (Japanese) and Alessandro Capra (Italian).
+* [[Ryan Alosio]], Deacon's voice actor, has expressed interest in reprising his role as Deacon in future installments, and often shares fan-created content related to Deacon on his social media.<ref name="Gamerant interview" group="Non-game">[https://web.archive.org/web/20200526130748/https://gamerant.com/fallout-5-pre-production-rumor-257/ Ryan Alosio interview on Gamerant]</ref>
+* Deacon's dialogue contains nods to previous ''Fallout'' games:
+** Deacon's mentions of the Capital Wasteland and its drinkable water allude to the main plot of ''Fallout 3''.
+** Deacon mentions "Watts" when claiming he helped found the Railroad, referencing [[Victoria Watts]] from ''Fallout 3''.<ref name=leader /> Watts is also mentioned elsewhere on a Railroad terminal.
+** Deacon suggests "Code Violet" as a team name, which was part of [[Harkness]]' override code during [[The Replicated Man]] in ''Fallout 3''.<ref>Deacon: ''"Since we're a team, you think we could use a code name? Red Orchard? Or... Code Violet? Or... the Death Bunnies. That'll confuse them."''<br />([[CompanionDeacon.txt/COM#1033|Deacon's dialogue]])</ref><ref>[[Horace Pinkerton]]: ''"Just say to him, "Activate A3-21 Recall Code Violet" and that will activate the hidden subroutines."''<br />([[Pinkerton.txt#64|Horace Pinkerton's dialogue]])</ref>
+** He jokes about convincing a new Railroad member that he is actually [[John Henry Eden|President John Henry Eden]].<ref>Deacon: ''"I'm convincing the next raw recruit I'm actually President Eden. Think I can pull it off?"''<br />([[CompanionDeacon.txt/COM#1081|Deacon's dialogue]])</ref>
+** He may attempt to use what he says are [[Robert House]]'s personal override codes on [[Deezer]] (which he supposedly won in a [[Gambling|poker game]]).<ref>Deacon: ''"Command override. Vocal audio House, Robert. "Access core programming.""''<br />[[Deezer]]: ''"You're really missing out. Enjoy a longer, healthier life with: Deezer's Lemonade."''<br />Deacon: ''"Ah, too bad. I won those codes in a poker game once. Hasn't worked yet."''<br />([[CompanionDeacon.txt#201|Deacon's dialogue]])</ref>
+
+===[[Fallout 4 cultural references|Cultural references]]===
+* If the Sole Survivor sides with the Railroad and completes [[The Nuclear Option (Railroad)]] by destroying the Institute, speaking with Deacon after has him end the conversation by remarking that a "dusty old philosopher" thought that "people were made of metals, that define their character," then tells the Survivor they are "solid gold."<ref>Deacon: ''"Some dusty old philosopher thought people were made of metals, that defined their character. And you, my friend, are solid gold. Now let's go kick some ass."''<br />([[CompanionDeacon.txt/COM#552|Deacon's companion dialogue]])</ref> This is a reference to the "myth of the metals" parable told by the Greek philosopher [[wikipedia:Plato|Plato]] in his work ''[[wikipedia:The Republic (Plato)|The Republic]]''.
+* If Deacon is an active companion when starting a combat encounter, one of his comments has him reference [[wikipedia:Marcel Proust|Marcel Proust]],<ref>Deacon: ''"And here I was wanting to spend the day reading Proust. And then you have to ruin it."''<br />([[CompanionDeacon.txt/COM#812|Deacon's companion dialogue]])</ref> a French novelist who wrote ''In Search of Lost Time'', regarded as a staple of modernist literature and one of the longest novels ever written.
+* If Deacon is an active companion when fighting [[Mirelurk (Fallout 4)#Mirelurk king|mirelurk kings]], one of his comments has him refer to them as the "Grand Poobah" of mirelurks.<ref>Deacon: ''"Just once I want radiation to turn something into a giant fluffy bunny instead of the Grand Poobah of all Mirelurks. Hail."''<br />([[CompanionDeacon.txt/COM#706|Deacon's companion dialogue]])</ref> This is a reference to the character, Pooh-Bah, known by various self-proclaimed titles including "Lord High Everything Else," in the 1885 [[wikipedia:Gilbert and Sullivan|Gilbert and Sullivan]] comic opera ''[[wikipedia:The Mikado|The Mikado]]''. His name was subsequently popularized by other media including television shows like ''The Flintstones'' and ''Happy Days'' and became a euphemism for a person that either exhibits an inflated self-importance or who has limited authority in their position while adopting impressive-sounding titles.
+* If Deacon is an active companion when fighting [[Yao guai (Fallout 4)|yao guai]], one of his comments has him jokingly try to name them "Yow Gee."<ref>Deacon: ''"You're going down... Yow Gee? You Guys? Whatever you are, you're going down."''<br />([[CompanionDeacon.txt/COM#731|Deacon's companion dialogue]])</ref> This is a reference to [[wikipedia:Yogi Bear|Yogi Bear]], an anthropomorphic talking grizzly bear that debuted in the [[wikipedia:Hanna-Barbera|Hanna-Barbera]] animated series ''[[wikipedia:The Huckleberry Hound Show|The Huckleberry Hound Show]]'' before becoming the protagonist of his own series, ''[[wikipedia:The Yogi Bear Show|The Yogi Bear Show]]''.
+* {{cut}} One of Deacon's responses when the player exits the follower command interface would have him say, "TTFN, then," pronounced "tee-tee-efh-ehn."<ref>Deacon: ''"TTFN, then."''<br />([[CompanionDeacon.txt/COM|Deacon's companion dialogue]])</ref> This is an [[wikipedia:Initialism|initialism]] that originated in the United Kingdom, initially used by the military before being popularized in public media by its usage in the 1940 radio comedy show ''[[wikipedia:It's That Man Again|It's That Man Again]]''. It saw a new wave of popularity in the US after the release of the 1968 Disney animated featurette ''[[wikipedia:Winnie the Pooh and the Blustery Day|Winnie the Pooh and the Blustery Day]]'' where it was a catchphrase of the character Tigger.
+* If Deacon is an active companion when fighting [[Radroach (Fallout 4)|radroaches]], one of his comments has him jokingly declare, "This will be our finest hour. Tales shall be told of our fight versus the rad roaches."<ref>Deacon: "This will be our finest hour. Tales shall be told of our fight versus the rad roaches."<br />([[CompanionDeacon.txt/COM|Deacon's companion dialogue]])</ref> This is a paraphrase of a quote by [[wikipedia:Winston Churchill|Winston Churchill]], said to the British House of Commons on June 18, 1940 shortly after he became Prime Minister during the Battle of France in [[World War II]].
+* If brought to the [[Ranger cabin]], he jokingly quotes "Remember kids, only you can put out nuclear hell fire."<ref>Deacon: ''"Remember kids, only you can put out nuclear hell fire."''<br>([[CompanionDeacon.txt#61|Deacon's dialogue]])</ref> This is a paraphrase of the signature tagline of [[wikipedia:Smokey Bear|Smokey Bear]], the anthropomorphic grizzly bear mascot of the [[wikipedia:United States Forest Service|U.S. Forest Service]]'s long-running Wildfire Prevention Campaign since 1944.
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} Deacon will be stuck in walk mode after completing [[The Nuclear Option (Minutemen)]], resulting in him often falling behind when exploring.{{Verify|verified}}
+** It can happen before completing the quest, seemingly at random.
+** Possible fix for PC is to use the [[Fallout 4 console commands|console command]] {{Console|setstage comdeacon 1000}}.
+** Another possible fix (only tested on PS4) is to draw your weapon to cause him to draw his and start running.
+* {{Platforms|pc}} During [[Rockets' Red Glare]] Deacon can get stuck lying face down on the ground after exiting the Vertibird. This can be fixed by dismissing Deacon. He will revert to normal when you find him in whichever settlement you sent him to.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} When in power armor, Deacon's outfit changes affect the armor too, and he will unequip whatever armor pieces are equipped.{{Verify|verified}}
+** Additionally, Deacon will unequip all armor pieces at the destination of your fast travel causing you to take him out of the armor, reattach all armor pieces and put him back into it. Deacon may lose the power armor, including the frame, during these changes. This can be seen sometimes in Diamond City when he changes into a Diamond City security outfit.
+* {{Platforms|pc,ps4,xboxone}} Deacon cannot be told to exit the power armor because he only talks about his recall code. To fix this read the recall code, and then start the dialog and tell him the code. After this it will be possible to make him exit the power armor the usual way.{{Verify|verified}}
+** If there is no dialogue option to read the recall code, pause the conversation by moving the camera away, read the note from the inventory and then turn back to Deacon.
+* {{Platforms|pc}} Sometimes when giving Deacon an outfit to wear, he will stay in that outfit even when trying to switch to a different outfit. The different outfit will change his body shape, but he will still be wearing the original outfit.{{Verify|verified}}
+* {{Platforms|pc,ps4}} A rare glitch may occur where Deacon will keep his rifle out, except the trigger will be floating above his hand; he will not move and keep aiming with his rifle while remaining on the spot.{{Verify|verified}}
+* {{Platforms|pc,xboxone}} He can disappear when Father asks for the Railroad to be eliminated. He won't be in the Railroad HQ until the character sides with the Railroad or starts killing them. Once a side is chosen, the message "Deacon tolerates you" will appear and he talk to you about how you're acting crazy.{{Verify|verified}}
+** The only way to fix this is to fire him and come back for him later.
+* {{Platforms|pc,ps4}} When exploring, Deacon's outfit may begin to change rapidly. If you try to speak to any companion after that it will not work.{{Verify|verified}}
+* {{Platforms|pc}} One of Deacon's disguises may cause him to wear nothing but a left leather leg piece.{{Verify|verified}}
+** This may be an issue with not equipping all apparel items while changing outfits, and can possibly be fixed on PC by selecting Deacon in the console and using the [[Fallout 4 console commands|command]] {{Console|resurrect}}.
+
+==Gallery==
+===''Fallout 4''===
+<gallery widths=200>
+Deacon as companion.jpg
+Deacon-DC Security-Diamond-City.jpg|Deacon disguised as DC security at Diamond City
+Deacon-Drifter-Goodneighbor.jpg|Deacon disguised as a drifter at Goodneighbor
+Deacon-Caravan Worker-Bunker Hill.jpg|Deacon disguised as a caravan worker at Bunker Hill
+FO4 Bunker Hill Deacon.png|Deacon's caravan worker disguise, close-up
+Deacon No Glasses.png|Deacon without his sunglasses
+Deacon perk icon.png|Deacon's icon from the [[Cloak & Dagger]] perk
+</gallery>
+
+===Other ''Fallout'' games===
+<gallery widths=200>
+FOWW,Deacon.webp|Deacon in ''[[Fallout: Wasteland Warfare]]''
+FOWW,DeaconUnitCard.jpg|''Fallout: Wasteland Warfare'' unit card
+Fallout wasteland warfare Railroad operatives.png
+UI_C_ShopIcon_deacon01.png|Shop icon {{in|FOSO}}
+FSO UI C ShopIcon deacon.png|Deacon's hero card in ''[[Fallout Shelter Online]]''
+FSO UITex YS C Bg HeroShare digeng.png|Deacon's maxed hero card in ''Fallout Shelter Online''
+Deacon SGB.png|In the ''[[Settler's Guide Book]]''
+</gallery>
+
+==References==
+{{Ref box}}
+'''Non-game'''
+{{References|group="Non-game"}}
+'''Non-canon'''
+{{References|group="Non-canon"}}
+'''Notes'''
+{{References|group="Note"}}
+
+{{Navbox The Railroad}}
+{{Navbox companions FO4}}
+{{Navbox characters FO4}}
+
+[[Category:Fallout 4 human characters]]
+[[Category:Fallout 4 companions]]
+[[Category:Fallout 4 Railroad characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Fallout Shelter Online characters]]
+[[Category:Fallout: The Roleplaying Game characters]]
+
+[[de:Deacon]]
+[[es:Deacon]]
+[[fr:Deacon]]
+[[it:Deacon]]
+[[pl:Deacon]]
+[[pt:Deacon]]
+[[ru:Дьякон]]
+[[uk:Диякон]]
+[[zh:迪耿]]

@@ -1,0 +1,299 @@
+{{Infobox location
+|games            =FO4
+|type             =bunker hill
+|image            =BunkerHill-Fallout4.jpg
+|map marker       ='''Bunker Hill'''
+|map marker image =FO4 map Bunker Hill.jpg
+|local map        =Bunker Hill Local Map.png
+|local map desc   =Bunker Hill local map
+|local map2       =Bunker Hill Utility Basement Local Map.png
+|local map desc2  =Utility basement map
+|other names      =The Hill<ref name="the hill" />
+|part of          =[[Charlestown]]
+|sections         =[[#Layout|Utility basement]]
+|buildings        =
+|crafting         =[[Armor workbench (Fallout 4)|Armor workbench]] (southeast)<br />[[Workshop (Fallout 4)|Workshop]]
+|doctors          =[[Kay]]
+|leaders          =[[Kessler]]
+|population       =11
+|merchants        =[[Deb]] (general)<br />[[Joe Savoldi]] (drinks)<br />Kay (chems)<br />[[Tony Savoldi]] (beds/rooms)
+|owners           =''Pre-War'':<br/>[[National Park Service]]<ref name="plaque">[[:File:Bunker Hill Plaque.png|Bunker Hill Monument plaque]]</ref><br/>''Post-War'':<br/>[[Stockton's caravan company]]<ref name=":1" /><br/>[[Fallout 4 merchants#Traveling merchants|Unnamed caravan companies]]<ref name=":1" />
+|factions         =[[Stockton's caravan company]]<br/>[[The Railroad]]<br/>[[Raiders (Fallout 4)#Wire's gang|Raiders]]<ref>[[Sole Survivor]]: ''"What?"''<br/>[[Kessler]]: ''"{{Tooltip|Seriously? This is Bunker Hill. All the caravans in the Commonwealth come through here?|shouting still. almost laughing, you're amazed this person has never heard of this place / Irritated}} And every Raider outfit in the area gets protection money to keep their paws off the market and our homes. So there's only two types of people coming through here, Caravans and Raiders. Which are you?"''<br/>([[Kessler.txt|Kessler's dialogue]])</ref><br />''Formerly'':<br/>[[Commonwealth Minutemen|The Minutemen]]<br />[[Church of the Children of Atom|Children of Atom]]<ref name="AtomRevealed"/><br />''Optional'':<br/>The Minutemen<br/>[[Nuka-World raiders]] {{Icon|FO4NW}}
+|creatures        =[[Brahmin (Fallout 4)|Brahmin]]<br/>''Periodically'':<br/>[[Idiot]]<br/>[[Ol' Girl]]<br/>[[Spot]]<br/>[[Brahmin (Fallout 4)#Pack brahmin|Pack brahmin]]
+|robots           =
+|quests           =[[Boston After Dark]]<br />[[Special Delivery]]<br />[[The Battle of Bunker Hill]]<br />''[[Fallen Hero]]''<br />''[[Traffic Jam]]''<br />''[[Prep School]]''<br />[[Way Back Home (quest)|Way Back Home]] {{Icon|FO4CC}}
+|terminal         =[[Bunker Hill terminal entries#Kessler's terminal|Kessler's terminal]]
+|designer         =[[Ryan Jenkins]] (level designer)
+|cell name        =BunkerHillExt<br />BunkerHillExt02<br />BunkerHillExt03<br />BunkerHill01 (basement)
+|refid            ={{ID|0000dbc0}}<br />{{ID|0000dba1}}<br />{{ID|0000dbdf}}<br />{{ID|000ece80}} (basement)
+}}
+
+{{Quotation|Don't fire 'til you see the whites of their eyes.|Bunker Hill placard}}
+
+'''Bunker Hill''' is a [[Fallout 4 locations|town]] and trading hub in the [[Charlestown]] neighborhood of [[Boston]] in [[the Commonwealth]], built around the '''Bunker Hill Monument''' on '''Breed's Hill'''.<ref name="plaque" /> It serves as a potential player-owned [[Fallout 4 settlements|settlement]].
+
+==Background==
+===Pre-War===
+On June 17, [[Timeline (pre-1800s)#1775|1775]], Breed's Hill was the site of the first major battle of the [[Revolutionary War]], the [[Battle of Bunker Hill (1775)|Battle of Bunker Hill]]. Despite being a Patriot defeat, it was a pyrrhic victory for the British and greatly boosted morale for the American cause. To honor the battle, a monument was constructed between 1825 and 1843 out of granite from [[Quincy ruins|Quincy, Massachussetts]]. Through an order of [[United States Congress|Congress]], it was later organized under the [[National Park Service]] as part of the Boston National Historical Park.<ref name="plaque" /><ref group="Supplement" name="fo4guide">''[[Fallout 4 Vault Dweller's Survival Guide]]'' Collector's Edition pp. 423-425: ''"[8.02] BUNKER HILL''<br />''This large granite monument was erected to commemorate the Battle of Bunker Hill, which was the first main confrontation with the British back in 1775 during the American Revolutionary War. Today it serves as a reasonably well-defended settlement. The Railroad currently uses it as a pickup point for escaped synths, who are met and hidden by a local sympathizer until a Railroad agent can take them to safety.''<br />''[01] Entrance And Obelisk''<br />''This imposing landmark was erected between 1827 and 1843 using granite from quarries in Quincy."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref>
+
+===Post-War settlement===
+The tall obelisk survived the [[Great War]], eventually becoming home to caravan traders who built up a town around the monument, which became known as "Bunker Hill," or the "Hill" for short.<ref name="the hill">[[Kessler]]: ''"For a change someone I actually want to see. The Hill owes you."''<br/>([[Kessler.txt|Kessler's dialogue]])</ref> By [[Timeline (2250-2300)#2287|2287]], every caravan operating in the Commonwealth passes through the town along its trade routes.<ref>The [[Sole Survivor]]: ''"You own this place?"''<br/>[[Joe Savoldi]]: ''"Don't know what started first, the Bunker Hill settlement or the caravans, but they're practically one and the same nowadays."''<br/>([[JoeSavoldi.txt|Joe Savoldi's dialogue]])</ref> Several caravan companies such as [[Stockton's caravan company|the one]] run by [[Old Man Stockton]] own the town and share the profits that traders make inside the settlement.<ref name=":1">The [[Sole Survivor]]: ''"You own this place?"''<br/>[[Joe Savoldi]]: ''"Technically everything is owned by all the caravan companies that come through here. We pool all the money together and split it up. But as far as serving drinks goes, this bar is all mine."''<br/>([[JoeSavoldi.txt|Joe Savoldi's dialogue]])</ref> These payments from the town's vendors are collected by the incumbent mayor and are recorded in ledgers before being distributed between all the Hill's workers.
+
+In the past, the [[Commonwealth Minutemen|Minutemen]] helped protect the settlement from the dangers of the Commonwealth in its times of need. However, they fell out of favor with the town when, at some point during their decline, their remaining members failed to assist Bunker Hill during a raider attack which ended up wiping out the entire town.<ref>[[Joe Savoldi]]: ''"A long time ago, Bunker Hill was wiped out by raiders. Back then the Minutemen were on their last legs. The few Minutemen left ignored the call rather than die here in vain."''<br />([[JoeSavoldi.txt|Joe Savoldi's dialogue]])</ref> The town was evidently rebuilt, but as a result, by 2287, the residents are forced to pay "protection money" to the area's local [[Raiders (Fallout 4)|raider gangs]] (including those led by [[James Wire|Wire]], [[Tower Tom]], [[Zeller|Judge Zeller]], and [[Jared]]) to avoid being attacked or ambushed during caravan runs, and rely mostly on mercenary protection against those who can't be bought, such as [[Super mutant (Fallout 4)|super mutants]] or gangs which do not honor their deals.<ref>The [[Sole Survivor]]: ''"I've had no complaints so far."''<br />[[Kessler]]: ''"Really? Where've you been all my life? {{Tooltip|Our town works because everyone knows we got the raider angle covered. The gangs get paid off and leave our caravans alone.|Conspiratorial}} But Zeller's Army is getting greedy. Asking for more caps. And after we pay them, the bastards still hit our people. But I found out the Army's holed up at an old prep school. The job's simple: deal with them."''<br />([[Kessler.txt|Kessler's dialogue]])</ref><ref>[[Bunker Hill terminal entries|Bunker Hill terminal entries; Kessler's terminal]]</ref> While the incumbent Mayor Kessler's frequent tax collection has allowed the town to avoid serious danger, it has led to disdain among traders.<ref>[[Deb]]: ''"Well if ain't Mayor Kessler in the flesh. What do I owe the honor?"''<br/>[[Kessler]]: ''"Just checking up on folks, Deb. No need to lay into me."''<br/>[[Deb]]: ''"You're here for your cut, right? How much protection money Raiders asking for this week?"''<br/>[[Kessler]]: ''"That all gets worked out in the ledgers after I collect the town's cut. Don't worry about it. All under control."''<br/>[[Deb]]: ''"Sure, sure."''<br/>([[Kessler.txt|Kessler's conversation with Deb]])</ref><ref>[[Kessler]]: ''"Kay. How's my favorite doctor?"''<br/>[[Kay]]: ''"Money's already paid. Double-check your ledger."''<br/>[[Kessler]]: ''"I wasn't here for... I just wanted to see how people were doing."''<br/>[[Kay]]: ''"No you weren't. You're here for the cut. You're always here for the cut, or you forget you've already taken the cut."''<br/>[[Kessler]]: ''"I have been forgetting things all day..."''<br/>([[Kessler.txt|Kessler's conversation with Kay]])</ref>
+
+According to [[Piper Wright]], at some point after she established ''[[Publick Occurrences]]'' in [[Diamond City]], Bunker Hill experienced an incident where its drinking water was mysteriously becoming [[Radiation|irradiated]]. Piper undertook a journalistic investigation into the phenomenon, which led her to old sewer tunnels beneath Bunker Hill. There, she discovered a sect of the [[Church of the Children of Atom|Children of Atom]] had set up a haven and found that their worship activities were leaking radioactive material into the water supply. Piper was discovered and captured by the cultists, who planned to make her a human sacrifice until she successfully faked a prophetic vision from Atom and was summarily inducted into the cult; once she was able to get away, she reported them to Bunker Hill's guards, who evicted the cult and cleaned up the water supply.<ref name="AtomRevealed">The [[Sole Survivor]]: ''"Seems that execution didn't quite take, huh?"''<br />[[Piper Wright]]: ''"{{Tooltip|Thank god. I'd been working on this story about irradiated drinking water in Bunker Hill.|Telling a story. Some just said to you, "so that execution didn't take." / Amused}} {{Tooltip|I traced the water back to its source, through these old sewer tunnels, and what do I find? The Children of Atom, setting up like they own the place. Unfortunately, they found me just as quick. Turns out they were not fond of reporters. So to atone for my trespassing, they decided to make a sacrifice to Atom - me. I'm kneeling there, about to get the boot into this huge sewer pipe...|Telling a story. / Amused}} {{Tooltip|...when I suddenly blurt out: "Atom! He reveals himself!"|Telling a story. This is the climax. / Amused}} {{Tooltip|And they buy it. They pulled me back from the ledge... and then gave me their induction ceremony. You are looking at an official acolyte of Atom.|Telling a story. "And they buy it" should be read with some force. Also, after the ellipsis, you're not thrilled about being inducted into the cult. / Confident}} {{Tooltip|Took me a couple more days before I managed to sneak away, get Bunker Hill security to finally clean the place up.|Amused}}"''<br />([[CompanionPiper.txt/COM|Piper Wright's dialogue]])</ref>
+
+By 2287, [[the Railroad]] had also established a base in a utility basement beneath the monument, where they prepare [[synth]]s for extradition from the Commonwealth.<ref name="fo4guide" group="Supplement" /> Their position in the town is supported by a secret collaborator, [[Old Man Stockton]], who uses his occupation as the boss of a [[Stockton's caravan company|caravan company]] to avoid suspicion while escorting escaped synths on their way to [[The Railroad#Safehouses|Railroad safehouses]]. If the Railroad's enemies, such as [[the Institute]] or the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]], were to find out about their presence in the town, the situation could easily develop into a [[The Battle of Bunker Hill|battle]] threatening the entire settlement.
+
+==Layout==
+The perimeter of Bunker Hill is surrounded by a large wall, allowing access only through the main gate on the south side and a small door on the east side. In front of the main gate in the center of the settlement is an obelisk with stairs inside leading to the top. Behind the obelisk to the north is a large open market with [[Deb]], the general storekeeper, to the east, and one of the traveling caravan merchants to the northeast (when a merchant arrives, he or she will go to this counter and stay there for a while and can be interacted with normally). [[Old Man Stockton]] and [[Meg]] may be wandering the area. To the southwest behind an unoccupied counter is the initially inaccessible hatch to the utility basement.
+
+Just west of the main gate is [[Kay]]'s building where medical treatment is available; the settlement workshop sits behind the counter. Next to Kay's clinic in the southwest corner is [[Kessler]]'s home. Following the wall to the north is a brahmin pen and another shack. In the northwest corner is [[Joe Savoldi|Joe]] and [[Tony Savoldi|Tony Savoldi]]'s place, where food and lodging are available. Another shack is to the east along the north wall, under the toilets. Three more shacks are along the east wall.
+
+For food and water, there are four [[Tato (Fallout 4)|tato]] plants and two [[Corn (Fallout 4)|corn]] plants just south of the east entrance, with a water pump on the north side of the shack to the north of that entrance. A second water pump and six additional corn plants can be found near the shack just north of the brahmin pen on the west side. Inside the market, a purified water fountain is in the northeast corner to the left of Deb's counter. Unless the utility basement is unlocked, there are no workbench facilities (see [[#Notes|below]]). Unless the settlement is unlocked, the only storage containers the player character can use are a file cabinet next to the toilets and a toolbox in the shack below the toilets.
+
+==Inhabitants==
+===Permanent===
+These characters are permanent residents of Bunker Hill.
+{{Columns|3|
+* [[Deb]]¹
+* [[Joe Savoldi]]¹
+* [[Kay]]¹
+* [[Kessler]]¹
+* [[Meg]]¹
+* [[Old Man Stockton]]
+* [[Tony Savoldi]]¹
+* Four [[caravan worker]]s
+}}
+¹ {{Small|'''Note:''' These characters will count as commandable settlers if Bunker Hill becomes a player settlement.}}
+
+The four caravan workers do not count or function as settlers. However, they are considered allied with Bunker Hill and will fight any enemies nearby, including the Sole Survivor if they become hostile with Bunker Hill.
+
+===Periodical===
+These characters periodically visit Bunker Hill, but do not count towards its permanent population and will not count as settlers. They are also not part of the same faction as the permanent residents, so if one group is attacked, the other will not turn hostile, and vice versa.{{verify|15:45, 9 October 2025 (UTC)|type=det}}
+* [[Cricket]]
+* [[Weathers (Fallout 4)|Doc Weathers]]
+* [[Lucas Miller]]
+* [[Trashcan Carla]]
+* [[Caravan guard (Fallout 4)|Caravan guards]]
+
+===Temporary===
+These characters temporarily stay at Bunker Hill during quests or random encounters that involve them before disappearing from the game.
+{{Columns|3|
+* [[B2-57]]<sup>2</sup>
+* [[F6-33]]<sup>2</sup>
+* [[Henry Cooke]]<sup>1</sup>
+* [[Jules (Fallout 4)|Jules]]<sup>5</sup>
+* [[Timothy (Fallout 4)|Timothy]]<sup>4</sup>
+* [[Y9-15]]<sup>2</sup>
+* [[Z3-22]]<sup>2</sup>
+* [[Synth]]s<sup>3</sup>
+* [[Railroad agent#Heavies|Railroad heavies]]<sup>2</sup>
+}}{{small|<sup>1</sup>If he survives the heist during [[Diamond City Blues]].<br/><sup>2</sup>During the quest [[The Battle of Bunker Hill]].<br/><sup>3</sup>If successfully saved during the radiant quest [[Lost Soul]].<br/><sup>4</sup>If he survives the journey to Bunker Hill during the random encounter [[Fallout 4 random encounters#Travel random encounters|''Escaped Synth'']].<br/><sup>5</sup>If he is spared in the random encounter [[Fallout 4 random encounters#Campsite encounters|''Runaway Synth'']].}}''
+
+==Notable loot==
+* ''[[Live & Love (Fallout 4)|Live & Love]]'' issue #5 - Inside the obelisk, at the top of the spiral stairs on a small table.
+* [[Join the Railroad]] holotape - In the market, on the southwest counter.
+* [[Destroyer's left arm]], [[Black Ops armor]] and [[Wastelander's Friend]] - In the market, all sold by Deb.
+* [[Mini nuke (Fallout 4)|Mini nuke]] - In the utility basement, on the lowest level in the southwest corner behind some crates.
+* [[Vault-Tec lunchbox]] - In the utility basement, in the small room at the end in a crate on a shelf.
+* [[Nuka-Cola Quantum (Fallout 4)|Nuka-Cola Quantum]] - In a vending machine against the building to the south.
+
+==Related quests==
+{{columns|2|
+* [[Boston After Dark]]
+* [[Special Delivery]]
+* [[The Battle of Bunker Hill]]
+* [[Human Error]]
+* ''[[Fallen Hero]]''
+* ''[[Traffic Jam]]''
+* ''[[Prep School]]''
+* [[Way Back Home (quest)|Way Back Home]] {{Icon|FO4CC}}
+}}
+
+==Notes==
+* Upon completing the quest [[The Battle of Bunker Hill]], the player character can unlock this settlement by speaking to [[Kessler]]. Alternatively, the settlement can be unlocked if the Sole Survivor gets [[banished from the Institute]], or simply refuses to consider joining the Institute during the quest [[Institutionalized]]; this method also requires Kessler's quest Prep School to be completed. Talk to Kessler after both conditions are met.
+* The utility basement is only accessible if the settlement was unlocked by completing The Battle of Bunker Hill.
+* The settlement's constructible area does not include the top half of the obelisk.
+* Upon first gaining access to Bunker Hill's workshop, a significant number of caps can be taken from its inventory; this is the player character's cut of the income from the caravans and stores in the settlement. This income regularly restocks, similar to player-built settlement shops. Shops can be constructed, but settlers cannot be assigned to the default shops.
+* Unlike in the standard locations they visit, but similar to what occurs at trade caravan posts, the four traveling merchants will remain present at Bunker Hill until the player character leaves the cell, unless they were already in the process of leaving when the player character arrived.
+* Completing both Deb's quest Traffic Jam and Kessler's subsequent quest Prep School results in an increase in the available caps of the six main Bunker Hill traders (including Deb, Kay, and the four traveling merchants Cricket, Doc Weathers, Lucas Miller, and Trashcan Carla, but not Joe or Tony Savoldi) by +450 caps (+150 for Traffic Jam, and +300 for Prep School).
+* Completing Kessler's quest Prep School allows the construction of [[trade caravan post]]s at other settlements.
+* If the Sole Survivor has not yet discovered the Railroad, upon visiting Bunker Hill for the first time, [[Deacon]] may be found posing as a caravan worker.
+* If the Sole Survivor has not yet started the quest Special Delivery, the ghoul [[Edward Deegan]] may be encountered here, who then tries to recruit the player character to come work for his employer [[Jack Cabot]].
+* While escorting [[Liberty Prime]] towards the Institute during the quest [[Ad Victoriam]], it recognizes the monument and salutes it.
+* During the [[Fallout 4 random encounters#Escaped Synth|Escaped Synth]] [[Fallout 4 random encounters|random encounter]], a man named Timothy asks the Sole Survivor for directions to Bunker Hill. Timothy will never actually arrive at the settlement, regardless of the player character's response.
+* At the conclusion of [[Human Error]], if [[Honest Dan]] and [[Amelia Stockton]] are still alive, they will independently head towards Bunker Hill. However, neither NPC will ever actually arrive at the settlement; they instead disappear from the game.
+* If named NPCs assigned to a mattress (Deb, in Kay's clinic) or sleeping bag (Kay and Kessler in Kessler's shack, and the Savoldis in their place) are killed, their mattress or sleeping bag becomes unowned and can be used by the player character. Note that Old Man Stockton sleeps at the Savoldis' place; even if he and the Savoldis are killed, his mattress and the other rentable mattress remain owned.
+
+===Companion comments===
+[[Fallout 4 companions|Companions]] make the following comments at the base of stairs at the Gate, and near the obelisk:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Location comments
+|-
+! style="width: 15%;" | Character
+!Specific location
+! style="width: 85%;" | Comment
+|-
+| rowspan="2" |[[Cait]]
+|Gate
+| {{Inline quote|Oh, Bunker Hill. I heard you can get anythin' from these fellas. Time to start lookin' for some goodies.}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|Let's keep away from this thing... looks like it's goin' to fall over any second now.|Looking at a large obelisk monument with multiple sections knocked out of it. / Nervous}}}}
+|-
+| rowspan="2" |[[Codsworth]]
+|Gate
+| {{Inline quote|{{Tooltip|Well, that monument has seen better days. I don't suppose there's a restoration effort going on inside.|Amused}}}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|Damage aside, the fact that the monument still stands is a testament to human architecture.|Impressed}}}}
+|-
+| rowspan="2" |[[Curie]]
+|Gate
+| {{Inline quote|Oh! Bunker Hill. I so wanted to visit. Do they have tours?}}
+|-
+|Obelisk
+| {{Inline quote|It is so... tall.}}
+|-
+| rowspan="2" |[[Danse]]
+|Gate
+| {{Inline quote|The putrid stink of dishonesty hangs heavy in the air here... or maybe it's just the brahmin.}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|A battle memorial to the fallen. We should observe a moment of silence.|Looking at a large obelisk monument with multiple sections knocked out of it. / Somber}}}} 
+|-
+| rowspan="2" |[[Deacon]]
+|Gate
+| {{Inline quote|Diamond City thinks it's got a lock on trade in the Commonwealth. But watch out for Bunker Hill. It has a lot of potential.}}
+|-
+|Obelisk
+| {{Inline quote|You can go all the way to the top. Quite a view up there.}}
+|-
+| rowspan="2" |[[John Hancock]]
+|Gate
+| {{Inline quote|{{Tooltip|Heard Bunker Hill pays off the Raiders instead of just shootin' them. Where's the sport in that?|Amused}}}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|Don't know how that obelisk is still standing, but I don't want to be around when it finally quits.|Looking at a large obelisk monument with multiple sections knocked out of it. / Nervous}}}}
+|-
+| rowspan="2" |[[Robert MacCready]]
+|Gate
+| {{Inline quote|Pfff. The monument here is a joke compared to the one in downtown Washington D.C.}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|You think that's impressive, you should see the one in downtown Washington D.C.|Looking at a large obelisk monument with multiple sections knocked out of it. / Amused}}}}
+|-
+| rowspan="2" |[[Nick Valentine]]
+|Gate
+| {{Inline quote|{{Tooltip|Bunker Hill. What it lacks in personality it makes up for in greed. No wonder it's such a success...|Neutral}}}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|Hell of a view from this thing.|Looking at a large obelisk monument with multiple sections knocked out of it. / Neutral}}}}
+|-
+| rowspan="2" |[[Piper Wright]]
+|Gate
+| {{Inline quote|{{Tooltip|All routes and rumors lead to Bunker Hill.|Neutral}}}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|Worst part of being lookout in the Obelisk? Forgetting your lunch.|Looking at a large obelisk monument with multiple sections knocked out of it. / Neutral}}}} 
+|-
+| rowspan="2" |[[Preston Garvey]]
+|Gate
+| {{Inline quote|It's going to be tough persuading Bunker Hill to join up with the Minutemen. They've always been go-it-alone types.}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|Look at that... So were you in the Battle of Bunker Hill?|Remarking on the environment / Surprised}}}}
+|-
+| rowspan="2"| [[Strong]]
+|Gate
+| {{Inline quote|Good place for fighting.}}
+|-
+|Obelisk
+| N/A
+|-
+| rowspan="2" |[[X6-88]]
+|Gate
+| {{Inline quote|{{Tooltip|I've had more than one runner's trail go cold in Bunker Hill. There's a high probability of Railroad involvement.|Curious, suspicious}}}}
+|-
+|Obelisk
+| {{Inline quote|{{Tooltip|I believe this commemorates a battle that took place here.|Remarking on the environment}}}}
+|-
+| colspan="3" style="text-align:center;" | {{Small|Source: <tt>AO_Comment_Dialogue</tt>, branch <tt>AOT_DN013_1</tt> AND <tt>CIS_EnterNewLocation</tt>}}
+|}
+* Preston's comment at the obelisk can happen before the quest called [[The Battle of Bunker Hill]]. This suggests Preston is talking about the historical battle, and erroneously assuming it took place in the Sole Survivor's lifetime.
+* MacCready's comments allude to the [[Washington Monument]] in downtown [[Washington, D.C.]], which was featured in ''[[Fallout 3]]''.
+
+==Appearances==
+Bunker Hill appears in ''[[Fallout 4]]'', and is mentioned in its [[Fallout 4 add-ons|add-on]] ''[[Nuka-World (add-on)|Nuka-World]]''.<ref>The [[Sole Survivor]]: ''"Wonderful."''<br />[[Lizzie Wyath]]: ''"{{Tooltip|So, first up, something to manipulate a target. It's a homemade distillation brewed to mimic human flight pheromones.|Neutral}} {{Tooltip|Toss one these grenades at the feet of your target and convincing the wary settler suddenly becomes a much simpler affair.|Amused}} {{Tooltip|Now, to function effectively, I had to make the formula... precise...|Adding a caveat you're not proud of. / Neutral}} {{Tooltip|... so it's not going to work on people in any of the big towns like Bunker Hill or Diamond City nor on caravaners. But for your purposes, hitting settlements out in the Commonwealth, it ought to give you a serious edge.|Neutral}}"''<br />([[DLC04LizzieWyath.txt|Lizzie Wyath's dialogue]])</ref>
+
+==Behind the scenes==
+* Level designer [[Ryan Jenkins]] worked on the development of this location.<ref group="Meta">[https://archive.ph/BRKBQ Fallout 4 - Ryan Jenkins (on Ryan Jenkins' portfolio/website; archived)]</ref>
+* Bunker Hill is based on the real-world [[Wikipedia:Bunker Hill Monument|Bunker Hill Monument]].
+* The placard found on the in-game Bunker Hill Monument is identical to the real world equivalent.<ref group="Meta">[https://www.nationalwarmemorialregistry.org/memorials/bunker-hill-monument-plaque/ National War Memorial Registry - Bunker Hill Monument placard]</ref> The text description on the in-game plaque is too small to be legible, but a transcript can be found [https://www.hmdb.org/m.asp?m=282107 here].
+* The ''[[Fallout 4 Vault Dweller's Survival Guide]]'' claims that construction on the monument began in 1827, rather than 1825, which was the actual year in history. The VDSG is directly contradicted by the in-game Bunker Hill Monument plaque.<ref group="Supplement" name="fo4guide" />
+
+==Bugs==
+* {{Platforms|pc,xboxone}} Upon entering Bunker Hill for the first time, Kessler will ask whether the player character is a raider or a trader. Kessler may ask this multiple times if the player character immediately exits and reenters Bunker Hill.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Even if hidden, everyone in Bunker Hill will become hostile if any item is stolen. This bug applies to all possible settlements that have not yet been unlocked. Once a settlement is unlocked, owned items can be stolen without angering the settlement, and unowned items can be picked up without ramifications.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Joe and Tony Savoldi may refer to the character as the incorrect gender.{{Verify|Verified}}
+* {{Platforms|pc,ps4,xboxone}} Joe and Tony Savoldi's initial dialogue may trigger the wrong affinity checks for certain companions; e.g. the player defending synths in the conversation may garner a dislike from Nick Valentine, while the player belittling synths may garner a like, as opposed to the other way around.{{Verify|verified}}
+* {{Platforms|pc,ps4}} When asking Tony Savoldi for a room, he may not take the money, in which case a room does not become available. A possible fix is completing Joe's quest Fallen Hero, then asking Tony for a room. He should then give the player character a room above his shop. However, this does not work consistently; leaving and reentering the area may help. Alternatively, simply keep repeating the dialogue option until a message shows that the 10 caps were deducted. Once the caps are deducted, the mattress will be available for the player character to sleep on.{{Verify|Verified}}
+* {{Platforms|pc,ps4,xboxone}} If one responds negatively to Father at the end of The Battle of Bunker Hill and gets banished from the Institute, the named settlers in Bunker Hill may be stuck cowering. On PC, it is possible to fix this by using the console command {{console|stopquest ef21c}} and then fast-traveling or sleeping.{{Verify|Verified}}
+* {{Platforms|pc,xboxone}} After The Battle of Bunker Hill, the front gate may be locked permanently. A workaround for this on PC is to open the gate using the console: by opening the console and selecting the gate, it may then be opened with the command {{console|setopenstate 2}}.{{verify|Verified}}
+* {{Platforms|pc,ps4}} If one does not enter the utility basement during The Battle of Bunker Hill, returning to the basement can make the turrets and NPCs undamageable; weapons will not hit them, and they will not be available targets in V.A.T.S. The turrets will still level with the player character.{{Verify|verified}}
+* {{Platforms|pc,xboxone}} Upon reentering the utility basement after The Battle of Bunker Hill, all surviving members of the faction the player character sided with will drop dead on the spot. Their collective death sound can be heard, and their bodies can be looted.{{Verify|verified}}
+* {{Platforms|pc,ps4}} Upon returning to the surface after The Battle of Bunker Hill, all Brotherhood power armor soldiers who had survived the battle will be dead, and their bodies will not despawn. The bodies periodically renew their inventories, allowing their weapons and power armor to be repeatedly looted.{{Verify|verified}}
+* {{Platforms|pc,xboxone}} Kessler may walk off after her quest Prep School is completed, breaking the conversation and preventing the player character from requesting Bunker Hill to become allied. She will not enter conversation again, only giving a one-line response to any attempt to continue the dialogue.{{Verify|verified}}
+* {{Platforms|pc,xboxone}} Bunker Hill traders may no longer be able to do business from their respective "counters" after the settlement has been obtained. If one enters workshop mode, moving the cursor over the counter suggests that it is damaged, perhaps explaining why it is unusable. However, there is no way to repair or scrap the counter, and the traders cannot be reassigned to player-built stores or any other job. As of Patch 1.3, their settler status menu when selected will show the traders as "unassigned." On PC, this issue can be fixed by selecting the damaged shop counter in the console and then entering the command {{Console|command = SetDestroyed 0}}.{{Verify|verified}}
+
+==Gallery==
+===''Fallout 4''===
+<gallery widths="200" captionalign="center">
+Bunker Hill Main Entrance.png|Main entrance
+Bunker Hill Monument.png|Monument
+BunkerHill-Market-Fallout4.jpg|Market
+Bunker Hill Overview Living Quarters.png|Southwest shacks
+Bunker Hill Workshop Area.png|[[Kay]]'s shack ([[Workshop (Fallout 4)|workshop]])
+Bunker Hill Kessler's Shack.png|[[Kessler]]'s shack
+Bunker Hill Savoldi's Trading Shack.png|Savoldis' shack
+Bunker Hill Back Area.png|North area
+Bunker Hill Storage Shack.png|Southeast shack
+Bunker Hill Plaque.png|''"Don't fire 'til you see the whites of their eyes"'' monument plaque
+FO4-E3 Bunker Hill Monument looking NE.png|The [[Sole Survivor]] making their way to the monument
+FO4 Bunker Hill Live&Love.jpg|''[[Live & Love (Fallout 4)|Live & Love]]''
+NC Quantum Bunker Hill.jpg|Quantum to the south
+Join_the_Railroad_Bunker_Hill.jpg|[[Join the Railroad]] holotape
+Mini_nuke_Bunker_Hill.jpg|[[Mini nuke (Fallout 4)|Mini nuke]]
+VT lunchbox Bunker Hill basement.jpg|[[Vault-Tec lunchbox]]
+Armor workbench Bunker Hill.jpg|[[Armor workbench (Fallout 4)|Armor workbench]]
+Art of Fo4 PrewarFoto Nora and Nate.png|Pre-War photo of [[Nate]] and [[Nora]] near Bunker Hill, from ''[[The Art of Fallout 4]]''
+</gallery>
+
+===''Magic: The Gathering''===
+<gallery widths=200>
+Fallout magic Temple of Enlightenment.png|''[[Magic: The Gathering]]'' card
+Fallout magic Temple of Enlightenment Extended Art.png|Extended art
+</gallery>
+
+==References==
+{{References}}
+'''Supplementary'''
+{{References|group="Supplement"}}
+'''Meta'''
+{{References|group=Meta}}
+
+{{Navbox Bunker Hill}}
+{{Navbox locations FO4}}
+{{Navbox settlement FO4}}
+
+[[Category:Bunker Hill| ]]
+[[Category:Charlestown]]
+
+[[de:Bunker Hill]]
+[[es:Bunker Hill]]
+[[pl:Bunker Hill]]
+[[pt:Bunker Hill]]
+[[ru:Банкер-Хилл]]
+[[uk:Банкер-Гілл]]
+[[zh:碉堡山]]

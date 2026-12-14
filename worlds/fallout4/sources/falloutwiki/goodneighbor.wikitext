@@ -1,0 +1,255 @@
+{{Infobox location
+|games            =FO4
+|subtitle         =Scollay Square
+|type             =Goodneighbor
+|image            =Goodneighbor-Fallout4.jpg
+|image desc       =
+|map marker       ='''Goodneighbor'''
+|map marker image =FO4 map Goodneighbor.jpg
+|local map        =Goodneighbor_map.png
+|part of          =[[Financial District]]
+|sections         =[[The Dig]]
+|buildings        =[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />[[Old State House]]<br />[[The Third Rail]]<br />[[Warehouse (Goodneighbor)|Warehouses]]<br />[[Neon Flats]] {{icon|FO4CC}}
+|doctors          =
+|crafting         =[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking station (Fallout 4)|Cooking station]]<br />[[Power armor station (Fallout 4)|Power armor station]]<br />[[Weapons workbench (Fallout 4)|Weapons workbench]]
+|leaders          =[[Vic (Fallout 4)|Vic]] {{Icon|dead}}<br />[[John Hancock]]
+|merchants        =[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]
+|factions         =[[Neighborhood Watch]]<br />[[Triggermen]]<br />[[Gunners]]<br/>[[Bobbi No-Nose|Bobbi's crew]]<br/>[[Sinjin's gang]]
+|creatures        =
+|robots           =KL-E-0<br />Whitechapel Charlie<br />[[Drinkin' Buddy]] (optional)
+|quests           =[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Long Road Ahead]]<br />[[Memory Interrupted]]<br />[[Public Knowledge]]<br />[[The Big Dig]]<br />[[The Marowski Heist]]<br />[[The Memory Den (quest)|The Memory Den]]<br />[[The Silver Shroud]]<br />[[Trouble Brewin']]<br />''[[Art Appreciation]]''<br />''[[Familiar Faces]]''<br />''[[Hazardous Material]]''<br />''[[Robert MacCready|MacCready for Action]]''<br />''[[Recruiting Hancock]]''<br />''[[The Cleaner]]''<br />[[Neon Winter]] {{Icon|FO4CC}}
+|terminal         =[[Bobbi's place terminal entries]]<br />[[Hotel Rexford terminal entries]]<br />[[Kill or Be Killed terminal entries]]<br />[[Memory Den terminal entries]]<br />[[Old State House terminal entries]]
+|cell name        =GoodneighborExt<br />GoodneighborExt02<br />GoodneighborExt03<br />GoodneighborOrigin (main gate)
+|refid            ={{ID|e079}}<br />{{ID|e097}}<br />{{ID|e078}}<br />{{ID|54be9}} (main gate)
+}}
+
+{{Quotation|Goodneighbor's of the people, for the people, you feel me? Everyone's welcome.|sound=Hancock_ForThePeopleYouFellMe.ogg|[[John Hancock]], the town's mayor in [[Timeline (2250-2300)#2287|2287]]}}
+
+'''Goodneighbor''', known as '''Scollay Square''' before the [[Great War]], is a [[Fallout 4 locations|major settlement]] in the [[Financial District]] of [[Boston]]. In [[Timeline (2250-2300)#2287|2287]], it is led by a mayor, [[John Hancock]], and inhabited by [[ghoul]]s, criminals, and other people who do not fit in elsewhere in [[the Commonwealth]].
+
+==Background==
+Goodneighbor was founded in [[Timeline (2200-2249)#2240|2240]] by criminals who were exiled from [[Diamond City]]. Since then, Goodneighbor has become a refuge for the unwanted of the Commonwealth, a place with no social classes or bigotry, and where everyone is equal.<ref>[[Fallout 4 loading screens|''Fallout 4'' loading screen]]: ''"Goodneighbor was founded in the year 2240, by a group of criminals who were banished from Diamond City."''</ref><ref group="Non-game" name="gameguide">''[[Fallout 4 Vault Dweller's Survival Guide]]'' p. 485: ''"Built on an ancient area of Boston once known as Scollay Square, Goodneighbor was founded in the year 2240 by a group of criminals banished from Diamond City. But appearances can be deceiving; although plagued with problems, Goodneighbor has its finer qualities: There are no social classes, so everyone is truly equal. There is no bigotry, and even Ghouls are accepted. Goodneighbor has proven instrumental in the success of the Railroad’s operations."''</ref>
+
+Following the election of [[McDonough|Mayor McDonough]] in Diamond City in 2282, his exile of the settlement's ghoul population forced many of them to flee to Goodneighbor for safety. McDonough's brother, John, chose to self-exile himself to Goodneighbor along with the ghouls in disgust of his brother's actions. He was familiar with Goodneighbor due to his chem deals, and he even helped bring a few of the ghoul families to the town. However, most were unable to adapt to Goodneighbor's rough lifestyle and disappeared within a few weeks for one reason or another.<ref>The [[Sole Survivor]]: ''"He murdered those Ghouls."''<br />[[John Hancock]]: ''"{{Tooltip|Him and that whole damned city. I still wasn't a Ghoul at this point, so I didn't have to leave, but I couldn't bring myself to stay in that cesspool after that.|Angry}} {{Tooltip|I'd been sneakin' off to Goodneighbor for years to get decent chems, so I knew the safe routes. I managed to track down a couple of the families, lead 'em there, but most couldn't get used to the Goodneighbor lifestyle.|Neutral}} {{Tooltip|I brought them food for a couple of weeks, but after a while, they just disappeared.|Sad}} {{Tooltip|Folks in Diamond City signed their death warrants and all the good people were willing to just sit by and watch. I felt like I was the only one who saw how screwed up things truly were, who couldn't just pretend things were fine.|Angry}} {{Tooltip|Still feel that way... or I did. Until I met you.|Friendly}} {{Tooltip|I know I run my mouth, but having someone who sees the world for what it is and is willing to do something about it.|Grateful}} {{Tooltip|It's meant a lot to me. I feel damn lucky to have you as a friend.|Happy}}"''<br />([[Hancock.txt/COM|John Hancock's dialogue]])</ref>
+
+At that time, the town was ruled by a criminal named [[Vic (Fallout 4)|Vic]] who acted as a petty despot. John McDonough, having reached a particular low point in his life after seeing Vic murder a random drifter in front of him, ghoulified himself with an experimental drug. After going on a bender, he woke up in the [[Old State House]] in front of the clothes of American revolutionary [[John Hancock (mentioned)|John Hancock]]. As he says, the clothes "spoke to him," so he busted the display, took the outfit, and adopted the persona of "[[John Hancock]]." He then temporarily went clean, organized a militia, and procured weapons from K-L-E-0.<ref name="Hancock3">The [[Sole Survivor]]: ''"Was there no one who could have helped?"''<br />[[John Hancock]]: ''"{{Tooltip|Who knows. Maybe. Honestly we were all so terrified, we couldn't bring ourselves to move until it was over, let alone get help.|Emphasis on "move" / Sad}} {{Tooltip|I felt like less than nothing. Afterwards, I got so high, I blacked out completely.|Sad}} {{Tooltip|When I finally came to, I was on the floor of the Old State House. Right in front of the clothes of John Hancock.|Final sentence with reverence. / Neutral}} {{Tooltip|John Hancock, first American hoodlum and defender of the People.|Defiant}} {{Tooltip|I might've still been high, but those clothes spoke to me, told me what I needed to do. I smashed the case, put them on, and started a new life.|Neutral}} {{Tooltip|As Hancock. After that, I went clean for a bit, got organized, convinced Kleo to loan me some hardware. Got a crew of drifters together and headed out into the ruins, started training. Next time Vic's boys went on their tear, we'd be ready for 'em.|Confident}}"''<br />([[Hancock.txt/COM|John Hancock's dialogue]])</ref> Together, they managed to overthrow and execute Vic by hanging him from the Old State House's balcony. In front of the masses of Goodneighbor on the balcony, Hancock proclaimed the words "Of the people, for the people."<ref name="Hancock4">The [[Sole Survivor]]: ''"A guy like that only understands one thing - swift and brutal force. You made the right call."''<br />[[John Hancock]]: ''"{{Tooltip|See, I knew you had your head on straight.|Friendly}} {{Tooltip|So the night of, we all got loaded, let Vic's boys get good and hammered, and burst from the windows and rooftops where we'd been hiding.|Confident}} {{Tooltip|They never even saw it coming. We didn't have to fire a shot. We didn't have to. But we sure fucking did. It was a massacre.|In the third sentence, emphasis on "have." / Confident}} {{Tooltip|Once we'd mopped up, we strolled right into Vic's quarters in the State House, wrapped a rope around his neck, and threw him off the balcony. And there I am, gun in hand, draped in Hancock's duds, looking at all the people of Goodneighbor assembled below.|Confident}} {{Tooltip|I had to say something. That first time I said 'em, they didn't even feel like my words:|Neutral}} {{Tooltip|"Of the people, for the people!" Was my inaugural address. Became Mayor Hancock of Goodneighbor that day. And from then on, I vowed I'd never stand by and watch. Ever again.|Confident}}"''<br />([[Hancock.txt/COM|John Hancock's dialogue]])</ref>
+
+Afterwards, Hancock assumed the role of mayor and took charge of Goodneighbor, trying to make the rough town into one of neighborly appreciation, embodying the words he spoke on the balcony. The town has become the home of many [[Drifter (Fallout 4)|drifters]] from the wastes. However, Goodneighbor is also a hub of crime, one of the reasons for the establishment of a security team called the [[Neighborhood Watch]] under Hancock's rule to maintain order and defend the town from [[Raiders (Fallout 4)|raiders]] and rival organizations such as the [[Triggermen]] and [[the Institute]], among others. Nevertheless, even with vigilantism encouraged and the presence of the Neighborhood Watch, criminal activity is commonplace in Goodneighbor, including murder, extortion, and [[Chems|chem]] peddling. Despite Hancock's reforms, Goodneighbor still holds a reputation as a rough and dangerous location by most in the Commonwealth and is home to an active organized criminal element in the [[Triggermen]].
+
+==Layout==
+Goodneighbor consists of several connected streets, with most of its locations set up in existing buildings (as opposed to the shacks primarily used in Diamond City).
+
+There are two shops near the entrance: [[Kill or Be Killed]] run by [[KL-E-0]], who sells weapons, and [[Daisy's Discounts]] owned by [[Daisy (Fallout 4)|Daisy]], who sells general items. [[The Third Rail]] is the town bar, built out of the old Scollay Square station and tended by [[Whitechapel Charlie]].
+{{Columns|2|
+* [[Bobbi's place]]
+* [[Daisy's Discounts]]
+* [[Hotel Rexford]]
+* [[Kill or Be Killed]]
+* [[Memory Den]] 
+* [[Old State House]]
+* [[The Dig]]
+* [[The Third Rail]]
+* Three [[Warehouse (Goodneighbor)|warehouses]]
+* {{icon|FO4CC}} [[Neon Flats]]
+}}
+
+==Inhabitants==
+;Companions
+* [[John Hancock]]
+* [[Robert MacCready]]
+
+;Residents
+{{Columns|3|
+* [[AJ]]
+* [[Bobbi No-Nose]]
+* [[Cedric Hopton]] (optional)
+* [[Clair Hutchins]]
+* [[Daisy (Fallout 4)|Daisy]]
+* [[Drinkin' Buddy]] (optional)
+* [[Amari|Doctor Amari]]
+* [[Emogene Cabot]] (optional)
+* [[Fahrenheit]]
+* [[Finn (Fallout 4)|Finn]]
+* [[Fred Allen]]
+* [[Ham]]
+* [[Hotel worker]]
+* [[Irma]]
+* [[Kent Connolly]]
+* [[KL-E-0]]
+* [[Magnolia]]
+* [[Marowski]]
+* [[Rufus Rubins]]
+* [[Stan Slavin]]
+* [[Vault-Tec rep]]
+* [[Wayne Delancy]]
+* [[Whitechapel Charlie]]
+* [[Wolfgang]] (optional)
+* [[Simone]] (optional)
+* {{Icon|FO4CC}} [[Yuki]] (optional)
+}}
+
+;Generic
+* 19 [[Drifter (Fallout 4)|drifters]]
+* 10 [[Neighborhood Watch]]
+* Various [[Triggermen]]
+
+;Mentioned or former residents
+{{Columns|3|
+* [[Amy (Fallout 4)|Amy]]'s relative {{Icon|mentioned}}
+* [[Cole (Fallout 4)|Cole]] {{Icon|mentioned}}
+* [[Little Joe]] {{Icon|dead}}
+* [[Jerry (Goodneighbor)|Jerry]] {{Icon|Mentioned}}
+* [[Sammy (Fallout 4)|Sammy]] {{Icon|dead}}
+* [[Selmy (Fallout 4)|Selmy]] {{Icon|dead}}
+* [[Vic (Fallout 4)|Vic]] {{Icon|dead}}
+* Norm (Winter of Atom) {{Icon|forpgwoa|link=Winter of Atom}}
+* Tripper {{Icon|forpgwoa|link=Winter of Atom}}
+}}
+
+==Notable loot==
+: ''See respective location articles''
+
+==Related quests==
+{{columns|3|
+* [[Building a Better Crop]]
+* [[Dangerous Minds]]
+* [[Emergent Behavior]]
+* [[Emogene Takes a Lover]]
+* [[Long Road Ahead]]
+* [[Memory Interrupted]]
+* [[Public Knowledge]]
+* [[The Big Dig]]
+* [[The Marowski Heist]]
+* [[The Memory Den (quest)|The Memory Den]]
+* [[The Silver Shroud]]
+* [[Trouble Brewin']]
+* ''[[Art Appreciation]]''
+* ''[[Familiar Faces]]''
+* ''[[Hazardous Material]]''
+* ''[[Robert MacCready|MacCready for Action]]''
+* ''[[Recruiting Hancock]]''
+* ''[[The Cleaner]]''
+* {{Icon|FO4NW}} [[Taking out the Trash]]
+* {{Icon|FO4NW}} [[Collaring Outside the Lines]]
+* {{icon|FO4CC}} [[Neon Winter]]
+* {{Icon|FO4CC}} [[Way Back Home (quest)|Way Back Home]]
+}}
+
+==Notes==
+* The Triggermen of Goodneighbor dress and act like pre-War mobsters. People in Diamond City say "they come from the pressed suit and Tommy gun school of thuggery" and "in Goodneighbor two things count, style and body count."
+* Goodneighbor residents are vehemently opposed to the Institute and their [[synth]]s and show contempt towards the denizens of Diamond City, especially [[McDonough|Mayor McDonough]] for exiling the ghoul population in the past.
+* If Hancock is an active [[Fallout 4 companions|companion]] when exploring a location infested by [[Deathclaw (Fallout 4)|deathclaws]], or recently fought them, one of his comments has him remark about an incident where a deathclaw managed to break through Goodneighbor's walls; the aftermath, in his words, looked like a "butcher shop."<ref>[[John Hancock|Hancock]]: ''"Deathclaw broke into Goodneighbor once. Thought I'd wandered into a butcher shop."''<br />([[Hancock.txt/COM#1007|Hancock's companion dialogue]])</ref>
+** In a similar vein, if brought to a location controlled by the [[Church of the Children of Atom|Children of Atom]], or recently fought them, one of his comments has him remark on how the Children once came to Goodneighbor to recruit followers; he does not elaborate on the outcome but indicates it got the cult to stay away from the town from then on.<ref>[[John Hancock|Hancock]]: ''"The Children of Atom tried to recruit folks from Goodneighbor once. And only once."''<br />([[Hancock.txt/COM#1000|Hancock's companion dialogue]])</ref>
+* Goodneighbor can also be accessed from the collapsed section of the [[fallen skybridge]] by simply jumping down into the city, which forces a loading screen. It is also possible to safely jump from the roof of the [[Mass Fusion Building]] into Goodneighbor the same way.
+** Entry can also be achieved by using the [[Jet pack (Fallout 4)|jet pack]] power armor mod to jump over the main gate.
+* Goodneighbor can be exited through the back of the alley behind [[Hotel Rexford]] by climbing to the highest vertical point of the power box and jumping across the trash bins and over the steel wall.
+* Three Triggermen and the corpse of a drifter can be found in the above-mentioned alley. The former will attack upon being approached.
+* There are three Novice-locked doors marked [[Warehouse (Goodneighbor)|"warehouse"]] in Goodneighbor. Whitechapel Charlie in the Third Rail offers a quest (after browsing his wares) to clear these buildings of the Triggermen inside. As long as one sneaks into these buildings, nobody in Goodneighbor will attack upon leaving.
+* If the [[Sole Survivor]] brings [[Piper Wright|Piper]] to Goodneighbor, the [[Neighborhood Watch]] will comment she "is the dame that writes [[Publick Occurrences]], right? Good stuff. I always did appreciate good investigative journalism."
+* If the Sole Survivor brings [[Deacon]] to Goodneighbor, he will change his outfit to appear similar to the mobsters around town.
+* If one enters Goodneighbor before joining [[The Railroad]], Deacon can be found wandering around near Kill or Be Killed.
+* If the Sole Survivor steals the [[Fat Man]], [[mini nuke]], and [[ammunition]] in [[KL-E-0]]'s shop undetected, the items will respawn after waiting a few days, allowing the items to be obtained multiple times.
+===Companion comments===
+* When at this location, [[Fallout 4 companions|companions]] make comments, which are activated at the entrance after coming through the main gate.
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Location comments
+|-
+! style="width: 15%;" | Character
+! style="width: 85%;" | Comment
+|-
+| [[Cait]]
+| "Wow, this place is a shitehole. And here I thought it couldn't get any worse than the Combat Zone."
+|-
+| [[Codsworth]]
+| "{{Tooltip|Goodneighbor indeed. Certainly, no one here is trying to win any awards for cleanliness.|Disgust}}"
+|-
+| [[Curie]]
+| "Oh, can we see the Old State House? Maybe they have the tourist brochure?"
+|-
+| [[Danse]]
+| "Safeties off. I don't like the look of this place one bit."
+|-
+| [[Deacon]]
+| "Hancock turns a blind eye to our... activities. Makes Goodneighbor a great place to lay low."
+|-
+| [[John Hancock]]
+| "Home sweet home."
+|-
+| [[Nick Valentine]]
+| "{{Tooltip|Goodneighbor. Lowest place in the Commonwealth. Everything not nailed down rolls through here at some point.|Rerecord. / Neutral}}"
+|-
+| [[Piper Wright]]
+| "{{Tooltip|Goodneighbor, huh? You lookin' to get stoned or stabbed?|Neutral}}"
+|-
+| [[Preston Garvey]]
+| "{{Tooltip|I've never actually been in here before. But from what I hear, we'd better watch our step.|Worried}}"
+|-
+| [[Robert MacCready]]
+| "Ugh. Nothing says welcome like the stench of urine-soaked garbage."
+|-
+| [[Strong]]
+| "These humans like fighting."
+|-
+| [[X6-88]]
+| "{{Tooltip|A lot of runners come through here. They think it's a safe place.|Second line is dripping with irony}}"
+|}
+
+==Appearances==
+Goodneighbor appears in ''[[Fallout 4]]'' and is mentioned in ''[[Fallout Shelter]]''.
+
+==Behind the scenes==
+* Quest designers who contributed to the writing of Goodneighbor as a whole included [[William Shen]], [[Liam Collins]] and [[Emil Pagliarulo]], who also worked on writing for mayor and companion [[John Hancock]].<ref group="Non-game">[https://www.youtube.com/live/PsOjwbwA-X4?feature=shared&t=655 Design Leadership with William Shen - Indie Game Lunch Hour (10:55)]</ref>
+* The concept for Goodneighbor came from the earliest design document for ''Fallout 4'', in which the game was set in [[New York City]] rather than Boston. In this first iteration, the town that became Goodneighbor was originally planned to be at Times Square in New York City.<ref name="pcg" group="Non-game">[https://www.pcgamer.com/movies-tv/fallout-4-was-initially-set-in-new-york-because-its-something-grand-and-american-and-nick-valentine-capped-off-the-very-first-design-document-i-think-the-photo-was-of-humphrey-bogart/ PC Gamer: "Fallout 4 was initially set in New York because it's 'something grand and American' and Nick Valentine capped-off the very first design document: 'I think the photo was of Humphrey Bogart' "]</ref>
+* In the real world, Irma The Body (real name Mary Goodneighbor) was a burlesque performer who was filmed performing a striptease in the [[Wikipedia:Howard Athenaeum|Old Howard Theater]] by Boston's vice squad. This tape was central to getting the Old Howard Theater shut down, generally marking the end of the Scollay Square district.<ref group="Non-game">[https://news.google.com/newspapers?nid=2294&dat=19531206&id=Ms4mAAAAIBAJ&sjid=jAIGAAAAIBAJ&pg=928,4803848&hl=en News Google]</ref> Her surname served as the inspiration for Goodneighbor's name, and her stage name is shared by [[Irma|the proprietor]] of the Memory Den.<ref group="Non-game">[https://youtu.be/QKn9yiLVlMM?t=4334 The History of Bethesda Game Studios] - [[Emil Pagliarulo]]: ''"The name Goodneighbor comes from Holly Goodneighbor {{sic}}, who was one of the last burlesque dancers in Boston."''</ref>
+* In the game, the Memory Den's facade and marquee are based on the real-world Gordon's Scollay Square Olympia Theatre, although it is about a block and a half from the building's real-world location.
+* Hancock's philosophy and Goodneighbor's slogan, "of the people, for the people," is adapted from the final line of [[Abraham Lincoln]]'s [[Gettysburg Address]], in which he spoke of the struggle to preserve a "government of the people, by the people, for the people."
+
+==Bugs==
+{{Platforms|ps4}} When entering Goodneighbor, jumping as you open the door can put your character in a suspended jumping animation. You can fix this by simply pulling out your weapon.{{Verify|verified}}
+
+==Gallery==
+<gallery widths=200 captionalign=center>
+Fo4 Goodneighbor.jpg|Goodneighbor exterior
+Goodneighbor.jpg|Goodneighbor exterior
+Goodneighbor-Stores-Fallout4.jpg|[[Kill or Be Killed]] and [[Daisy's Discounts]]
+Killorbekilled-Fallout4.jpg|[[Kill or Be Killed]]
+Daisy's Discounts (Fallout 4).jpg|[[Daisy's Discounts]]
+OldStateHouse Fo4.png|[[Old State House]]
+The Third Rail.jpg|[[The Third Rail]]
+Goodneighbor-MemoryDen-Fallout4.jpg|[[Memory Den]]
+Memory Den.png|[[Memory Den]]
+FO4 Locations 27621 46.jpg|Scollay Square sign
+FO4 Scolsqu 1.jpg|Scollay Square sign
+Hotel Rexford.jpg|[[Hotel Rexford]]
+Fo4_John_Hancock.jpg|Mayor [[John Hancock|Hancock]]
+CHS and COS Goodneighbor.jpg|[[Chemistry station (Fallout 4)|Chemistry station]] and [[Cooking station (Fallout 4)|Cooking station]]
+Cooking station SE of Goodneighbor.jpg|Cooking station (southeast)
+Cooking station Goodneighbor freeway.jpg|Cooking station
+Goodneighbor-Street-Fallout4.jpg|Central street
+Goodneighbor-Alley-Fallout4.jpg|Alley inhabited by Triggermen
+FO4 street sign 1.jpg|Street sign
+Scollay Square.png|Pre-release screenshot
+Memory Den concept art E3Demo.png|Memory Den concept art from ''[[The Art of Fallout 4]]''
+Fo4-memory-den-concept2.png|Memory Den concept art
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group=Non-game}}
+
+{{Navbox Goodneighbor}}
+{{Navbox locations FO4}}
+
+[[Category:Goodneighbor| ]]
+
+[[de:Goodneighbor]]
+[[es:Goodneighbor]]
+[[fr:Goodneighbor]]
+[[it:Goodneighbor]]
+[[ko:스콜리 스퀘어]]
+[[pl:Dobre Sąsiedztwo]]
+[[pt:Goodneighbor]]
+[[ru:Добрососедство]]
+[[uk:Добросусідство]]
+[[zh:芳鄰鎮]]

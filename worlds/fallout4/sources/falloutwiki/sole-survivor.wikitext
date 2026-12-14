@@ -1,0 +1,251 @@
+{{for|a list of player characters|Character#Player character|t1=character|the [[Fallout 76 weapons|unique weapon]] in ''[[Fallout 76]]''|Sole Survivor (weapon)}}
+{{Infobox character
+|games       =FO4, FO4AUT, FO4FH, FO4VW, FO4NW, FOWW
+|image       =FO4 Sole Surv side by side.png
+|race        =[[Human]]
+|gender      =Player's choice
+|age         ={{Tooltip|~230+|Both Nate and Nora are adults 21+, but no definitive age prior to their cryonic freezing is given.}}
+|age verified=yes
+|nicknames   =The backup ([[Conrad Kellogg|Kellogg]])<br />Killer ([[Pickman]])<br />Blue ([[Piper Wright]])<br>Gumshoe ([[Ellie Perkins]])<br>Boss/Chief ([[Deacon]])<br />Vault Dweller ([[Travis Miles]])<br />Mainlander ([[Harbormen]]) {{Icon|FO4FH}}
+|height      =1.00
+|titles      =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Optional:<div class="mw-collapsible-content">General ([[Commonwealth Minutemen|Minutemen]])<br />[[Brotherhood of Steel ranks#Initiate|Initiate]], [[Brotherhood of Steel ranks#Journeyman knight|Knight]], [[Brotherhood of Steel ranks#Paladin|Paladin]], or [[Brotherhood of Steel ranks#Sentinel|Sentinel]] ([[Commonwealth Brotherhood of Steel|Brotherhood]])<br />Player-chosen codename ([[The Railroad|Railroad]])<br />Director ([[The Institute|Institute]])<br />Honorary lieutenant ([[USS Constitution crew|USS ''Constitution'' crew]])<br/>Overseer ([[Vault 88]]) {{Icon|FO4VW}}<br />Inquisitor/Crusader ([[Church of the Children of Atom|Children of Atom]]) {{Icon|FO4FH}}<br />Overboss ([[Nuka-World raiders]]) {{Icon|FO4NW}}<br />AHS-1 to AHS-8 ([[Hubologists]]) {{Icon|FO4NW}}</div></div>
+|affiliation =[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Optional:<div class="mw-collapsible-content">[[File:Minutemen smaller logo.png|x14px]] [[Commonwealth Minutemen]]<br />[[File:BOS_Fo4_Classic_Logo.png|x14px]] [[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]<br />[[File:Icon Railroad HQ.png|x14px]] [[The Railroad]]<br />[[File:Fo4-institute-logo-orange.png|x14px]] [[The Institute]]<br />[[File:Atom Cats logo.png|x14px]] [[Atom Cats]]<br />[[Pillars of the Community]]<br />[[USS Constitution crew|USS ''Constitution'' crew]]<br/>[[Vault 88]] {{Icon|FO4VW}}<br />[[Acadia (faction)|Acadia]] {{Icon|FO4FH}}<br />[[File:CoA Banner 1.svg|x14px]] [[Church of the Children of Atom|Children of Atom]] {{Icon|FO4FH}}<br />[[Harbormen]] {{Icon|FO4FH}}<br />[[Hubologists]] {{Icon|FO4NW}}<br />[[Nuka-World raiders]] {{Icon|FO4NW}}</div></div>
+|role        =[[Character#Player character|Player character]]
+|rank        =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Optional:<div class="mw-collapsible-content">[[Brotherhood of Steel ranks#Initiate|Initiate]], [[Brotherhood of Steel ranks#Journeyman knight|Knight]], [[Brotherhood of Steel ranks#Paladin|Paladin]], or [[Brotherhood of Steel ranks#Sentinel|Sentinel]] (Brotherhood)<br />General (Minutemen)<br />Honorary lieutenant ([[USS Constitution|USS ''Constitution'']])</div></div>
+|location    =[[The Commonwealth]]<br />[[The Island]] {{Icon|FO4FH}}<br />[[Nuka-World (location)|Nuka-World]] {{Icon|FO4NW}}
+|family      =[[Nate]]/[[Nora]] - spouse {{Icon|Dead}}<br />[[Shaun]] - son<br />[[Shaun (synth)]] - adopted son (optional)<br />[[Fallout 4 companions|Various companions]] - significant others (optional)
+|actor       =[[Brian T. Delaney]] (male)<br />[[Courtenay Taylor]] (female)
+|dialogue    =[[MQMomVoice.txt]]<br />[[MQDadVoice.txt]]
+|edid        =Player
+|formid      ={{ID|00000007}}
+|refid       ={{ID|00000014}}
+}}
+
+{{Quotation|This time I'm ready because I know war.... War never changes...|The voices of both Sole Survivors|sound=Sole Survivor both voices.ogg}}
+
+The '''Sole Survivor''' is the [[Character#Player character|player character]] and main protagonist {{In|FO4}}. Depending on the player character's gender, the Sole Survivor is either the [[Nate|husband]] or [[Nora|wife]] ([[Codsworth/recognized names|name determinant]]) in a pre-[[Great War|War]] family and has a son, [[Shaun]].
+
+==Background==
+The Sole Survivor is either a male retired [[United States Army|U.S. Army]] veteran or a female lawyer.<ref>[[Codsworth]]: ''"{{Tooltip|I remember eagerly waiting at the airport with the misses on your return from your tour of duty. Forget I mentioned it. Terribly insensitive of me.|(wistful memory, then remembering player's spouse was recently murdered) -- walking through an airport}}"''<br />([[Codsworth.txt/COM|Codsworth's dialogue]]) {{Small|'''Note:''' This line is spoken when idle at the [[Boston Airport]].}}</ref><ref>[[Nora]]: ''"{{Tooltip|Lot of late nights, but it was worth it...|to yourself, looking at your law degree, in your house at the beginning of the game}}"''<br />([[MQMomVoice.txt/MQ#243|Nora's dialogue]])</ref> They were both raised around the [[Boston]] area,<ref>The Sole Survivor: ''"No. I grew up around here, but it feels like a lifetime ago."''<br />[[Roger Warwick]]: ''"In that case, welcome back. Now I know what you're thinking. Why set up a farm at a place like this? It might not look like much, and there's that smell... But that's the thing. See, this used to be a sewage plant. {{Tooltip|The most fertile soil in the Commonwealth is right under our feet.|Proud}}"''<br />([[RogerWarwick.txt|Roger Warwick's dialogue]])</ref> and according to pre-War records of the [[Lookout (Mister Handy)|Lookout]] at the [[USS Constitution|USS ''Constitution'']], Nate served in the 2nd Battalion, [[108th Infantry Regiment]],<ref>[[Lookout (Mister Handy)|Lookout]]: ''"Scanning. Scanning. Accessing pre-war records. Record found. 108th Infantry Regiment. Second Battalion. Ahoy there. 'Tis Providence a member of the Congressional Army is delivered to us in our hour of need."''<br />([[MS11Lookout.txt#1|Lookout's dialogue]])</ref> while Nora was a lawyer (specifically a graduate of the [[Suffolk County School of Law]]).<ref>[[:File:LawSchoolCertificate-Fallout4.jpg|Diploma in Sanctuary Hills pre-War]]</ref><ref>[[Lookout (Mister Handy)|Lookout]]: ''"Scanning. Scanning. Accessing pre-war records. Record found. Driver's License S91328862. Lawyer. Ahoy there. 'Tis Providence a member of the Congressional Army is delivered to us in our hour of need."''<br />([[MS11Lookout.txt#1|Lookout's dialogue]])</ref> If one of these characters is the protagonist, the player chooses their name, but their spouse's name will be either [[Nate]] or [[Nora]], respectively.
+
+[[File:FO4 Sanctuary Hills home Sole Survivor.jpg|thumb|250px|left|The Sole Survivor's home in Sanctuary Hills]]
+At some point during the [[Sino-American War]], the Sole Survivor married, had a son named [[Shaun]] whom they conceived in a park, and bought a robotic butler named [[Codsworth]]. They also had a pet dog, but it disappeared, making the Sole Survivor give up hopes of finding them.<ref>Interact with the dog bowl in the beginning.</ref> They lived in a blue house in [[Sanctuary Hills]], located northwest of Boston.
+
+On October 23, 2077, the day of the Great War, the Sole Survivor was preparing for an event at the Veteran's Hall<ref>[[Nate]]: ''"{{Tooltip|War never changes...|practicing the speech in the mirror / Neutral}}"''<br />[[Nora]]: ''"{{Tooltip|You're gonna knock 'em dead at the Veteran's Hall tonight, hon.|supportive / Impressed}}"''<br />Nate: ''"{{Tooltip|You think?|Flirting}}"''<br />Nora: ''"{{Tooltip|Absolutely. Now get ready and stop hogging the mirror...|playful banter, lovingly married for years}}"''<br />([[MQDadVoice.txt/MQ|Nate]] and [[MQMomVoice.txt/MQ|Nora's dialogue]])</ref> in [[Concord]],<ref>[[Fraternal Post 115 terminal entries#Speech Memo|Fraternal Post 115 terminal entries; executive terminal, Speech Memo]]</ref> when a [[Vault-Tec Corporation|Vault-Tec]] [[Vault-Tec rep|representative]] approached the family with pre-approved papers for access into [[Vault 111]]. Moments later, a newsreader announced that nuclear detonations were being reported, forcing the Sole Survivor and their family to rush to Vault 111. They were then sealed in [[Cryonics|cryogenic stasis]] under the pretense of being "decontaminated" by [[Vault-Tec scientist]]s. The Sole Survivor is kept almost undisturbed in this state from [[Timeline (2050-2099)#2077|2077]] to [[Timeline (2250-2300)#2287|2287]].
+
+In [[Timeline (2200-2249)#2227|2227]], the Sole Survivor and their spouse are reawakened by three unknown individuals (one offscreen), who open the spouse's cryogenic tube with the intent of kidnapping Shaun. Though conscious, the Sole Survivor is trapped in their cryogenic pod and is powerless to do anything but watch their spouse being shot and their child abducted by two of the mysterious figures. The Sole Survivor is refrozen, awakening on October 10, 2287, and escaping the cryogenic tube. Learning that they are the sole survivor of Vault 111, the Sole Survivor emerges from the Vault and vows to avenge their spouse's death and locate Shaun.
+
+===Returning home===
+The Sole Survivor heads home to Sanctuary Hills, now ruined from the bomb blast, where they meet a distraught Codsworth, revealing to the Sole Survivor that over two hundred and ten years have passed since they were frozen in the Vault,<ref>The Sole Survivor: ''"Doesn't matter how long it's been. I feel fine."''<br />[[Codsworth]]: ''"A bit over 210 actually, {{Tooltip|sir|Male}}/{{Tooltip|mum|Female}}. Give or take a little for the Earth's rotation and some minor dings to the ole' chronometer. That means you're two centuries late for dinner! Ha ha ha. Perhaps I can whip you up a snack? You must be famished."''<br />([[Codsworth.txt#2223|Codsworth's dialogue]])</ref> also telling the player character to go to [[Concord]] for help. The Sole Survivor then meets [[Preston Garvey]], one of the last of the [[Commonwealth Minutemen]], and can assist him in protecting settlers from a group of raiders and a [[Deathclaw (Fallout 4)|deathclaw]]. The Sole Survivor can choose to help them to travel to and settle into the remains of Sanctuary Hills.
+
+===The search for answers===
+After helping Garvey and his group, the player character is instructed to go to [[Diamond City]], a settlement based in Fenway Park where they meet [[Piper Wright]], the city's reporter, who tells the player character to seek out the city's detective [[Nick Valentine]], who is revealed to have gone missing two weeks prior to the Sole Survivor's arrival in Diamond City.
+
+After finding Valentine, they learn the identity and location of their spouse's killer, a man named [[Conrad Kellogg]]. Tracking him down, Kellogg reveals that Shaun is in [[The Institute (location)|the Institute]], a secretive organization feared by the people of the Commonwealth, that is based below the ruins of the [[Commonwealth Institute of Technology]]. The player character then kills Kellogg and retrieves a cybernetic implant from his brain.
+
+After some consultation with Nick and Piper, they head to [[Goodneighbor]] where they first encounter [[John Hancock]], the self-appointed ghoul mayor of the town, and get help from [[Amari|Doctor Amari]], a scientist skilled in neuroscience. The doctor assists the Sole Survivor in viewing the dead mercenary's memories and discovering that the Institute uses teleportation as the means of travel between their facility and the surface. During their hunt for Kellogg, the Sole Survivor also witnesses the arrival of the [[Commonwealth Brotherhood of Steel|Brotherhood of Steel]] in an airship called [[The Prydwen|the ''Prydwen'']], their mobile airship HQ.
+
+===The threat within===
+After viewing Kellogg's memories, the player character is then tasked to go to the [[Glowing Sea]] - the ground zero of the nuclear blast during the intro sequence - to find [[Brian Virgil]], an ex-Institute scientist who specialized in researching the [[Forced Evolutionary Virus]] who has escaped and gone into hiding, to get help in infiltrating the shadowy organization. Virgil, now mutated into a super mutant by prolonged FEV exposure, mentions that the player must kill an Institute Courser - one of the most advanced creations of the Institute, designed to be stronger, faster and smarter than average human beings - to get a special chip from it in order to access the Institute. Once the chip is retrieved, the player character is directed to find [[the Railroad]], a secret organization that works to free [[synth]]s from the Institute's control and gives them normal lives in the Commonwealth, since only one of its members, [[Tinker Tom]], can decode the chip and get the frequency code used by the Institute to teleport.
+
+===A meeting long overdue===
+The player character then heads back to Virgil, who gives them a blueprint of a device that hijacks the frequency of the Institute's molecular relay. After retrieving the blueprints, the Sole Survivor must seek assistance from one of the three factions: the Minutemen, the Railroad or the Brotherhood. Once the device is built, the player character infiltrates the Institute to find their son. After finding a synth based on a young Shaun, it is revealed that the real Shaun was kidnapped in 2227, sixty years prior to the Sole Survivor's release from cryogenic sleep, and is now an old man who goes by "Father," as well as the current director of the Institute.
+
+===The fate of humanity and synths===
+From now on, the Sole Survivor faces a choice that will significantly affect the Commonwealth and its people. They can work against Shaun by assisting one of the factions; the Railroad in destroying the Institute and liberating synths, the Brotherhood of Steel to exterminate all synths along with the Institute; the Minutemen in destroying the Institute (and the Brotherhood of Steel if made hostile to the player character) to protect the Commonwealth. Alternatively, they can side with Shaun and help the Institute in securing the Commonwealth by destroying the Railroad and the Brotherhood of Steel (the Minutemen can be persuaded to ally with the Institute after passing a few difficult speech checks). Any of the four choices results in Shaun's death, this being due to either the cancer he had developed by then, or by the Sole Survivor's hand.
+
+At the very end, the synth child Shaun will refer to the Sole Survivor as its parent and asks them if he can go live with them anywhere in the Commonwealth to be a family. If the Sole Survivor agrees, the synth child then gives the player character a [[Shaun's holotape|holotape]] from the real Shaun with a message that differs depending on whether the player character sides with the Institute or not. In the holotape, the real Shaun tells his parent that he wishes they would give the synth child a chance to live as a family since Shaun himself never had the chance to live with the Sole Survivor.
+
+[[File:FO4_ending_scene3_01.jpg|thumb|250px|The Sole Survivor closes their eyes and remembers the peaceful Sanctuary Hills from their past]]
+The Sole Survivor takes a moment to contemplate the events that transpired. They close their eyes and remember their old neighborhood and home. They reflect on how the Great War changed their life and how the Commonwealth they explored is not the one they wished for, but it is still their home in the process of being rebuilt. The Sole Survivor mentions they have come to accept that it is impossible to go back to a time before the bombs fell, but they now feel ready to face the challenges that lie ahead because they know that "War, war never changes."
+
+==Notes==
+* Like the [[Lone Wanderer]] from ''[[Fallout 3]]'', the Sole Survivor is seen being accompanied by a canine companion named [[Dogmeat (Fallout 4)|Dogmeat]] in promotional material for the game.
+* The Sole Survivor is the first fully-voiced protagonist in the [[Fallout series|''Fallout'' series]].
+* The Sole Survivor can reveal an understanding of the rules and structure of baseball when speaking with [[Moe Cronin]] in Diamond City.
+* In a departure from previous games, character customization for the Sole Survivor is done without slider options. During the opening portion of the game, the character stands in front of a mirror which allows the player to alter their facial features using a cursor. While making changes, the spouse stands behind the Sole Survivor and makes comments about the alterations. It is here where gender can be changed, having the default male character step aside allowing the female to be altered and become the protagonist, and vice versa.
+** Once the Sole Survivor's gender is chosen, the other will become a non-playable character. The changes made to the spouse of the Sole Survivor in the customization screen will carry on in the game.
+** In the character creator, one of the facial hair options for a male character is called "Lone Wanderer," referencing the protagonist of ''Fallout 3'', the Lone Wanderer.
+* The Sole Survivor's appearance affects the appearance of their son [[Shaun]], who will share the same eye color as the player character. Shaun's skin will be an amalgam of the player character's and their spouse's skin colors.
+* [[Codsworth]] can refer to the player character by name, as [[Bethesda Softworks|Bethesda]] has recorded over a thousand popular names for use in-game. This includes both real names and joke names, including Assface, Bacon, Badass, Bastard, Boobies, Cherrybomb, Erectus, Fragile and Fuckface. A list of names recognized by Codsworth can be found [[Codsworth/recognized names|here]].
+* The Sole Survivor has the option to romance many of their [[human]] [[Fallout 4 companions|companions]] (except [[Deacon]] and [[Old Longfellow]]), as well as the [[ghoul]] [[John Hancock|Hancock]].
+** The Sole Survivor may also romance the [[synth]]s [[Curie]] and [[Danse]], but not [[Nick Valentine]] or [[X6-88]].
+** It is not possible to romance the super mutant [[Strong]].
+** With the ''[[Nuka-World (add-on)|Nuka World]]'' add-on, the player character can romance [[Porter Gage]].
+* The Sole Survivor is the first [[Character#Player character|player character]] to have originally lived in the pre-War era; the [[Vault Dweller (Fallout 76)|Vault Dwellers]] of [[Vault 76]] in [[Appalachia]] {{In|FO76}} collectively serve as the second due to it being stated that many of them were selected from the pre-War American population and entered the wasteland from their Vault only 25 years after the Great War.
+* A dialogue option between a female Sole Survivor and her husband Nate reveals that Shaun was conceived at a park near Sanctuary Hills.<ref>[[Nate]]: ''"Is it gonna be like the last time we went to the park?"''<br />[[Nora]]: ''"Right. The park. With you. Because I want to get pregnant again."''<br />([[MQDadVoice.txt/MQ|Nate]] and [[MQMomVoice.txt/MQ|Nora's dialogue]])</ref>
+* The Sole Survivor can jokingly tell [[Evan Watson]] that they hated their fifth-grade math teacher for being strict.<ref>The Sole Survivor: ''"You sound like my fifth-grade math teacher. I hated that woman."''<br />[[Evan Watson]]: ''"I doubt her rules were a matter of life and death. Fail to follow protocols in one of our labs, and you could end up with a serious injury... or worse. I had some handbooks made up, but that was years ago. I'll see about getting one to you."''<br />([[EvanWatson.txt|Evan Watson's dialogue]])</ref>
+* If one skips dialogue during conversations, they may hear the Sole Survivor mumble sarcastic comments about the NPC they are talking to instead of just "mmmh", "blah blah blah" and "alright." For example, they might say "Nice hat" when talking to Nick Valentine, "[[Commonwealth Minutemen|Minutemen]], Jesus" when talking to Preston Garvey or "Ugh, old people" when talking to [[Mama Murphy]]. 
+* After consuming alcohol, the Sole Survivor will attempt to initiate dialogue with NPCs in a slurred and stereotypically drunk fashion.
+* Depending on the character's gender, certain dialogues will change accordingly. For example, when Preston Garvey tells them they are one of the "good guys," a female Sole Survivor has a choice to say, "I don't know how to break this to you, but I'm not a guy."
+* The Sole Survivor is chronologically the oldest playable character in the ''Fallout'' franchise, however, they are not the oldest character in the series overall; unnaturally preserved people like the members of the [[Cabot family]] have a much longer chronological age, and some [[ghoul]] characters in the game such as [[Daisy (Fallout 4)|Daisy]] that were human in the pre-War era indicate they had a longer biological age before their ghoulification and significantly slower aging set in.
+* The Sole Survivor's title, implying they were the "sole survivor" of the residents of Vault 111 is technically incorrect as Shaun's kidnapping by the Institute meant he too lived into the post-War era; however, their status is also figuratively correct since Shaun is missing and his status unknown for much of the narrative. When first meeting him as "Father," Shaun reveals that, having spent his entire developmental years in the Institute, he shares no memories either of his parents or his pre-War life and is indifferent to the death of the Sole Survivor's spouse in the Vault, sympathizing instead with the Institute.
+** By the end of the main quest, either completing [[The Nuclear Option]] or [[Nuclear Family]], the Sole Survivor's title becomes technically and figuratively correct as Shaun dies either from the Institute being destroyed or succumbing to his cancer.
+* The Sole Survivor only refers to their spouse by name once, during [[The Memory Den (quest)|The Memory Den]] when they are reliving their memories of the incident in Vault 111 and interact with their spouse's pod in the memoryscape ("Oh my god. Nate/Nora... I can't watch this again...").
+* During [[Out of Time]], the Sole Survivor is shown to be capable of using [[VATS|V.A.T.S.]] ''before'' acquiring their [[Pip-Boy 3000 Mark IV|Pip-Boy]] at the entrance to Vault 111; this is never explained in- or out-of-universe.
+* {{Icon|FO4FH}} In the ''[[Far Harbor (add-on)|Far Harbor]]'' add-on, when first speaking with [[DiMA]] at [[Acadia (location)|Acadia]], his question about the Sole Survivor being a synth themselves can be responded to by expressing the belief that they themselves may be a synth or declaring their humanity. DiMA posits that they could be a synth, and the Sole Survivor can express that they have no memories of their life before the day of the [[Great War]]. Though DiMA will talk about memory defining what we believe about ourselves, he will also acknowledge that there may be other reasons for the Sole Survivor's lack of memory. These include radiation exposure or trauma.<ref name="DiMAsConfusion"/> 
+** Similar to [[Kasumi Nakano]], whether or not the Sole Survivor actually is a synth remains unresolved by the end of the ''Far Harbor'' questline.
+* {{Icon|FWW}} In ''[[Fallout: Wasteland Warfare]]'', the "Sole Survivor tech" unit is incorrectly labeled twice on the set it is available in. The set title refers to it as "X-01 Survivor" and it is simply "X-01 Power Armor Suit" in the set description.
+
+==Notable quotes==
+{{Notable content
+| {{Inline quote|Everything can change in an instant, whether or not you're ready. This wasn't the world I wanted, but it was the one I found myself in. This time I'm ready. Because I know... War. War never changes.}}
+| {{Inline quote|I'll find who did this. And I'll get Shaun back. I promise.|To their spouse's corpse}}
+| {{Inline quote|I'm calling it right here. This world can officially bite my ass.|To [[Wolfgang]] during [[Order Up]]}}
+| {{Inline quote|In 100 years, when I finally die, I only hope I go to hell just so I can kill you all over again you piece of shit.|Right before the fight with [[Conrad Kellogg|Kellogg]]}}
+| {{Inline quote|It was just me and a thousand guinea pigs. They turned... Carnivorous.|To [[Piper Wright|Piper]]}}
+| {{Inline quote|Behold! I am immortal!|To Piper}}
+| {{Inline quote|I'm here to pick up an order. Two large pepperoni and a calzone, name is "Fuck you."|To [[Z2-47]]}}
+| {{Inline quote|Let's go, pal.|sound=FO4 Protag Trailer LetsGoPal.ogg}}
+| {{Inline quote|Ready to fuck some shit up?|sound=SoleSurvivor ReadyToFuckSomeShitUp.ogg}}
+| {{Inline quote|It's good to be back.|sound=SoleSurvivor ItsGoodToBeBack.ogg|To [[Dogmeat (Fallout 4)|Dogmeat]]}}
+| {{Inline quote|Look dumbass, that's not how baseball was played.|To [[Moe Cronin]]}}
+| {{Inline quote|It was America's pasttime. A sport that united families on warm summer days. And it wasn't violent. Mostly.}}
+| {{Inline quote|There were balls, strikes, three bases and home runs. You kept score by how many runners made it to home plate.}}
+| {{Inline quote|The players would also beat the spectators to death. That's how the term "spectator sport" got started.}}
+| {{Inline quote|Goddamn it you mercenary motherfucker. Where. Is. My. Son?|To [[Conrad Kellogg|Kellogg]]}}
+| {{Inline quote|I'm going to make you '''SUFFER.'''|To [[Conrad Kellogg|Kellogg]]}}
+| {{Inline quote|Commie bastard! You destroyed my country! Die!|To [[Zao|Captain Zao]]}}
+| {{Inline quote|Eddie! It's me, your old pal, Shamus/Marie McFuckYourself!|To [[Eddie Winter]]}}
+| {{Inline quote|I eat danger for breakfast. Tastes like chicken.|To H2-22}}
+| {{Inline quote|Vault-Tec calling! But I, ah... guess you guys are all set.|To [[Edward Deegan]]}}
+| {{Inline quote|Me? Playing a game. First idiot who grabs my ass gets his arm broken. Ten bonus points if he's drunk.|Female only, to [[Magnolia]]}}
+| {{Inline quote|I woke up here. Just me, my pants, and a lot of regrets.|Male, to Magnolia}}
+| {{Inline quote|Unless it's "keep-dumb-assholes-away-from-me" insurance, I'm not interested.|to [[Finn (Fallout 4)|Finn]]}}
+| {{Inline quote|Could you say that like Doctor Frankenstein? "Igor, fetch me the brain!"...Sorry.|To [[Amari|Doctor Amari]]}}
+| {{Inline quote|I don't have time for a dick-measuring contest. What do you actually want?|to [[Ronnie Shaw]]}}
+| {{Inline quote|Well, I was going to connect your head to [[Liberty Prime]]'s body, but I decided to do a little arts and crafts instead. Disappointed?|To [[Jezebel]], after completing [[Liberty Reprimed]]}}
+| {{Inline quote|We should try plugging you into a toaster next... Mmmm, fresh toast.|To [[Nick Valentine]] before entering Kellogg's memories during [[Dangerous Minds]]}}
+| {{Inline quote|A magic boat ride! Will there be sea monsters?|To [[Kenji Nakano]]}}
+| {{Inline quote|I love work. I could sit and watch it all day.|To [[Sturges]]}}
+| {{Inline quote|Oh, god....let me guess, You were raised by apes.|To [[Cito]]}}
+| {{Inline quote|Well, damn, I was sure the letters spelled "fresh ginger." That stuff is great in hot tea with honey, lemon, a little brandy...a lot of brandy... |To [[Sierra Petrovita]]}}
+}}
+
+==Appearances==
+The Sole Survivor appears {{In|FO4}}, all of its add-ons, and {{In|FWW|noin}}. Nate appears {{In|FOSO}}.
+
+==Behind the scenes==
+* The Sole Survivor is the first and only fully voice-acted protagonist in the ''Fallout'' series. The male Sole Survivor is voiced by [[Brian T. Delaney]], while the female Sole Survivor is voiced by [[Courtenay Taylor]]. Whichever gender option is not selected becomes the Sole Survivor's spouse ([[Nate]] as the male spouse, [[Nora]] as the female spouse).
+** The selectable player characters of ''[[Fallout: Brotherhood of Steel]]'' also had voice lines, but not every piece of dialogue from them was voiced, unlike ''Fallout 4''. The player characters of ''Fallout 3'', ''Fallout: New Vegas'' and ''Fallout 76'' only have limited voice acting in the form of combat grunts.
+** Brian T. Delaney, who voiced the male Sole Survivor, started work with ''Fallout 4'' on July 9, 2013. His work consisted of four hours a day for four days then a break for 4, 5 or 6 weeks. This schedule was repeated for two years, totaling approximately 13,000 lines in total.<ref group="Non-game">[https://youtu.be/0TfNY8pASJE?t=680 GT Live w Fallout 4 Voice Actor Brian T Delaney (11:20)]</ref>
+* The player character is not explicitly called the Sole Survivor in-game in ''Fallout 4''.
+** The term "The Vault Dweller" is used several times.
+*** [[Travis Miles]] refers to the player character as "the Vault Dweller" in several [[Diamond City Radio]] broadcasts.<ref>[[Travis Miles]]: ''"{{Tooltip|I heard that... People were saying that, uhh, that the Vault Dweller was involved...|NERVOUS}}"''<br />([[TravisMiles.txt|Travis Miles' dialogue]]) '''Note:''' This line is an excerpt from nervous Travis' news broadcast following [[The Nuclear Option]].</ref><ref>[[Travis Miles]]: ''"{{Tooltip|So this kid... Billy... I guess he wound up running into, uhh, you know, the Vault Dweller.|NERVOUS}}"''<br />([[TravisMiles.txt|Travis Miles' dialogue]]) '''Note:''' This line is an excerpt from nervous Travis' news broadcast following [[Kid in a Fridge]].</ref><ref>[[Travis Miles]]: ''"{{Tooltip|I'd like to just take this opportunity to thank the Vault Dweller for lending me a hand. I really do appreciate it.|CONFIDENT}}"''<br />([[TravisMiles.txt|Travis Miles' dialogue]]) '''Note:''' This line is an excerpt from confident Travis' news broadcast following [[Confidence Man]].</ref><ref>[[Travis Miles]]: ''"{{Tooltip|But then... The, uhh, the Vault Dweller showed up and gave them a hand. Or a gun, or something. The Vault Dweller helped them, I mean.|NERVOUS}}"''<br />([[TravisMiles.txt|Travis Miles' dialogue]]) '''Note:''' This line is an excerpt from nervous Travis' news broadcast following [[Fire Support]].</ref> The open community of [[Vault 81]] being in close proximity to [[Diamond City]] makes this seem imprecise and unprompted, in context. However, a confident Travis (after [[Confidence Man]]) also uses the disambiguating nickname "our favorite Vault Dweller"<ref>[[Travis Miles]]: ''"{{Tooltip|Thanks to the actions of our favorite Vault Dweller, Rex will hopefully lead a long, happy life free of the clutches of Super Mutants.|CONFIDENT}}"''<br />([[TravisMiles.txt|Travis Miles' dialogue]]) '''Note:''' This line is an excerpt from confident Travis' news broadcast following [[Curtain Call]].</ref> or "everyone's favorite Vault Dweller" in some reports.<ref>[[Travis Miles]]: ''"{{Tooltip|They're fine now, thanks to everyone's favorite Vault Dweller, who happened upon the scene and lent a much-needed hand.|CONFIDENT}}"''<br />([[TravisMiles.txt|Travis Miles' dialogue]]) '''Note:''' This line is an excerpt from confident Travis' news broadcast following [[Fire Support]].</ref>
+*** The term "the [[Vault Dweller]]" as a singular proper noun already refers to the player character of the original ''Fallout''. It was also later used to refer to the [[Vault Dweller (Fallout 76)|Vault Dwellers]] of [[Vault 76]] in ''[[Fallout 76]]'', among other names.
+** The character refers to themselves as "the only survivor" in some conversations.<ref name="DiMAsConfusion">The Sole Survivor: ''"{{Tooltip|She's human, and she has a family waiting for her.|Stern}}"''<br />[[DiMA]]: ''"{{Tooltip|But imagine what it means if you're wrong. If Kasumi is a synth, then she doesn't have a family. She never had one. Think about how she must feel. None of us take this transition lightly. She's facing the possibility of her entire life being a lie. That someone stripped her very identity from her and made her into something she isn't. I want you to understand that before you see her. She has a chance here to live as a synth. Not hiding. Not pretending to be something else. One more question, if you'll indulge me. You're here for Kasumi, but I suspect there could be another reason you came to us.|Concerned}} {{Tooltip|Tell me: Are you a synth?|emphasis on you / Concerned}}"''<br />The Sole Survivor: ''"{{Tooltip|I'm a human being, not a synth.|Stern}}"''<br />DiMA: ''"{{Tooltip|Are you sure? I don't mean to question you, but what's the first memory you have?|Concerned}}"''<br />The Sole Survivor: ''"{{Tooltip|No, but if I squint real hard in the mirror, sometimes I look like someone else.|Sarcastic}}"''<br />DiMA: ''"{{Tooltip|*chuckle* I'm afraid when I try that trick, nothing really changes.|Amused}} {{Tooltip|I know it might seem impossible that you could be a synth, but tell me, what's the first thing you can remember?|Concerned}}"''<br />The Sole Survivor: ''"{{Tooltip|In the back of my mind, I've always suspected...|Sad}}"''<br />DiMA: ''"{{Tooltip|That's what I thought. If you don't mind, what's the first thing you can remember?|Concerned}}"''<br />The Sole Survivor: ''"I remember being in my house, the day the bombs fell. We ran to the Vault. We were frozen. I was the only survivor."''<br />DiMA: ''"{{Tooltip|No memories before then? Just a single day, and then waking up alone? We so easily accept what's presented to us as the truth, don't we? Isn't it funny how a memory can feel like a whole different reality? People, places, even sounds and colors can change. Or someone else has changed them. I won't lie to you. There will always be other explanations. Trauma, disease, the background radiation. They all take their toll on the mind. But I can promise you that we will accept you, no matter what you decide you are.|Concerned}}"''<br />([[DLC03DiMA.txt|DiMA's dialogue]])</ref>
+** "The sole survivor" was a term used in the E3 preview of ''Fallout 4'',<ref group="Non-game">[https://youtu.be/HTq3q8e8nhA?t=613 Fallout 4 Presentation at Bethesda E3 Showcase (10:13)]<br />[[Todd Howard]]: ''"Now, we're not going to be spoiling or talking about the game's story tonight, but you do survive and get lowered into the Vault. Events transpire, but you then emerge 200 years later as the sole survivor of Vault 111."''</ref> and entered fan usage before the game was released.<ref group="Non-game">[https://web.archive.org/web/20230604083402/https://www.reddit.com/r/fo4/comments/3icokd/is_sole_survivor_the_offical_name_of_the/ /r/fo4: "Is "Sole Survivor" the offical name of the protagonist?" (posted August 25, 2015; archived)]</ref> Since the release of ''Fallout 4'', the "Sole Survivor" has been used by Bethesda Softworks to refer to the player character in external materials.<ref group="Non-game">[https://web.archive.org/web/20261017075658/https://fallout.bethesda.net/en-US fallout.bethesda.net (archived, October 26, 2026)]: ''"As The Sole Survivor, rediscover and rebuild the Commonwealth as you search for family."''</ref><ref group="Non-game">[https://web.archive.org/web/20260408233313/https://gear.bethesda.net/products/fallout-1-6-sole-survivor-male-by-threezero Fallout 1/6 Sole Survivor Male Figure by ThreeZero on the Bethesda Gear store page (archived)]</ref>
+** A weapon called the [[Sole Survivor (weapon)|Sole Survivor]] can be obtained in ''Fallout 76'', the only instance of the term in a main series ''Fallout'' game.
+** ''[[Fallout: Wasteland Warfare]]'' also refers to this character as the Sole Survivor.
+** The name Sole Survivor is used on the official website for ''[[Fallout Shelter Online]]'', an Asia-exclusive sequel to ''[[Fallout Shelter]]'' developed by [[Shengqu Games]].<ref group="Non-game">[https://web.archive.org/web/20260922204751/https://fosol.shengqu.com/en/index.html Official ''Fallout Shelter Online'' website, heroes section (archived)]: ''"Sole Survivor<br />Survival out on Wasteland is not an easy task. Many have been devoured by the ruthless Wasteland and have become nothing more than stories told by others. Those who survive rely on their adapted combat skills. Some rely on courage and wisdom, and some just may have met the right person in the right place at the right time. Anyway, these survivors have succeeded over the vast Wasteland. Maybe they've become stories themselves."''</ref>
+* Nate appears as a character, representing the Sole Survivor, in ''Fallout Shelter Online''.
+* {{transcludesection|article=Nate|section=NateBTS|options=nointro}}
+* In localized versions of the game, the Sole Survivor's voice is dubbed by:
+** Italian: Massimo Triggiani (male) and Stefania de Peppe (female)
+** French: Franck Monsigny (male) and Anneliese Fromont (female)
+** German: Bernd Vollbrecht (male) and Gundi Eberhard (female)
+** Japanese: Kazuhiro Sunseki (male) and Yukiko Aruga (female)
+** Spanish: Héctor Garay (male) and Margot Lago (female)
+*In the promotional artwork, the male Sole Survivor is shown wearing a standard leather chest piece and legs, with a sturdy leather right arm. The female Sole Survivor wears a standard right arm. Both of them are shown with a suppressed hunting rifle with large magazine holstered on their back.
+
+==Gallery==
+===Concept art===
+<gallery>
+Sole Survivor Frontal View.jpg|Sole Survivor vault suit male render frontal view
+Sole Survivor Left 3Quarter View.jpg|Sole Survivor vault suit male render angled view
+Sole Survivor Naked Front View.jpg|Sole Survivor male naked render front view
+Sole Survivor vault suit concept art.jpg|From ''[[The Art of Fallout 4]]''
+Sole Survivor emerging from cryopod.jpg|The Sole Survivor emerging from the [[Vault 111]] cryopod
+Fo4-stand-concept.jpg|A [[Commonwealth Brotherhood of Steel|Brotherhood]] paladin, the male Sole Survivor, Dogmeat and [[Preston Garvey]]
+</gallery>
+
+===''Fallout 4''===
+<gallery>
+NoraFO4.png|Default female
+Fo4 Nate.png|Default male
+Fallout4 E3 FaceCreation1.png|Both default protagonists with the new customization in action. Note the cursor highlighting the middle jaw, replacing the sliders of previous games
+Vault111ElevatorRising.png|The male Sole Survivor shielding his eyes from the sunlight as the [[Vault 111]] hatch opens, as seen from the [[Fallout 4 trailer]]
+Fallout4 E3 Codsworth2.png|Male Sole Survivor reuniting with [[Codsworth]]
+Sole Survivor.png|Male Sole Survivor
+FO4 Female Sole Survivor.jpg|Female Sole Survivor
+FO4 Nate Wasteland.png|Male Sole Survivor
+F4 Patrol Final Nora.jpg|Female Sole Survivor
+Default female SoleSurvivor.jpg|Female Sole Survivor in a [[Vault jumpsuit (Fallout 4)|Vault 111 jumpsuit]]
+FO4 Shaun and Sole Survivor.jpg|The male Sole Survivor reuniting with "[[Shaun (synth)|Shaun]]"
+FO4 ending scene1 male 01.jpg|Male Sole Survivor [[Fallout 4 endings|ending slide]]
+FO4 ending scene1 female 01.jpg|Female Sole Survivor ending slide
+FO4 ending scene6 male 05.jpg|Male Sole Survivor ending slide
+FO4 ending scene6 female 05.jpg|Female Sole Survivor ending slide
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery>
+Fo-promo-sole-survivor-female.png|Sole Survivor in ''[[Fallout: Wasteland Warfare]]''
+WastelandWarfareSoleNoracard.png|Unit card
+Fo-promo-sole-survivor-male-dogmeat.png|Sole Survivor loner
+FOWW,SoleSurvivorLonerUnitCard.jpg
+FOWW,SoleSurvivorTech.jpg|Sole Survivor tech
+FOWW,SoleSurvivorTechUnitCard.jpg
+FOWW,HeroesOfSanctuaryHillsSet.webp
+FOWW,HeroesOfSanctuaryHillsSetOverview.webp
+</gallery>
+
+===''Fallout Shelter Online''===
+<gallery widths=200>
+UITex YS C Bg HeroShare SoleSurviver.png|In ''[[Fallout Shelter Online]]'' using the name "Nate"
+FOSO Strong wallpaper.jpg|Depicted alongside [[Strong]]
+</gallery>
+
+===''[[Magic: The Gathering]]''===
+<gallery>
+Fallout Magic Settlement token.png|Settlement token
+Fallout Magic Plains full art Sole Survivor.png|Plains
+Fallout Magic Island full art Sole Survivor.png|Island
+Fallout Magic Swamp full art Sole Survivor.png|Swamp
+Fallout Magic Mountain full art Sole Survivor.png|Mountain
+Fallout Magic Forest full art Sole Survivor.png|Forest
+Fallout magic Heroic Intervention.png|Heroic Intervention
+Fallout magic Heroic Intervention Extended Art.png|Extended art
+Fallout Magic Unexpected Windfall.png|Unexpected Windfall
+Fallout Magic Arcane Signet.png|Arcane Signet
+Fallout Magic Arcane Signet art.jpg|Card art
+</gallery>
+
+=== Merchandise ===
+<gallery>
+File:SoleSurvivorFigure.webp|1:6 scale action figure (Nate)
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group="Non-game"}}
+
+{{Navbox characters FO4}}
+{{Navbox player characters}}
+{{Navbox Vault 111}}
+
+<!-- the other protagonists are not in 'mythical figures' arbitrarily, they are described in mythical terms somewhere in-fiction. without an example of this i hesitate to classify the fallout 4 protag as such -->
+[[Category:Fallout 4 human characters]]
+[[Category:Fallout 4 player characters]]
+[[Category:Automatron human characters]]
+[[Category:Far Harbor human characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Sanctuary Hills characters]]
+[[Category:Vault 111 characters]]
+[[Category:Nuka-World human characters]]
+
+[[de:Einziger Überlebender]]
+[[es:Único Superviviente]]
+[[fa:Sole Survivor]]
+[[fr:Unique Survivant]]
+[[hu:Egyedüli Túlélő]]
+[[it:Unico sopravvissuto]]
+[[ja:Sole Survivor]]
+[[ko:유일한 생존자]]
+[[nl:Sole Survivor]]
+[[pl:Jedyny Ocalały]]
+[[pt:Único Sobrevivente]]
+[[ru:Выживший (Fallout 4)]]
+[[uk:Єдиний Вцілілий]]
+[[zh:獨存者]]

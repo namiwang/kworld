@@ -1,0 +1,96 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/the-castle
+  kind: wiki
+  title: The Castle
+  work: falloutwiki
+  text: sources/falloutwiki/the-castle.wikitext
+  url: https://fallout.fandom.com/wiki/The_Castle
+  license: CC BY-SA 3.0
+  revision: "4756245"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: The Castle
+    id: the-castle
+    type: Place
+    names:
+      - Fort Independence
+      - Fort Adams
+      - Castle William
+    summary: The Castle, also known as Fort Independence, Fort Adams, or Castle William, is a location and potential settlement in South Boston in 2287.
+    payload:
+      falloutwiki:
+        subtitle: Fort Independence
+        type: castle
+        sections: The Castle tunnels
+        crafting: Armor workbench; Chemistry station; Cooking stove; Weapons workbench
+        creatures: Mirelurks
+        robots: Sarge; Machinegun turret; Laser turrets
+        quests: Defend the Castle; Taking Independence; Old Guns; With Our Powers Combined
+        categories:
+          - Fallout 4 settlements
+          - Commonwealth Minutemen
+          - South Boston
+          - Fallout 4 military and research facilities
+          - United States Armed Forces locations
+        infobox: location
+claims:
+  - subject: The Castle
+    prop: containedIn
+    ref: South Boston
+    soft: true
+    quote: "[[South Boston]]"
+  - subject: The Castle
+    prop: resident
+    ref: Minuteman
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Minuteman]] (optional)"
+  - subject: The Castle
+    prop: leader
+    ref: McGann
+    soft: true
+    qualifiers: &a1
+      note: until 2240
+    quote: "[[McGann|General McGann]] (until [[Timeline (2200-2249)#2240|2240]])<br />[[Sole Survivor]] (optional)"
+  - subject: The Castle
+    prop: leader
+    ref: Timeline (2200-2249)
+    soft: true
+    qualifiers: *a1
+    quote: "[[McGann|General McGann]] (until [[Timeline (2200-2249)#2240|2240]])<br />[[Sole Survivor]] (optional)"
+  - subject: The Castle
+    prop: leader
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[McGann|General McGann]] (until [[Timeline (2200-2249)#2240|2240]])<br />[[Sole Survivor]] (optional)"
+  - subject: The Castle
+    prop: resident
+    ref: Ronnie Shaw
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Ronnie Shaw]] (optional)"
+  - subject: The Castle
+    prop: faction
+    ref: Commonwealth Minutemen
+    soft: true
+    qualifiers:
+      note: formerly, optional
+    rank: deprecated
+    quote: "[[Commonwealth Minutemen]] (formerly, optional)"
+  - subject: The Castle
+    prop: owner
+    ref: Commonwealth Minutemen
+    soft: true
+    qualifiers:
+      note: formerly, optional
+    rank: deprecated
+    quote: "[[Commonwealth Minutemen]] (formerly, optional)"

@@ -1,0 +1,235 @@
+{{for|the organization of the same name|The Institute|the sublocation named "The Institute" in-game|Institute concourse}}
+{{Infobox location
+|games            =FO4, FOSO
+|type             =institute
+|label            =Interior
+|image            =Institute Concourse.png
+|map marker       ='''The Institute'''
+|map marker image =FO4_Institute_Map_Marker.png
+|part of          =[[Cambridge]]
+|sections         =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsible-content">[[Institute Advanced Systems|Advanced Systems]]<br />[[Institute BioScience|BioScience]]<br />[[Institute concourse|Concourse]]<br />[[FEV lab]]<br />[[Old Robotics]]<br />[[Public works maintenance area|Public works]]<br />[[Institute reactor|Reactor]]<br />[[Institute Robotics|Robotics]]<br />[[Institute sublevel 21-D|Sublevel 21-D]]<br />[[Institute SRB|Synth Retention]]</div></div>
+|buildings        =
+|doctors          =[[Dean Volkert]]
+|leaders          =[[Shaun|Father]]<br />[[Sole Survivor]] (optional)
+|merchants        =[[Synth requisition officer]]<br />[[Synth cafeteria worker]]
+|owners           =Institute Directorate
+|factions         =[[The Institute]]
+|creatures        =[[Gorilla]]s
+|robots           =[[Synth]]s
+|quests           =See [[#Related quests|related quests]]
+|terminal         =[[The Institute terminal entries]]
+|cell name        =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsible-content">InstituteConcourse<br />InstituteBioScience (BioScience)<br />InstituteFEVlab (FEV Lab)<br />InstituteRobotics (Robotics)<br />InstituteSRB (SRB: Synth Retention)<br />InstituteAdvSystems (Advanced Systems)<br />InstituteOldRobotics01 (Old Robotics)<br />InstituteReactor (Reactor)<br />InstituteTunnel01 (Public works maintenance area)<br />InstituteCave (Sublevel 21-D)</div></div>
+|refid            =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsible-content">{{ID|0002a199}}<br />{{ID|00153797}} (BioScience)<br />{{ID|0019eea8}} (FEV Lab)<br />{{ID|00153796}} (Robotics)<br />{{ID|00153795}} (SRB: Synth Retention)<br />{{ID|00153794}} (Advanced Systems)<br />{{ID|0002d5ec}} (Old Robotics)<br />{{ID|000b36ae}} (Reactor)<br />{{ID|0015054f}} (Public works maintenance area)<br />{{ID|0013a2b1}} (Sublevel 21-D)</div></div>
+}}
+
+'''The Institute''' is a [[Fallout 4 locations|location]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]]. 
+
+==Background==
+The Institute is the hidden headquarters of the organization known as [[the Institute]], located deep underground. The Institute was built upon the [[C.I.T. ruins|ruins]] of the [[Commonwealth Institute of Technology]].<ref name="lscreen">[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"According to local history, the Institute formed from the remains of C.I.T., the Commonwealth Institute of Technology. But the college itself has lain in ruins for more than two centuries."''</ref> While the college itself lay in ruins for more than two centuries, at the time of the [[Great War]], those present took refuge underground.<ref name="lscreen" /> 
+
+The Institute was formally founded by the children of the original survivors from the C.I.T., who dug into the earth and built increasingly sophisticated residential facilities and laboratories, starting an ongoing process of infrastructure expansion.<ref>[[Sole Survivor]]: ''"Who built this place, originally? Has it been here long?"''<br />[[Allie Filmore]]: ''"{{Tooltip|The construction of the Institute is the work of generations of scientists. The original survivors of the war, our progenitors, took refuge in the basement of the old Commonwealth Institute of Technology. Over time, their sons and daughters dug deeper into the earth and built increasingly sophisticated habitats and laboratories.|Admiration}} {{Tooltip|It's a process that's still going on today. Even now, we're digging out tunnels for new facilities and infrastructure.|Admiration, affection}} Just think what this place will look like a hundred years from now. I hope I'm there to see it."''<br />([[AllieFilmore.txt|Allie Filmore's dialogue]])</ref>
+
+Due to the absence of sunlight, the Institute is perpetually illuminated by artificial means. A quiet time running from 10 p.m. to 6 a.m. has been established for the well-being of the inhabitants.<ref>[[Evan Watson]]: ''"In case anyone didn't mention it, quiet time runs from 10 p.m. to 6 a.m."''<br />([[EvanWatson.txt|Evan Watson's dialogue]])</ref> The Institute has its own day and night cycle system, as the window lights on the ceiling will close when it is considered night. The shutters also have holes or small lights in them which mimic stars.
+
+==Layout==
+===The Institute===
+[[File:Institute-Quarters-Fallout4.jpg|thumb]]
+{{Main|Institute concourse}}
+The main hub of the Institute, the concourse is a large cylindrical subterranean structure with four floors. Hallways wrap around the outside of the cylinder, with the central open atrium featuring trees, fountains, and a helix-shaped elevator to the surface levels where the teleporter is located. The four main divisions of the Institute (Advanced Systems, BioScience, Robotics, and Synth Retention) are along the perimeter of the concourse, as are residential areas and both traders.
+
+===Advanced Systems===
+[[File:Institute-AdvancedSystems-Room1.jpg|thumb]]
+{{Main|Institute Advanced Systems}}
+The Advanced Systems division specializes in applied physics, including plasma weaponry and teleportation, as well as other special projects, such as the [[Institute reactor]]. [[Evan Watson]], who gives the quest [[Appropriation]], is here. [[Shaun (synth)|Young Shaun]] can also be found here following the first meeting with [[Shaun|Father]]. The division's head is [[Madison Li]]. The area consists of a small central lab with multiple workstations, connected to which are a firing range used to test new weaponry, Madison Li's office, and the [[Repulsion device|forcefield]]-blocked entrance to the Institute reactor (an old C.I.T. experimental nuclear reactor), only accessible during the quests [[The Nuclear Option]] or [[Powering Up (Fallout 4)|Powering Up]].{{clear}}
+
+===BioScience===
+[[File:Institute-Bioscience-Fallout4.jpg|thumb]]
+{{Main|Institute BioScience}}
+The Bioscience division specializes in botany, genetics, and medicine, and is the primary supplier of [[water]] and edible [[food]]stuffs for [[the Institute]]. It cultivates highly specialized breeds of flora for use in food and medicine, and has started experimenting with creating synthetic animals, such as [[gorilla]]s. [[Isaac Karlin]], who gives the quest [[Building a Better Crop]], and [[Clayton Holdren]], who gives the quest [[Hypothesis]], are here. The division's head is Clayton Holdren. The area consists of a large central lab with a series of connected adjacent workshops and storerooms. The area consists of a large central lab with a series of connected adjacent workshops and storerooms, as well as two entrances to the [[FEV lab]]: a Master-locked terminal to deactivate a laser grid on the north side of the central lab, and a Novice-locked door in the back hallways to the east.
+{{clear}}
+
+===FEV lab===
+[[File:Institute FEV Lab.png|thumb]]
+{{Main|FEV lab}}
+The FEV lab is an abandoned section of the facility where the Institute tried to unlock the secrets of the [[Forced Evolutionary Virus|FEV]], and is the source of most of the [[Super mutant (Fallout 4)|super mutants]] in the Commonwealth.<ref name= "FEV research notes">[[FEV research notes]]</ref> The [[experimental serum]] that Virgil asks the player character to retrieve to cure his mutation is found here. The two entrances to the FEV lab, one via a Master-locked terminal and the other via a Novice-locked door, are in the BioScience division.{{clear}}
+
+===Old Robotics===
+[[File:Old Robotics.jpg|thumb]]
+{{Main|Old Robotics}}
+Old Robotics is a sealed, dilapidated section of the facility, only accessible during the quest [[The Nuclear Option]]. It's inhabited by many hostile synths and four [[laser turret]]s, which can be deactivated using a terminal. On the main floor, there is a [[Sentry bot (Fallout 4)|sentry bot]] which can be activated using the robotics terminal; it will fight the synths on the assembly floor, but will also be hostile to the player character. The exit is through a circular hatch in the back of the main assembly floor, which will lead to the BioScience division.{{clear}}
+
+===Public works===
+[[File:4n1m4L's test logs.jpg|thumb]]
+{{main|Public works maintenance area}}
+The public works are accessed from an underwater pipe due south of [[Ticonderoga]], which leads into a small flooded underground room. The rest of the sewer system is only accessible during the quest [[The Nuclear Option (Minutemen)|The Nuclear Option]] on behalf of the Minutemen.{{clear}}
+
+===Reactor===
+[[File:Institute-ReactorMain-Fallout4.jpg|thumb]]
+{{Main|Institute reactor}}
+The reactor room is only accessible through the Advanced Systems division during the quest [[The Nuclear Option]], or after completing the quest [[Mass Fusion]] for the Institute. Upon entering, a long sloped hallway leads to a larger room with the reactor in the middle, accessible by a catwalk. Depending on which faction the Sole Survivor chooses, the events that take place here will vary.{{clear}}
+
+===Robotics===
+[[File:Fo4 Institute Robotics.png|thumb]]
+{{Main|Institute Robotics}}
+The Robotics division specializes in the construction of third-generation synths. [[Alan Binet]], who gives the quest [[Pest Control (Fallout 4)|Pest Control]], is here, and is the division's head. The area consists of a single large room containing the Institute's massive synth assembler. A constant stream of synths are assembled in a central pool, then climb out and walk into the inaccessible processing section.{{clear}}
+
+===Sublevel 21-D===
+[[File:Institute Storage.png|thumb]]
+{{Main|Institute sublevel 21-D}}
+Sublevel 21-D is a very small area accessible only by an elevator in the concourse. It contains a storage room and heavy construction equipment being used to expand the Institute's infrastructure.{{clear}}
+
+===Synth Retention===
+[[File:Institute-SRBReclamationChambers-Fallout4.jpg|thumb]]
+{{Main|Institute SRB}}
+The Synth Retention division specializes in the recovery and rehabilitation of escaped synths. The division is the command and research space of the [[Synth Retention Bureau]]. [[Justin Ayo]], who eventually gives the quest [[Political Leanings]], and [[Alana Secord]], who gives the quest [[Reclamation]], are here. [[X6-88]] can also be found here if the [[Sole Survivor]] did not recruit him as a companion. The division's head is Justin Ayo. The area consists of a command center, armory, lobby, and reclamation chamber featuring a [[reclamation chair]].{{clear}}
+
+==Inhabitants==
+;Companions
+* [[X6-88]]
+
+; Residents
+{{Columns|3|
+* [[Alan Binet]] 
+* [[Alana Secord]]
+* [[Alice Thompson]]
+* [[Allie Filmore]]
+* [[Brendan Volkert]]
+* [[Clayton Holdren]]
+* [[Dean Volkert]] {{icon|doctor}}
+* [[Enrico Thompson]]
+* [[Evan Watson]]
+* [[Father]]
+* [[Isaac Karlin]]
+* [[Janet Thompson]]
+* [[Julia Thompson]]
+* [[Justin Ayo]]
+* [[Lawrence Higgs]]
+* [[Liam Binet]]
+* [[Madison Li]]
+* [[Max Loken]]
+* [[Nathan Filmore]]
+* [[Newton Oberly]]
+* [[Quentin Filmore]]
+* [[Rosalind Orman]]
+* [[T.S. Wallace]] {{icon|optional}}
+* [[William Moseley]] {{Icon|FO4FH}}
+}}
+
+;Synthetics
+{{Columns|3|
+* [[Eve]]
+* [[G9-81]]
+* [[Shaun (synth)]]
+* [[Synth cafeteria worker]] {{icon|merchant}}
+* [[Synth requisition officer]] {{icon|merchant}}
+* [[Z1-14]]
+}}
+
+;Generic Residents
+* 12 [[Institute scientist]]s
+* 7 [[Generation 3 synth|Gen 3 Synths]]
+* 4 [[Courser]]s
+* 7 [[Synth#Synth|Gen 2 Synths]]
+* 3 [[Synth#Synth|Gen 1 Synths]]
+
+==Notable loot==
+Loot will become unavailable if [[banished from the Institute]], or after completing [[The Nuclear Option]] for any of the three factions. See the section articles linked below for lists of items.
+{{Columns|3|
+* [[Institute Advanced Systems#Notable loot|Advanced Systems]]
+* [[Institute BioScience#Notable loot|BioScience]]
+* [[Institute concourse#Notable loot|Concourse]]
+* [[FEV lab#Notable loot|FEV lab]]
+* [[Old Robotics#Notable loot|Old Robotics]]
+* [[Public works maintenance area#Notable loot|Public works]]
+* [[Institute reactor#Notable loot|Reactor]]
+* [[Institute sublevel 21-D#Notable loot|Sublevel 21-D]]
+* [[Institute SRB#Notable loot|Synth Retention]]
+}}
+
+==Related quests==
+{{Columns|3|
+* [[A House Divided]]
+* [[Airship Down]]
+* [[Appropriation]]
+* [[Banished from the Institute]]
+* [[Building a Better Crop]]
+* [[End of the Line]]
+* [[From Within]]
+* [[Hypothesis]]
+* [[Inside Job]]
+* [[Institutionalized]]
+* [[Mankind - Redefined]]
+* [[Mass Fusion]]
+* [[Nuclear Family]]
+* [[Outside the Wire]]
+* [[Pest Control (Fallout 4)|Pest Control]]
+* [[Pinned]]
+* [[Plugging a Leak]]
+* [[Political Leanings]]
+* [[Powering Up (Fallout 4)|Powering Up]]
+* [[Reclamation]]
+* [[Synth Retention]]
+* [[The Battle of Bunker Hill]]
+* [[The Nuclear Option]]
+* [[Underground Undercover]]
+* [[Virgil's Cure]]
+* [[Forbidden Knowledge (Far Harbor)|Forbidden Knowledge]] {{Icon|FO4FH}}
+}}
+
+==Notes==
+* Fast traveling to or from this location only passes one minute of in-game time regardless of the distance traveled. In addition, a teleport effect will be visible after arrival.
+** This can be used to fast travel anywhere on the map with only two minutes passing in-game by going to the Institute before then teleporting to one's actual destination.
+** Teleportation works differently in [[Survival mode]]: the player can fast travel out of the Institute, but only to the [[C.I.T. ruins]]. However, they can teleport to the Institute no matter where they are.
+** Fast traveling will still be unavailable if the player is [[Encumbered]].
+* Companions will not be able to travel to the Institute, with the exception of X6-88.
+* If the Institute is destroyed, the radio station [[Classical Radio (Fallout 4)|Classical Radio]] will be shut down and become unavailable. However, songs from that station can still be played on any [[Jukebox (Fallout 4)|jukebox]] at any owned [[Fallout 4 settlements|settlement]].
+* Each resident's name is on the corresponding door, visible when the doors are closed.
+* Father will remain in the area where he is initially found.
+* Based on the player's decisions, [[Institute scientist]]s will have varying dialogue.
+* If one completes the Institute ending, upon returning to the Institute, there will be a memorial of Shaun in front of the Robotics section which the player character can interact with.
+
+==Appearances==
+The Institute appears in ''[[Fallout 4]]'' and ''[[Fallout Shelter Online]]''. The location is mentioned several times in ''[[Fallout 3]]'' and in [[Robert House|Mr. House]]'s [[A tragedy has befallen all mankind|obituary]] in ''[[Fallout: New Vegas]]''.
+
+==Behind the scenes==
+The Institute also appears in ''Minecraft'' as a location in the cross-promotional [[Fallout Mash-Up (Minecraft)|Fallout Mash-Up Pack]].
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} Before and even after the player character has become the director, if they are caught using Madison Li's terminal, all the Institute NPCs will become hostile, including X6-88.{{verify|verified}}
+* {{Platforms|pc}} A standalone elevator car may spawn in front of the stairs that are supposed to lead up to the reactor during [[The Nuclear Option (Minutemen)|The Nuclear Option]], preventing access to the reactor without using a jetpack or jump trick.
+* {{Platforms|pc,ps4}} [[Silver Shroud Radio]] can be received in the old Robotics section if the radio station is active during The Nuclear Option.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} X6-88 will on occasion be bugged, and may not travel back to the Institute with the player character, instead staying on the shores of [[Libertalia]].{{Verify|verified}}
+
+==Gallery==
+<gallery widths=200 captionalign="center">
+Institute-RelayRoom-Fallout4.jpg|Relay room
+Institute-FatherMemorial-Fallout4.jpg|Memorial to [[Shaun|Father]] after his death
+Art of Fo4 Institute interior.jpg|''Art of Fallout 4''
+Art of Fo4 Synth fabrication room.jpg|''Art of Fallout 4''
+Art of Fo4 Institute description.jpg|''Art of Fallout 4''
+Art of FO4 Institute Reactor.jpg|''Art of Fallout 4''
+Art of FO4 Institute Robotics.jpg|''Art of Fallout 4''
+FO4_Art_Institute_Interior_1.jpg|''Art of Fallout 4''
+FO4_Art_Institute_Interior_2.jpg|''Art of Fallout 4''
+FO4_Art_Institute_Interior_3.jpg|''Art of Fallout 4''
+FOSO Institute.png|''Fallout Shelter Online''
+Fallout magic Rustvale Bridge.png|''[[Magic: The Gathering]]'' card
+Fallout magic Temple of Epiphany.png|''Magic the Gathering'' card
+Fallout magic Temple of Epiphany Extended Art.png|Extended Art
+</gallery>
+
+==References==
+{{References}}
+
+{{Navbox The Institute}}
+{{Navbox locations FO4}}
+
+[[Category:Institute locations| ]]
+[[Category:Fallout 4 towns]]
+
+[[es:El Instituto (lugar)]]
+[[fr:L'Institut (lieu)]]
+[[pl:Instytut (miejsce)]]
+[[ru:Институт (локация)]]
+[[uk:Інститут (локація)]]
+[[zh:學院(地點)]]

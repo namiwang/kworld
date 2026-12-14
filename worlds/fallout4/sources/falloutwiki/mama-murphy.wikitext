@@ -1,0 +1,149 @@
+{{Infobox character
+|games       =FO4, FOSO, FOWW
+|mentions    =FOS
+|label       =Scarf
+|image       =Mama Murphy.jpg
+|label2      =No scarf
+|image2      =FO4 Mama Murphy hatless.png
+|label3      =FOSO
+|image3      =UITex_YS_C_Bg_HeroShare_MamaMurphy.png
+|race        =[[Human]] ([[psychic]])
+|gender      =Female
+|hair color  ={{tooltip|White|HairColor07White}}
+|eye color   ={{tooltip|Hazy blue|FemaleEyesHumanBlueHazy}}
+|hairstyle   ={{tooltip|Public Defender|HairFemale02}}
+|affiliation =[[Quincy ruins|Quincy]] (formerly)<br />[[Commonwealth Minutemen]]
+|role        =Fortune teller<br />[[Settler (Fallout 4)|Settler]]
+|location    =[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Museum of Freedom]]<br />[[Sanctuary Hills]] (optional)
+|quests      ='''[[Jewel of the Commonwealth]]'''<br />''[[The Sight]]''
+|level       =6
+|special     ={{SPECIAL|19,4,4,4,4,4,4}}
+|modspecial  ={{SPECIAL|19,4,4,4,4,4,4|lkmod=1}}
+|derived     ={{Derived stats|hp=190|ap=50}}
+|actor       =[[Maya Massar]]
+|dialogue    =[[MamaMurphy.txt]]
+|edid        =MamaMurphy
+|formid      ={{ID|00019fd8}}
+|refid       ={{ID|0001a4d9}}
+}}
+
+{{Quotation|Mama Murphy's good as her word, kid. No more chems. And no more Sight either.|Mamma Murphy to the [[Sole Survivor]]|sound=Mama_Murphy_Dialogue_NoMoreChems.ogg}}
+
+'''Mama Murphy''' is a [[Chems|chem]]-addicted fortune teller who allegedly wields a precognitive power called "[[the Sight]]". Formerly residing in the town of [[Quincy ruins|Quincy]] in [[the Commonwealth]] until it was attacked by the [[Gunners]] during the [[Quincy Massacre]], Murphy escaped along with [[Preston Garvey]] and her fellow [[Settler (Fallout 4)|settlers]] and eventually sheltered in the [[Museum of Freedom]] within [[Concord]]. She [[Fallout 4 characters|appears]] {{In|FO4}}.
+
+==Background==
+===Early life===
+Mama Murphy has supposedly possessed the ability of "the Sight" all her life, claiming it to be a supernatural power that she can only access from the use of chems. When taking any kind of chem, she is induced to a trance-like state in which she alleges being able to see fragments of the past and the future, and even nearby events in the present.<ref>The [[Sole Survivor]]: ''"That's incredible."''<br />Mama Murphy: ''"{{Tooltip|I can see a bit of what was, and what will be. And even what is, right now.|mystic / Surprised}} {{Tooltip|And right now I can see there's something coming. Drawn by the noise, and the chaos.|mystic, dire warning / Surprised}}"''<br />([[MamaMurphy.txt#9|Mama Murphy's dialogue]])</ref><ref>[[Game Show Gauntlet]] - "Who is the old psychic with the Minutemen?"</ref> In her youth, Murphy claims to have gotten into all sorts of adventures because of her power, out of a desire to protect the people she cares for, providing warnings of danger and advice on which courses of action to take.<ref name="note">[[Mama Murphy's note]]</ref> She also knows that her chem use takes a toll on her failing health, but she believes that the help she can provide to her friends and loved ones is far more important. According to Murphy, she was convinced once to stop by a "handsome young boy" she met in her youth, who believed her power caused her to be a "slave to something evil[.]" However, her distance from the Sight led to the pair being left vulnerable in an unspecified situation when they "need[ed] it most," of which her partner allegedly did not survive. This incident convinced Murphy to never stop using her power, and especially now that she is old, she believes her health is not important compared to the lives of others.<ref>The Sole Survivor: ''"Isn't there any way you can use the Sight without chems?"''<br />Mama Murphy: ''"{{Tooltip|Let me tell you a story, kid. Once, there was beautiful young girl, with a special power. Used to get in all kinds of crazy adventures.|Concerned}} {{Tooltip|She meets a handsome young boy, but he doesn't like her power. Thinks it makes her a slave to something evil. And so the power goes away, and it's not there when the girl and the boy need it most.|Depressed}} {{Tooltip|Now the boy's gone, and the girl's old. But she has friends. And her power keeps them safe. That's all that matters.|Concerned}}"''<br />([[MamaMurphy.txt#117|Mama Murphy's dialogue]])</ref><ref>The Sole Survivor: ''"No. You're an addict. You need help."''<br />Mama Murphy: ''"{{Tooltip|Oh not this again. Kid. Listen to me. I'm old. Even older than you'd think. If the chems are gonna kill me, then I say I've had a good run.|player is trying to get you to stop using chems / Irritated}} We'd have never made it this far without the Sight. We need it. You need it. It's part of who I am."''<br />([[MamaMurphy.txt#149|Mama Murphy's dialogue]])</ref>
+
+Mama Murphy claims that she was once a strong and ruthless fighter before her age caught up with her, specialized in unarmed combat to such a degree that she once ripped the head off of a raider using just her bare hands, earning her the nickname "Murphy the Madwoman."<ref>Mama Murphy: ''"{{Tooltip|I'm afraid I'm not much use in a fight anymore, but back in the day, folks used call me Murphy the Madwoman.|Joking, Friendly / Friendly}}"''<br />([[MamaMurphy.txt#81|Mama Murphy's dialogue]])</ref><ref>The [[Sole Survivor]]: ''"Buffout now?"''<br />Mama Murphy: ''"{{Tooltip|Surprised a frail thing like me wants a muscle chem? What if I told you I used to pack a pair of arms thicker than both your fists put together?|might be lying, might not be}} Ripped a Raider's head clean off once, I'll tell you. He he he. Buffout doesn't do much for me now, except help the Sight do its thing."''<br />([[MamaMurphy.txt#136|Mama Murphy's dialogue]])</ref> Another of her claims involved her killing a [[Deathclaw (Fallout 4)|deathclaw]] with just one bullet, and to have once had a bounty on her head placed by a raider she had double-crossed.<ref>[[Sturges]]: ''"{{Tooltip|That Deathclaw in Concord was bad news huh Mama? You ever seen one of those suckers before?|Curious, making conversation / Friendly}}"''<br />Mama Murphy: ''"{{Tooltip|Oh sure, plenty. One time I killed a Deathclaw all by myself, no power armor and fancy minigun, just a pipe pistol...and one bullet.|Playing up the story, but believing every word / Confident}}"''<br />Sturges: ''"{{Tooltip|You're telling me you killed a Deathclaw? With one bullet? Come on, who do you take me for?|Disbelief / Disbelief}}"''<br />Mama Murphy: ''"{{Tooltip|It's true. I might not look it, but back in the day I had quite the shot.|Proud, remembering fondly / Grateful}}"''<br />Sturges: ''"{{Tooltip|Yeah or quite the imagination...|Disbelief, muttering / Disbelief}}"''<br />([[Sturges.txt#94|Sturges']] and [[MamaMurphy.txt#96|Mama Murphy's dialogue]])</ref><ref>[[Marcy Long]]: ''"{{Tooltip|Hey Mama, how are you getting along?|Neutral}}"''<br />Mama Murphy: ''"{{Tooltip|Just fine. It's nice to finally settle down after spending so much time moving around.|Happy}}"''<br />Marcy Long: ''"{{Tooltip|Oh yeah? You spent a little time on the run when you were younger?|Joking / Amused}}"''<br />Mama Murphy: ''"{{Tooltip|Oh yes, you have to when there's a bounty on your head. A little elderly advice, don't double cross a raider. They hold long grudges.|Casual, regaling with fondness / Amused}}"''<br />Marcy Long: ''"{{Tooltip|Yeah, that's good advice...Sounds like quite the adventure.|Shocked, disbelief / Disbelief}}"''<br />Mama Murphy: ''"It was. Some day I'll tell you all about it."''<br />([[MarcyLong.txt#DialogueSanctuaryMarcyMurphy01|Marcy Long's]] and [[MamaMurphy.txt#DialogueSanctuaryMarcyMurphy01|Mama Murphy's dialogue]])</ref>
+
+===Life in Quincy and the Massacre===
+Hailing from [[Quincy ruins|Quincy]] in the southern [[The Commonwealth|Commonwealth]], her precognitive powers (and her related chem usage) were well-known to the townspeople, with [[Sturges]] and [[Jackson (Fallout 4)|Mayor Jackson]] stepping in to take care of her and often confiscating her chems to try and prevent her from overuse. Though not everyone believed she was sane courtesy of said chems, her visions came true enough of the time for her to be taken seriously. As such, when she predicted the town would come under siege, Sturges and Mayor Jackson took it seriously enough to call for help from the [[Commonwealth Minutemen]]. Mama Murphy hoped that alerting the mayor would change the outcome of the disaster she saw in her vision, but ultimately it was not enough to save Quincy and its people.<ref>[[Quincy ruins terminal entries#Mama Murphy|Quincy ruins terminal entries; Long's terminal, Mama Murphy]]</ref><ref>[[Quincy ruins terminal entries#Mama Murphy's vision|Quincy ruins terminal entries; Sturges's terminal, Mama Murphy's vision]]</ref><ref name="note" /> In the resulting [[Quincy Massacre]] in [[Timeline (2250-2300)#2287|2287]], the mercenary group called the [[Gunners]] overwhelmed the town and the Minutemen reinforcements led by [[Ezra Hollis]] and [[Preston Garvey]] (the Gunners offensive was helped by [[Clint|a defector]] from the Minutemen). Though most of her neighbors were killed by the mercenaries, Mama Murphy managed to escape, forced to flee the town alongside Preston and the few remaining survivors.<ref name="massacre">The [[Sole Survivor]]: ''"What was the Quincy Massacre?"''<br />[[Preston Garvey]]: ''"{{Tooltip|I thought everyone in the Commonwealth knew about that by now.|bitterly - this is one of the worst moments of your life you're about to retell / Somber}} {{Tooltip|Where the Minutemen betrayed each other, and the people they were supposed to protect.|bitterly - note that they betrayed BOTH each other and the people they were supposed to protect - a single thought / Angry}} {{Tooltip|I was with Colonel Hollis's group. A mercenary group called the Gunners was attacking Quincy; the people there called for the Minutemen to help.|starting a painful story - all your friends died in this battle / Somber}} {{Tooltip|We were the only ones that came. The other groups... they just turned their backs. On us, and the folks in Quincy.|bitterly - you still can hardly believe the other Minutemen didn't help you / Disgust}} {{Tooltip|Only a few of us got out alive. Colonel Hollis was dead. So I ended up in charge of the survivors.|somberly - remembering one of the worst moments of your life / Somber}} {{Tooltip|We never found a safe place to settle. One disaster after another... you saw how it ended, in Concord.|rerecord - more depressed/hopeless feeling - describing a terrible time just past / Depressed}}"''<br />([[PrestonGarvey.txt#1828|Preston Garvey's dialogue]])</ref>
+
+===Flight to Concord===
+The survivors traveled across the wastes looking for sanctuary, but one disaster after another kept pushing them further northwest until they ended up in [[Lexington]] and eventually [[Concord]]. They found no respite in either place, first losing many of their group to [[Feral ghoul (Fallout 4)|feral ghouls]] in Lexington, and then attacked by [[Raiders (Fallout 4)|raiders]] who tracked them from Lexington to Concord. Now trapped and besieged inside the [[Museum of Freedom]], Mama Murphy remains one of the last five survivors from Quincy, alongside Preston, Sturges, and [[Jun Long|Jun]] and [[Marcy Long]].<ref name="massacre" /> Despite the circumstances, she continues to hold out hope, having seen in one of her visions that [[Sole Survivor|a savior]] would come to take them to a [[Sanctuary Hills|place of sanctuary]] where they could finally settle down and rest.<ref>The [[Sole Survivor]]: ''"What happens now?"''<br />[[Preston Garvey]]: ''"{{Tooltip|For the longest time, Mama Murphy's had a vision of a place called "Sanctuary." Some old neighborhood... but one we can make new again.|Puzzled}} {{Tooltip|Why don't you come with us? I could really use your help.|hopefully / Confident}}"''<br />([[PrestonGarvey.txt#1600|Preston Garvey's dialogue]])</ref>
+
+Unbeknownst to the group, Mama Murphy was actually the reason for the attack by the raiders from Lexington. Years prior, she had spent time with their leader, [[Jared]], when he was young, and foresaw with the Sight that he would be kidnapped by raiders and become a "monster." When this came true, Jared became convinced of Mama Murphy's powers and experimented for years with chems to replicate it, to no success, though his access to chems garnered a seemingly endless supply of recruits for his raider gang. Upon being told that a woman matching her description was in Lexington, he became determined to capture her so that he could discover her secrets, and sent his lieutenant [[Gristle]] to assault the refugees and bring her to him, leading to their being cornered in the Museum.<ref>[[Corvega assembly plant terminal entries#Stumped|Corvega assembly plant terminal entries; Jared's terminal, Stumped]]</ref><ref>[[Corvega assembly plant terminal entries#She's Here!|Corvega assembly plant terminal entries; Jared's terminal, She's Here!]]</ref>
+
+==Interactions with the player character==
+===Interactions overview===
+{{Interactions FO4
+|essential       =yes
+|temp companion  =
+|perm companion  =
+|perk            =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =* '''[[Jewel of the Commonwealth]]'''
+* [[The Sight]]
+|quests involved =
+}}
+
+===Quests===
+* [[Jewel of the Commonwealth]]: After helping her group to escape Concord during the quest [[When Freedom Calls]], Mama Murphy will suggest that the player character go to [[Diamond City]] to find more information about Shaun.
+* [[The Sight]]: In exchange for drugs, Mama Murphy will use her gift to reveal some parts of the Sole Survivor's future, which can be done a total of five times. Giving her the final chem, [[Psycho (Fallout 4)|Psycho]], causes her to die.
+** Giving Mama Murphy chems during the quest [[Unlikely Valentine]] will reveal the password to get past [[Skinny Malone]] and [[Darla (Fallout 4)|Darla]] without violence. Without it, one will have to pass a speech check or fight their way past.
+** Giving Mama Murphy chems during the quest [[Getting a Clue]] will reveal the location of [[Fallout 4 keys|Kellogg's keys]]. Without it, one will need to pick the lock or steal the key from a safe in [[McDonough|McDonough]]'s desk. Giving her chems a second time will reveal the location of the switch to enter [[Conrad Kellogg|Kellogg]]'s stash.  
+** Giving Mama Murphy chems during the quest [[Reunions]] will grant the perk "Foreknowledge" which causes [[Conrad Kellogg|Kellogg]] to deal 25% less damage to the player character. The perk does not have an icon and will remain even after Kellogg's death. The perk has a slight misspelling in its description, spelling Kellogg's name with only one "g." 
+** Giving Mama Murphy chems during the quest [[Hunter Hunted (Fallout 4)|Hunter/Hunted]] will give the player character the deactivation code for the [[Z2-47|courser]] encountered and provides a new interaction with him.
+
+===Other interactions===
+* During [[When Freedom Calls]], if [[Dogmeat (Fallout 4)|Dogmeat]] was recruited as a [[Fallout 4 companions|companion]] at the [[Red Rocket truck stop]] and brought to the Museum, she will reveal Dogmeat's name. 
+* Passing an orange Charisma check when first speaking with her during When Freedom Calls, she will hint at foreseeing the later appearance of the [[Deathclaw (Fallout 4)|deathclaw]] outside the Museum.
+* Upon completing When Freedom Calls, Mama Murphy commends the Sole Survivor's success and reports the player character's son is alive somewhere in the Commonwealth.
+* After the main quest is completed, Mama Murphy can be given chems to provide insight into the ending the player character chose, provided she hasn't been convinced to give up chems.
+* If the Sole Survivor persuades her to quit chems, Mama Murphy will say "Mama Murphy is as good as her word kid. No more chems, and no more Sight either."
+
+==Inventory==
+{{Inventory
+|apparel   =[[Beaded blazer]]
+|weapon    =
+|otheritem =
+|ondeath   =empty
+}}
+
+==Notes==
+* Preston Garvey, [[Piper Wright|Piper]], [[Danse]], [[Curie]], [[Strong]], [[Codsworth]], [[Nick Valentine]], and [[Benign Intervention|post-rehab]] [[Cait]] disapprove of giving or agreeing to find drugs for Mama Murphy. Convincing her to quit will conversely result in major approval risings.
+* [[John Hancock|Hancock]] and pre-rehab Cait approve of giving Mama Murphy drugs. 
+* Jun and Marcy Long will mourn the loss of Mama Murphy should she die from the Psycho overdose, with Marcy often berating the Sole Survivor and, by extension, Preston Garvey for not stopping her. Jun will seem even more depressed, bemoaning the losses the settlers have felt from their journeys. 
+* After quitting drugs, Mama Murphy will be like any other settler and work in Sanctuary. If the player character tries to change her apparel, her standard clothes and unique turban (which is part of the suit) will remain hidden and unobtainable in her [[inventory]] and cannot be worn again by conventional means. Her clothes are unique to her and cannot be seen being worn by any other character in the game.
+* According to ''[[Fallout Shelter]]'', Mama Murphy is a psychic.
+* Mama Murphy's old apartment, which contains [[Mama Murphy's note]] and chem stash, can be found on the top floor of the [[Quincy apartments]].
+* Mama Murphy appears in the ''[[Fallout Shelter Online]]'' mission "Mysterious Granny." During this mission's events, she meets the [[Commonwealth Minutemen]] while being held hostage by a group of raiders who view her as a reincarnation of a god, but also want to sacrifice her to a "bread machine" god who they viewed as their true god. During this time, she is also held hostage at the [[Drumlin Diner (Fallout 4)|Drumlin Diner]] with a ghoul named Tommy. She is rescued by the Minutemen and joins them.
+
+==Appearances==
+Mama Murphy appears {{In|FO4}}, {{In|FWW|noin}}, {{In|FOSO|noin}}, and {{In|FORPG}} supplement book ''[[Settler's Guide Book]]''. She is also mentioned in [[Game Show Gauntlet]] {{In|FOS}}.
+
+==Behind the scenes==
+* Some concept art of Mama Murphy features her as African American. In-game, she is Caucasian.
+* Mama Murphy would originally have used a wheelchair. This character element went through several changes once developers realized she would need to travel on stairs, and the wheelchair was changed to a hovering Mr. Handy which she would ride. This was later decided to be too distracting, so she was made to be able to walk normally (albeit needing to sit and rest more often).<ref group="Non-game">''[[The Art of Fallout 4]]'' pg. 142</ref>
+* [[Ray Lederer]], an artist on ''Fallout 4'' who created the visual concepts for many characters, notes that in his mental design backstory, Mama Murphy knitted the green scarves on the outfits worn by [[Piper Wright]], Preston Garvey and other characters associated with them.<ref group="Non-game">[https://www.facebook.com/rayledererart/photos/a.2604572796260577/2622951747756015/ Ray Lederer Art on Facebook]</ref>
+* Mama Murphy is voiced by actress [[Maya Massar]]. In localized versions of the game, Mama Murphy's voice is dubbed by Silvana Fantini (Italian).
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} If [[Mama Murphy's chair]] is not crafted properly, she will be stuck sitting in the chair in the ceiling of the house in Sanctuary that has the main workbench attached. She will be above the kitchen with (usually) only her feet showing. Shooting her feet should lead to her falling out of the chair; this will allow the use of "edit" mode to bring the chair out of the ceiling and on the floor. She will then spawn back in normally and sit in her chair as normal. If the player character fails to shoot her feet, they will need to find a way to press the action button to talk to her and convince her off drugs. {{verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} She may become non-assignable, like [[Sturges]]. On PC, a similar fix to solve the problem with Sturges can be used on her: Use the [[Fallout 4 console commands|console command]] {{console|setpv bcommandable 1}} on her, fast travel far away, and after a while go back to Sanctuary. The "Command" option should be available on her after that in Workshop Mode. {{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} She might refuse to get in her chair just standing next to it. When the player tries to speak to her she will tell the player that she needs to sit down, no other interactions can be made with her. There are two possible ways to fix this:{{Verify|verified}}
+**Scrapping and rebuilding the chair may fix this bug. Once scrapped, the chair will become available to rebuild after waiting or sleeping for an hour.{{Verify|verified}}
+** {{Platforms|pc}} By opening the console, selecting Murphy and typing {{Console|command=setpqv ebe71 var_MamaInChair 1}}.{{Verify|verified}}
+* {{Platforms|pc}} Sometimes the vision the player character gets from her is not about the current quest, but refers to some older one. For example, during [[Hunter Hunted (Fallout 4)|Hunter/Hunted]], she might give them a clue to get the key for Kellogg's Diamond City house which corresponds to the already finished [[Reunions]].{{Verify|verified}}
+
+==Gallery==
+<gallery captionalign="center">
+Mama Murphy in chair.png|Concept art from ''[[The Art of Fallout 4]]''
+Mama Murphy concept art.png|Concept art from ''The Art of Fallout 4''
+Fallout 4 VR Promo Art.jpg|''[[Fallout 4 VR]]'' promo art
+Ana-roman-mama-murphy-01.jpg|{{In|FWW|noin}} model by Ana Roman
+Ana-roman-mama-murphy-02.jpg|''Fallout: Wasteland Warfare'' model by Ana Roman
+FSO Mama Murphy dialogue.png|Mama Murphy's dialogue icon {{In|FOSO}}
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group="Non-game"}}
+
+{{Navbox Concord}}
+{{Navbox characters FO4}}
+
+[[Category:Fallout 4 human characters]]
+[[Category:Concord characters]]
+[[Category:Commonwealth Minutemen characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Fallout Shelter Online characters]]
+[[Category:Fallout: The Roleplaying Game characters]]
+
+[[de:Mama Murphy]]
+[[es:Mamá Murphy]]
+[[fr:Mama Murphy]]
+[[pl:Mamuśka Murphy]]
+[[pt:Mama Murphy]]
+[[ru:Матушка Мёрфи]]
+[[uk:Матінка Мерфі]]
+[[zh:墨菲老媽]]

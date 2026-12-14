@@ -1,0 +1,261 @@
+{{For|about=the ''Fallout 4'' location|the quest|Sanctuary}}
+{{Infobox location
+|games            =FO4
+|type             =sanctuary hills
+|image            =Fo4 Sanctuary Hills Overview.png
+|map marker       ='''Sanctuary'''
+|map marker image =FO4 map Sanctuary.jpg
+|signage          =SignSanctuaryHill01 d.png
+|local map        =
+|other names      =Sanctuary
+|part of          =[[The Commonwealth]]
+|sections         =[[Minutemen Monument]]<br />[[Misty Lake]]<br />[[Old North Bridge]]
+|buildings        =[[Root cellar]]<br />[[Sole Survivor's house]]<br />[[Rosa residence]] {{cut}}
+|doctors          =
+|crafting         =[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking station (Fallout 4)|Cooking station]]<br />[[Power armor station (Fallout 4)|Power armor station]]<br />[[Weapons workbench (Fallout 4)|Weapons workbench]]<br />[[Workshop (Fallout 4)|Workshop]]
+|leaders          =[[Sole Survivor]] (optional)
+|merchants        =[[Trashcan Carla]] (optional, traveling)
+|owners           =
+|founded by       =Sole Survivor (optional)<br />Preston Garvey and [[Quincy ruins|Quincy]] refugees (optional)
+|factions         =''Pre-War'':<br/>[[United States Army]]<br />''Post-War'':<br/>[[Commonwealth Minutemen]] (optional)<br />[[Nuka-World raiders]] (optional) {{Icon|FO4NW}}
+|creatures        =[[Radroach (Fallout 4)|Radroaches]]<br />[[Bloatfly (Fallout 4)|Bloatflies]]<br/>[[Brahmin (Fallout 4)#Pack brahmin|Brahmin]] (optional, periodically)
+|robots           =[[Codsworth]]
+|quests           =[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The Molecular Level]] (optional)<br/>''[[The Sight]]''<br/>''[[Familiar Faces]]''<br/>{{Icon|FO4CC}} [[Way Back Home (quest)|Way Back Home]]
+|terminal         =[[Sanctuary Hills terminal entries#Ledger terminal|Ledger terminal]]<br/>[[Sanctuary Hills terminal entries#Family terminal|Family terminal]] {{Icon|cut}}<br/>[[Sanctuary Hills terminal entries#Restoration project terminal|Restoration project terminal]] {{Icon|cut}}
+|cell name        =PrewarSanctuaryExt01 (pre-War)<br />SanctuaryExt (post-War)<br />SanctuaryExt02<br />SanctuaryExt03<br />SanctuaryExt04<br />SanctuaryExt05<br />SanctuaryExt06<br />SanctuaryExt07<br />SanctuaryExt08<br />SanctuaryExt09<br />SanctuaryExt10<br />POICC01 (northwest)<br />POIRJ03 (raider outpost north)
+|refid            ={{ID|000a801d}} (pre-War)<br />{{ID|0000dd60}} (post-War)<br />{{ID|0000dd3f}}<br />{{ID|0000dd61}}<br />{{ID|0000dd81}}<br />{{ID|0000dd3e}}<br />{{ID|0000dd5f}}<br />{{ID|0000dd40}}<br />{{ID|0000dd3d}}<br />{{ID|0000dd5e}}<br />{{ID|0000dd82}}<br />{{ID|00dd1d}} (northwest)<br />{{ID|00dcfc}} (raider outpost north)
+}}
+
+'''Sanctuary Hills''', also simply known as '''Sanctuary''', is a [[Fallout 4 locations|location]] and possible [[Fallout 4 settlements|settlement]] in [[the Commonwealth]].
+
+==Background==
+===Pre-War===
+Before the [[Great War]], Sanctuary Hills was a suburban neighborhood of [[Concord]], [[State#Massachusetts|Massachusetts]], featuring modern homes built according to the [[House of Tomorrow]] design concept. The area was separated from the main town given its location on a small island surrounded by [[Misty Lake]], connected by a wooden bridge. Prior to the Great War, [[Vault-Tec Corporation|Vault-Tec]] constructed [[Vault 111]] near Sanctuary Hills as part of its nationwide vault construction program. During its construction, Vault-Tec promoted reservations to local residents, although some remained skeptical about whether securing entry to the vault was worthwhile.<ref>[[Callahan (female)|Mrs. Callahan]]:''"Close call, huh? And to think, I thought building the Vault in the neighborhood was a bad idea..."''<br/>([[MQ101MrsCallahan.txt|Mrs. Callahan's dialogue]])</ref> During this period, Sanctuary Hills was home to several residents with ongoing personal activities. One resident, [[Hawthorne (mentioned)|Hawthorne]], was a drug dealer who sold to customers across the region,<ref>[[Sanctuary Hills terminal entries#Ledger terminal|Sanctuary Hills terminal entries, Ledger terminal]]</ref> while the [[Rosa residence|Rosa]] family was in the process of restoring a [[Corvega]].<ref>[[Red Rocket truck stop terminal entries#Rosa Restoration|Red Rocket truck stop terminal entries; Red Rocket terminal, Rosa Restoration]]</ref><ref group="Non-canon">{{Icon|cut}} [[Sanctuary Hills terminal entries#Restoration project terminal|Sanctuary Hills terminal entries, Restoration project terminal]]</ref> Among its residents was the [[Sole Survivor]], who lived in a [[Sole Survivor's house|blue house]] with their spouse, their son [[Shaun]], and their robot butler [[Codsworth]].<ref group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]]'' Collector's Edition p. 258: ''"[1.02] SANCTUARY''<br />''Growing from the ruins of Sanctuary Hills, the prewar neighborhood your family used to call home, is a new settlement, a beacon of hope for the downtrodden and the new base of operations for the Minutemen."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map Zone 1]])</ref>
+
+On [[Timeline (2050-2099)#2077|Saturday, October 23, 2077]], many families were just beginning their weekend routines when their radios and television sets began reporting nuclear detonations in [[State#New York|New York]] and [[Pennsylvania]]. At 9:47 a.m., the nearby city of [[Boston]] was hit (in particular an industrial area to the south later known as the [[Glowing Sea]], among [[Cambridge crater|other possible smaller strikes]]), forcing everyone to flee. Following the nuclear alert, [[United States Army]] personnel were deployed to the town, establishing military control over the evacuation. The deployment included multiple [[Soldier (Fallout 4)|power armored units]], several [[Armored personnel carrier|armored personnel carriers]] and a [[Vertibird (Fallout 4)|vertibird]]. [[Officer (Fallout 4)|Soldiers]] alongside [[Vault-Tec security]] stationed at the entrance to Vault 111 remained outside, escorted residents with Vault 111 reservations to the shelter, while preventing those without reservations from entering and enforcing the exclusion with lethal force. Most attempted to enter the underground shelter of Vault 111, but only a select number who reserved space were able to make it inside in time before the nuclear missiles impacted and devastated the area.<ref>Events of [[War Never Changes]].</ref>
+
+===Post-War===
+After the nuclear apocalypse, Sanctuary Hills was left to decay, with several of the original homes collapsing into rubble and others falling into various states of disrepair over the centuries. In the immediate aftermath, Codsworth and the [[Vault-Tec rep]] were among the few survivors who remained in the area. Those who survived the initial blast left the neighborhood or were [[Ghoul|ghoulified]],<ref>The [[Sole Survivor]]: ''"They came into the Vault... Maybe you saw them? Armed... wearing strange outfits?"''<br/>[[Codsworth]]: ''"Only Ms. Rosa's boy, running around in his Halloween costume, more than a week early. I swear, the nerve of that woman leaving her brat unsupervised. Not like you, mum. You're the perfect mother. And sir is... oh, where is sir, by the by?"''<br/>([[Codsworth.txt|Codsworth's dialogue]])</ref> the rep also left after a year over his frustration with the Mister Handy's optimism.<ref>[[Sole Survivor]]: ''"You met Codsworth? What did he say?"''<br />[[Vault-Tec rep]]: ''"Welcome to our happy home, sir. Can I get you a drink? Cheerio! Just like that, over and over again. He was the only one still alive that I could talk to. A year went by before I couldn't take it anymore!"''<br />([[VaultTecRepGoodneighbor.txt|Vault-Tec rep's dialogue]])</ref> Other people lived in the town over time, leaving signs of habitation such as [[Fallout 4 crafting|crafting stations]], refurnished housing and a small [[Melon (Fallout 4)|melon]] farm behind one of the houses, but by late [[Timeline (2250-2300)#2287|2287]], Codsworth was its only inhabitant, sticking to a routine of trying (and failing) to maintain the neighborhood and pretend nothing was wrong. Due to its relative isolation and lack of valuable resources, Sanctuary Hills attracted little interest from other groups around the Commonwealth and remained largely undisturbed.<ref>[[Danse|Paladin Danse]]: ''"Are you from a local settlement?"''<br/>The [[Sole Survivor]] ''"I'm from Sanctuary Hills... on the other side of Concord."''<br>Paladin Danse: ''"I've seen the location on our maps, but I've never visited the area myself. There isn't much over there for us to collect."''<br/>([[BoSPaladinDanse.txt|Paladin Danse's dialogue]])</ref>
+
+In late 2287, a group of refugees from [[Quincy ruins|Quincy]], under the command of [[Preston Garvey]] of the [[Commonwealth Minutemen]], fled their home after the [[Quincy Massacre]] perpetrated by the [[Gunners]] and went in search of a new place to live. During their journey, [[Mama Murphy]] used her alleged [[psychic|psychic abilities]] to reveal a place named "Sanctuary" where they could establish a safe haven. When she told the group of its existence, while [[Marcy Long]] remained skeptical as the group's situation continued to worsen the longer they traveled in search of it, the others were willing to follow the rumor.<ref>[[Marcy Long]]: ''"{{Tooltip|I can't believe we're going to Sanctuary just because Mama Murphy had a 'vision'.|player just rescued you, and you're heading for Sanctuary / Disgust}}"''<br />([[MarcyLong.txt|Marcy Long's dialogue]])</ref>
+
+===Resettlement===
+:''The following is based on player-dependent gameplay events in Fallout 4''.
+Around two centuries after the Great War, Sanctuary Hills can receive a new, permanent wave of resettlement if the Sole Survivor [[When Freedom Calls|rescues the Quincy refugees]] from their shelter in [[Concord]] and helps them [[Sanctuary|establish a settlement]] in the former neighborhood, where settlers initially subsist on rations while developing defenses and sustainable sources of food and water.<ref>[[Sturges]]: ''"I hope you don't mind me asking for some more help... but our food supplies are running low. If we're going to settle here, we'll need to get some crops established."''<br/>([[Sturges.txt|Sturges' dialogue]])</ref> Following its establishment, word reaches [[Travis Miles]] who announces it on [[Diamond City Radio]].<ref name="DCRStory">[[Travis Miles]] ([[Diamond City Radio]]): ''"If you, uhh, get tired of... living in Diamond City, and you maybe want an... adventure or something... I guess you have a new option. The settlement of, uhh, Sanctuary has I guess been founded to the, uhh, the northwest. Good luck to them, with... you know, the whole surviving thing. Also it sounds like maybe the, uhh... the Minutemen were involved in this. I thought... well, I thought they were kind of done for... But I guess not, so... uhh... good for them."''<br />([[TravisMiles.txt|Travis Miles' dialogue]])</ref> Due to the town's close proximity to the local [[Drumlin Diner (Fallout 4)|Drumlin Diner]] trading post managed by [[Trudy (Fallout 4)|Trudy]], [[Trashcan Carla]] will be willing to integrate the town into the trade route used by her merchant caravan from [[Bunker Hill]] if she is met by the Sole Survivor on the road.
+
+The Sole Survivor can also potentially turn the renewed Sanctuary Hills into a temporary headquarters for the Commonwealth Minutemen if they agree to Preston's request to become the militia's new general, which lasts until they can later lead a squad to [[Taking Independence|retake the former Minutemen HQ]] at [[the Castle]].<ref>[[Preston Garvey]]: ''"Well-fortified, centrally-located, and most important - it has a powerful radio transmitter we can use to broadcast to the whole Commonwealth."''<br/>The [[Sole Survivor]]: ''"I don't see how that helps us. We already have an HQ."''<br/>([[PrestonGarvey.txt|Preston Garvey's dialogue]])</ref>
+
+==Layout==
+Situated on an island in the middle of [[Misty Lake]], Sanctuary Hills is primarily accessible by a small footbridge from [[Vault 111]] to the northwest and by the main road over the [[Old North Bridge]] leading past the [[Red Rocket truck stop]] towards Concord to the south. The [[Minutemen Monument]] stands near the bridge. The neighborhood itself is built along a single road which ends in a cul-de-sac.
+
+There are multiple safes and lootable items to be found in Sanctuary. Starting from the bridge leading out of the community, there is a floor safe (Advanced) hidden under a dresser in the blue house to the north of the road. In the yellow house at the curve of the street, there is a terminal (Novice) and a safe (Novice) with a [[Fallout 4 traps#makeshift bomb|makeshift bomb]] on the top and [[Fallout 4 traps#Tension trigger|tension trigger]] affixed to the lefthand side.
+
+In the blue house next to the yellow one are a [[Nuka-Cherry (Fallout 4)|Nuka-Cherry]] in the fridge, a first aid box in the bathroom, and a locked suitcase (Novice) in the bedroom. In the Sole Survivor's house, the player character can find an issue of ''[[Grognak the Barbarian (Fallout 4)|Grognak the Barbarian]]'' on the kitchen table and the ''[[You're SPECIAL!]]'' book under the dresser in Shaun's room. There is a safe (Novice) in the house and a [[root cellar]] around the back of the following house down the street; just before the roundabout. The house south of the roundabout has a floor safe (Novice) hidden under the baby bed.
+
+The root cellar is a shelter built under a neighboring property, two houses up from the Sole Survivor's house in 2287. It appears that the owner, [[Jahani]], was not able to reserve a space in a Vault and so made his own shelter. The door can be found at the back of the house, just before the cul-de-sac in the northeast of Sanctuary Hills. It is next to a bush of wild mutfruit plants. There is a duffle bag containing leveled loot on the roof of the same house, accessible via the fallen tree to the rear of the house.
+
+==Settlement==
+Sanctuary Hills can become a potential [[Fallout 4 settlements|settlement]] immediately after leaving Vault 111. If [[When Freedom Calls]] is completed, Preston Garvey and the other Quincy refugees will come to the settlement as new settlers. From there, after either escorting them there personally or returning at a later time, the quest [[Sanctuary]] will be triggered, which serves as a simplistic introduction to the settlement system and how to make beds, plant crops, acquire water, and set up defenses in Sanctuary Hills. Nine of the houses cannot be scrapped, but five of the houses are fully scrappable, leaving bare foundations to build on.
+
+The settlement is equipped with several pre-existing crafting stations:
+{{columns|2|
+* [[Armor workbench (Fallout 4)|Armor workbench]]
+* [[Chemistry station (Fallout 4)|Chemistry station]]
+* [[cooking station (Fallout 4)|Cooking station]]
+* [[Power armor station (Fallout 4)|Power armor station]]
+* [[Weapons workbench (Fallout 4)|Weapons workbench]]
+}}
+
+==Inhabitants==
+===Pre-War===
+{{columns|3|
+* [[Able (male)|Mr. Able]]
+* [[Able (female)|Mrs. Able]]
+* [[Baker (mentioned)|Baker]] {{icon|mentioned}}
+* [[Codsworth]]
+* [[DiPietro]]
+* [[Hawthorne (mentioned)|Hawthorne]] {{icon|mentioned}}
+* [[Jahani]] {{icon|mentioned}}
+* [[Nora]] and [[Nate]] ([[Sole Survivor]])
+* [[Rosa (Fallout 4)|Ms. Rosa]]
+* [[Chris Rosa]]
+* [[Russell|Mr. Russell]]
+* [[Shaun]]
+* [[Smith (Sanctuary Hills)|Mr. Smith]]
+* [[Whitfield (male)|Mr. Whitfield]]
+* [[Whitfield (female)|Mrs. Whitfield]]
+* [[Sumner (male)|Mr. Sumner]]
+* [[Sumner (female)|Mrs. Sumner]]
+* [[Donoghue (male)|Mr. Donoghue]]
+* [[Donoghue (female)|Mrs. Donoghue]]
+* [[Neighbor|Unnamed neighbors]]
+}}
+
+===Post-War===
+{{columns|3|
+* [[Codsworth]]
+* [[Jun Long]]<sup>1<sup>
+* [[Marcy Long]]<sup>1<sup>
+* [[Mama Murphy]]<sup>1<sup>
+* [[Preston Garvey]]<sup>1<sup>
+* [[Sturges]]<sup>1<sup>
+* [[Trashcan Carla]]<sup>2<sup>
+* [[Vault-Tec rep]]<sup>3</sup> (formerly)
+}}''{{small|<sup>1</sup>After completing the quest When Freedom Calls.<br/><sup>2</sup>Periodically after being encountered for the first time outside [[Drumlin Diner (Fallout 4)|Drumlin Diner]].<br/><sup>3</sup>If convinced to leave [[Goodneighbor]].}}''
+
+==Notable loot==
+* ''[[Grognak the Barbarian (Fallout 4)|Grognak the Barbarian]]'' issue #3 – On the kitchen counter of the Sole Survivor's house.
+* ''[[You're SPECIAL!]]'' – In [[Shaun]]'s bedroom, under the dresser. Grants +1 to the selected [[Fallout 4 SPECIAL|SPECIAL]] attribute.
+* Three [[Gold bar (Fallout 4)|gold bars]] - Found around and on the safe in the root cellar.
+* [[Flare gun (Fallout 4)|Flare gun]] - Given by [[Preston Garvey]] after completing [[The First Step]].
+
+==Related quests==
+{{columns|3|
+* [[War Never Changes]]
+* [[Out of Time]]
+* [[When Freedom Calls]]
+* [[The First Step]]
+* [[Sanctuary]]
+* [[The Molecular Level]] (optional)
+* ''[[The Sight]]''
+* ''[[Familiar Faces]]''
+* {{Icon|FO4CC}} [[Way Back Home (quest)|Way Back Home]]
+}}
+
+==Notes==
+* Attempting to leave pre-War Sanctuary Hills via any method other than evacuating to [[Vault 111]] will cause a premature atomic warhead detonation, resulting in an instant death.
+* If the [[Workshop (Fallout 4)|workshop]] is not activated before the Minutemen settle in, Sanctuary Hills cannot be claimed until [[When Freedom Calls]] is completed, as the settlers will not be allied to the player.
+* On a small island in the river, southwest of Sanctuary Hills, one can find an [[Armored personnel carrier (Fallout 4)|APC]] surrounded by several barrels of radioactive waste; there is a first aid box inside, a dirty Army helmet next to a dead soldier, a box of ammo hidden between waste containers, and some glowing fungus.
+* [[Travis Miles]] will only announce the founding of the settlement by the Minutemen on [[Diamond City Radio]] after completing the quest [[Sanctuary]].<ref name="DCRStory"/>
+* There is a single raider with a small shelter to the north of the town, who usually has an attack dog and some loot. The raider respawns occasionally.
+* Sanctuary Hills is a useful place for an early settlement as it contains all the base game crafting workshops, of which all but the cooking and chemistry stations are near to the fast travel spawn point. The cooking station is on the driveway of the blue house marked "Russell" on the mailbox, north of the bridge to the [[Red Rocket truck stop]] and the chemistry station is behind the yellow house marked "Hawthorne" on the mailbox.
+* There are four mailboxes with the owners' names painted on: "[[Rosa (Fallout 4)|Rosa]]" opposite the Sole Survivor's house, "Hawthorne" on the first house still standing on the left coming over the main bridge, "[[Russell]]" on the ground next to its original post in front of the first house on the right as the player character comes over the main bridge, and "[[Able (male)|Able]]." However, in the pre-War version of the town, all mailboxes are generic, with no names visible.
+* The Sanctuary Hills sign seen near the [[Old North Bridge]] is not present pre-War.
+* The stone wall between the houses and the river is already decayed in pre-War time.
+* One can find some [[Fragmentation grenade (Fallout 4)|fragmentation grenades]] in a green [[Trash can (Fallout 4)|trash can]] on the left of the wooden bridge exiting Sanctuary Hills to the east. This is similar to ''Fallout 3'' where, in [[Springvale]] close to the exit of Vault 101, one can find [[Frag grenade (Fallout 3)|frag grenades]] in a blue [[Mailbox (Fallout 4)|mailbox]].
+* Sanctuary Hills is referred to as just "Sanctuary" on the official location marker in the game.
+* There is a random encounter in which one can come across feral ghouls with the names of some of the pre-War inhabitants of Sanctuary Hills. This encounter is repeatable, even if the ghouls are killed.
+* [[File:Sanctuary Return Music.wav|thumb]]Upon returning and "discovering" Sanctuary Hills for the first time, an acoustic echo from [[It's All Over But the Crying]] plays and slowly fades out.
+* The white picket fences found around the outside of the houses count towards the settlement size limit. They can be scrapped, or stored if the appropriate [[Picket Fences]] magazine is found if this becomes a problem.
+* When Sanctuary Hills is under attack, assaults can come in via the south bridge, via the path north to Vault 111, and even from the east.
+* After exploring the neighborhood with [[Codsworth]], he tells the [[Sole Survivor]] the directions to [[Concord]]. In his directions, he mentions the footbridge to the south which was used for both vehicle and foot traffic before the War. Preston Garvey states the footbridge dates back to the American Revolutionary War, therefore over 500 years old.
+* The Concord water tower which can be seen in pre-War Sanctuary uses the post-War model.
+* The chem dealer's house in pre-War Sanctuary contains two large, blue shipping containers.
+* The [[Cherry Bomb (Fallout 4)|Cherry Bomb]] found in the driveway immediately to the right of the path leading to Vault 111 can be found rotated 180 degrees after leaving the Vault.
+* Sanctuary Hills appears in the [[#Ending slides|ending slides]], though as a separate layout, indicated by the house storing the workshop being in complete ruin.
+* [[Jun Long]], [[Marcy Long]], [[Preston Garvey]], and [[Sturges]] will frequently leave assigned posts to hammer on the workshop house. This has no impact on their assigned role (food will be produced, security rating will be maintained, etc.), but can be an issue if they are assigned to a strategic guard post.
+** If Sturges is chosen to build the [[signal interceptor]] during the quest [[The Molecular Level]], however, he will be unassigned from his current duties to work on it if the device is built within Sanctuary, or if it is built at another settlement.
+** Preston will automatically default to defense upon first establishing the settlement, though he can be reassigned other duties. If he leaves Sanctuary to serve as a companion to the Sole Survivor, if dismissed back to Sanctuary, he will automatically resassign himself to defense. This differs from other companions to who may need to be manually reassigned to previous tasks upon returning to their home settlement.
+* Marcy can be assigned to a supply route; due to being needed for specific quests, none of the other named settlers can be.
+* [[Trashcan Carla]] will occasionally stop at the settlement after being encountered for the first time. While she will encamp at a [[trade caravan post]] if one is constructed, she will often stand at her default Sanctuary Hills location near the workshop.
+* {{Icon|FO4NW}} Sanctuary Hills can become a target for the Nuka-World raiders to take over, but only if the quest [[When Freedom Calls]] has been completed and no companions are stationed there.
+* The pre-War version of Sanctuary Hills is not truly changed by the nukes in the game files; instead, Sanctuary Hills (pre-War) is a separate location, and the player character is moved to the standard game map after the cryo freezing scene in [[Vault 111]]. The original Sanctuary Hills may be accessed by using the console command {{console|coc PreWarSanctuaryExt01}}. However, [[Nate]]/[[Nora]] (depending on the player's gender) and the infant [[Shaun]] won't appear, though Codsworth will. Some NPCs including the Vault-Tec rep appear but cannot be interacted with and will not react to the player even if attacked, except for two near the bridge who can be killed. Killing either one of them will turn the nearby Vertibird hostile.
+* Sanctuary Hills is not 100% available for building as a settlement; the [[root cellar]] entrance and associated side of the blue house are outside the build area, as are some segments of the white picket fences that fall just outside the build area. The root cellar, however, offers several safe storage containers that can be used for holding items one doesn't want made available via the settlement's workshop.
+* A large portion of river is included within the build area, and can be developed if covered by flooring, though stairs may need to be constructed before settlers will venture there.
+* Settlers and companions will usually choose to sit on the concrete pad next to the workshop, even if chairs are placed nearby.
+
+==Appearances==
+Sanctuary Hills appears only in ''[[Fallout 4]]''. It is mentioned in the quest [[Game Show Gauntlet]] in ''[[Fallout Shelter]]'' and the [[Sanctuary Hills Sweep]] scenario in ''[[Fallout: Wasteland Warfare]]'', as well as in the ''[[Fallout: The Roleplaying Game]]'' Rulebook.<ref group="Non-game">''[[Fallout: The Roleplaying Game]]'' Rulebook p.265: ''"This small island suburb, consisting of merely fourteen prefabricated homes in the northwest Concord area, was largely populated by residents who had gained a place in Vault 111. The location is accessible via a bridge towards the town of Concord or from the direction of Vault 111 itself, over another bridge at the back of the island. When the Great War started, most of the individuals living here retreated to their local Vault to safety, however, due to tardiness or not having access, many remained outside and were killed or turned into ghouls by the effects of the nuclear blast."''</ref>
+
+==Behind the scenes==
+* While Sanctuary Hills is fictional, the land that it sits on and the [[Old North Bridge]] are based on the real-world [https://www.nps.gov/mima/index.htm Minute Man National Historical Park] in Concord. The area was the site of the opening conflict of the [[Battles of Lexington and Concord|Battle of Concord]] on April 19, 1775.
+* Sanctuary Hills also appears in ''Minecraft'' as a location in the cross-promotional [[Fallout Mash-Up (Minecraft)|Fallout Mash-Up Pack]].
+
+==Bugs==
+* {{Platforms|ps4,xboxone}} Upon fast travel to the settlement, the residents may appear on the roofs of some buildings—especially the one with the workshop — making dialogue difficult or even impossible. This can be resolved this by either fast traveling again (sometimes 2 or 3 times to resolve), waiting for them to walk and fall off the roof, by building stairs up to the roof via the workshop and climbing up or, if the player character already reached level 41, jetpack onto the roof with a modified [[Power armor (Fallout 4)|power armor]].{{Verify|verified}}
+* {{Platforms|ps4}} Occasionally, upon fast traveling to Sanctuary Hills, a lone [[Vertibird (Fallout 4)|vertibird]] will appear over the settlement hovering for a moment. It will then suddenly lose control and crash, inflicting damage to the Sole Survivor if they are too close to the area of impact.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Checking the settlement stats on the player's Pip-Boy for Sanctuary Hills may display erroneous stats, such as 0 defense, 0 beds and/or 0 water. This does not affect the settlement in any way, and the stats should reset to normal by fast traveling back to Sanctuary Hills, except for the happiness level which may drop (especially if the Sole Survivor is away for a long time without noticing the glitch on the Pip-Boy). That stat will take some time to re-establish.{{Verify|verified}}
+* {{Platforms|ps4}} There is an invisible maple tree for scrapping in the northern corner behind the yellow house that is next door north of the blue house with the cellar. It can't be seen normally, but in construction mode, the outline is highlighted in yellow. It can be scrapped for wood.{{Verify|verified}}
+* {{Platforms|ps4}} Sometimes upon fast traveling to Sanctuary Hills, the settlers may become hostile. Simply reloading a save seems to fix this.{{Verify|verified}}
+* {{Platforms|ps4}} Sometimes upon fast traveling to Sanctuary Hills, [[Trashcan Carla]]'s brahmin may be stuck inside the house that contains the [[Workshop (Fallout 4)|workshop]], [[Weapons workbench (Fallout 4)|weapons workbench]], and [[Power armor station (Fallout 4)|power armor station]]. It may even spawn on top of its roof. Carla's merchant services will not be affected, however. Fast traveling and reloading a save does not appear to rectify this, but it may vanish on its own eventually. It may cause an issue if one intends to build on the roof.
+
+==Gallery==
+===Pre-War===
+<gallery widths=200 captionalign=center>
+FO4 Sanctuary Hills prewar.jpg|Aerial overview
+FO4 pre-war Sanctuary Hills1.jpg
+FO4 pre-war Sanctuary Hills2.jpg
+FO4 pre-war Sanctuary Hills3.jpg
+FO4 pre-war Sanctuary Hills4.jpg
+SPECIAL book pre-War.jpg|''[[You're SPECIAL!]]'' book in pre-War Sanctuary
+FO4 pre-war Sanctuary Hills flamingos.jpg|Pre-War flamingos
+FO4 Sanctuary Hills home Sole Survivor.jpg|Pre-War home Sole Survivor
+FO4 Sanctuary Hills kitchenroom.jpg|Pre-War home kitchen-room
+FO4 Pre War statue Sanct Hills.jpg|Front view
+FO4 Sanctuary Hills Bedroom Sole Survivor.jpg|Pre-War home bedroom
+Sanctuary Hills concept art E3.png|Pre-War concept art
+Sanctuary Hills pretty.jpg
+Fo4 Sanctuary Hills Sign Art.jpg|Welcome sign art
+</gallery>
+
+===Post-War===
+<gallery widths="200" captionalign="center">
+FO4 Sanctuary post-war aerial.jpg|Aerial view of Sanctuary
+FO4_Grognak_the_Barbarian_in_Sanctuary_Hills.png|''[[Grognak the Barbarian (Fallout 4)|Grognak the Barbarian]]''
+FO4 Santuary Chem dealer terminal and Safe.jpg|Novice locked ledger terminal and Novice locked, booby trapped safe in the chem dealers house
+FO4 Sanctuary floor safe.jpg|Advanced locked safe under the crib
+FO4 Sanctuary safe.jpg|Novice locked safe in the house on the eastern side of the [[Sole Survivor's house]]
+FO4 Sanctuary root cellar entrance.jpg|Entrance to the root cellar
+Misty Lake Western River.jpg
+Misty Lake Truck.jpg
+Mailbox_Russell_residence.jpg|Mailbox of the [[Russell]] residence
+Mailbox_Hawthorne_residence.jpg|Mailbox of the Hawthorne residence
+Mailbox_Able_residence.jpg|Mailbox of the [[Able (male)|Able]] residence
+Mailbox Rosa residence.jpg|Mailbox of the [[Rosa residence]]
+Sanctuary Hills post-War launch trailer.png|[[Fallout 4 trailer]] screenshot
+SignSanctuaryHill01 d.png|Sign texture file
+Sanctuary Hills post-War.png|Post-War concept art
+Fo4 Sanctuary Hills E3 concept_art.png|E3 concept art
+Art of Fo4 Sanctuary Hills concept art.jpg|''[[The Art of Fallout 4]]'' concept art
+Fo4 Misty Lake Near Sanctuary Art.png|Western side of Sanctuary
+Frag grenades Sanctuary Hills.jpg|[[Fragmentation grenade (Fallout 4)|Fragmentation grenade]]
+Crafting station Sanctuary Hills.jpg|[[Armor workbench (Fallout 4)|Armor workbench]], [[Power armor station (Fallout 4)|power armor station]] and [[Weapons workbench (Fallout 4)|weapons workbench]]
+Chemistry station Sanctuary.jpg|[[Chemistry station (Fallout 4)|Chemistry station]]
+Cooking station Sanctuary.jpg|[[Cooking station (Fallout 4)|Cooking station]]
+Nuka-Cherry SH house.jpg|[[Nuka-Cherry (Fallout 4)|Nuka-Cherry]]
+</gallery>
+
+===Ending slides===
+<gallery widths="200" captionalign="center">
+FO4 ending scene3 01.jpg|Sanctuary Hills in an [[Fallout 4 endings|endings slide]]
+FO4 ending scene5 01.jpg
+FO4 ending scene5 02.jpg
+FO4 ending scene6 male 02.jpg
+FO4 ending scene6 male 03.jpg
+FO4 ending scene6 female 02.jpg
+FO4 ending scene6 female 03.jpg
+</gallery>
+
+===''Magic: The Gathering''===
+<gallery widths="200" captionalign="center">
+Fallout Magic Plains full art Sole Survivor.png|''[[Magic: The Gathering]]'' card (Plains)
+Fallout magic Jungle Shrine.png|Jungle Shrine
+Fallout Magic Settlement token.png|Settlement token
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group="Non-game"}}
+'''Non-canon'''
+{{References|group="Non-canon"}}
+
+{{Navbox Sanctuary Hills}}
+{{Navbox Minutemen}}
+{{Navbox locations FO4}}
+{{Navbox settlement FO4}}
+
+[[Category:Sanctuary Hills| ]]
+
+[[de:Sanctuary Hills]]
+[[es:Sanctuary Hills]]
+[[fr:Sanctuary Hills]]
+[[hu:Sanctuary Hills]]
+[[it:Sanctuary Hills]]
+[[ja:Sanctuary Hills]]
+[[ko:생츄어리 힐스]]
+[[pl:Sanktuarium]]
+[[pt:Sanctuary Hills]]
+[[ru:Сэнкчуари]]
+[[uk:Сенкчуарі]]
+[[zh:庇護山丘]]

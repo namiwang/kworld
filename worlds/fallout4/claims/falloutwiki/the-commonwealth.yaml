@@ -1,0 +1,296 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/the-commonwealth
+  kind: wiki
+  title: The Commonwealth
+  work: falloutwiki
+  text: sources/falloutwiki/the-commonwealth.wikitext
+  url: https://fallout.fandom.com/wiki/The_Commonwealth
+  license: CC BY-SA 3.0
+  revision: "4760763"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: The Commonwealth
+    id: the-commonwealth
+    type: Place
+    summary: The Commonwealth is a geographic region of post-War North America, encompassing the area around the pre-War American city of Boston, Massachusetts along the Eastern Seaboard. The Commonwealth is first mentioned and fully appears as the game world of as well as serving as the setting of the sourcebook Winter of Atom.
+    payload:
+      falloutwiki:
+        type: unmarked
+        sections: Boston; Cambridge; Concord; Glowing Sea; Lexington; Malden; Nahant; Natick; Quincy; Salem
+        categories:
+          - Fallout 4 locations
+          - Fallout 3 mentioned-only locations
+          - The Pitt mentioned-only locations
+          - Point Lookout mentioned-only locations
+          - Broken Steel mentioned-only locations
+          - Fallout 76 mentioned-only locations
+          - Winter of Atom locations
+          - Regions
+        infobox: location
+claims:
+  - subject: The Commonwealth
+    prop: leader
+    ref: McDonough
+    soft: true
+    qualifiers: &a1
+      note: Diamond City
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Diamond City
+    soft: true
+    qualifiers: *a1
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: John Hancock
+    soft: true
+    qualifiers: &a2
+      note: Goodneighbor
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Goodneighbor
+    soft: true
+    qualifiers: *a2
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Shaun
+    soft: true
+    qualifiers: &a3
+      note: The Institute
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: The Institute
+    soft: true
+    qualifiers: *a3
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Desdemona
+    soft: true
+    qualifiers: &a4
+      note: The Railroad
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: The Railroad
+    soft: true
+    qualifiers: *a4
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Preston Garvey
+    soft: true
+    qualifiers: &a5
+      note: Commonwealth Minutemen remnants
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Commonwealth Minutemen
+    soft: true
+    qualifiers: *a5
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Arthur Maxson
+    soft: true
+    qualifiers: &a6
+      note: Brotherhood of Steel
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    qualifiers: *a6
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Isolde
+    soft: true
+    qualifiers: &a7
+      note: Children of Atom
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Church of the Children of Atom
+    soft: true
+    qualifiers: *a7
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Kessler
+    soft: true
+    qualifiers: &a8
+      note: Bunker Hill
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: leader
+    ref: Bunker Hill
+    soft: true
+    qualifiers: *a8
+    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+  - subject: The Commonwealth
+    prop: containedIn
+    ref: Wasteland
+    soft: true
+    quote: "[[Wasteland]]<br />[[State#Massachusetts|Massachusetts]] (pre-War)"
+  - subject: The Commonwealth
+    prop: faction
+    ref: The Institute
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Commonwealth Minutemen
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: The Railroad
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Atom Cats
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Cabot family
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Church of the Children of Atom
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Covenant (faction)
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Diamond City security
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Neighborhood Watch
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Pillars of the Community
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Salem Volunteer Militia
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Triggermen
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Gunners
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Raiders (Fallout 4)
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Forged
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: L&L Gang
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Raiders (Fallout 4)
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Raiders (Fallout 4)
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Valentine Detective Agency
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: USS Constitution crew
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Scavenger (Fallout 4)
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Stockton's caravan company
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Rust Devils
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Mechanist's army
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Hubologists
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Nuka-World raiders
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Raiders (Fallout 4)
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Enclave (Creation Club)
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Enclave remnants (Creation Club)
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"
+  - subject: The Commonwealth
+    prop: faction
+    ref: Tunnel Snakes
+    soft: true
+    quote: "'''Major factions''':<br />[[The Institute]]<br />[[Commonwealth Minutemen]]<br />[[The Railroad]]<br />[[Commonwealth B"

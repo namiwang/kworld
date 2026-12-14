@@ -1,0 +1,66 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/commonwealth-minutemen
+  kind: wiki
+  title: Commonwealth Minutemen
+  work: falloutwiki
+  text: sources/falloutwiki/commonwealth-minutemen.wikitext
+  url: https://fallout.fandom.com/wiki/Commonwealth_Minutemen
+  license: CC BY-SA 3.0
+  revision: "4762897"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Commonwealth Minutemen
+    id: commonwealth-minutemen
+    type: Organization
+    summary: The Commonwealth Minutemen, typically shortened to just the Minutemen, are a faction encountered in the Commonwealth in 2287. Once a regional powerhouse, they have steadily declined over recent decades and have all but vanished by late 2287.
+    payload:
+      falloutwiki:
+        government: Civilian militia
+        ideology: Freedom and mutual defense
+        demonym: Minuteman
+        members: See list
+        structure: Decentralized militias; Commanding authority vested in top-ranking general
+        divisions: See list
+        related: Commonwealth Provisional Government
+        categories:
+          - Commonwealth Minutemen
+        infobox: faction
+claims:
+  - subject: Commonwealth Minutemen
+    prop: leader
+    ref: McGann
+    soft: true
+    qualifiers:
+      note: "2240"
+    quote: "[[McGann|General McGann]] (2240)<br />[[Joe Becker|General Joe Becker]] (2282)<br />[[Sole Survivor]] (2287, optional)"
+  - subject: Commonwealth Minutemen
+    prop: leader
+    ref: Joe Becker
+    soft: true
+    qualifiers:
+      note: "2282"
+    quote: "[[McGann|General McGann]] (2240)<br />[[Joe Becker|General Joe Becker]] (2282)<br />[[Sole Survivor]] (2287, optional)"
+  - subject: Commonwealth Minutemen
+    prop: leader
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: 2287, optional
+    rank: deprecated
+    quote: "[[McGann|General McGann]] (2240)<br />[[Joe Becker|General Joe Becker]] (2282)<br />[[Sole Survivor]] (2287, optional)"
+  - subject: Commonwealth Minutemen
+    prop: headquarters
+    ref: The Castle
+    soft: true
+    qualifiers:
+      note: formerly, optional
+    rank: deprecated
+    quote: "[[The Castle]] (formerly, optional)<br />[[Sanctuary Hills]] (optional)"
+events:
+  - type: founding
+    title: Commonwealth Minutemen is founded
+    time: "2180"
+    about: Commonwealth Minutemen
+    quote: c. [[Timeline (2150-2199)#2180|2180]]

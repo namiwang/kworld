@@ -1,0 +1,250 @@
+{{Image needed|FO4|Varied race appearances based on Player's chosen race}}
+{{For|the synth prototype child created by Shaun|Shaun (synth)}}
+{{Infobox character
+|games       =FO4, FOSO
+|label       =FO4
+|image       =Fo4Shaun(Father).jpg
+|image desc  =Shaun's default appearance based on the default presets for [[Nate]] and [[Nora]]
+|label2      =FOSO
+|image2      =FSO UITex YS C Bg HeroShare shengfu.png
+|race        =[[Human]]
+|gender      =Male
+|aliases     =Father
+|displayname =Father
+|age         =<1 (during [[War Never Changes]])<br />210 (chronologically)<br />60 (biologically)<ref>Shaun: ''"In the Vault, you had no concept of the passage of time. You were released from your pod, and went searching for the son you'd lost. But then you learned that your son was no longer an infant, but a 10 year old boy. You believed that ten years had passed. Is it really so hard to accept that it was not ten, but sixty years? That is the reality. And here I am. Raised by the Institute, and now its leader."''<br />([[Shaun.txt#666|Shaun's dialogue]])</ref>
+|age verified=yes
+|dob         =[[Timeline (2050-2099)#2077|2077]]
+|dob verified=yes
+|dod         =[[Timeline (2250-2300)#2287|2287]]<ref>Events of [[Nuclear Family]] and [[The Nuclear Option]] quests</ref>
+|dod verified=yes
+|affiliation  =[[The Institute]]
+|quests      ='''[[War Never Changes]]'''<br />'''[[Institutionalized]]'''<br />'''[[Synth Retention]]'''<br />'''[[The Battle of Bunker Hill]]'''<br />'''[[Mankind - Redefined]]'''<br />'''[[Pinned]]'''<br />'''[[Powering Up (Fallout 4)|Powering Up]]'''<br />'''[[End of the Line]]'''<br />'''[[Airship Down]]'''<br />'''[[Nuclear Family]]'''<br />'''[[Banished from the Institute]]'''<br />'''[[The Nuclear Option]]'''
+|role        =[[Sole Survivor|Player character]]'s son<br />Director of the Institute
+|location    =[[Sanctuary Hills]] (2077)<br />[[Vault 111]] (2077–[[Timeline (2200-2249)#2227|2227]])<br />[[The Institute (location)|The Institute]]
+|family      =[[Sole Survivor]] – parent<br />[[Nate]]/[[Nora]] – father/mother<br />Unnamed grandmother<ref>[[Hi honey!]]</ref><br />Unnamed great-great grandfather {{Icon|dead}}<br />[[Nate's great-great-grandfather]] - great-great-great-grandfather {{Icon|dead}}<br />[[Nate's great-great grandmother]] - great-great-great-grandmother {{Icon|dead}}
+|hair color  ={{tooltip|White|HairColor07White}}<!--- following physical characteristics are default in CK -->
+|eye color   ={{tooltip|Hazel|MaleEyesHumanHazel}}
+|hairstyle   ={{tooltip|Professor|HairMale10}}
+|facial hair ={{tooltip|Survivalist|BigBeard06}}
+|height      =1.00
+|level       =1
+|special     ={{SPECIAL|4,4,4,4,4,4,4}}
+|modspecial  ={{SPECIAL|4,4,4,4,4,4,4|inmod=2}}
+|derived     ={{Derived stats|hp=100|ap=100}}
+|aggression  =Unaggressive
+|confidence  =Average
+|assistance  =Helps Nobody
+|factions    =CrimeInstitute<br />InstituteFaction
+|class       =Citizen
+|combat style=Default
+|CK race     =HumanRace
+|actor       =[[Tony Amendola]] (Father)
+|designer    =[[Brian Chapin]], [[Emil Pagliarulo]]
+|dialogue    =[[ShaunBaby.txt]] (baby)<br />[[Shaun.txt]] (adult)
+|voice type  =NPCMShaunBaby<br />NPCMShaun10<br />NPCMShaun60
+|edid        =shaun<br />ShaunBabyVoiceOnly (baby, voice)<br />MQ203MemoryH_Shaun ([[Shattered]])
+|formid      ={{ID|0002a19a}} (Father)<br />{{ID|000ab578}} (baby, voice)<br />{{ID|000d84e8}} ([[Shattered]])
+|refid       ={{ID|0005c337}} (Father)<br />{{ID|000e27bf}} (baby, activator)<br />{{ID|000d84e9}} ([[Shattered]])
+|status      =Deceased
+}}
+
+{{Quotation|At that time, the year 2227, the Institute had made great strides in synth production. But it was never enough. Scientific curiosity, and the goal of perfection, drove them ever onward. What they wanted was... the perfect machine. So they followed the best example thus far - the [[human]] being. Walking, talking, fully articulate... Capable of anything.|Shaun discussing the creation of the Gen 3 [[synth]]s with the [[Sole Survivor]].|sound=Fo4 Shaun CapableOfAnything.ogg}}
+
+'''Shaun''', also known as '''Father''', is the son of the [[Sole Survivor]] and their spouse (either [[Nate]] or [[Nora]]). He is the director of [[the Institute]] in [[Timeline (2250-2300)#2287|2287]]. He serves as the main antagonist of ''[[Fallout 4]]'' for three of the game's four endings.
+
+==Background==
+===Surviving the Great War===
+[[File:FO4 Nate Shaun.png|thumb|left|Shaun held by Nate in Vault 111]]
+
+Shaun was less than a year old by October [[Timeline (2050-2099)#2077|2077]].<ref name="Son">The [[Sole Survivor]]: ''"{{Tooltip|My baby, Shaun, was kidnapped. He's not even a year old.|Depressed}}"''<br />([[MQDadVoice.txt|Nate]] and [[MQMomVoice.txt|Nora's dialogue]])</ref> On October 23, during the outbreak of the [[Great War]], his parents took him and fled to nearby [[Vault 111]] as the atomic bombs began to fall on [[the Commonwealth]]. Unaware of the true purpose of the Vault, Shaun and his parents became frozen in [[Cryonics|cryogenic suspension]]. Approximately six months following their internment, a revolt occurred and the staff abandoned Vault 111, leaving behind those frozen within, completely unaware of what had occurred.
+
+The cryogenically preserved Vault participants remained undisturbed for around 150 years until the Institute discovered records regarding Vault 111. At this time, the Institute was desperate for genetic material unaffected by the [[radiation]]-ravaged wasteland for their [[Synth#Third generation|Third Generation Synth]] project. The infant, Shaun, represented the perfect source of uncorrupted DNA, and the Institute set about to acquire him.
+
+Sometime in [[Timeline (2200-2249)#2227|2227]], the Institute dispatched their mercenary, [[Conrad Kellogg]], to Vault 111 to retrieve Shaun. Along with two Institute technicians, Kellogg revived Shaun and his parents. The parent holding Shaun was unwilling to part with their son and resisted Kellogg, and was shot and killed. Kellogg then returned the other parent to cryogenic suspension and terminated the life support of the other frozen Vault participants.
+
+===Living with the Institute===
+Shaun was then raised by the Institute as one of their own, later nicknamed "Father" for his role in providing the DNA required to complete the [[Generation 3 synth]]s. In time, he became the acting director of the Institute. After his promotion, he learned the truth that one of his parents was still alive.
+
+His feelings about the Institute as the future and last hope of humanity are based upon the beliefs he was instilled under their control; he possesses a fear of the surface, having never visited it himself since he was an infant, and he is concerned of the potential threats of the Commonwealth to the Institute.<ref>The [[Sole Survivor]]: "''Why do you care what happens on the surface? You're in your own world down here."''<br />Shaun: ''"Because there are forces on the surface that could pose a threat to us, and only a fool ignores a possible threat. We might diminish that danger by correcting the false perception that we intend some great harm to mankind."''<br />([[Shaun.txt#35|Shaun's dialogue]])</ref> Ultimately, Shaun wishes to take humanity further underground and away from the radiation, mutant, and danger-infested surface world.<ref>Shaun: ''"You know, in all my years, I've never set foot outside the Institute. Not once, since the day they brought me here. I've never had a reason. But now... this just confirms the truth I've always known. The Commonwealth is... dead. There's no future here. The only hope for humanity lies below."''<br />([[Shaun.txt#107|Shaun's dialogue]])</ref> Shaun does not require the rest of the Institute to adhere to his personal beliefs. In contrast to his contempt towards people above, he is not only open to recruitment of talented individuals, but allows them to gain high positions, like with [[Madison Li]].
+
+===Reunion with his parent===
+Shaun's surviving parent, who later becomes known as the Sole Survivor of Vault 111, would later escape the Vault in [[Timeline (2250-2300)#2287|2287]]. Unknown to the Sole Survivor upon their awakening, it was Shaun's personal choice to awaken the Sole Survivor from cryostasis, not an error of Vault 111. Shaun considered the Sole Survivor's awakening to be an "experiment" of sorts, wishing to see whether or not their parent would care about him enough to seek him out. Shaun has a very aggressive form of [[cancer]] and one of the endings is for the Sole Survivor to take Shaun's place as director of the Institute upon his death, which was his primary wish all along. 
+
+After building a teleporter to infiltrate the Institute, the Sole Survivor finds Shaun, shocked to discover he is an elderly man and not the boy they envisioned. Meanwhile, Shaun struggles somewhat with being reunited with the Sole Survivor in the Institute, ironically seeing one of his parents 'younger' than himself and wondering what they could have shared if the circumstances had been different.
+
+The Sole Survivor can choose whether or not to side with him. Shaun is convinced that the Institute is the only hope for humanity and tries to subtly convince the Sole Survivor of this. He gives them nearly unlimited access to the Institute, introduces them to the personnel of the Institute and even trusts them with missions to seek out and retrieve rogue synths.
+
+He also does not seem to mind if his parent disagrees with his stances as long as they don't endanger the Institute, and continues supporting them as their heir for as long as they are loyal to the Institute. Should the Sole Survivor, during the quest [[Nuclear Family]], tell them that they don't believe that they can take his place, Shaun encourages them to create their own place rather than follow in his footsteps.<ref>The [[Sole Survivor]]: ''"I don't know if I can take your place."''<br />Shaun: ''"You don't need to look at it that way. Don't worry about taking my place. Make your own place."''<br />([[Shaun.txt#480|Shaun's dialogue]])</ref>
+
+==Personality==
+{{Quotation|I am sorry. I must think first of the safety of the Institute, and in the cruel world that has developed, those who are not with us are against us.}}
+
+Having been raised in and by the Institute rather than by his parents, Shaun mostly lacks compassion, though he has a strong desire for humanity to survive and believes he is doing what he must to protect humanity from extinction. Although he puts on a well-mannered attitude when reuniting with his parent, if the Sole Survivor keeps doing quests for Shaun, it soon becomes evident that Shaun has the capacity for being quite homicidal and violent to those who wish to get in the Institute's ways, particularly when he orders the deaths of two other factions. If the Sole Survivor refuses to kill [[the Railroad]], Shaun then changes it to an order instead of a request, claiming it "needs" to be done. Shaun never uses "kill" or "slaughter" when he insists the Railroad and the [[Commonwealth Brotherhood of Steel|Brotherhood of Steel]] be taken out, using language like "destroy" and "eliminate" instead. Shaun only uses "kill" regarding the possibility of the Institute being killed.
+
+[[File:FO4 Shaun dead Commonwealth.png|thumb|250px|''"But now... this just confirms the truth I've always known. The Commonwealth is... dead. There's no future here. The only hope for humanity lies below."'']]
+
+As he has never explored the surface himself beyond infancy, as well as being raised to become a leader who dishes out orders, Shaun is used to ordering others to do his requests indirectly for him, such as using synths as his lapdogs. Shaun is never shown expressing a desire to talk things out with [[Desdemona]] or [[Arthur Maxson]] peacefully. Another example of his observant nature is his desire for the Institute to remain in secrecy, as well as him condoning his organization abducting people for the Institute's research. Shaun and the Institute are also unable to solve the issue of runaway synths to the degree the Institute requires an entire bureau to retrieving them; rather than solving the issue first, Shaun instead tells his parent to go murder the other factions. This shows Shaun's priorities, his very cynical attitude towards other people, as well as his reluctance to compromise. His view that humanity should remain underground for its protection is similar to that of the [[Vault-Tec Corporation]], as well as [[Alphonse Almodovar]].
+
+His impersonal attitude towards murder is also shown by him freeing his parent, but also potentially allowing his parent to be killed by the various dangers in the wasteland. However, it is suggested that Shaun wanted to test his parent as an example of humanity, and to have faith restored in human nature as well as the parent he never knew. The Sole Survivor may try to challenge their son's beliefs, though it is impossible for Shaun to fully come around regarding his attitudes towards the people of the Commonwealth, partially due to some of the limited dialogue options of ''Fallout 4''. If the Sole Survivor tells Shaun that life on the surface is not that horrible and people manage anyway, Shaun replies, "Perhaps, but at costs too great to be worth it." He is idealistic when it comes to his parent and admits to not having given much thought to the possibility of the Sole Survivor wishing not to represent the Institute.<ref>Shaun: ''"To be quite honest: no, I hadn't considered that. It would be such a poor decision on your part, I had not given it much thought."''<br />([[Shaun.txt|Shaun's dialogue]])</ref>
+
+Shaun does not believe that synths are truly "sentient" and views them as tools, finding the idea of sentient synths to be ludicrous.<ref>Shaun: ''"They no doubt mean to "free" these synths, in their delusion that synths are somehow sentient beings."''<br />([[Shaun.txt|Shaun's dialogue]])</ref> As such, he views the Railroad as an illogical and ridiculous organization with misguided beliefs. He claims he has dealt with them and seen the lengths they do to complete their objectives and says they refuse to listen to reason, calling them zealots with a bizarre crusade with no regard for human life. If the Sole Survivor reveals they helped the Railroad during the Battle of Bunker Hill, Shaun calls their actions "so stupid" and raises his voice, saying synths can not truly feel emotions like fear. Shaun seems to be in denial of synths gaining consciousness similar to humans, even in spite of [[Alan Binet]]'s evidence.
+
+Shaun seems indifferent upon remembering the death of one of his parents. He refers to the "incident" as "collateral damage" which potentially angers the Sole Survivor, though Shaun does offer that he has had his whole life to come to terms with that information. While Shaun agrees his parent was killed, he is unsure if it should be called murder. However, despite this indifference, he never lets go of hatred towards his parent's murderer, [[Conrad Kellogg]], whom he does not forgive even if the Sole Survivor does.<ref>The [[Sole Survivor]]: ''"After what I've seen, I pity the man. He was as much a victim as anything."''<br />Shaun: ''"After what he did to you? I'm shocked you would be so generous. But yes, I understand you've... experienced things. Perhaps you ended up knowing him better. I, for one, will never truly forgive him."''<br />([[Shaun.txt#611|Shaun's dialogue]])</ref>
+
+He does occasionally show some compassion. For instance, he apologizes to his surviving parent for the Railroad's destruction, which he does even if the Sole Survivor destroys them before Shaun orders it. He also claims he does not take pleasure in their destruction and that he has never been one to advocate violence, but views it as a necessity in their situation. If the Sole Survivor keeps working with the Institute, Shaun does eventually agree to finally address the people of the Commonwealth and engage in public relations with them, though in the style of a recorded message with his parent as the narrator instead of him, another example of Shaun's indirect behavior.
+
+==Interactions with the player character==
+===Interactions overview===
+{{Interactions FO4
+|essential       =
+|temp companion  =
+|perm companion  =
+|perk            =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =* '''[[Institutionalized]]'''
+* [[Synth Retention]]
+* [[Battle of Bunker Hill]]
+* [[Mankind - Redefined]]
+* [[Nuclear Family]]
+|quests involved =* '''[[War Never Changes]]'''
+* [[Mass Fusion]]
+* [[Pinned]]
+* [[Powering Up (Fallout 4)|Powering Up]]
+* [[End of the Line]]
+* [[Airship Down]]
+}}
+
+===Quests===
+* [[War Never Changes]]: Shaun is present as an infant when the [[Great War]] begins, and the [[Sole Survivor]]'s spouse carries him to [[Vault 111]] where he is put into stasis along with them.
+* [[Institutionalized]]: The Sole Survivor makes it to [[The Institute (location)|the Institute]] and meets Shaun for the first time since he was taken as a child; now grown up and the Institute's Director.
+* [[Synth Retention]]: Shaun requests help dealing with a renegade [[Gabriel (Fallout 4)|synth turned raider]] at [[Libertalia]].
+* [[The Battle of Bunker Hill]]: Shaun tells his parent about the importance of taking over Bunker Hill. Shaun's motive is to reclaim some escaped synths held there under the protection of the Railroad and progress the Institute's control over the Commonwealth. He later speaks with his parent aboard the rooftops of the [[C.I.T. ruins]] about how he has never seen the surface until today, which only affirms his belief the Commonwealth is dead and has no future. Shaun reveals the truth about his abduction as an infant, as well as his parent's awakening. Shaun's reaction will either be satisfaction if the Sole Survivor helped succeed the mission, or disappointment if the Institute lost the battle. The Sole Survivor decides whether or not to keep supporting Shaun's mission.
+* [[Mankind - Redefined]]: Shaun appears at the directorate meeting where he reveals Phase Three, the completion of a reactor to ensure the Institute can thrive underground, as well as his fatal medical condition and his plan for the Sole Survivor to be his successor.
+* [[Mass Fusion]]: Shaun requests the Sole Survivor help [[Allie Filmore]] take the [[beryllium agitator]] from the [[Mass Fusion building]] to keep the Institute running.
+* [[Pinned]]: Shaun requests [[T.S. Wallace]] be recruited into the Institute, potentially causing a quarrel between the Sole Survivor and the Minutemen.
+* [[Powering Up (Fallout 4)|Powering Up]]: Shaun requests the Sole Survivor record a message for the Commonwealth so they know the Institute's intentions. The Sole Survivor also activates the reactor and attends a board meeting.
+* [[End of the Line]]: Shaun requests [[Desdemona]] and the Railroad to be killed.
+* [[Airship Down]]: Shaun requests the Brotherhood of Steel to be killed.
+* [[Nuclear Family]]: Shaun speaks with the Sole Survivor on his deathbed, after they have agreed to carry on his legacy and secured victory for the Institute in the Commonwealth.
+
+====Non-Institute endings====
+[[File:F4_Shaun.png|thumb|250px|Shaun's last moment with the Sole Survivor before he dies of cancer]]
+
+During the [[Minutemen]]/[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]/Railroad endings, when the Sole Survivor can talk to Shaun on his deathbed, he remains convinced to the end that by destroying the Institute they are making a terrible mistake, and is forthcoming in his bitterness at the turn of events. His parent can convince him to grant the access codes to at least partially disable some of the synth defenders fighting the player character's allied forces, assuming they pass the Charisma checks, before he asks them to leave him be as his death is coming regardless of whether or not the Institute detonates. If this ending is taken and the [[Shaun (synth)|young synth]] is taken with them, the Sole Survivor will receive a [[Shaun's holotape|holotape]] recorded by Father after being interacted with. The synth Shaun tells the Sole Survivor ''"I didn't listen to it, so I dunno what it says, but I think it's important"''.
+
+It is revealed that the young boy was reprogrammed to believe that the player character is their parent, as the first meeting between the synth and player character (who was led to believe that the synth was their missing son) caused the synth to become confused and call for help. The reason for him being reprogrammed is explained by the real Shaun in the holotape, saying ''"I would ask only that you give him a chance. A chance to be a part of whatever future awaits the Commonwealth."''
+
+==Inventory==
+{{Inventory
+|apparel   =[[Father's lab coat]]
+|weapon    =[[Institute pistol|Automatic Institute pistol]]
+|otheritem =[[Bottlecap (Fallout 4)|Bottlecaps]]
+|ondeath   =empty
+}}
+
+==Notes==
+* Shaun's crib mobile plays the [[Baby Steps]] theme from ''[[Fallout 3]]''.
+* Shaun's appearance will alter based on Nate and Nora's appearance, similar to how [[James (Fallout 3)|James']] appearance alters slightly depending on the [[Lone Wanderer]]'s race in ''Fallout 3''. [[Todd Howard]]'s comments on this were originally assumed to refer to the infant version of Shaun, as they were made public at the game's E3 demonstration before the adult Shaun was even known to be a character. In truth, only the skin color and eye color of the infant version of Shaun will change to match his parents. The adult version of Shaun encountered in the Institute will have the same hairstyle and beard as the player character, as well as eye and hair color. However, Shaun's skin tone amalgams both parents at initial character creation. He will usually have similar eyebrows and skull structure to the female player character, set during initial character creation.
+* A copy of "[[You're SPECIAL!]]" can be found in Shaun's room before and after the war lying next to his crib. It can be collected by the Sole Survivor after the war and allows the player character's choice of 1 point in one [[Fallout 4 SPECIAL|SPECIAL]] stat.
+* Dialogue between the Sole Survivor and their spouse reveals that Shaun was conceived at a nearby park.<ref>Nate: "''Is it gonna be like the last time we went to the park?''"<br />Nora: "''Right. The park. With you. Because I want to get pregnant again.''"<br />([[MQDadVoice.txt/MQ|Nate]] and [[MQMomVoice.txt/MQ|Nora's dialogue]])</ref> 
+* If the [[Fallout 4 endings|Institute ending]] is chosen, a grave marker will be seen in the Institute's main room in front of the Robotics section. The Sole Survivor will then say "Goodbye Shaun" if interacted with.
+* Shaun can be damaged without him turning hostile.
+* Shaun can also be killed right after meeting him; doing so will lock one out from the Institute storyline and make the faction permanently hostile.
+* Shaun is one of the few characters that has a scripted death and will not survive any of the four endings regardless of any action that the player character takes.
+* Shaun may speak the speech from [[Powering Up (Fallout 4)|Powering Up]] on [[Diamond City Radio]] if enemies with the Institute.
+* If the player character attempts to carry Shaun's body the message "the item is too heavy to carry" will be given until all objects are removed from his corpse.
+* Upon meeting for the first time, in dialogue, Shaun will state he stands with the player character unarmed. However, Shaun will be carrying an [[Institute laser|Institute pistol]] and some [[Fusion cell (Fallout 4)|fusion cells]].
+
+==Notable quotes==
+{{Notable content
+| {{Inline quote|You've seen the Commonwealth. You must have some idea of how this world works. You're either with us, or you're not. I'm afraid it's that simple.|sound=FO4 Shaun You've-Seen-The-Commonwealth.ogg}}
+| {{Inline quote|The Institute... It's important. It really is humanity's best hope for the future, no matter what those above ground might think of us.|sound=FO4 Shaun Humanity's-Best-Hope.ogg}}
+| {{Inline quote|But then you learned that your son was no longer an infant, but a 10 year old boy. You believed that ten years had passed. Is it really so hard to accept that it was not ten, but sixty years? That is the reality.|sound=FO4 Shaun Sixty-Years-That's-The-Reality.ogg}}
+| {{Inline quote|You have traveled very far, and suffered a great deal, to find your son. Well, your tenacity and dedication have been rewarded. It's good to finally meet you, after all this time. It's me. I am Shaun. I am... your son.|sound=FO4 Shaun You-Have-Traveled-Very-Far.ogg}}
+| {{Inline quote|The Institute is now your home as much as it is mine. Please, take some time and get to know it. Meet the people you'll be working with.|sound=FO4 Shaun People-You'll-Be-Working-With.ogg}}
+| {{Inline quote|Ultimately, all our knowledge and resources are focused on a single goal. That goal is best summarized by our motto: Mankind - redefined.|sound=FO4 Shaun Makind-Redefined.ogg}}
+| {{Inline quote|As remarkable as our synths are, they can be... dangerous without proper supervision.|sound=FO4 Shaun Synth's-Dangerous.ogg}}
+| {{Inline quote|"Father" is my unofficial title. It's what I've come to mean to the people of the Institute. Just as... As you are a parent to your son. To Shaun.|sound=FO4 Shaun Father-Is-My-Unofficial-Title.ogg}}
+| {{Inline quote|You'll want to introduce yourself to the Division Heads... Doctor Fillmore in Facilities, Doctor Ayo in the SRB... ah, Doctor Holdren in BioScience...|sound=FO4 Shaun Introduce-To-The-Division-Heads.ogg}}
+| {{Inline quote|I'm glad you can appreciate what we've accomplished. None of it has been easy.|sound=FO4 Shaun What-We've-Accomplished.ogg}}
+| {{Inline quote|While I am not overly fond of putting my own father in harm's way, he has proven more than capable of handling himself.|sound=FO4 Shaun Father-In-Harm's-Way.ogg}}
+| {{Inline quote|The Institute cannot survive without leadership. The Directorate must continue to govern with the best interests of all in mind. To that end, I am naming my father/mother as my successor.|sound=FO4 Shaun Survive-Without-Leadership.ogg}}
+| {{Inline quote|Ultimately the Commonwealth has nothing to fear from us. Whatever you've seen or heard, I know I can convince you of that.|sound=FO4 Shaun Commonwealth-Nothing-To-Fear.ogg}}
+| {{Inline quote|Let's start anew. I am Father. Welcome to the Institute.|sound=FO4 Shaun Let's-Start-Anew.ogg}}
+| {{Inline quote|And here I am. Raised by the Institute, and now its leader.|sound=FO4 Shaun Raised-By-The-Institute.ogg}}
+| {{Inline quote|I want you to know that I'm grateful for the time we've had. Thank you, father/mother. You've helped a boy achieve his dreams.|sound=FO4 Shaun Grateful-For-The-Time-We've-Had.ogg}}
+}}
+
+==Appearances==
+Shaun appears {{In|FO4}} and {{In|FOSO|noin}}.
+
+==Behind the scenes==
+* Shaun is voiced by [[Tony Amendola]], who also voiced [[Josh (Fallout 4)|Josh]] and [[Smith (colonel)|Colonel Smith]]. Once Amendola was cast, knowing what Shaun sounded like as Father helped the development team capture his character better, using the sound of his voice to their advantage.<ref group="Non-game" name="BTS">[https://youtu.be/41_kixGZM3U?t=3823 Writing the Worlds of Bethesda (reference starts at 1:03:43)]:<br />[[Brian Chapin]]: ''"It's a tough call, I think I'm gonna go with... meeting Father in the Institute in Fallout 4. That was... Emil, I don't remember how many revisions of that conversation we did over the years. That was a big piece of it. But then also for me, it was super important, I was like 'Listen... we gotta let you shoot him.' We have to handle, like, what if you don't wanna deal with this? What do we do? We have to let you get away with it. And I'm really glad that we took the time."''<br />Kenneth Vigue: ''"Yeah, that was a very unexpected moment for me."''<br />[[Emil Pagliarulo]]: ''"Yeah, we knew when we were doing the game that the kid was Father. But we didn't really know how we were gonna write that. And then like, Chappy, you spent a lot of time just thinking about it and talking about it. Taking it seriously, like wow. It was... yeah, oh boy."''<br />Brian Chapin: ''"And that was definitely a case where, like, we did some revisions, we did some drafts of that. And then once we cast the role and we had that to work with. Then we could kinda go back and say, 'Alright, well now I know what he sounds like, how can we use that to our advantage?' And I think that helped a lot."''</ref>
+** In localized versions of the game, Shaun's voice is dubbed by Michel Vigné (French), Jürgen Thormann (German), Naomi Kusumi (Japanese), Antonio Paiola (Italian) and Luis Mas (Spanish).
+* Quest designer [[Brian Chapin]] worked on Shaun's writing. The very first scene of meeting Shaun as Father in the Institute was very important to Chapin; he and lead designer [[Emil Pagliarulo]] revised that first conversation for years during ''Fallout 4''{{'}}s development. Chapin also made sure to emphasize that the player should have the opportunity to kill Shaun during the reveal.<ref group="Non-game" name="BTS" />
+* According to Pagliarulo, the team always knew that the Sole Survivor's son would be Father in the Institute, but were not always sure exactly how that would be written. Chapin took the weight of it very seriously, and "spent a lot of time" thinking it over and talking to other developers about how to handle the reveal.<ref group="Non-game" name="BTS" />
+
+==Gallery==
+===''Fallout 4''===
+<gallery widths=200>
+FO4 Shaun crib.png|Shaun with his parents
+Shaun.png|Shaun as an infant in [[Timeline (2050-2099)#2077|2077]]
+FO4 Nora.png|Baby Shaun held by Nora
+FO4 Trailer 02.10.png|Shaun being held by his mother as the family barely makes it inside [[Vault 111]]
+FO4 Kidnapping Shaun.jpg|Shaun's abduction in the memories of [[Conrad Kellogg]]
+Institute-FatherMemorial-Fallout4.jpg|Memorial to Shaun after his death
+FO4 Black Shaun.png|Shaun if he is black
+FO4 A Unique Shaun.png|An example of how closely Shaun can resemble his parent
+Cryopod abduction scene.jpg|Concept art of Shaun's abduction from Nora in ''[[The Art of Fallout 4]]''
+Nuclear Family trophy.png|Shaun in the [[Nuclear Family]] achievement
+</gallery>
+
+===''Fallout Shelter Online''===
+<gallery widths=200>
+FSO UI C ShopIcon Shaun.png|Shaun's hero card {{In|FOSO}}
+UI C ShopIcon Shaun01.png|Shaun's hero card in ''Fallout Shelter Online''
+FSO UITex YS C Bg HeroShare shengfu.png|Shaun's maxed hero card in ''Fallout Shelter Online''
+FOSO Shaun wallpaper.jpg|Wallpaper
+</gallery>
+
+===''Magic: The Gathering''===
+<gallery widths=200 captionalign=center>
+Fallout Magic Shaun, Father of Synths.png|Shaun, Father of Synths
+Fallout Magic Shaun, Father of Synths Extended Art.png|Extended art
+Fallout Magic Arcane Signet.png|Arcane Signet
+Fallout Magic Arcane Signet art.jpg|Card art
+</gallery>
+
+==References==
+{{References}}
+; Non-game
+{{References|group=Non-game}}
+
+{{Navbox Vault 111}}
+{{Navbox The Institute}}
+{{Navbox characters FO4}}
+
+[[Category:Fallout 4 human characters]]
+[[Category:Sanctuary Hills characters]]
+[[Category:Vault 111 characters]]
+[[Category:Institute characters]]
+[[Category:Fallout Shelter Online characters]]
+
+[[de:Shaun]]
+[[es:Shaun]]
+[[fr:Shaun]]
+[[hu:Atya]]
+[[it:Shaun]]
+[[ja:Shaun]]
+[[pl:Shaun]]
+[[pt:Shaun]]
+[[ru:Шон (Fallout 4)]]
+[[uk:Шон (Fallout 4)]]
+[[zh:尚恩]]

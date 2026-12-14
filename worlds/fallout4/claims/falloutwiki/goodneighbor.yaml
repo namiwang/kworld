@@ -1,0 +1,95 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/goodneighbor
+  kind: wiki
+  title: Goodneighbor
+  work: falloutwiki
+  text: sources/falloutwiki/goodneighbor.wikitext
+  url: https://fallout.fandom.com/wiki/Goodneighbor
+  license: CC BY-SA 3.0
+  revision: "4741705"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Goodneighbor
+    id: goodneighbor
+    type: Place
+    summary: Goodneighbor, known as Scollay Square before the Great War, is a major settlement in the Financial District of Boston. In 2287, it is led by a mayor, John Hancock, and inhabited by ghouls, criminals, and other people who do not fit in elsewhere in the Commonwealth.
+    payload:
+      falloutwiki:
+        subtitle: Scollay Square
+        type: Goodneighbor
+        sections: The Dig
+        buildings: Bobbi's place; Daisy's Discounts; Hotel Rexford; Kill or Be Killed; Memory Den; Old State House; The Third Rail; Warehouses; Neon Flats
+        crafting: Armor workbench; Chemistry station; Cooking station; Power armor station; Weapons workbench
+        robots: KL-E-0; Whitechapel Charlie; Drinkin' Buddy (optional)
+        quests: Building a Better Crop; Dangerous Minds; Emergent Behavior; Emogene Takes a Lover; Long Road Ahead; Memory Interrupted; Public Knowledge; The Big Dig; The Marowski Heist; The Memory Den; The Silver Shroud; Trouble Brewin'; Art Appreciation; Familiar Faces; Hazardous Material; MacCready for Action...
+        categories:
+          - Goodneighbor
+        infobox: location
+claims:
+  - subject: Goodneighbor
+    prop: containedIn
+    ref: Financial District
+    soft: true
+    quote: "[[Financial District]]"
+  - subject: Goodneighbor
+    prop: leader
+    ref: Vic (Fallout 4)
+    soft: true
+    quote: "[[Vic (Fallout 4)|Vic]] {{Icon|dead}}<br />[[John Hancock]]"
+  - subject: Goodneighbor
+    prop: leader
+    ref: John Hancock
+    soft: true
+    quote: "[[Vic (Fallout 4)|Vic]] {{Icon|dead}}<br />[[John Hancock]]"
+  - subject: Goodneighbor
+    prop: resident
+    ref: Daisy (Fallout 4)
+    soft: true
+    quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
+  - subject: Goodneighbor
+    prop: resident
+    ref: Fred Allen
+    soft: true
+    quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
+  - subject: Goodneighbor
+    prop: resident
+    ref: KL-E-0
+    soft: true
+    quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
+  - subject: Goodneighbor
+    prop: resident
+    ref: Rufus Rubins
+    soft: true
+    quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
+  - subject: Goodneighbor
+    prop: resident
+    ref: Whitechapel Charlie
+    soft: true
+    quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
+  - subject: Goodneighbor
+    prop: faction
+    ref: Neighborhood Watch
+    soft: true
+    quote: "[[Neighborhood Watch]]<br />[[Triggermen]]<br />[[Gunners]]<br/>[[Bobbi No-Nose|Bobbi's crew]]<br/>[[Sinjin's gang]]"
+  - subject: Goodneighbor
+    prop: faction
+    ref: Triggermen
+    soft: true
+    quote: "[[Neighborhood Watch]]<br />[[Triggermen]]<br />[[Gunners]]<br/>[[Bobbi No-Nose|Bobbi's crew]]<br/>[[Sinjin's gang]]"
+  - subject: Goodneighbor
+    prop: faction
+    ref: Gunners
+    soft: true
+    quote: "[[Neighborhood Watch]]<br />[[Triggermen]]<br />[[Gunners]]<br/>[[Bobbi No-Nose|Bobbi's crew]]<br/>[[Sinjin's gang]]"
+  - subject: Goodneighbor
+    prop: faction
+    ref: Bobbi No-Nose
+    soft: true
+    quote: "[[Neighborhood Watch]]<br />[[Triggermen]]<br />[[Gunners]]<br/>[[Bobbi No-Nose|Bobbi's crew]]<br/>[[Sinjin's gang]]"
+  - subject: Goodneighbor
+    prop: faction
+    ref: Sinjin's gang
+    soft: true
+    quote: "[[Neighborhood Watch]]<br />[[Triggermen]]<br />[[Gunners]]<br/>[[Bobbi No-Nose|Bobbi's crew]]<br/>[[Sinjin's gang]]"

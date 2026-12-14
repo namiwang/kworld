@@ -1,0 +1,82 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/quincy-ruins
+  kind: wiki
+  title: Quincy ruins
+  work: falloutwiki
+  text: sources/falloutwiki/quincy-ruins.wikitext
+  url: https://fallout.fandom.com/wiki/Quincy_ruins
+  license: CC BY-SA 3.0
+  revision: "4758838"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Quincy ruins
+    id: quincy-ruins
+    type: Place
+    summary: The Quincy ruins are the remains of the pre-War city of the same name and are a location in the Commonwealth .
+    payload:
+      falloutwiki:
+        type: settlement medium
+        sections: Quincy Quarries; Vault 88
+        buildings: Fentons Food Stuffs; Guns Guns Guns; Peabody house; Pinelli's Bakery; Quincy apartments; Quincy church; Quincy diner; Quincy pharmacy; Quincy police station; Red Rocket; The Hole in the Wall
+        crafting: Cooking stove
+        creatures: Radscorpions
+        robots: Assaultron; Automated turrets
+        quests: Cleansing the Commonwealth; Randolph Safehouse; War Paint
+        categories:
+          - Quincy (Fallout 4)
+        infobox: location
+claims:
+  - subject: Quincy ruins
+    prop: faction
+    ref: Commonwealth Minutemen
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Commonwealth Minutemen]] (formerly)<br />[[Gunners]]"
+  - subject: Quincy ruins
+    prop: faction
+    ref: Gunners
+    soft: true
+    quote: "[[Commonwealth Minutemen]] (formerly)<br />[[Gunners]]"
+  - subject: Quincy ruins
+    prop: containedIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Quincy ruins
+    prop: leader
+    ref: Jackson (Fallout 4)
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Jackson (Fallout 4)|Mayor Jackson]] (formerly)<br />[[Ezra Hollis|Colonel Hollis]] (formerly)<br />[[Clint|Lieutenant "
+  - subject: Quincy ruins
+    prop: leader
+    ref: Ezra Hollis
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Jackson (Fallout 4)|Mayor Jackson]] (formerly)<br />[[Ezra Hollis|Colonel Hollis]] (formerly)<br />[[Clint|Lieutenant "
+  - subject: Quincy ruins
+    prop: leader
+    ref: Clint
+    soft: true
+    quote: "[[Jackson (Fallout 4)|Mayor Jackson]] (formerly)<br />[[Ezra Hollis|Colonel Hollis]] (formerly)<br />[[Clint|Lieutenant "
+  - subject: Quincy ruins
+    prop: owner
+    ref: Gunners
+    soft: true
+    quote: "[[Gunners]]<br />[[Commonwealth Minutemen]] (optional) {{icon|FO4CC}}"
+  - subject: Quincy ruins
+    prop: owner
+    ref: Commonwealth Minutemen
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Gunners]]<br />[[Commonwealth Minutemen]] (optional) {{icon|FO4CC}}"

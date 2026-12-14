@@ -1,0 +1,48 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/vault-111
+  kind: wiki
+  title: Vault 111
+  work: falloutwiki
+  text: sources/falloutwiki/vault-111.wikitext
+  url: https://fallout.fandom.com/wiki/Vault_111
+  license: CC BY-SA 3.0
+  revision: "4763196"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Vault 111
+    id: vault-111
+    type: Place
+    summary: Vault 111 is a Vault-Tec Vault in the Commonwealth in 2287, and a location in Fallout 4.
+    payload:
+      falloutwiki:
+        type: Vault
+        creatures: Radroaches
+        quests: War Never Changes; Out of Time; Dangerous Minds
+        categories:
+          - Vault 111
+          - Fallout 4 locations
+          - "Fallout: The Roleplaying Game locations"
+        infobox: location
+claims:
+  - subject: Vault 111
+    prop: containedIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Vault 111
+    prop: leader
+    ref: Vault 111 overseer
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Vault 111 overseer]] (formerly)"
+  - subject: Vault 111
+    prop: owner
+    ref: Vault-Tec Corporation
+    soft: true
+    qualifiers:
+      note: pre-War
+    quote: "[[Vault-Tec Corporation|Vault-Tec]] (pre-War)"

@@ -1,0 +1,126 @@
+{{For|about=the region in ''Fallout 4''|the quest in ''Fallout 4''|The Glowing Sea}}
+{{Infobox location
+|games            =FO4
+|type             =
+|image            =Fallout4 E3 Wasteland.png
+|image desc       =As shown in the [[Fallout 4 trailer|Fallout 4 launch trailer]]
+|local map        =
+|map marker       =
+|map marker image =
+|part of          =[[The Commonwealth]]
+|sections         =
+|buildings        =
+|doctors          =
+|leaders          =
+|merchants        =[[Ogden|Brother Ogden]] ([[Crater of Atom]])
+|owners           =
+|factions         =[[Church of the Children of Atom|Children of Atom]]<br />[[Enclave (Creation Club)|Enclave]] {{Icon|FO4CC}}<br />[[Gunners]] {{Icon|FO4CC}}
+|creatures        =[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br />[[Feral ghoul (Fallout 4)|Feral ghouls]]<br />[[Mole rat (Fallout 4)|Mole rats]]<br />[[Radroach (Fallout 4)|Radroaches]]<br />[[Radscorpion (Fallout 4)|Radscorpions]]<br />[[Stingwing (Fallout 4)|Stingwings]]
+|robots           =[[Protectron (Fallout 4)|Protectrons]]<br />[[Synth]]s<br />[[Automated turret (Fallout 4)|Turrets]]
+|quests           ='''[[The Glowing Sea]]'''<br />'''[[The Molecular Level]]'''<br />'''[[Hunter Hunted (Fallout 4)|Hunter/Hunted]]'''<br />'''[[Liberty Reprimed]]'''<br />[[A Loose End]]<br />''[[Virgil's Cure]]''
+|terminal         =
+|cell name        =
+|refid            =
+}}
+
+{{Quotation|The Glowing Sea is the most highly irradiated region in the entire Commonwealth. According to local legend, it was ground zero for the high-yield nuclear blast that devastated most of Massachusetts.|[[Fallout 4 loading screens#MainQuest03|''Fallout 4'' loading screens]]}}
+
+The '''Glowing Sea''' is a region of [[the Commonwealth]] {{In|FO4}}. Comprising the southwestern corner of the territory, the Glowing Sea is a near-inhospitable landscape that regularly generates violent [[radstorm]]s that blanket the region under a deadly [[Radiation|radioactive]] cloud. As a whole, it is the largest known area of land irradiated from a single [[Nuclear weapons|nuclear]] detonation in the [[Fallout series|''Fallout'' series]].<ref group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]]'' Collector's Edition pp. 353-354: ''"'''ZONE 5: NATICK AND THE GLOWING SEA'''''<br />''Complete and utter desolation as far as your blistered, irradiated eyes can see. A perpetual cloud of radiation haze. Fierce and toxic storms. If the Deathclaws and Radscorpions don't get you, the radiation sickness might. This is the epicenter of a massive (and highly successful) nuclear strike centered on what is known colloquially as the Crater of Atom. While the northern and riverside fringes of this zone are relatively free of radiation, be sure to stock up on chems and wear proper protective attire once you're south of Natick. Welcome to the Glowing Sea."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref>
+
+==Background==
+===The Great War===
+In the years leading up to 2077, a host of communities had developed in the countryside to the southwest of Boston proper, connected to the metropolitan area via the [[Mass Pike Interchange]] and the sprawling overpass roadway crossing much of Massachusetts. This region was home to a swathe of industrial and [[United States Armed Forces|military]] sites, including the nuclear missile silo [[Sentinel site|Sentinel Site Prescott]]. On the other hand, it also included natural wilderness and possibly even some [[National Park Service|national parks]] (at least according to [[Codsworth]]'s recollections two centuries later).<ref>[[Codsworth]]: ''"{{Tooltip|Dreadful, simply dreadful. Didn't there used to be some national parks in this area?|Sad over the loss of nature / Concerned}}"''<br />([[Codsworth.txt/COM|Codsworth's dialogue]]) {{Small|This is an idle line that may be spoken by Codsworth if he is brought to the Glowing Sea.}}</ref>
+
+On the day of [[Timeline (2050-2099)#2077|October 23, 2077]], this region became the ground zero of a single high-yield nuclear detonation, visible from distances as far off as [[Sanctuary Hills]] to the north,<ref>As seen during [[Out of Time]] in ''Fallout 4''</ref> which annihilated large swathes of the area and also devastated Boston proper.<ref name="mq03">[[Fallout 4 loading screens#MainQuest03|''Fallout 4'' loading screens]]: ''The Glowing Sea is the most highly irradiated region in the entire Commonwealth. According to local legend, it was ground zero for the high-yield nuclear blast that devastated most of Massachusetts.''</ref>
+
+===Post-War===
+While it is unclear where its name first originated, the "Glowing Sea" is not a sea in the traditional sense, rather existing as a vast landscape of omnipresent, lethal levels of radiation, hosting hordes of mutated monsters that make it an unforgiving deathtrap to the unprepared. The Sea's sickly green glow can be seen from all corners of the Commonwealth, particularly in the dark of night.
+
+Much of the Glowing Sea's landscape consists of scorched earth spotted with radioactive ponds, charred trees, wrecked cars, and heaps of rubble. The few remaining buildings that were not reduced to thinly spread debris are half-buried by landslides and sinkholes. Moreover, weather systems that often pass over the Glowing Sea heading northeast invariably collect loose irradiated material from the region and spread it to the rest of the Commonwealth in the form of [[radstorm]]s.<ref>[[Fallout 4 loading screens#LoreCommonwealth01|''Fallout 4'' loading screens]]: ''The Commonwealth is occasionally plagued by radiation storms that blow in from the Glowing Sea, far to the southwest.''</ref><ref group="Non-game">[https://www.youtube.com/watch?v=DqQqeEgWb7Q E3 2015 panel by Todd Howard]</ref>
+
+Despite the combined dangers of the rads and monsters, the Glowing Sea hosts limited human habitation. One of the few constants is a sect of the rad-worshipping [[Church of the Children of Atom]] who created a small settlement, the [[Crater of Atom]], within the impact crater left by the nuclear blast that birthed the Glowing Sea over 200 years ago.<ref>The [[Sole Survivor]]: ''"Holy ground? What makes this place holy?"''<br />[[Isolde]]: ''"Atom reached out and touched this world, bringing his Glow to us. It remains to this day, a reminder of his promise. Infinite worlds through division."''<br />([[MQDadVoice.txt|Nate's]]/[[MQMomVoice.txt|Nora's]] and [[CoAMotherIsolde.txt|Isolde's dialogue]])</ref> Sometime prior to 2287, in an effort to hide himself from pursuit by [[the Institute]], the rogue scientist [[Brian Virgil]] infected himself with a strain of the [[Forced Evolutionary Virus]] and transformed into a [[Super mutant (Fallout 4)|super mutant]] to survive in the Glowing Sea, eventually going to ground in a [[rocky cave]] deep within the radioactive hellscape.<ref>[[Brian Virgil personal log 0176]]</ref>
+
+{{CCC}}
+An [[Enclave (Creation Club)|Enclave expedition to the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]] established their field headquarters within the Glowing Sea at the ruins of the [[Atlantic Offices]] to ward off any potential aggression from local threats while undertaking field operations.<Ref>Events of [[Echoes of the Past]] in the [[Fallout 4 next-gen update|next-gen update]]</ref>
+{{CCC|end}}
+
+==Layout==
+As a general rule, the Glowing Sea is extremely dangerous and should be avoided at a low [[level]] or without adequate supplies and protection. The entire region is heavily irradiated, inflicting at least 10 rads/second in most areas, sufficient to kill unprotected players at low-to-mid levels in less than two minutes of unprotected exposure. Drinking water from local sources in the Glowing Sea inflicts 10 rads rather than the normal 3 rads, and immersion in open water inflicts 20 rads/second rather than the normal 10 rads/second.
+
+To survive, one should bring an ample supply of [[RadAway (Fallout 4)|RadAway]] and [[Rad-X (Fallout 4)|Rad-X]] to minimize exposure. Further protection can be achieved by wearing rad-resistant armor, such as [[Power armor (Fallout 4)|power armor]] or a [[Hazmat suit (Fallout 4)|hazmat suit]] (though power armor gives better protection from attacks by mutated creatures inhabiting the Glowing Sea). Completing the side quest [[The Secret of Cabot House]] by siding with [[Lorenzo Cabot]] will grant access to an unlimited supply of the [[mysterious serum]], which heals 10 rads/second for one hour.
+
+Perhaps more dangerous than the radiation is the local wildlife, as only the hardiest creatures can survive in this hostile environment: packs of [[Deathclaw (Fallout 4)|deathclaws]], [[Radscorpion (Fallout 4)|radscorpions]], and mutant insects such as [[Bloatfly (Fallout 4)|bloatflies]], [[Bloodbug (Fallout 4)|bloodbugs]], and [[Stingwing (Fallout 4)|stingwings]] roam the wastes, attacking anything in their path. Useful resources (such as food, chems, and ammo) are scarce in this hellish landscape, although the various ruins and wrecked vehicles scattered about the area contain modest amounts of loot. These ruins hold their own dangers, however, in the form of large packs of [[Feral ghoul (Fallout 4)|feral ghouls]] and the occasional [[Mole rat (Fallout 4)|mole rat]] swarm.
+
+==Locations==
+* [[Atlantic Offices]], north-northeast of the Crater of Atom and west-northwest of the capsized factory.
+* [[Capsized factory]], northeast of the Crater of Atom and east-southeast of the Atlantic Offices.
+* [[Cave (Glowing Sea)|Caves]], with the northern cave underneath a road near a Red Rocket station northeast of the capsized factory, and the southern cave beyond the edge of the map southwest of the Vertibird wreckage.
+* [[Crater of Atom]], southwest corner of the map.
+* [[Decayed reactor site]], beyond the edge of the map, west-northwest of the Crater of Atom.
+* [[Decrepit factory]], beyond the edge of the map, southwest of the Crater of Atom.
+* [[Edge of the Glowing Sea]], northeast edge of the area, north of Hopesmarch Pentecostal Church.
+* [[Federal supply cache 84NE]], northeast of Federal Surveillance Center K-21B.
+* [[Federal Surveillance Center K-21B]], northwest of the Atlantic Offices. The underground facility is accessed through an abandoned shack on the surface.
+* [[Forgotten church]], beyond the edge of the map, west of Federal Surveillance Center K-21B.
+* [[Hopesmarch Pentecostal Church]], north of the Vertibird wreckage.
+* [[O'Neill Family Manufacturing]], beyond the edge of the map, southwest of Skylanes Flight 1665 and north of the Sentinel site.
+* [[Parking garage (Glowing Sea)|Parking garage]], an unmarked location just north of the southern cave.
+* [[Red Rocket (Glowing Sea)]], an unmarked location just northwest of the northern cave.
+* [[Relay tower 0DB-521]], east-southeast of the Vertibird wreckage.
+* [[Rocky cave]], beyond the edge of the map, southwest of the Crater of Atom.
+* [[Sentinel site]], beyond the edge of the map, south of O'Neill Family Manufacturing.
+* [[Skylanes Flight 1665]], beyond the edge of the map, northeast of O'Neill family Manufacturing and south of the Vertibird wreckage.
+* [[Vertibird wreckage]], west-northwest of Relay tower 0DB-521.
+
+==Notable loot==
+* ''[[Astoundingly Awesome Tales (Fallout 4)|Astoundingly Awesome Tales]]'' issue #10 - Sentinel site.
+* ''Astoundingly Awesome Tales'' issue #13 - Crater of Atom.
+* ''[[Tesla Science Magazine (Fallout 4)|Tesla Science Magazine]]'' issue #3 - Rocky cave.
+* ''[[U.S. Covert Operations Manual (Fallout 4)|U.S. Covert Operations Manual]]'' issue #4 - Federal Surveillance Center K-21B.
+* Two [[Gauss rifle (Fallout 4)|Gauss rifles]] - Skylanes Flight 1665 (if the player character is at least level 32 and has either the [[Fallout 4 keys#Skylanes cargo key|Skylanes cargo key]] or the Locksmith perk at rank 3).
+* [[Virgil's rifle]] - Rocky cave.
+* Complete set of [[Raider power armor (Fallout 4)|raider power armor]] with [[Fusion core (Fallout 4)|fusion core]] - Southern cave.
+* Partial set of [[Power armor (Fallout 4)|power armor]] with fusion core - Federal Surveillance Center K-21B.
+* Fusion core - Atlantic Offices.
+* Six [[Vault-Tec lunchbox|Vault-Tec lunchboxes]] - Federal Surveillance Center K-21B (two), rocky cave (one), Sentinel site (three).
+* Three [[Mini nuke (Fallout 4)|mini nukes]] - Federal Surveillance Center K-21B (one), rocky cave (one), Sentinel site (one).
+* Two [[Stealth Boy (Fallout 4)|Stealth Boys]] - Federal Surveillance Center K-21B (one), rocky cave (one).
+* [[Nuka-Cherry (Fallout 4)|Nuka-Cherry]] - Federal supply cache 84NE.
+* [[Sentry bot model (Fallout 4)|Sentry bot model]] - O'Neill Family Manufacturing.
+
+==Appearances==
+The Glowing Sea appears only {{In|FO4}}.
+
+==Gallery==
+<gallery widths=200 captionalign=center>
+Edgeoftheglowingsea.png|Edge of the Glowing Sea
+FO4glowingsea.png|Skylanes Flight 1665
+DeathclawFO4.png|Glowing Sea wildlife, depicted in the [[Fallout 4 trailer|''Fallout 4'' announcement trailer]]
+FO4 Edge of glowing sea.png|Glowing Sea without weather effects
+Glowing Sea.png|Glowing Sea from the [[Fallout 4 trailer|''Fallout 4'' launch trailer]]
+Art of Fo4 Glowing Sea concept art.jpg|Concept art from ''[[The Art of Fallout 4]]''
+Art of Fo4 Glowing Sea (2).png|Concept art from ''The Art of Fallout 4''
+Boston Ground Zero concept art.png|Concept art from ''The Art of Fallout 4''
+FO4 ending scene4 01.jpg|As seen in an [[Fallout 4 endings|endings slide]]
+FO4 ending scene6 female 05.jpg
+FO4 ending scene6 male 05.jpg
+Fallout magic Tainted Field.png|''[[Magic: The Gathering]]'' card
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group="Non-game"}}
+
+{{Navbox locations FO4}}
+
+[[Category:Glowing Sea| ]]
+
+[[de:Leuchtendes Meer]]
+[[es:Mar Resplandeciente]]
+[[fr:Mer Luminescente]]
+[[pl:Morze Blasku]]
+[[pt:Mar Reluzente]]
+[[ru:Светящееся море]]
+[[uk:Море Сяйва]]
+[[zh:發光海]]

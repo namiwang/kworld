@@ -1,0 +1,77 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/codsworth
+  kind: wiki
+  title: Codsworth
+  work: falloutwiki
+  text: sources/falloutwiki/codsworth.wikitext
+  url: https://fallout.fandom.com/wiki/Codsworth
+  license: CC BY-SA 3.0
+  revision: "4761103"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Codsworth
+    id: codsworth
+    type: Person
+    names:
+      - Codsey
+    summary: Codsworth is a robot residing around Sanctuary Hills in the Commonwealth in 2287. He is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        height: "1.00"
+        quests: War Never Changes; Out of Time
+        level: 10→
+        aggression: Aggressive
+        confidence: Brave
+        assistance: Helps Allies
+        class: ZeroSPECIALclass
+        categories:
+          - Fallout 4 robots and computers
+          - Fallout 4 companions
+          - "Fallout: The Board Game companions"
+          - Mister Handy characters
+          - Sanctuary Hills characters
+        infobox: character
+claims:
+  - subject: Codsworth
+    prop: race
+    value: Mister Handy
+    quote: "[[Mister Handy]]"
+  - subject: Codsworth
+    prop: gender
+    value: Male programming
+    quote: Male programming
+  - subject: Codsworth
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    quote: "[[Sole Survivor]]<br />[[Nate]]/[[Nora]]<br />[[Shaun]]"
+  - subject: Codsworth
+    prop: memberOf
+    ref: Nate
+    soft: true
+    quote: "[[Sole Survivor]]<br />[[Nate]]/[[Nora]]<br />[[Shaun]]"
+  - subject: Codsworth
+    prop: memberOf
+    ref: Nora
+    soft: true
+    quote: "[[Sole Survivor]]<br />[[Nate]]/[[Nora]]<br />[[Shaun]]"
+  - subject: Codsworth
+    prop: memberOf
+    ref: Shaun
+    soft: true
+    quote: "[[Sole Survivor]]<br />[[Nate]]/[[Nora]]<br />[[Shaun]]"
+  - subject: Codsworth
+    prop: occupation
+    value: Robotic butler
+    quote: Robotic butler<br />[[Fallout 4 companions|Companion]]
+  - subject: Codsworth
+    prop: occupation
+    value: Companion
+    quote: Robotic butler<br />[[Fallout 4 companions|Companion]]
+  - subject: Codsworth
+    prop: foundAt
+    ref: Sanctuary Hills
+    soft: true
+    quote: "[[Sanctuary Hills]]"

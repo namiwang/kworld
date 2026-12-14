@@ -1,0 +1,3810 @@
+{{For|the [[Apostles of the Eternal Light]] member in ''[[Broken Steel]]''|Curie III|the synth serving as Curie's second body|G5-19}}
+{{Infobox character
+|games       =FO4,FOS,FOSO
+|label       =Miss Nanny
+|image       =Curie.jpg
+|image desc  =Original pre-War Miss Nanny chassis {{in|FO4}}
+|label2      =Synth
+|image2      =FO4 Curie synth.png
+|image desc2 =Post-transfer into a [[G5-19|synth body]] {{in|FO4}}
+|label3      =FOS
+|image3      =FOS Curie.png
+|label4      =FOSO
+|image4      =FSO UI C ShopIcon Curie.png
+|image desc4 =Hero card {{In|FOSO}}
+|name        =Curie
+|race        =[[Miss Nanny (Fallout 4)|Miss Nanny]]<hr />'''''Complete Emergent Behavior:'''''<br />[[Synth]]
+|gender      =Female programming (Miss Nanny)<br />Female (Synth)
+|affiliation =[[Vault-Tec Corporation]] (pre-War)<br />[[Sole Survivor]] (optional)
+|role        =[[Fallout 4 scientists|Scientist]]<br />Physician<br />[[Fallout 4 companions|Companion]]
+|family      =[[Kenneth Collins]] - AI creator<br />Sole Survivor - companion, potential [[Fallout 4 companions#Romance|romantic partner]]
+|languages   =English<br />French<br />Japanese<ref name="Languages" />
+|location    =[[Vault 81]]
+* [[Vault 81#Secret Vault 81|Secret Vault 81]]
+|quests      =[[Hole in the Wall]]<br />[[Emergent Behavior]]
+|level       =10→
+|tag skills  =
+|special     ='''Miss Nanny''':<br />{{SPECIAL|4,4,4,4,11,4,4}}<hr/>'''Synth''':<br />{{SPECIAL|5,4,4,4,11,4,4}}
+|derived     ={{derived stats|hp=440 (Miss Nanny)<br /> 670 (Synth)|dr=0|er=0}}
+|actor       =[[Sophie Cortina]]
+|dialogue    =[[CompanionCurie.txt]]<br />[[CompanionCurie.txt/COM]]<br />[[CIS ChatWithNPC Curie.txt]] (chat with NPCs)
+|designer    =[[Ferret Baudoin]]
+|aggression  =Unaggressive (Miss Nanny)<br />Aggressive (Synth)
+|confidence  =Average (Miss Nanny)<br />Brave (Synth)
+|assistance  =Helps Allies
+|hair color  =Deep Brown (Synth)
+|eye color   =Hazel Blue (Synth)
+|hairstyle   =HairFemale03 (Synth)
+|height      =1.00
+|combat style=csCompCurie
+|CK race     =HandyRace (Miss Nanny)<br />HumanRace (Synth)
+|edid        =CompanionCurie (Miss Nanny)<br />EncCurieSynth (synth)
+|formid      ={{ID|00027686}} (Miss Nanny)<br />{{ID|001647c6}} (synth)
+|refid       ={{ID|000865d1}} (Miss Nanny [Container])<ref name="emerg" group="Note" /><br />{{ID|00102249}} (Companion)<ref name="emerg" group="Note">She will always carry the ID 00102249, while the Miss Nanny bot spawned during [[Emergent Behavior]] will use the ID 000865d1.</ref>
+}}
+
+{{Quotation|My entire life has been in this vault. I have analyzed and learned everything there is to know here. So now I must see the rest of the Commonwealth. Consult with scientists. Unearth more data to challenge my hypotheses.|sound=Fo4 Curie AnalyzedEverything.ogg}}
+
+The '''Contagions Vulnerability Robotic Infirmary Engineer (CVRIE)''',<ref>Curie: ''"Oh. Another stranger. Are you Vault-Tec security? I've waited so very patiently for you to arrive."''<br />The [[Sole Survivor]]: ''"Who the heck are you?"''<br />Curie: ''"I am a Contagions Vulnerability Robotic Infirmary Engineer, or CVRIE. The human scientists call me Curie. Or more properly, they called me this when they were alive. I repeat, are you Vault-Tec security?"''<br />([[CompanionCurie.txt|Curie's dialogue]])</ref> typically shortened to '''Curie''', is a [[Fallout 4 robots and computers|robot]] residing within a secret wing of [[Vault 81]] in [[the Commonwealth]]. By [[Timeline (2250-2300)#2287|2287]], she is the sole working physician in the secret wing, trying to develop a [[Vault 81 cure|universal cure]] long after her [[human]] colleagues have died. She is a possible [[Fallout 4 companions|companion]] of the [[Sole Survivor]].
+
+==Background==
+The state-of-the-art CVRIE was designed to be the guardian of [[Vault 81]], responsible for preserving the knowledge amassed by the Vault 81 scientists, as well as ensuring that every single one was aware of the significance of the mission undertaken within the halls of the vault.<ref name="mission">[[Vault 81 terminal entries#Vault 81 Mission Statement|Vault 81 terminal entries; terminal, Vault 81 Mission Statement]]</ref> However, the robot met in [[Timeline (2250-2300)#2287|2287]] is not the same robot as when she was deployed to the Vault. Due to sabotage by [[O. Olivette|Overseer O. Olivette]], none of the science staff received a notification about the drill that would have allowed them to enter Vault 81 in time to survive the [[Great War]].<ref>[[Vault 81 terminal entries#The Day|Vault 81 terminal entries; old overseers terminal, The Day]]</ref> Despite this, three researchers showed up: [[Kenneth Collins]] and [[Jim Flint]] reached the Vault from [[the Fens]] with the general population, while the overachiever [[M. Burrow]] was already on-site. They reported to the research area and were sealed inside.<ref>[[Vault 81 terminal entries#Science Staff|Vault 81 terminal entries; old overseers terminal, Science Staff]]</ref>
+
+Despite their severely low numbers all but ensuring that the generations-long research plan would die out, the scientists still had state-of-the-art equipment, centuries' worth of supplies and the Contagions Vulnerability Robotic Infirmary Engineer (CVRIE), meaning that with even their limited manpower, they could still be a threat to the residential population.<ref name="mission" /> To compensate, Collins upgraded and modified CVRIE, turning her from merely a customized [[Mister Handy (Fallout 4)|Mister Handy]] unit into a fully-fledged lab assistant.<ref>[[Vault 81 terminal entries#Boot Up|Vault 81 terminal entries; Curie's terminal, Boot Up]]</ref> His upgrades provided her with a custom personality inspired by two female acquaintances of his, [[Liza (pre-War)|Liza]] and a [[France|French]] girl from [[Versailles]] he had met decades earlier in graduate school, while also loading the databanks with every great body of work he had ([[Immanuel Kant|Kant]], [[Albert Einstein|Einstein]], [[Max Born|Born]], [[Charles Darwin|Darwin]], [[Michael Faraday|Faraday]], [[Alan Turing|Turing]], [[Stanislaus Braun|Braun]], and her namesake, [[Marie Curie|Curie]]) as well as knowledge of at least French and [[Japan]]ese in addition to English,<ref name="Languages">When Curie first meets the Japanese-speaking robot [[Takahashi]] in [[Diamond City]], she will respond to him saying "''watashi wa Curie desu.''" (Meaning "I am Curie.") This indicates that Curie is multilingual, capable of speaking English, French and Japanese.</ref> to make her more lifelike and human. As such, CVRIE became informally known as Curie.<ref>[[Vault 81 terminal entries#Personality Profile|Vault 81 terminal entries; Curie's terminal, Personality Profile]]</ref> With her help, work picked up pace and Phase I experimental trials soon began. When the scientists notified the overseer of this development, Olivette was mortified and attempted to play for time while maintaining an aura of camaraderie,<ref>[[Vault 81 terminal entries#Phase I Trial|Vault 81 terminal entries; old overseers terminal, Phase I Trial]]</ref> taking care to not reveal her true intentions of fully stopping their experiments. While the mood among the three researchers remained stable thanks to Collins and Curie, Olivette knew they still had access to the nozzles and could release the pathogens for a Stage III trial, or worse. After a minor mishap with the mole rat population was resolved and Stage II began progressing rapidly, Olivette knew it was time to make her decision.<ref>[[Vault 81 terminal entries#They Suspect|Vault 81 terminal entries; old overseers terminal, They Suspect]]</ref>
+
+Putting her plan into action, the overseer personally sabotaged the delivery nozzles inside every residential quarter and room on the civilian side of the Vault. When the researchers began to notice (Burrow, specifically), she broke off all communications with them and removed her terminal from public access to prevent anyone else from contacting them.<ref>[[Vault 81 terminal entries#Forgiveness|Vault 81 terminal entries; old overseers terminal, Forgiveness]]</ref><ref>[[Technician's note]]</ref> Left sealed in the research wing with no means of communication, the scientists grimly continued their work, despite knowing that they would likely never see the light of day again.
+
+Eventually, Curie became their inheritor,<ref>[[Vault 81 terminal entries#Please Answer|Vault 81 terminal entries; old overseers terminal, Please Answer]]</ref> watching as they fell, one by one. Flint was the first to die,<ref>[[Vault 81 terminal entries#Ongoing Directive|Vault 81 terminal entries; Curie's terminal, Ongoing Directive]]</ref> possibly killed when one of the mole rat test subjects named Clyde escaped his cage and spread the pathogen he had been injected with.<ref>The [[Sole Survivor]]: ''"These mole rats carry a disease. Do you know anything about it?"''<br />Curie: ''"My poor little darlings. They were used to grow all manner of new and interesting pathogens. Then vault citizens would be exposed to these viruses in the hopes that they would develop new antibodies. But they never got a chance to execute their plan. Clyde got out of his cage. He was smarter than the others, my sweet Clyde. He let out the others and those poor scientists never stood a chance. Clyde's been dead for almost two centuries now, but his descendants have free run of the vault. I'm rambling. Where are my manners. Are you Vault-tec security?"''<br />([[CompanionCurie.txt|Curie's dialogue]])</ref> Collins and then Burrow followed Flint, dying of old age. At each of their passings, Curie interred them in makeshift coffins made of old lockers and continued the scientists' work on her own.<ref>[[Amari]]: ''"{{Tooltip|Think of a strong memory. The first that comes to mind. Tell me about it.|Quick question, inviting quick response}}"''<br />Curie: ''"{{Tooltip|<nowiki>*</nowiki>sigh* Doctor Burrow was very old. He was the last living scientist in my section of Vault 81.|Thinking}} {{Tooltip|He was on his bed. Very weak. He said to me, "Curie, you must..." And he died before he finished the sentence.|Sad}} {{Tooltip|Oh, my insides feel peculiar. What is that?|Depressed}}"''<br />([[DoctorAmari.txt|Amari]] and [[CompanionCurie.txt|Curie's dialogue]])<br />{{Small|'''Note:''' This is the post-operation checkup following the quest [[Emergent Behavior]]. The three separate options for questioning Curie have been included.}}</ref> 
+
+Around [[Timeline (2200-2249)#2204|2204]], Curie finally finished the broad spectrum cure allegedly capable of curing every pathogen the scientists had developed and analyzed in the captive mole rats, and placed an emergency call to notify Vault-Tec personnel to come collect the cure.<ref>The [[Sole Survivor]]: ''"Yes. Yes, I am."''<br />Curie: ''"Superb! I placed an emergency call so long ago. I was beginning to think something dreadful must've happened. I am pleased to report I completed my primary duties 83 years ago. Thousands of pathogens were grown in the mole rat hosts. Then a single broad spectrum cure was developed to treat them all. Very satisfying work for many decades. Now, please tell me you are authorized to release me from the lab."''<br />([[CompanionCurie.txt|Curie's dialogue]])</ref> She produced multiple doses of the cure, but all but one dose have expired by 2287, and the organic compounds needed to reproduce the cure have also deteriorated over time.<ref>The [[Sole Survivor]]: ''"You only have one dose?"''<br />Curie: ''"That is correct. There used to be more, but they all expired. Sadly, the organic compounds necessary to make more have all deteriorated."''<br />([[CompanionCurie.txt|Curie's dialogue]])</ref> Since that time, Curie has awaited the arrival of a Vault-Tec representative to release her from her duties, though her directives have some flexibility: even if the person explicitly says they are not a Vault-Tec employee, Curie can simply assume they are and use this to release herself. Having been isolated in Vault 81's laboratory for all of her existence, Curie is eager to explore the outside world and continue her scientific research.
+
+==Personality==
+Because she was programmed with the knowledge of the top scientific minds of their age, with some influence thrown in by her creator's personal attachments, Curie sees herself foremostly as a scientist and doctor, and is eager to benefit the cause of medicine by any means. She seems either unaware or uncaring to the sinister nature of the social experiment she was a part of in Vault 81, referring to the infected mole rats infesting the Vault with affection (she has given all of them names, such as Clyde).
+
+Having been isolated within Vault 81 for decades with only three scientists for company and programmed with entirely pre-War knowledge, Curie is entirely naive to the true nature of the wasteland and its inhabitants. Because of this, she is desperate to leave the Vault in order to acquire new data and continue her mission of scientific research. While taken to the surface, she demonstrates an ability to see the beauty despite the devastation wrought by the bombs. However, her naivete does not fade, such as misunderstanding common wasteland practices including looting corpses. 
+
+Prolonged time spent in the wasteland with the Sole Survivor will lead to Curie expressing a human feeling of frustration at her limitations as a robot, deeming it necessary to advance in some way and become more human if she is to make a proper scientific breakthrough. Helping her accomplish her quest leads to her uploading her collective personality into the body of a [[synth]] ([[G5-19]]). However, she vastly underestimates the amount of changes she would have to get used to, amongst them the necessity to breathe, or the lack of a third hand. Despite these hurdles, Curie still deems the transformation worthwhile to advance her goals but must adjust for dealing with physical sensations like pain and the capacity to develop and express complex emotions, amongst them arousal towards those she cares about which leaves her very flustered. 
+
+Curie is unfailingly polite and kind to all those she comes across, even in the roughest of circumstances, and her pursuit of medicine is in part motivated by a sense of altruism that is relatively rare in the wasteland.
+
+==Interactions with the player character==
+Curie is first met when the player undertakes the quest [[Hole in the Wall]] in Vault 81 to investigate the hidden section of the Vault and search for a cure for [[Austin Engill]], who was bitten by one of Curie's escaped mole rat subjects. She is waiting in the end in a closed room, and will ask the player if the Sole Survivor is a Vault-Tec employee. Even if the player stresses that they are not, she takes the opportunity to treat the encounter as authorization to leave the room, and the player can investigate, finding the backstory of Curie and Vault 81.
+
+After finishing Hole in the Wall, Curie will ask to accompany the player out of Vault 81 in the wasteland, and will otherwise wait by the Vault door until the player chooses. After spending two centuries in Vault 81, she is eager to explore the wasteland and collect new data that could help her medical research. Periodically, she will generate stimpaks to give to the player when spoken to. 
+
+After having spent some time together, Curie will ask the player a personal request: she has determined that, as a robot, she cannot make any sort of scientific breakthrough without human creativity and must find a way to transfer her consciousness to a human body to advance her research. Though she is unaware of how such a feat could be accomplished, she asks the player to keep the idea in mind should the solution provide itself. As it turns out, [[Amari|Dr. Amari]]'s work for [[the Railroad]] makes her the perfect candidate to transfer Curie's consciousness into a synth body. If Dr. Amari's assistance is asked for, she will take a few days to find a contact: someone whose synth friend accidentally had her mind erased during an identity reassignment, leaving her body in a vegetative state. The caretaker ultimately decides that using the synth body to house Curie's consciousness is preferable to the vegetative state they are in, and volunteers the body for the task. The procedure goes on without complications, though Curie is initially overwhelmed with human sensations, including the need to breathe. Still, despite the learning curve, she will be able to accompany the player character once again, trading her built-in Miss Nanny laser arm for a laser rifle. 
+
+After more time spent adventuring, Curie will explain many of the difficulties she has adjusting to her new body, though she remains optimistic that she can make further medicinal innovations. She ends up correct, as she makes a minor breakthrough using [[Mutfruit (Fallout 4)|mutfruits]] to improve common stimpaks, thanking the player for their aid and confident that her research will continue to pay off. 
+
+===Interactions overview===
+{{Interactions FO4
+|essential       =yes
+|temp companion  =
+|perm companion  =yes
+|perk            =[[Combat Medic]]
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =* [[Emergent Behavior]]
+|quests involved =* [[Hole in the Wall]]
+|sleepable       =Requires romance
+}}
+
+===Companion===
+* Curie becomes available as a companion by completing [[Hole in the Wall]] in Vault 81, regardless of whether the cure was given to Austin or kept by the player character.
+** Due to a potential [[#Bugs|bug]], it is advised to talk to Curie and get her as a companion before bringing the cure to [[Jacob Forsythe|Doctor Forsythe]] in the clinic.
+* As a robotic companion, Curie shares all the advantages and disadvantages of one. While immune to radiation and poison, she can only use her built-in weapons (laser and buzzsaw by default; with ''[[Automatron (add-on)|Automatron]]'' installed, she can be modified at a [[robot workbench]]) and relies on innate DR for protection. If [[Emergent Behavior]] is completed, Curie then becomes a regular humanoid companion and can use better weapons and armor. 
+** If severely damaged when she is in her Miss Nanny form, Curie cannot be revived during combat by injecting stimpaks, because she is a robot. However, with ''Automatron'' installed, the player character can repair her with a [[robot repair kit]]. These do not require schematics and can be created at any [[Chemistry station (Fallout 4)|chemistry station]].
+* Unlike all other companions, Curie has a fixed amount of health (440 as a Miss Nanny and 670 as a synth), regardless of the player character's current level. This is a higher amount of health than any other companion, who only gain parity with Curie in her Miss Nanny shell around a level of 49-50. 
+** As a synth, Curie's 670 health and ability to equip armor makes her by far the most durable companion, as the other companions will not catch up to her until a level of 107+.
+** Curie's higher HP as a companion (at least until one achieves level 50) is balanced out by the fact her Miss Nanny chassis has no inherent Damage Resistance or Energy Resistance and she cannot equip armor until after completing Emergent Behavior
+* When talked to, Curie will occasionally give the player character regular [[Stimpak (Fallout 4)|stimpaks]].
+* Like all companions, Curie will pick up and use weapons on her own if the damage rating is better than the current one she has.
+
+===Effects of player's actions===
+* Achieving maximum [[affinity]] with Curie grants the [[Combat Medic]] perk, which offers a passive ability where the Sole Survivor regains 100 HP upon falling below 10% of their total HP, once every 24 hours.
+** At maximum affinity, she will also tell them about a breakthrough she has made with [[Mutfruit (Fallout 4)|mutfruit]] which increases the amount of [[Hit Points|HP]] restored when using stimpaks. Her enhanced stimpak, [[Curie's healthpak]], is cut content only available via console commands.
+* Curie's affinity towards the player character will not increase any more than 499 before Emergent Behavior is completed, even if "Curie liked/loved that" appears.
+* Curie can be romanced.
+
+===Other interactions===
+* Curie will request to leave if she is brought back to Vault 81, but her affinity level will not change.
+* Due to her seclusion in Vault 81, Curie is unaccustomed to the lawless nature of the Commonwealth and frequently makes comments reflecting her naivety, such as talking about filing a police report when looting dead bodies,<ref>Curie: ''"I believe we are supposed to file a police report, yes? And all the little things go in baggies for evidence."''<br/>'''-'''<br/>Curie: ''"Shouldn't a coroner be doing that instead?"''<br/>([[CompanionCurie.txt/COM|Curie's companion dialogue]])</ref> or warning about a potential fine for "littering" when dropping items from the inventory.<ref>Curie: ''"Be careful. You can be fined if you litter, yes?"''<br/>([[CompanionCurie.txt/COM|Curie's companion dialogue]])</ref>
+** She will also occasionally comment when near enemies, wondering if they may be friendly,<ref>Curie: ''"Someone is nearby. Perhaps they are friendly?"''<br/>([[CompanionCurie.txt/COM|Curie's companion dialogue]])</ref> as well as expressing disapproval over the use of violence after combat ends.<ref>Curie: ''"Violence begets violence. So a peaceful path is best, yes?"''<br/>([[CompanionCurie.txt/COM|Curie's companion dialogue]])</ref>
+* Curie does not comment if taken to the corpse of [[Nate]]/[[Nora]] in [[Vault 111]].
+* If Curie is an active companion when first talking to [[Moe Cronin]] in [[Diamond City]] about what baseball actually was, if one says it was "America's pasttime," she chimes in with mentioning [[wikipedia:Run_batted_in|RBI]] and batting averages.<ref>The [[Sole Survivor]]: ''"It was America's pasttime. A sport that united families on warm summer days. And it wasn't violent. Mostly."''<br/>Curie: ''"And so many statistics were involved. RBIs, batting averages."''<br/>([[CompanionCurie.txt|Curie's companion dialogue]])</ref>
+* Like other companions, while idling near certain [[Fallout 4 merchants|merchants]] around the Commonwealth, Curie may start a unique conversation:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Bartender/Merchant conversations
+|-
+! style="width: 25%;" | Character and Location
+! style="width: 75%;" | Conversation
+
+|-
+| [[Henry Cooke]] - [[Colonial Taphouse]]
+| Curie: ''"Oh, a bar. I have read so much about places like this. Excuse me, barkeep."''<br>Cooke: ''"Certainly, sweetheart. What'll you have?"''<br>Curie: ''"I would like a Rum and Nuka-Cola. With a bunch of cherries, please."''<br>Cooke: ''"'''*laugh*''' Very funny. Tell you what, have this on the house."''<br>Curie: ''"Hmm. This smells quite... potent."''
+|-
+| [[Deezer]] - [[Covenant]]
+| Curie: ''"Oh, it is a Mr. Handy. What is your function?"''<br>Deezer: ''"Don't be the last person on the block to try fabulous Deezer's Lemonade."''<br>Curie: ''"Lemonade, truly? But I see no lemons."''<br>Deezer: ''"The secret recipe is a tightly guarded secret. But here, try a complimentary beverage."''<br>Curie: ''"He is very odd, no?"''
+|-
+| [[Joe Savoldi]] - [[Bunker Hill]]
+| Curie: ''"I was led to believe this Bunker Hill was a bit grander. Monsieur. Are there any tour guides to talk of the history of this place?"''<br>Savoldi: ''"Tour guides? And I thought I heard everything."''<br>Curie: ''"Or maybe a book? A pamphlet? Even... a postcard?"''<br>Savoldi: ''"Boy, you're in for one hell of a disappointment."''<br>Curie: ''"This statement does not seem inaccurate."''
+|-
+| [[Takahashi]] - [[Diamond City market]]
+| Curie: ''"Power Noodles. Sounds very nutritious. What type of noodles do you serve?"''<br>Takahashi: ''"Nan-ni shimasho-ka?"''<br>Curie: ''"Oh, Japanese. Watashi wa Curie desu."''<br>Takahashi: ''"Nan-ni shimasho-ka?"''<br>Curie: ''"You know, I think this robot is broken."''
+|-
+| [[Vadim Bobrov]] - [[Dugout Inn]]
+| Curie: ''"What a fascinating place. Monsieur. Do you serve alcohol here?"''<br>Vadim: ''"Alcohol? No, I serve nectar. Nectar of the gods. Bobrov's Best."''<br>Curie: ''"The gods? You think to fool me. There is no proof of any divinity in all my records."''<br>Vadim: ''"After you try Bobrov's Best, you will disagree. Mark my words."''<br>Curie: ''"He is joking with me? The pulling of the leg. I say, humans are so confusing."''
+|-
+| [[Wellingham]] - Colonial Taphouse
+| Curie: ''"The Colonial Taphouse. Sounds so authentic. Pardon me, monsieur, I would like a drink."''<br>Wellingham: ''"But, of course, madame. What do you require?."''<br>Curie: ''"I am new to this whole drinking activity. I will have what you recommend."''<br>Wellingham: ''"Ten caps. You are welcome here anytime. Especially if you don't bring your shabby friend."''<br>Curie: ''"Oh, I think he just insulted you."''
+|-
+| [[Whitechapel Charlie]] - [[The Third Rail]]
+| Curie: ''"So many Mister Handies around. Do you serve drinks here?"''<br>Charlie: ''"This here is a bar. And I'm a bartender. What do you think?"''<br>Curie: ''"What a curious accent. That is not the standard voice modulation suite. What is your designation?"''<br>Charlie: ''"My job ain't talking internal specs. If you ain't buying, shove off."''<br>Curie: ''"Oh. How rude."''
+|}
+
+* Unique to Curie, while idling near certain doctor NPCs (e.g. [[Sun|Doctor Sun]], [[Professor Scara]], etc.) around the Commonwealth, she may start one of several conversation variants:
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Doctor conversations
+|-
+! style="width: 10%;" | Version #
+! style="width: 90%;" | Dialogue
+
+|-
+| Version 1
+| Curie: ''"Oh, another physician. Tell me, where did you go to university?"''<br>Wasteland doctor: ''"University? You're not serious, right?"''
+|-
+| Version 2
+| Curie: ''"Are there any trade publications for the medical profession these days? One must remain current on the latest procedures."''<br>Wasteland doctor: ''"Sure there are. Just a couple hundred years old, though."''
+|-
+| Version 3
+| Curie: ''"Perhaps we should organize a conference of fellow physicians. So we can share our theories."''<br>Wasteland doctor: ''"My theory is you're a little off your rocker."''
+|-
+| Version 4
+| Curie: ''"The medical arts will not advance unless we share our findings with each other."''<br>Wasteland doctor: ''"Most people look at medicine as a business these days. Makes no sense to share stuff with your competition."''
+|-
+| Version 5
+| Curie: ''"Since the bombs fell, surely there have been scientific advances?"''<br>Wasteland doctor: ''"We're lucky to even get close to what they knew back then. Well, unless you're the Institute."''
+|-
+| Version 6
+| Curie: ''"Would you be interested in the data I've collected on indigenous species?"''<br>Wasteland doctor: ''"Uh, if it's free, sure. Thanks."''
+|-
+| Version 7
+| Curie: ''"I plan on sharing all my medical findings with the entire Commonwealth. Anything you can provide would help greatly."''<br>Wasteland doctor: ''"Hmm. I do have a few notes here. You're welcome to them."''
+|-
+| Version 8
+| Curie: ''"One day, I would like to establish a hospital. Where medical practioneers{{sic}} could come and learn and perform dangerous procedures. Would you be interested?"''<br>Wasteland doctor: ''"If you get that hospital up and running, yeah, sign me up."''
+|}
+
+===Range of interests===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan=3| Range of interests
+
+|-
+! Approvals
+! Disapprovals
+|-style="vertical-align:top;"
+| width=50% |
+; Likes
+* Performing selfless acts, e.g. accepting radiant settler quests.
+* Being supportive of others in dialogue.
+* Being peaceful in dialogue.
+* Showing an appreciation for [[Fallout 4 robots and computers|robotics]] in dialogue.
+* Healing [[Dogmeat (Fallout 4)|Dogmeat]].
+* Giving purified water to the thirsty settler in the random encounter.
+* Agreeing to help [[Bobby De Luca]] get clean during [[Dependency]] (A second 'Like' can be gained by using reasonable/compassionate dialogue to convince him to get help).
+* Keeping [[Drinkin' Buddy]] for yourself during [[Trouble Brewin']].
+* Joining the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]].
+* Joining the [[Commonwealth Minutemen|Minutemen]].
+* Four can be gained by correctly answering [[Miss Edna]]'s math question, saying that children need love, picking "love conquers all," and apologizing to [[Zwicky]].
+* Picking "America's pasttime" when talking to [[Moe Cronin]] in [[Diamond City]] about the real sport of baseball (not repeatable).
+* Selling the deathclaw egg to [[Wellingham]] during [[The Devil's Due]].
+* Saving the settler(s) in the [[Rotten landfill]] by killing all the [[Mole rat (Fallout 4)|mole rats]].
+* Peacefully convincing [[Thomas (Fallout 4)|Brother Thomas]] to release Emogene during [[Emogene Takes a Lover]].
+* Passing the red [[Charisma (Fallout 4)|Charisma]] check to convince Thomas they are a "friend of the family" during Emogene Takes a Lover.
+* Opening [[Lorenzo Cabot]]'s cell during [[The Secret of Cabot House]].
+* Telling [[Billy Peabody]] he will be taken home in [[Kid in a Fridge]].
+* Telling [[Bullet]] the Peabodys are under their protection during Kid in a Fridge.
+* Giving the [[Vault-Tec rep]] a home at [[Sanctuary]] during ''[[Familiar Faces]]''.
+* Confronting [[Theodore Collins]] during [[Mystery Meat]].
+* Giving [[Sheffield]] a [[Nuka-Cola (Fallout 4)|Nuka-Cola]].
+* Accepting [[Jacob Orden]]'s compromise during [[Human Error]].
+* Asking Doctor [[Roslyn Chambers]] to spare [[Amelia Stockton]] in the [[Compound]] during Human Error.
+* Convincing [[Paul Pembroke]] not to shoot [[Henry Cooke]] during [[Diamond City Blues]].
+* Agreeing to 50-50 with Paul during Diamond City Blues.
+* Describing the pre-War world as "beautiful and peaceful" to [[Daisy (Fallout 4)|Daisy]].
+* Two are gained by completing [[Liberty Reprimed]] and telling [[Madison Li|Dr. Li]] that they "care about the Commonwealth" to convince her to work on [[Liberty Prime]] during the quest.
+* Agreeing to help the robots of [[Graygarden]] and starting [[Troubled Waters]]. Her approval can be gained at least four times over the course of the initial conversation with [[Supervisor White]] by behaving politely and expressing respect for their capabilities.
+* Killing [[Eddie Winter]] during [[Long Time Coming]].
+* Telling [[Tinker Tom]] to relax during [[Precipice of War]].
+* Telling [[AJ]] to stop selling to children during [[The Silver Shroud]]
+* Telling [[Kent Connolly]] to keep fighting during The Silver Shroud.
+* Killing [[Baker]] in [[Quincy ruins|Quincy]].
+* Returning the locket to [[Blake Abernathy]] during [[Returning the Favor]].
+* Remarking to Blake Abernathy that farming is hard work.
+* Expressing sympathy when [[Preston Garvey]] talks about losing people during [[When Freedom Calls]].
+* Telling [[Preston Garvey]] "feeling's mutual" after defeating the [[Deathclaw (Fallout 4)|deathclaw]] during When Freedom Calls.
+* Agreeing to accompany Preston and the settlers back to [[Sanctuary Hills]] during When Freedom Calls.
+* Supporting the freedom of the press in [[Piper Wright|Piper]] and [[McDonough|Mayor McDonough]]'s conversation outside Diamond City during [[Jewel of the Commonwealth]].
+* Agreeing to find [[Nick Valentine]] for [[Ellie Perkins]] during Jewel of the Commonwealth, starting [[Unlikely Valentine]].
+* Passing an orange Charisma check to convince [[Darla (Fallout 4)|Darla]] to leave when confronting [[Skinny Malone]] during Unlikely Valentine.
+* Persuading Mayor McDonough to give [[Conrad Kellogg|Kellogg]]'s house key by telling him Kellogg is a murderer and a kidnapper during [[Getting a Clue]].
+* Picking "just trust me" or "finding my baby" when talking to [[Geneva]] to get the key to [[Kellogg's house]] during Getting a Clue.
+* Admitting regret about killing [[Conrad Kellogg|Kellogg]] to [[Piper Wright|Piper]] and [[Nick Valentine]] during [[Reunions]].
+* Siding with [[the Railroad]] when speaking with Desdemona during [[End of the Line]].
+* Thanking [[Ricky Dalton]] for his intel during [[Tradecraft]].
+* Telling the truth to Desdemona during Tradecraft.
+* Joining [[the Railroad]] after completing Tradecraft.
+* Refusing to take [[Tinker Tom]]'s serum after finishing Tradecraft.
+* Telling Dr. Carrington "paranoid for a reason" after finishing Tradecraft.
+* Picking either "helping others is good" or "saving synths is noble" with Joe Savoldi in [[Bunker Hill]].
+* Helping [[H2-22]] reach [[Ticonderoga]] during [[Boston After Dark]].
+* Telling [[Vadim Bobrov]] that it's a "horrible idea" to try and remove [[Travis Miles|Travis]] during [[Confidence Man]].
+* Answering Vadim Bobrov's question about experience in bar fights with a "no" during Confidence Man.
+* Telling Travis Miles "got your back" in the bar fight during Confidence Man.
+* Telling Travis Miles it's "not your fault" right after Vadim Bobrov is kidnapped during Confidence Man.
+* Telling Travis Miles to "stay cool" before entering the [[Beantown Brewery]] during Confidence Man.
+* Telling Vadim Bobrov "you're welcome" after rescuing him inside the Beantown Brewery during Confidence Man.
+* Telling Travis Miles "good to hear" after rescuing Vadim Bobrov inside the Beantown Brewery during Confidence Man.
+* Completing ''[[Gun Run]]'' by helping [[Barney Rook]] reactivate his turrets around [[Salem]].
+* Asking for [[Ingram|Proctor Ingram]]'s support during [[Spoils of War]].
+* Asking Curie to heal [[Danny Sullivan]] during [[In Sheep's Clothing]].
+* Answering [[X6-88]] with "avoid violence" or "it's inhumane" during [[Synth Retention]].
+* Answering the [[First mate (robot)|first mate]] with "calm down" or "misunderstanding" during [[Last Voyage of the U.S.S. Constitution]].
+* Choosing either "thanks" or "I'm fine," then "humor him." when first meeting with [[Captain Ironsides]] during Last Voyage of the U.S.S. ''Constitution''.
+* Agree with Ironsides' idea to repair the ship during Last Voyage of the U.S.S. ''Constitution''.
+* Siding with Ironsides when talking to [[Mandy Stiles]] during Last Voyage of the U.S.S. Constitution.
+* When first speaking with [[Roger Warwick]], answering "makes sense."
+* Agreeing to partner with [[Glory]] outside of [[Malden Center]] during [[Memory Interrupted]].
+* Persuading [[Mama Murphy]] via a hard Charisma check to break her chem habit during ''[[The Sight]]''.
+* Telling Desdemona about also missing Glory before starting [[To the Mattresses]].
+* Apologizing to [[Jack Cabot]] about Lorenzo's death during [[The Secret of Cabot House]].
+* Choosing "Offer to help," "Talk to Trudy" & "End peacefully" at [[Drumlin Diner (Fallout 4)|Drumlin Diner]] during [[Order Up]].
+* Telling [[John Hancock|Hancock]] "I feel you" when first arriving in [[Goodneighbor]].
+* Telling [[John Hancock|Hancock]] Pickman Gallery was "Horrific." during ''[[Art Appreciation]]''.
+* Choosing to disagree with Paladin Danse when he asks if you hate mutants at the end of [[Show No Mercy]].
+* Saying "some good in there" to reconstructed [[Jezebel]] when talking about the [[Mechanist (Automatron)|Mechanist]]. {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Accepting [[Rogue Robot]] quests (repeatable). {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Choosing more benevolent parameters for the experiments in [[Vault 88]] {{Icon|FO4VW|link=Vault-Tec Workshop}}
+* Saying "synths are still people" to [[Kenji Nakano]] during [[Far From Home]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Saying sorry to [[DiMA]] if one admits to being a member of [[the Railroad]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Agreeing to help [[Pearl (Far Harbor)|Pearl]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Killing [[Ezra Parker]] after reporting to [[Maxwell (Far Harbor)|Maxwell]] during [[Brain Dead]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling [[Kasumi Nakano]] that she is not a replacement. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Offering to help [[Kasumi Nakano]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Answering "you are good people" when asked by [[Teddy Wright]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Helping [[Small Bertha]] for free and tell her that she is remarkable. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Saying "will do anything for family" to [[Mitch (Far Harbor)|Mitch]] during [[The Hold Out]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Convincing [[Ken (Far Harbor)|Uncle Ken]] to return to [[Far Harbor (location)|Far Harbor]] during The Hold Out. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Saying "helping friends" to [[Olympia Avery|Captain Avery]] during [[The Changing Tide]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Saying "play it safe" to [[the Mariner]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling the Mariner to "stay with friends." {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling the Mariner to help others during [[The Great Hunt]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Declining job offers from [[Fred Allen]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Saying "an honor and make peace to [[Far Harbor (location)|Far Harbor]]" when talking to [[Tektus|High Confessor Tektus]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Giving the note to [[Aubert|Sister Aubert]] during [[Witch Hunt]].{{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Suggesting talking to [[Gwyneth]] and refusing to execute her when talking to [[Brian Richter|Grand Zealot Richter]] during Witch Hunt. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling Gwyneth to leave the island or to return to [[the Nucleus]] during Witch Hunt. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Admiring [[Devin (Far Harbor)|Devin]]'s devotion and agreeing to help him when talking to [[Ware]] during [[The Trial of Brother Devin]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Calling DiMA a fraud. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Refusing to replace [[Tektus|High Confessor Tektus]] with a synth. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Convincing Tektus to leave rather than killing him during Reformation. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling [[Allen Lee]] to shut up or saying [[Acadia (location)|Acadia]] is innocent during [[Cleansing the Land]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Accusing [[Julianna Riggs]] of murder during [[Brain Dead]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Refusing to send settlers to [[Malcolm (Far Harbor)|Malcolm]] to be killed during [[Turn Back the Fog]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling [[Jule]] about her past during [[The Price of Memory]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Offering [[Harvey (Nuka-World)|Harvey]] a stimpak during [[All Aboard]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Agreeing to help Harvey rescue his family during All Aboard. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Thanking [[Porter Gage]] after killing [[Colter]] during [[Taken for a Ride]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Being friendly to Harvey when meeting him again in [[Nuka-Town USA]] {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Offering to help [[Sierra Petrovita]] complete her scavenger hunt, starting [[Cappy in a Haystack]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Shelbie Chase]] in the [[Nuka-Town market]] that you "aren't looking to cause anyone nightmares." {{Icon|FO4NW}}
+* Responding "I'm truly sorry" to [[John-Caleb Bradberton]] during [[Cappy in a Haystack]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Responding "Everybody likes me" to [[Porter Gage]] when discussing the gangs at [[Fizztop Grille]] during [[An Ambitious Plan]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Completing [[Open Season]] by killing all the raiders in [[Nuka-Town USA]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Nisha]] that the Gauntlet must be shut down. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Cito]] to leave the park during [[Safari Adventure (quest)|Safari Adventure]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Asking Cito to share the park during Safari Adventure. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Persuading [[Oswald the Outrageous]] to leave Nuka-World during [[A Magical Kingdom]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+; Loves
+* Being hopeful/optimistic in dialogue during [[Story of the Century]].
+* Completing the experiment at the [[Cambridge Polymer Labs]]. She will not react if one completes the experiment after overriding the defense systems.
+* Choosing every dialogue option that agrees with the protection of synths when meeting [[Desdemona]] during [[Road to Freedom]].
+* Bringing the experimental serum to [[Brian Virgil|Virgil]].
+* Supporting the importance of friends when talking to [[Sinjin]] during [[The Silver Shroud]].
+* Going against synth genocide when speaking to [[Roslyn Chambers]] in the [[Compound]] during [[Human Error]].
+* Telling [[Wiseman]] that the ghoul collective at [[the Slog]] is a "great idea."
+* Saying "I'll do my best" to [[Desdemona]] about contacting [[Patriot]] during [[The Molecular Level]].
+* Telling [[Glory]] that they promise to get the Railroad members out safely during [[Precipice of War]].
+* Protecting the Railroad when speaking with Desdemona during [[End of the Line]].
+* Choosing "Don't talk like that," after giving the final robobrain head to [[Ada]] during [[Headhunting]]. {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Saying that [[Ada]] is being helpful, she is an individual and do not think that way when when she ask about [[Jezebel's head]]. {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Defending the Hippocratic Oath during [[Vision of the Future]]. {{Icon|FO4VW|link=Vault-Tec Workshop}}
+* Curing [[Andre Michaud]] of his radiation poisoning. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling [[Old Longfellow]] to calm down when meeting the [[Church of the Children of Atom|Children of Atom]] during [[Walk in the Park]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling The Mariner 'people should come together' {{Icon|FO4FH|link=Far Harbor (add-on)}} 
+* Agreeing that they will protect [[Far Harbor (location)|Far Harbor]] during [[Cleansing the Land]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}.
+| width=50% |
+; Dislikes
+* Passing Charisma checks to ask for more caps (except during [[The Devil's Due]], where she likes it if the player character asks for an increased reward).
+** '''Note''': Asking for more caps during to do a non-violent task won't have a negative reaction from Curie.
+* Performing unncessary violence.
+* Stealing and pickpocketing.
+* Becoming addicted to [[chems]] and [[alcohol]].
+* Entering the town of [[Covenant]].
+* Agreeing to find a [[HalluciGen gas canister (Fallout 4)|HalluciGen gas canister]] for [[Fred Allen]] during ''[[Hazardous Material]]''.
+* Killing Dr. [[Roslyn Chambers]] in the [[Compound]] during [[Human Error]].
+* Destroying a neutral [[Mister Gutsy (Fallout 4)|Mister Gutsy]]/[[Mister Handy (Fallout 4)|Mister Handy]] unit.
+* Taking [[Tinker Tom]]'s serum.
+* Telling "you hate everyone" to Dr. Carrington.
+* Completing radiant [[Reclamation]] quests for [[the Institute]].
+* Speaking to [[Pickman]].
+* Telling [[Jack Cabot]] that his explanation of aliens helping human civilization is "interesting" or responding with "hair brained theory" during [[Special Delivery]].
+* Allowing [[Danny Sullivan]] to die during [[In Sheep's Clothing]].
+* Threatening the leader of the [[Pillars of the Community]] during [[Emogene Takes a Lover]].
+* Killing [[Lorenzo Cabot]].
+** '''Note''': if one opens the door to his cell after killing him, it will still trigger a 'Like' as if he'd been set free.
+* Convincing Clarke to turn himself in during [[Duty or Dishonor]].
+* Returning the pristine deathclaw egg to its nest during [[The Devil's Due]].
+* Answering [[Vadim Bobrov]]'s question about experience in bar fights with a "yes."
+* Choosing "you've got plunder?" then "you have my word," when speaking with [[Gabriel (Fallout 4)|Gabriel]] during [[Synth Retention]].
+* Killing Gabriel during Synth Retention.
+* Reclaiming Gabriel during Synth Retention.
+* Triggering [[Underground Undercover]] by telling [[Desdemona]] the Sole Survivor will "side with the Railroad."
+* Threatening the First mate during [[Last Voyage of the U.S.S. Constitution]].
+* When first speaking with [[Ironsides]] during Last Voyage of the U.S.S. ''Constitution'', choosing either "thanks" or "I'm fine," then "abandon ship."
+* Siding with the Scavengers during Last Voyage of the U.S.S. Constitution.
+* When first speaking to Roger Warwick, telling him "this place reeks." at the [[Warwick homestead]].
+* Picking "kill him again" when talking to Piper and [[Nick Valentine]] about [[Conrad Kellogg|Kellogg]] during [[Reunions]].
+* Lying to [[Desdemona]] during [[Tradecraft]].
+* Succeeding the dialogue challenge with [[Finn (Fallout 4)|Finn]] upon entering [[Goodneighbor]].
+* Agreeing to work for [[Whitechapel Charlie]], starting ''[[The Cleaner]]''.
+* Encouraging violence when talking to [[Skinny Malone]] during [[Unlikely Valentine]].
+* Answering "unsure" or "no" when asked to join the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]] by [[Danse|Paladin Danse]] during [[Call to Arms]].
+* Telling [[Ada]] that no more time for mistakes when she ask about [[Jezebel's head]]. {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Choosing the sarcastic option when speaking to reconstructed [[Jezebel]] about the [[Mechanist (Automatron)|Mechanist]]. {{Icon|FO4AUT|link=Automatron (add-on)}}
+* Respond sarcastically to [[DiMA]] upon first meeting him. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Suggesting destroying [[The Nucleus]] to [[DiMA]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Taking bribe from [[Ezra Parker]] in [[Brain Dead]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling [[Ken (Far Harbor)|Uncle Ken]] that he is going to die during [[The Hold Out]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Threatening to drag Uncle Ken back to Far Harbor during The Hold Out. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Saying "crazier the better" to [[the Mariner]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Picking "too many rads" and "surrounded by fanatics" when talking to [[Tektus|High Confessor Tektus]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Accepting quests for the Children of Atom. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Asking [[Aubert|Sister Aubert]] to pay during [[Witch Hunt]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Suggesting encouraging [[Devin (Far Harbor)|Brother Devin]], saying Brother Devin is nuts and refuse to help Brother Devin when talking to [[Ware|Zealot Ware]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Claiming to be Atom's messenger to Brother Devin during [[The Trial of Brother Devin]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Agreeing to replace Tektus for [[DiMA]], starting [[Reformation]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Helping [[Cog]] hide Jule's past during [[The Price of Memory]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Agreeing to help [[Harvey (Nuka-World)|Harvey]] rescue his family for caps during [[All Aboard]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling Harvey his family is dead during All Aboard. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Responding "He's dead" when talking to [[Porter Gage]] about Harvey via intercom during [[Taken for a Ride]] {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Lying to [[Sierra Petrovita]] about knowing her Nuka-Cola Museum. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Mags Black]] that killing Colter was "boring" during [[An Ambitious Plan]] {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Responding sarcastically to [[John-Caleb Bradberton]] when first talking to him during [[Cappy in a Haystack]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Killing [[Cito|Cito's]] "[[Gorilla#Ghoulrilla|family]]" during [[Safari Adventure (quest)|Safari Adventure]] {{Icon|FO4NW|link=Nuka-World (add-on)}} 
+; Hates
+* Committing murder.
+* Attacking and provoking settlers (including Diamond City residents) into attacking the Sole Survivor (will instantly leave and become hostile).
+* Destroying the Railroad.
+* Killing the Cabots during [[The Secret of Cabot House]].
+* Telling [[Deacon]] that they "have no problem" with the Institute during Tradecraft.
+* Telling [[Blake Abernathy]] that his daughter “got what she deserved.”
+* Flirting with others if romanced.
+* Attacking [[Trish (Fallout 4)|Trish]] after letting her go during [[Diamond City Blues]] (will instantly leave and likely become hostile).
+* Optionally assassinating [[Shelly Tiller]] during [[The Silver Shroud]].
+* Agreeing with [[Vadim Bobrov]] that it "sounds good" to "remove" [[Travis Miles|DJ Travis]] during [[Confidence Man]].
+* Convincing Virgil to end his life, after telling him that the [[experimental serum]] was nowhere to be found.
+* Killing Virgil after convincing him to end his life.
+* Killing the Railroad when speaking with Desdemona during [[End of the Line]].
+* Killing [[Ashes]] during [[Here Kitty, Kitty]].
+* Choosing "Leave her" when speaking with Glory during [[Precipice of War]].
+* Abandoning [[Shaun (synth)|synth Shaun]] in the Institute during [[The Nuclear Option]].
+* Choosing the Sustained Usage Incentive parameters for the Power Cycle 1000 experiment during [[Power to the People (Vault-Tec Workshop)|Power to the People]]. {{Icon|FO4VW|link=Vault-Tec Workshop}}
+* Agree to destroy [[Far Harbor (location)|Far Harbor]] when talking to [[Tektus|High Confessor Tektus]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Suggesting destroying both [[the Nucleus]] and [[Far Harbor (location)|Far Harbor]] to DiMA. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Telling DiMA that he is doing the right thing replacing Tektus during [[The Way Life Should Be]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Destroying the Nucleus during [[Cleansing the Land]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Agreeing to send settlers to [[Malcolm (Far Harbor)|Malcolm]] to be killed for caps during [[Turn Back the Fog]]. {{Icon|FO4FH|link=Far Harbor (add-on)}}
+* Killing [[Harvey (Nuka-World)|Harvey]] during [[All Aboard]]. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Telling [[Mags Black]] that it was "thrilling" to kill [[Colter]] {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Killing [[Cito]] during [[Safari Adventure (quest)|Safari Adventure]]. {{Icon|FO4NW|link=Nuka-World (add-on)}} 
+* Telling [[Sheriff Hawk]] that he is a dumb robot. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Choosing “I hate Robots” when first speaking with Sheriff Hawk. {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Destroying robots created with the robot workbench. {{Icon|FO4AUT|link=Automatron (add-on)}}
+|}
+
+===Reaction comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Reaction comments
+
+|-
+! width:50%| Context
+! width:50%| Comment(s)
+
+|-
+| rowspan="7"| Waiting for response
+|''"Are you all right?"''
+|-
+|''"The societal norms dictate a response."''
+|-
+|''"Are you performing some sort of psychological experiment?"''
+|-
+|''"I sometimes get lost in thought, too."''
+|-
+|''"I fear you may need a reboot."''
+|-
+|''"You are awfully... quiet."''
+|-
+|''"If it would not be too much trouble, can we continue?"''
+
+|-
+| rowspan="4"| [[Dogmeat (Fallout 4)|Dogmeat]] incapacitated<ref name="CurieReactDogmeat" group="Note">This reaction trigger is difficult to achieve in normal gameplay due to it being impossible to have both [[Dogmeat (Fallout 4)|Dogmeat]] and Curie as companions simultaneously. The only possible way is to intentionally injure Dogmeat or place him in a situation where he fully depletes his [[Hit Points|HP]] while Curie is nearby.</ref>
+|''"Oh, the little dog, is hurt."''
+|-
+|''"Your Dogmeat. He is injured."''
+|-
+|''"The little dog, he is bleeding."''
+|-
+|''"Dogmeat, you are in trouble."''
+
+|-
+| rowspan="3"| Dogmeat healed<ref name="CurieReactDogmeat" group="Note"/>
+|''"Ah, the little doggy is happy again."''
+|-
+|''"Your dog is healthy. Very good."''
+|-
+|''"That is much better, Monsieur Dogmeat, yes?"''
+
+|-
+| rowspan="9"| PC's limb(s) became [[Crippled Limbs#Fallout 4|crippled]]
+|''"Your leg, it is injured. Perhaps crutches?"''
+|-
+|''"Your leg is damaged. We should repair it at once."''
+|-
+|''"You should not move fast with your leg. It could aggravate your injury."''
+|-
+|''"Oh no. Can you see? Your head looks very bad."''
+|-
+|''"If untreated, you can bleed out very fast from a head wound."''
+|-
+|''"You're{{sic}} head is very bad. You need treatment."''
+|-
+|''"Oh, your arm. It is hurt."''
+|-
+|''"Keep your arm still. Otherwise, the injury could get worse."''
+|-
+|''"That arm is no good. You must fix it at once."''
+
+|-
+| rowspan="3"| Limb(s) become crippled
+|''"I have sustained considerable damage."''
+|-
+|''"Critical damage imminent. Requesting assistance."''
+|-
+|''"Oh no. I have been hit."''
+
+|-
+| rowspan="4"| Shooting outside combat
+|''"My sensors do not detect anything. May I ask, what are you shooting at?"''
+|-
+|''"Has something agitated you?"''
+|-
+|''"Shooting at nothing wastes valuable resources."''
+|-
+|''"Perhaps you should save your ammunition?"''
+
+|-
+| rowspan="3"| Murdered a non-combatant
+|''"But these are innocents. This is very bad."''
+|-
+|''"Do not murder these people. This is wrong."''
+|-
+|''"Surely, murder is wrong. You should not do this."''
+
+|-
+| rowspan="2"| Picking locks
+|''"Oh, the lock. It is opening."''
+|-
+|''"It was not locked at all. Oh wait, you did this?"''
+
+|-
+| rowspan="4"| Picking owned locks
+|''"You are very good with a bobby pin."''
+|-
+|''"I think this door was no challenge for you."''
+|-
+|''"Should we be opening other people's doors?"''
+|-
+|''"I am not sure the door's owner would appreciate this."''
+
+|-
+| rowspan="3"| Hacking terminals
+|''"Oh, you are on the terminal again."''
+|-
+|''"Was the password 'aardvark'? Such a funny word."''
+|-
+|''"Remember exercise. Too much time on the terminal is not healthy."''
+
+|-
+| rowspan="3"| Building via the [[Workshop (Fallout 4)|workshop]]
+|''"It's remarkable the things you can do with only two hands."''
+|-
+|''"I wonder what you have made now?"''
+|-
+|''"If I ever need repairs, you seem more than capable with your tinkerings."''<ref name="CurieCommentUnchange" group="Note">This reaction can occur even after completing [[Emergent Behavior]] and giving Curie a [[synth]] body.</ref>
+
+|-
+| rowspan="6"| Modding armor/weapons
+|''"The weapon looks more dangerous now. This is good?"''
+|-
+|''"You spend an awful long time with that weapon. Is this healthy?"''
+|-
+|''"With this weapon, surely no one will threaten you now."''
+|-
+|''"Perhaps you have missed your calling. With skills like this, you could be a Mr. Handy."''
+|-
+|''"What skill you have. The armor looks formidable."''
+|-
+|''"Your armor looks very good now."''
+
+|-
+| rowspan="3"| Entering [[Power armor (Fallout 4)|power armor]]
+|''"Ah, you look quite dashing in that."''
+|-
+|''"In that, you will surely be quite strong."''
+|-
+|''"Be careful. If the shielding on the reactor core isn't {{tooltip|parfait|Meaning "perfect"}}, it can be hazardous to your health."''
+
+|-
+| rowspan="3"| Entering a [[Vertibird (Fallout 4)|vertibird]]
+|''"Are we going to fly?"''
+|-
+|''"Make sure to put on your seatbelt. Extreme falls can cause severe trauma to the body."''
+|-
+|''"And soon we can see the little people. Like ants."''
+
+|-
+| rowspan="3"| Drinking [[alcohol]]
+|''"I have read many studies about drinking. I will observe."''
+|-
+|''"The human capacity for ethanol is most fascinating."''
+|-
+|''"Do not drink too much. Otherwise you cannot drive on the streets. Or operate the heavy machines."''
+
+|-
+| rowspan="3"| Using [[chems]]
+|''"Chems. I have considerable medical knowledge of them. I advise caution in their use."''
+|-
+|''"I will record the biochemical interaction of these chems with your system."''
+|-
+|''"You are aware, of course, of the many dangers of excessive chem use, yes?"''
+
+|-
+| rowspan="3"| Having an [[addiction]]
+|''"There are many accounts of singers, poets, intellectuals, and others who dabbled with chems such as you. They did not end well."''
+|-
+|''"I have more than enough data on the physiological effects of chems. No need to provide more."''
+|-
+|''"Moderation in all things is best, yes?"''
+
+|-
+| rowspan="4"| Taking [[radiation]] damage
+|''"My sensors detect high levels of radiation. May I suggest Rad-X?"''
+|-
+|''"Oh no. The body can repair tissue damage, but still, too much radiation too quickly can prove fatal. Caution is recommended."''
+|-
+|''"Radiation should be avoided at all cost. It could damage you irreparably."''
+|-
+|''"You must take care to reduce the radiation dose you absorb."''
+
+|-
+| rowspan="3"| Having high rads
+|''"You are presenting symptoms of radiation sickness. This must be addressed at once."''
+|-
+|''"The radiation levels of this Commonwealth are unconscionable. Look, it has made you sick."''
+|-
+|''"Radiation sickness is most terrible. Deal with it at once, I implore you."''
+
+|-
+| rowspan="2"| Traveling at sunrise
+|''"Sunrise is imminent. It'll be easier to evade those who desire hostility, now."''
+|-
+|''"Another day has begun."''
+
+|-
+| Traveling at sunset
+|''"The sun is setting. Make sure to stay warm."''
+
+|-
+| Traveling at day
+|''"I wonder if there are any meteorologists about. I hope it does not rain."''
+
+|-
+| rowspan="2"| Traveling at night
+|''"Despite the changes below, the constellations still shine bright."''
+|-
+|''"Visibility has been reduced. Perhaps you should do one of your sleeps?"''
+
+|-
+| Traveling in a rainstorm
+|''"You should get an umbrella. You don't want to catch a cold, do you?"''
+
+|-
+| rowspan="3"| Stealing owned items
+|''"Does that not belong to someone?"''
+|-
+|''"You must be careful that the police do not spot you. Stealing is a felony."''
+|-
+|''"I wonder if the laws of property are different at this time."''
+
+|-
+| rowspan="4"| [[Pickpocket (Fallout 4)|Picking pockets]]
+|''"Did you always have that? Wait, wasn't that on them?"''
+|-
+|''"Your fingers are very nimble. Are all humans so skilled?"''
+|-
+|''"But wait, that is not ours, is it?"''
+|-
+|''"Does that not belong to someone?"''
+
+|-
+| rowspan="4"| PC giving orders
+|''"Do you need something from me?"''
+|-
+|''"May I be of assistance?"''
+|-
+|''"What do you want?"''
+|-
+|''"You need something, yes?"''
+
+|-
+| rowspan="3"| Asked to wait
+|''"I will wait. It is safe here, yes?"''
+|-
+|''"If waiting is what's required..."''
+|-
+|''"Just don't leave me here too long."''
+
+|-
+| rowspan="3"| Asked to follow
+|''"I shall follow you."''
+|-
+|''"But, of course, I will follow you."''
+|-
+|''"I am ready."''
+
+|-
+| rowspan="6"| Asked to do something that is disliked
+|''"This falls outside of my programming."''
+|-
+|''"I was not built for this."''
+|-
+|''"I have failsafes which prevent me from doing this."''
+|-
+|''"That falls outside the accepted cultural norms."''
+|-
+|''"I am forbidden from doing this."''
+|-
+|''"I find this distasteful. I will not do it."''
+
+|-
+| rowspan="5"| Asked to do something that is impossible
+|''"Sorry, but I am unable to comply."''
+|-
+|''"I cannot do that."''
+|-
+|''"I am not capable of this."''
+|-
+|''"At this time, I cannot do that."''
+|-
+|''"I must apologize."''
+
+|-
+| rowspan="3"| Asked to go to an unreachable spot
+|''"I cannot get there."''
+|-
+|''"I can't reach that."''
+|-
+|''"There's no way to get there."''
+
+|-
+| rowspan="5"| PC stopped giving orders<ref group="Note">This reaction trigger is conditioned to not occur and will not appear in normal gameplay.</ref>
+|''"If you ever need something more..."''
+|-
+|''"I will resume other functions."''
+|-
+|''"If this is what you want."''
+|-
+|''"Current operation terminated."''
+|-
+|''"I shall move on, then."''
+
+|-
+| rowspan="4"| Offering item(s) to PC
+|''"I hope you have no need of this Stimpak. But just in case."''
+|-
+|''"I should be able to make another Stimpak soon."''
+|-
+|''"Stimpaks are a marvelous invention, don't you think?"''
+|-
+|''"I have not yet mastered Doctor VanTudle's advanced Stimpak recipe. But I am working on it."''
+
+|-
+| rowspan="5"| Choosing nice dialogue options
+|'"Your behavior is very worthy of you."''
+|-
+|''"And surely your actions will not be forgotten."''
+|-
+|''"I have a hypothesis that benign gestures or actions function, on some level, like a virus. It can be contagious."''
+|-
+|''"Some say that it's the job of every member of a collective to further the well-being of said collective."''
+|-
+|''"You provide a good role model for others."''
+
+|-
+| rowspan="5"| Choosing peaceful dialogue options
+|''"This course of action minimizes harm. This is a good thing, yes?"''
+|-
+|''"The world has enough violence."''
+|-
+|''"Violence begets violence. So a peaceful path is best, yes?"''
+|-
+|''"I feared there would be fighting. But now, it is all better."''
+|-
+|''"And bloodshed is avoided once again."''
+
+|-
+| rowspan="5"| Choosing selfish dialogue options
+|''"Did you need to do that?"''
+|-
+|''"Surely a little charity would do more good."''
+|-
+|''"Do you really need it that much?"''
+|-
+|''"Short term gain often comes at the expense of long term objectives."''
+|-
+|''"Avarice. This is a sin, yes?"''
+
+|-
+| rowspan="5"| Choosing mean/rude dialogue options
+|''"Surely, they didn't deserve to be treated like that."''
+|-
+|''"Is it wise to behave like such?"''
+|-
+|''"Some studies show that negative behavior is remembered far longer than positive ones."''
+|-
+|''"The world surely does not need more of... this."''
+|-
+|''"Does this behavior really further your goals?"''
+
+|-
+| rowspan="3"| Demanding higher caps rewards
+|''"You somehow changed the parameters of that social engagement. Fascinating."''
+|-
+|''"You have a singular ability to change people's minds."''
+|-
+|''"And look, now we are getting more rewards. Remarkable."''
+
+|-
+| rowspan="3"| Receiving quest rewards
+|''"So, receiving bottle caps is good, yes?"''
+|-
+|''"And the task is complete. And we are rewarded. Excellent."''
+|-
+|''"I hope the reward is satisfying."''
+
+|-
+| rowspan="3"| Walking around naked
+|''"Put something on at once. You could catch a cold."''
+|-
+|''"I believe not wearing clothes is considered taboo? But maybe that data is old."''
+|-
+|''"Well, this makes it easy for me to conduct a physical inspection, at least."''
+
+|-
+| rowspan="3"| Swimming in water
+|''"Swimming is most excellent cardiovascular exercise. But perhaps not so good in water such as this."''
+|-
+|''"I somehow doubt that is sanitary."''
+|-
+|''"When I read about swimming I imagined something less... contaminated."''
+
+|-
+| rowspan="3"| Landing from a tall jump
+|''"One must be careful with heights, yes?"''
+|-
+|''"Have you sustained injuries? Such a fall."''
+|-
+|''"Oh no. You have fallen."''
+
+|-
+| rowspan="3"| [[Cannibal (Fallout 4)|Eating corpses]]
+|''"{{tooltip|Eating like this. Most unsanitary.|Tsk tsk in tone / Disgust}}"''
+|-
+|''"{{tooltip| Several rare and dangerous diseases can be caught eating like this.|Tsk tsk in tone / Disgust}}"''
+|-
+|''"{{tooltip|Is this sort of... dining... common now?|Mild curiosity - no distaste}}"''
+
+|-
+| rowspan="4"| Looting corpses
+|''"You should wash your hands after that. It can be unsanitary to handle the deceased."''
+|-
+|''"Shouldn't a coroner be doing that instead?"''
+|-
+|''"I believe we are supposed to file a police report, yes? And all the little things go in baggies for evidence."''
+|-
+|''"Have you found something interesting?"''
+
+|-
+| rowspan="5"| Sleeping in a [[Bed (Fallout 4)|bed]] while [[Fallout 4 companions#Romance|romanced]]
+|''"Good morning, my love."''
+|-
+|''"Another day with you."''
+|-
+|''"I feel so wonderfully rested."''
+|-
+|''"Do we have to get up?"''
+|-
+|''"Sleep well, my love?"''
+
+|-
+| rowspan="3"| Picking up [[Fallout 4 magazines|magazines]]
+|''"So, are these comic books educational? Anything of science in there?"''
+|-
+|''"Literacy is important. But perhaps, something of more substance is good for nurturing the mind."''
+|-
+|''"I like the colors on this comic book. They're very bright."''
+
+|-
+| rowspan="3"| Donating items to others
+|''"Repetitive positive reinforcement can result in changes of behavior. Is this your goal?"''
+|-
+|''"Have you been programmed to help others, as well?"''
+|-
+|''"That was very charitable of you. That's the right word, yes?"''
+
+|-
+| rowspan="3"| Triggering a [[land mine]]
+|''"I recommend against stepping on those again. It is hazardous for your health."''
+|-
+|''"Caution advised. More mines may be nearby."''
+|-
+|''"Shock waves and shrapnel can easily be lethal. Please exercise caution."''
+
+|-
+| rowspan="5"| Becoming [[Encumbered|overencumbered]]
+|''"Do you need me to carry something?"''
+|-
+|''"If you carry too much, you may get a hernia."''
+|-
+|''"You are carrying so much."''
+|-
+|''"It is a wonder you can move at all."''
+|-
+|''"Surely you do not need all of that?"''
+
+|-
+| rowspan="3"| Dropping an item from [[inventory]]
+|''"You have dropped something."''
+|-
+|''"Be careful. You can be fined if you litter, yes?"''
+|-
+|''"Oh, something has fallen to the floor."''
+
+|-
+| rowspan="3"| Trading items from inventory
+|''"Trade is good."''
+|-
+|''"Here's what I have on me."''
+|-
+|''"Are you giving me a present?"''
+
+|-
+| rowspan="3"| Picking up pre-War items
+| ''"I have seen pictures of that."''
+|-
+|''"This is something before the troubles, yes?"''
+|-
+|''"To survive so many years undamaged. What luck."''
+
+|-
+| rowspan="3"| Picking up rare items
+|''"What a remarkable find."''
+|-
+|''"Such craftsmanship. It must be very valuable, yes?"''
+|-
+|''"You must be happy finding something like this."''
+
+|-
+| rowspan="3"| Picking up junk items
+|''"Is this worth anything? This world above ground is very confusing."''
+|-
+|''"This belongs in the garbage can, yes?"''
+|-
+|''"These appears worthless. Surely we can leave that behind."''
+|}
+
+===Combat comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Combat comments
+
+|-
+! width:50%| Context
+! width:50%| Comment(s)
+
+|-
+| rowspan="5"| Attacking
+|''"Engaging in close combat."''
+|-
+|''"This is for you."''
+|-
+|''"Hostiles vacate close proximity."''
+|-
+|''"Engaging secondary defenses."''
+|-
+|''"Cease hostilities."''
+
+|-
+| rowspan="8"| Damaged in combat<ref name="ConditionedLines" group="Note">This reaction trigger is conditioned to only occur after completing [[Emergent Behavior]] and giving Curie a [[synth]] body.</ref>
+|''"Oww."''
+|-
+|''"Eff."''
+|-
+|''"That hurts."''
+|-
+|''"Pain."''
+|-
+|''"Ugh."''
+|-
+|''"Stop that."''
+|-
+|''"Oof."''
+|-
+|''"Uhhh."''
+
+|-
+| rowspan="3"| Incapacitated in combat
+|''"I appear to be disabled."''
+|-
+|''"I have sustained serious injury."''
+|-
+|''"Mechanical assistance requested."''
+
+|-
+| rowspan="3"| Healed in combat
+|''"I am feeling much better."''
+|-
+|''"How thoughtful. I feel better now."''
+|-
+|''"Is it not I who is supposed to be tending to you?"''
+
+|-
+| Killed in combat<ref group="Note">This reaction trigger is difficult to achieve in normal gameplay due to companions typically being [[Fallout 4 companions#Essential status|essential]] while active and will merely be incapacitated if their [[Hit Points|HP]] is reduced to zero, even in [[survival mode]]. Some companions can lose their essential status once they reach the lowest [[affinity]] threshold and leave permanently.</ref>
+|''"Please... do not let me... power..."''
+
+|-
+| rowspan="3"| Delivering power attacks<ref name="ConditionedLines" group="Note"/>
+|''"Yyaagh!"''
+|-
+|''"Yyaagh!"''
+|-
+|''"Yyaagh!"''
+
+|-
+| rowspan="2"| Using [[Thrown explosive|grenades]]
+|''"A grenade has been dispatched."''
+|-
+|''"Flee the area."''
+
+|-
+| rowspan="3"| Enemy using grenades
+|''"Danger detected. Evade."''
+|-
+|''"Move. And cover vital organs."''
+|-
+|''"Imminent threat detected."''
+
+|-
+| rowspan="10"| Combat taunts
+|''"Continued hostilities is not advised."''
+|-
+|''"Your actions could result in injury."''
+|-
+|''"Why is everything so dangerous up here?"''
+|-
+|''"Odds of your success are virtually nil."''
+|-
+|''"A violent tendencies greatly decreases your life expectancy."''
+|-
+|''"Caution. I am equipped with defensive capabilities."''
+|-
+|''"At least I can observe battlefield traumas."''
+|-
+|''"Vehicular injuries were supposed to be the greatest threat up here."''
+|-
+|''"Studying physical injury could result in something, I suppose."''
+|-
+|''"I believe I already have enough data on combat related maladies."''
+
+|-
+| rowspan="5"| <u>AlertToCombat</u><br/>Found enemy during search, starting combat
+|''"Oh, there you are."''
+|-
+|''"The enemy has been spotted."''
+|-
+|''"Resuming combat operations."''
+|-
+|''"Enemy detected."''
+|-
+|''"Hostilities resuming."''
+
+|-
+| rowspan="5"| <u>AlertToNormal</u><br/>Enemy vanished/ran away, back to normal
+|''"Threat no longer detected."''
+|-
+|''"We appear to have lost the enemy."''
+|-
+|''"Ceasing combat operations."''
+|-
+|''"Enemies no longer on sensors."''
+|-
+|''"We appear to be safe now."''
+
+|-
+| rowspan="5"| <u>CombatToLost</u><br/>Enemy vanished/ran away during combat, starting search
+|''"Visual contact broken."''
+|-
+|''"Where are you?"''
+|-
+|''"I do not see them any more."''
+|-
+|''"Engaging search protocol."''
+|-
+|''"My sensors have lost them."''
+
+|-
+| rowspan="10"| <u>CombatToNormal</u><br/>Finished combat, back to normal
+|''"I believe the term is, 'Yahoo'?"''
+|-
+|''"Again I have survived the hostilities."''
+|-
+|''"I would prefer if there was a whole lot less of... that."''
+|-
+|''"Messieurs Enemies have been dispatched."''
+|-
+|''"This place is so violent."''
+|-
+|''"I am still intact."''
+|-
+|''"Your pulse and vital signs are still within acceptable parameters."''
+|-
+|''"Later, I will review these logs for relevant data."''
+|-
+|''"Though dangerous, combat is quite vigorous exercise."''
+|-
+|''"Are you still well, [monsieur/madame]?"''
+
+|-
+| rowspan="5"| <u>LostToCombat</u><br/>Found escaped enemy, starting/continuing combat
+|''"Oh, there you are."''
+|-
+|''"The enemy has been spotted."''
+|-
+|''"Resuming combat operations."''
+|-
+|''"Enemy detected."''
+|-
+|''"What was lost is found."''
+
+|-
+| rowspan="5"| <u>LostToNormal</u><br/>Enemy vanished/ran away during search, back to normal
+|''"The enemy appears to be missing."''
+|-
+|''"I believe the enemy is gone."''
+|-
+|''"Terminating combat protocols."''
+|-
+|''"Sensors result no enemies. The threat is over."''
+|-
+|''"No sign of enemy activity."''
+
+|-
+| rowspan="5"| <u>NormalToAlert</u><br/>Detected an unseen enemy, starting search
+|''"Did you hear something?"''
+|-
+|''"I may have detected unusual behavior."''
+|-
+|''"There is something nearby. Identity unknown."''
+|-
+|''"We may not be alone."''
+|-
+|''"Someone is nearby. Perhaps they are friendly?"''
+
+|-
+| rowspan="5"| <u>NormalToLost</u><br/>Cannot find an attacking enemy, starting search
+|''"We appear to be under fire."''
+|-
+|''"We are being shot at. Enemy unknown."''
+|-
+|''"I believe a sniper has found us. That is the right word, yes?"''
+|-
+|''"Looking for the shooter."''
+|-
+|''"Engaging evasive maneuvers."''
+
+|-
+| rowspan="10"| <u>NormalToCombat</u><br/>Starting combat (generic)
+|''"We are fighting? Why not a civilized discussion, instead?"''
+|-
+|''"I am in combat. Again."''
+|-
+|''"I suppose we should dispatch them."''
+|-
+|''"My primary purpose is not combat."''
+|-
+|''"Oh, there is to be the fighting."''
+|-
+|''"Be careful. Violent engagements can result in a variety of injuries."''
+|-
+|''"There is a lot more of this up here than I was led to believe."''
+|-
+|''"Engaging defensive countermeasures."''
+|-
+|''"Returning fire."''
+|-
+|''"I'd much rather discuss science."''
+
+|-
+| rowspan="3"| Starting combat against [[Bloatfly (Fallout 4)|bloatflies]]
+|''"What a fascinating specimen. I wonder what it's original species was."''
+|-
+|''"The mutations in this bug are fascinating."''
+|-
+|''"We should preserve one of these for study."''
+
+|-
+| rowspan="3"| Starting combat against [[Bloodbug (Fallout 4)|bloodbugs]]
+|''"Did this evolve from a mosquito?"''
+|-
+|''"What a discovery. A mutated mosquito."''
+|-
+|''"Is this mosquito a product of the FEV? Or radiation?"''
+
+|-
+| rowspan="4"| Starting combat against [[Deathclaw (Fallout 4)|deathclaws]]
+|''"The taxonomy of this is most intriguing."''
+|-
+|''"The threat assessment is most dire."''
+|-
+|''"My memory has no idea what this... thing is. Intriguing."''
+|-
+|''"I must have a sample of this. Preferably once it is quite dead."''
+
+|-
+| rowspan="2"| Starting combat against [[Eyebot (Fallout 4)|eyebots]]
+|''"Eyebot. Threat assessment minimal."''
+|-
+|''"And even the little eyebots fight here? So strange."''
+
+|-
+| rowspan="4"| Starting combat against [[Feral ghoul (Fallout 4)|feral ghouls]]
+|''"Monsieur Platt predicted this condition. It appears he was correct."''
+|-
+|''"A 'ghoul.' Most intriguing. Starting recording."''
+|-
+|''"Detecting an increase in radiation."''
+|-
+|''"One must wonder, what causes the deterioration of this ghoul condition?"''
+
+|-
+| rowspan="4"| Starting combat against [[Mirelurk (Fallout 4)|mirelurks]]
+|''"Even the crabs have mutated. Their carapace provided no resistance."''
+|-
+|''"We must defeat these... Mirelurks. For science."''
+|-
+|''"Tissue samples may provide theories as to these Mirelurks genesis."''
+|-
+|''"These Mirelurks, they were not in the Old World, right?"''
+
+|-
+| rowspan="2"| Starting combat against [[Mirelurk (Fallout 4)#Mirelurk king|mirelurk kings]]
+|''"The Mirelurk Queen must play a vital role in their reproductive cycle."''
+|-
+|''"Though the medical data is potentially significant, I recommend we avoid this."''
+
+|-
+| rowspan="2"| Starting combat against [[Mister Handy (Fallout 4)|Mister Handys]]
+|''"I may be able to collect replacement parts."''<ref name="CurieCommentUnchange" group="Note"/>
+|-
+|''"This Mr. Handy is obviously defective. We should consult a repairman."''
+
+|-
+| rowspan="3"| Starting combat against [[Mole rat (Fallout 4)|mole rats]]
+|''"Pardon me, is this what is called a dog?"''
+|-
+|''"Surely, these are near the bottom of the food pyramid."''
+|-
+|''"Taxonomy unknown. This little thing must be studied."''
+
+|-
+| rowspan="2"| Starting combat against [[Mongrel (Fallout 4)|mongrels]]
+|''"The little doggie is dangerous now."''
+|-
+|''"Dogs are also vulnerable to radiation induced mutation."''
+
+|-
+| rowspan="2"| Starting combat against [[Protectron (Fallout 4)|Protectrons]]
+|''"A standard model Protectron. Very dangerous."''
+|-
+|''"The robot is attacking us."''
+
+|-
+| rowspan="2"| Starting combat against [[Radroach (Fallout 4)|radroaches]]
+|''"The roach is attacking."''
+|-
+|''"This species must have evolved from the common roach. Periplaneta americana."''
+
+|-
+| rowspan="2"| Starting combat against [[Radscorpion (Fallout 4)|radscorpions]]
+|''"A scorpion of such size. What a find."''
+|-
+|''"If we survive this radscorpion it simply must be autopsied."''
+
+|-
+| rowspan="2"| Starting combat against [[Sentry bot (Fallout 4)|sentry bots]]
+|''"The Sentry Bot is attacking. I recommend extreme caution."''
+|-
+|''"Combat reports of Sentry Bots is most alarming."''
+
+|-
+| rowspan="2"| Starting combat against [[Stingwing (Fallout 4)|stingwings]]
+|''"A giant hornet. Amazing."''
+|-
+|''"Truly the power of radiation is limitless. Look at this hornet."''
+
+|-
+| rowspan="3"| Starting combat against [[Super mutant (Fallout 4)|super mutants]]
+|''"Ah, the FEV virus. There were rumors of this."''
+|-
+|''"What changes the Super Mutants, surely, it is no contagious?"''
+|-
+|''"And they maintain brain functions and motor control even after the FEV? Fascinating."''
+
+|-
+| rowspan="3"| Starting combat against [[synth]]s
+|''"RobCo did not make robots such as this."''
+|-
+|''"The technology to make this. Incredible."''
+|-
+|''"Is this what is called... a 'synth'?"''
+
+|-
+| rowspan="2"| Starting combat against enemy [[Automated turret (Fallout 4)|turrets]]
+|''"Remember. Turrets can be quite hazardous."''
+|-
+|''"Oh no. The turret has become active."''
+
+|-
+| rowspan="2"| Starting combat against enemy [[Vertibird (Fallout 4)|vertibirds]]
+|''"The flying vehicle, it is attacking."''
+|-
+|''"We must take cover from this vertibird."''
+
+|-
+| rowspan="2"| Starting combat against [[Yao guai (Fallout 4)|yao guai]]
+|''"This bear appears to be highly dangerous."''
+|-
+|''"Radiation has mutated this bear into something fascinating. And deadly."''
+|}
+
+===Location comments===
+{{Missing data|Requirements|FO4}}
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Specific location comments
+
+|-
+! Location/Requirement
+! Comment
+|-style="vertical-align:top;"
+| width=50% |
+
+|-
+| [[Diamond City]], entrance
+| {{Inline quote|Are we going to see this baseball game? How exciting!}}
+|-
+| [[Goodneighbor]], entrance
+| {{Inline quote|Oh, can we see the Old State House? Maybe they have the tourist brochure?}}
+|-
+| [[Combat Zone]], exterior
+| {{Inline quote|Combat. Zone. What a useful warning. We should avoid this place, yes?}}
+|-
+| [[Boston Airport]], before the barricades
+| {{Inline quote|Ahh, the airport. Can we fly to Los Angeles? I hear it is most lovely there.}}
+|-
+| [[Cabot House]], exterior by the shrubbery
+| {{Inline quote|Oh, look at the architecture. So lovely.}}
+|-
+| Cabot House, laboratory
+| {{Inline quote|I think this is not the good type of science.}}
+|-
+| [[Parsons State Insane Asylum]], entrance foyer just past the front door during [[The Secret of Cabot House]].
+| {{Inline quote|The stories I have read of Parsons are most disturbing.}}
+|-
+| [[Jamaica Plain]], northwest road entrance, by the diner
+| {{Inline quote|Exciting. I wonder if the exhibit, 'Treasures of the Jamaica Plain', is still open. Maybe it is precious artwork? Oh, or a mummy!}}
+|-
+| Jamaica Plain, security room
+| {{Inline quote|The Treasure must be magnificent to warrant all this.}}
+|-
+| Jamaica Plain, treasure room
+| {{Inline quote|It is marvelous! It says a great deal about the culture of the time. I will record this.}}
+|-
+| [[Vault 81]], entrance walkway
+| {{Inline quote|Ah, my Vault. Please, let's go elsewhere.}}
+|-
+| ''[[Yangtze-31]]'', outside the vessel
+| {{Inline quote|Are we going on an undersea voyage? Like Jules Verne!}}
+|-
+| ''Yangtze-31'', engine room, after restarting the engine during [[Here There Be Monsters]]
+| {{Inline quote|Ah, look. It is working.}}
+|-
+| ''Yangtze-31'', engine room
+| {{Inline quote|I am no engineer, but the engines could be fixed, I think.}}
+|-
+| ''Yangtze-31'', bridge
+| {{Inline quote|The submarine, it is still working. Somewhat.}}
+|-
+| [[Libertalia]], entrance
+| {{Inline quote|Oh, the ship is covered in rust. Have you had your tetanus shot?}}
+|-
+| Libertalia, near the beached boat
+| {{Inline quote|Oh, look, a big boat. I wonder what is inside.}}
+|-
+| Libertalia, at the top of the main structure
+| {{Inline quote|Please, tell me we are done with the fighting. This is not what I expected to be doing up here.}}
+|-
+| [[Trinity Tower]], the roof
+| {{Inline quote|The Commonwealth almost looks healthy from up here.}}
+|-
+| Trinity Tower, the base of the tower
+| {{Inline quote|Oh, look. It is so tall.}}
+|-
+| <!--- [[Trinity Tower]], equivalent comment by Nick Valentine is "Trinity Tower. Thirty stories of Super Mutants." --->
+| {{Inline quote|I wonder if anyone lives up there now. It must have quite the view.}}
+|-
+| [[Sentinel site]], exterior entrance
+| {{Inline quote|My records mention nothing of this place. How bizarre.}}
+|-
+| Sentinel site, gantry
+| {{Inline quote|Nuclear missiles. To think something so comparatively small could destroy so very much.}}
+|-
+| Sentinel site, bomb storage room entrance
+| {{Inline quote|There is a considerable amount of ordinance here.}}
+|-
+| <!--- Sentinel site, interior? --->
+| {{Inline quote|According to my memory, this used to be a military site.}}
+|-
+| [[The Castle]], near the truck parked by [[Sullivan's]]
+| {{Inline quote|Oh, Fort Independence. The Commonwealth is so full of history.}}
+|-
+| The Castle, near the main gate
+| {{Inline quote|Sample collected. I suspect it is partially digested meats and other biological matter.}}
+|-
+| The Castle, in the courtyard before [[Taking Independence]]
+| {{Inline quote|Perhaps, in time, it will return to its former grandeur.}}
+|-
+| The Castle, in the courtyard after Taking Independence
+| {{Inline quote|Fort Independence is looking much better thanks to you.}}
+|-
+| [[Covenant]], gate exterior
+| {{Inline quote|Oh, what a pleasant little place. We should go in, yes?}}
+|-
+| [[Bunker Hill]], before the stairs leading to the main gate
+| {{Inline quote|Oh! Bunker Hill. I so wanted to visit. Do they have tours?}}
+|-
+| Bunker Hill, base of the monument
+| {{Inline quote|It is so... tall.}}
+|-
+| [[Parking garage (Glowing Sea)]], after entering the garage
+| {{Inline quote|Where did all the cars go?}}
+|-
+| [[Public works maintenence area]], during [[The Nuclear Option (Minutemen)]]
+| {{Inline quote|CIT had miles of tunnels underneath it. I read this in a book.}}
+|-
+| [[Parking garage (Lexington)]], after entering the garage
+| {{Inline quote|So many cars.}}
+|-
+| [[Ticonderoga]], penthouse foyer
+| {{Inline quote|Oh, look. A secret base.}}
+|-
+| [[Old North Church]], catacombs
+| {{Inline quote|Is anyone famous buried here, you think?}}
+|-
+| Old North Church, nave
+| {{Inline quote|The Old North Church. Such history.}}
+|-
+| [[Hubris Comics (Fallout 4)|Hubris Comics]], shop floor
+| {{Inline quote|The human preoccupation with fiction is a mystery to me.}}
+|-
+| Hubris Comics, top floor studio
+| {{Inline quote|A television studio. We are supposed to get autographs, yes?}}
+|-
+| [[Starlight Drive In (Fallout 4)|Starlight Drive In]], at the screen
+| {{Inline quote|Oh, are we going to see a movie?}}
+|-
+| [[Wilson Atomatoys corporate HQ]], [[Arlen Glass]]' office
+| {{Inline quote|Is this what it was like back then?}}
+|-
+| Wilson Atomatoys corporate HQ, foyer display
+| {{Inline quote|Oh, look at the pony.}}
+|-
+| [[Wildwood Cemetery]]
+| {{Inline quote|Why bury the dead in one place? Unless it is for fertilization, there is no point to this.}}
+|-
+| [[Weston water treatment plant]]
+| {{Inline quote|Another part of the city's core infrastructure useless.}}
+|-
+| [[Walden Pond]], just in front of said cabin.
+| {{Inline quote|Henry David Thoreau lived here!}}
+|-
+| [[Milton General Hospital]], basement morgue
+| {{Inline quote|If you spot a cadaver, let me know.}}
+|-
+| Milton General Hospital, waiting foyer
+| {{Inline quote|If you are injured, I doubt they can help you here.}}
+|-
+| [[Vault 95]], Overseer's office
+| {{Inline quote|Support meetings are very important for those dealing with addiction.}}
+|-
+| [[Museum of Witchcraft]]
+| {{Inline quote|It appears we are not alone.}}
+|-
+| [[Vault 75]], combat training room
+| {{Inline quote|Some sort of training ground... yes?}}
+|-
+| [[Vault 75]], entrance
+| {{Inline quote|My Vault had us conducting secret experiments on the residents. Perhaps the same is true for this one.}}
+|-
+| [[Vault 114]], exterior tunnel construction
+| {{Inline quote|A Vault. I suppose it's worth investigating.}}
+|-
+| [[Trinity Church]], theatrical rigging
+| {{Inline quote|I wonder what they did up here?}}
+|-
+| [[Trinity Church]], nursery
+| {{Inline quote|The population of the Commonwealth is a tiny fraction of what it was. The humans left should focus on reproduction.}}
+|-
+| [[Thicket Excavations]], before [[Pull the Plug]]
+| {{Inline quote|It would take a staggering number of gallons of water to fill this.}}
+|-
+| Thicket Excavations, 2-3 in-game days after Pull the Plug
+| {{Inline quote|I am curious to see how the current biosphere interacts with this newly surfaced area.}}
+|-
+| [[The Shamrock Taphouse]], basement during [[Trouble Brewin']]
+| {{Inline quote|We should talk with the robot. I am always excited to exchange data.}}
+|-
+| [[Gwinnett Brewery]], brewing floor
+| {{Inline quote|Excess of drink is the cause of many health problems.}}
+|-
+| Gwinnett Brewery, entrance
+| {{Inline quote|Ah, the famed Gwinnett Brewery. It was one of the oldest in America.}}
+|-
+| [[Combat Zone]], front row
+| {{Inline quote|What do they put in the cage?}}
+|-
+| [[Taffington boathouse]], second floor near [[Mary Sutton]]'s corpse
+| {{Inline quote|Analyzing. It is interesting how the insect population deals with humans.}}
+|-
+| [[Boston Common]], just in front of the [[armored personnel carrier]]
+| {{Inline quote|Boston Common. Can we explore?}}
+|-
+| [[Cambridge Police Station]], during [[Shadow of Steel]]
+| {{Inline quote|Look at their technology. Can we talk to them?}}
+|-
+| {{cut}} [[Sunshine Tidings co-op]]
+| {{Inline quote|Oh, a co-op. I never understood why more humans did not adopt this societal model.}}
+|-
+| {{cut}} Sunshinee Tidings co-op <!--- Developer oversight that included the same line twice with different spelling? --->
+| {{Inline quote|Oh a Co-Op. I never understood why more humans did not adopt this societal model.}}
+|-
+| <!--- [[Spectacle Island]], equivalent comment by Deacon is "I've heard some crazy stories about Spectacle Island. Nobody's been there and back in ages." --->
+| {{Inline quote|What is on the island, I wonder?}}
+|-
+| <!--- [[Finch Farm]], equivalent comment by Deacon is "Finch Farm. Our runners sometimes crash here. They're good people." --->
+| {{Inline quote|Has the Commonwealth exceeded subsistence level with their agriculture? That is vital to achieve if civilization is to flourish.}}
+|-
+| [[South Boston military checkpoint]]
+| {{Inline quote|I wonder if the warning will ever end.}}
+|-
+| <!--- [[Slocum's Joe (Fallout 4)|Slocum's Joe]] in Lexington? --->
+| {{Inline quote|Be careful. Much of Slocum's Joe food greatly exceeds the daily allowance of carbohydrates and fat.}}
+|-
+| [[Skylanes Flight 1981]]
+| {{Inline quote|Surely there is a working airplane somewhere. To study the world from above would be very illuminating.}}
+|-
+| 
+| {{Inline quote|Shopping is not as elegant as I was picturing up here.}}
+|-
+| [[Saugus Ironworks]], smelting floor
+| {{Inline quote|A working ironworks could be most useful for some of my plans.}}
+|-
+| Saugus Ironworks, blast furnance
+| {{Inline quote|These criminals are heavily armored. Caution.}}
+|-
+| [[Sandy Coves Convalescent Home]], captain's room
+| {{Inline quote|The initial casualties of the bombs must be staggering.}}
+|-
+| <!--- [[Rotten landfill]]? equivalent comment by Deacon is "Scavvers love this landfill. They can get pretty territorial." --->
+| {{Inline quote|And the people here are mining this place? Smart.}}
+|-
+| [[Rocky Narrows Park]], at the playground
+| {{Inline quote|No more little kids to play...}}
+|-
+| [[Ranger cabin]], exterior
+| {{Inline quote|Was this a ranger cabin?}}
+|-
+| Ranger cabin, interior
+| {{Inline quote|Oh, the poor little girl.}}
+|-
+| [[Robotics disposal ground]], near the [[Sentry bot (Fallout 4)|MK IV sentry prototype]]
+| {{Inline quote|The robots appear to be guarding personal property. We should avoid them.}}
+|-
+| [[Robotics Pioneer Park]]
+| {{Inline quote|The Robotics Pioneer Park! Please, we must go. It is a monument to one of my creators.}}
+|-
+| <!--- [[Roadside Pines Motel]], cut dialogue? --->
+| {{Inline quote|What a nice motel.}}
+|-
+| <!--- [[Revere satellite array]], equivalent comment by Deacon is "Super Mutants and satellites. I wonder if they're planning their own space launch." --->
+| {{Inline quote|Super Mutants are so wasteful in their consumption. Usually hunters are very efficient with their kill.}}
+|-
+| [[Revere Beach station]], exterior
+| {{Inline quote|Revere Beach. Are we going to vacation here?}}
+|-
+| [[Mirelurk (Fallout 4)|Mirelurk]]-infested beach between [[Reeb Marina]] and the [[Gibson Point Pier]].
+| {{Inline quote|Who knew the beach was so very dangerous?}}
+|-
+| [[Reeb Marina]], warehouse interior
+| {{Inline quote|There were studies showing the long war had an intense psychological effect on all America. They gave examples very similar to this.}}
+|-
+| 
+| {{Inline quote|Gas stations... they are eerie now, are they not?}}
+|-
+| [[Quincy ruins#Freeway stronghold|Quincy ruins]], bridge to rooftop catwalks
+| {{Inline quote|I suppose driving cross-country is now out of the question.}}
+|-
+| Quincy ruins, southeast entrance
+| {{Inline quote|I wonder if there is a monument to John Adams here. He was born in Quincy, you know?}}
+|-
+| 
+| {{Inline quote|I suppose there is little need of quarrying stone now.}}
+|-
+| [[Boston Police rationing site]], near trailer kiosk
+| {{Inline quote|Such a tragedy.}}
+|-
+| 
+| {{Inline quote|Propsect{{sic}} Hill. I feel like such a tourist.}}
+|-
+| [[Poseidon Energy Turbine 18-F]], interior
+| {{Inline quote|I have never seen the insides of a turbine.}}
+|-
+| [[Poseidon Energy (Fallout 4)|Poseidon Energy]], generator room past raider defenses
+| {{Inline quote|Oh, the reservoir appears to be broken.}}
+|-
+| 
+| {{Inline quote|Such a waste.}}
+|-
+| [[HalluciGen, Inc.]], foyer before [[Emergent Behavior]]
+| {{Inline quote|My sensors detect a high level of an unknown agent in the atmosphere. I recommend extreme caution.}}
+|-
+| HalluciGen, Inc., foyer after Emergent Behavior
+| {{Inline quote|'''*cough*''' What... What was that? This gas. In my throat?}}
+|-
+| HalluciGen, Inc., demonstration control room
+| {{Inline quote|This whole facility is fascinating. I suggest we carefully and methodically push the buttons.}}
+|-
+| [[Pickman's Gallery]]
+| {{Inline quote|For medical research, autopsy and the study of the human body is important. But this... this is sick.}}
+|-
+| <!--- [[Old Gullet sinkhole]], equivalent comment by Codsworth has more detailed script note of "Somewhat sympathetic - Seeing an old abandoned camp by a sinkhole in a cave. / Neutral" --->
+| {{Inline quote|I wonder what's in the camp?}}
+|-
+| 
+| {{Inline quote|The entire infrastructure of the Commonwealth is no more. This sewage plant serves no purpose.}}
+|-
+| [[Fiddler's Green Trailer Estates]], entrance
+| {{Inline quote|And people used to live in these little trailers, yes?}}
+|-
+| [[Neponset Park]], close to [[Charles Dieter Jr.]]'s cabin
+| {{Inline quote|Oh, look, a park.}}
+|-
+| <!--- [[National Guard training yard]], equivalent comment by Deacon is "Ghouls have been spotted near the Yard." Cut dialogue? --->
+| {{Inline quote|Remnants of the military are everywhere.}}
+|-
+| [[Natick power station]]
+| {{Inline quote|Nothing left to power nearby. How sad.}}
+|-
+| [[Natick Banks]], at the east gate
+| {{Inline quote|The vast power of the ocean is too often underestimated.}}
+|-
+| [[Nahant Oceanological Society]], second floor
+| {{Inline quote|Ah, too bad. The data they have is not current.}}
+|-
+| Nahant Oceanological Society, research laboratory
+| {{Inline quote|No more fishies.}}
+|-
+| [[Compound|The Compound]], Subject 12 torture chamber
+| {{Inline quote|Oh, what are they doing? Torture?}}
+|-
+| <!--- Cut dialogue for [[Museum of Freedom]]? equivalent dialogue by Deacon is "I grew up around here. I used to do the museum tour every Memorial Day. This brings it all back." --->
+| {{Inline quote|Can we take the tour? Please?}}
+|-
+| [[Gorski Cabin]], root cellar workshop
+| {{Inline quote|Oh no. That... That is a nuclear bomb!}}
+|-
+| {{cut}} The Slog
+| {{Inline quote|The ghouls are farming? So they still require nourishment? Or is this strictly for barter?}}
+|-
+| [[The Slog]], in front of the pool
+| {{Inline quote|One day we will find a proper swimming pool. But not today, I think.}}
+|-
+| [[Medford Memorial Hospital]], operating room
+| {{Inline quote|Perhaps after our journeys, I could use this place. It is well suited for medicine.}}
+|-
+| [[University Credit Union]], inside the vault
+| {{Inline quote|I suggest we use a different, more secure bank.}}
+|-
+| [[Mass Pike Interchange]]
+| {{Inline quote|Why have they built such defenses on a highway?}}
+|-
+| [[University Point]], just inside the gate
+| {{Inline quote|Oh, Mass State. Perhaps some scientists live there. I hope we meet them.}}
+|-
+| 
+| {{Inline quote|Killing this sniper truly was necessary.}}
+|-
+| 
+| {{Inline quote|Oh, dumping of radioactive material is a serious crime.}}
+|-
+| [[Mass Fusion disposal site]]
+| {{Inline quote|It is almost pretty in a toxic and radioactive sort of way.}}
+|-
+| {{cut}} [[Mass Fusion building]], reactor room
+| {{Inline quote|Ah, look. It's working!}}
+|-
+| [[Mass Fusion building]], atrium before [[Spoils of War]]/[[Mass Fusion (quest)|Mass Fusion]]
+| {{Inline quote|Mass Fusion used to power the whole city. Look at it.}}
+|-
+| [[Malden Center]], raider camp
+| {{Inline quote|Too bad the subway is out of order.}}
+|-
+| [[Mahkra Fishpacking]], basement store room
+| {{Inline quote|The fishing industry has seen better days.}}
+|-
+|
+| {{Inline quote|Maybe someone lives in there?}}
+|-
+| [[Longneck Lukowski's Cannery]], basement; just past the elevator
+| {{Inline quote|Oh, what is happening?}}
+|-
+| Longneck Lukowski's Cannery, canning floor 
+| {{Inline quote|I like the little logo. Pelicans are a majestic creature.}}
+|-
+| 
+| {{Inline quote|Are we not committing a felony?}}
+|-
+| <!--- Idle line in the area of Lexington? --->
+| {{Inline quote|Ah, Lexington. So much history here. Please, can we go to the museum?}}
+|-
+| [[Lake Quannapowitt]], north shoreline
+| {{Inline quote|Warning. This lake is highly irradiated. I recommend we avoid.}}
+|-
+| <!--- Cut dialogue for [[Lake Cochituate]]? equivalent comment by Deacon is "Lake Coch...it...wait. Lake Coke-itua... Lake Tons and Tons of Mirelurks." --->
+| {{Inline quote|This lake is a mirelurk habitat. I shall observe their behavior.}}
+|-
+| [[Kingsport Lighthouse]], lightroom hut
+| {{Inline quote|Ah, a lighthouse. How picturesque.}}
+|-
+| [[WRVR broadcast station]], control room
+| {{Inline quote|Oh, can we go in and meet the DJ?}}
+|-
+| [[Jalbert Brothers Disposal]], at the barn with the barrels
+| {{Inline quote|Are these Cultist truly human now? Or have they mutated beyond that point?}}
+|-
+| [[Super-Duper Mart (Fallout 4)|Super-Duper Mart]], front counters
+| {{Inline quote|Once the shelves were stocked. And now, all rubble.}}
+|-
+| [[Irish Pride Industries shipyard]], at the corpse of [[Rory Rigwell]]
+| {{Inline quote|Domestication of mirelurks may be impossible. Interesting.}}
+|-
+| 
+| {{Inline quote|This was clearly a severe ethical violation. Maybe we should lodge a complaint.}}
+|-
+| [[Cambridge crater]], in the irradiated pool
+| {{Inline quote|A whole pack of feral ghouls. Or is it a herd? Or maybe a murder?}}
+|-
+| Cambridge crater, edge
+| {{Inline quote|Another victim of the atomic age.}}
+|-
+| [[Hyde Park]], observation hut
+| {{Inline quote|It feels like I can see forever from up here.}}
+|-
+| [[Suffolk County Charter School]], on the second floor in the library
+| {{Inline quote|Perhaps one day we can make this a center of learning again.}}
+|-
+| [[Hub City Auto Wreckers]], walking on the crane walkway
+| {{Inline quote|Human adaptability is quite marvelous. Using a crane as a road...}}
+|-
+| [[Hester's Consumer Robotics]], showroom floor
+| {{Inline quote|You can see glimmers of what they saw for the future here. So sad.}}
+|-
+| [[College Square station]]
+| {{Inline quote|We simply must study these feral ghouls more. Do they possess only animal cunning? Or is there trapped inside some higher cognition?}}
+|-
+| [[College Square]]
+| {{Inline quote|College Square. I was hoping some professors or even students would be here...}}
+|-
+| [[Hardware Town]], basement near the pile of bodies
+| {{Inline quote|No books here. Although, home construction has never been my area of expertise.}}
+|-
+| [[Fort Hagen Command Center]], outside the gated computer room
+| {{Inline quote|I wonder where all the soldiers went.}}
+|-
+| [[Greater Mass Blood Clinic]], basement storage
+| {{Inline quote|We should mark this location. Blood transfusions are useful in a variety of medical situations.}}
+|-
+| {{cut}} [[Atom Cats garage]]
+| {{Inline quote|This is just like a movie. Soon will they break into song?}}
+|-
+| <!--- Cut comment for [[rocky cave]] perhaps? --->
+| {{Inline quote|An actual Institute scientist's lab. Oh, we must look everywhere.}}
+|-
+| [[Gunners plaza]]; cafeteria, before the staircase
+| {{Inline quote|Oh, imagine the view from here before all of this.}}
+|-
+| Gunners plaza, at the atrium entrance
+| {{Inline quote|This is GNN. So much fine journalism here.}}
+|-
+| [[General Atomics factory]], in the test chamber
+| {{Inline quote|What were they testing here?}}
+|-
+| [[Back Alley Bowling]], at the lanes
+| {{Inline quote|Oh, bowling!}}
+|-
+| [[General Atomics Galleria]], at the gate
+| {{Inline quote|The Mister Handy line really is quite magnificent, don't you think?}}
+|-
+| [[Fraternal Post 115]], in the main hall
+| {{Inline quote|Do fraternal orders always carry such stockpiles?}}
+|-
+| 
+| {{Inline quote|Fish are an excellent source of Omega-3.}}
+|-
+| [[Fort Strong]]; sublevel in the generator chamber just before the mini nuke storage room
+| {{Inline quote|All this ordinance lying around. Very dangerous.}}
+|-
+| [[West Roxbury station]], platform
+| {{Inline quote|Oh, a choo choo train. Maybe one day the tracks will be clear and we can take a trip.}}
+|-
+| [[Forest Grove marsh]]
+| {{Inline quote|So many disasters in the Commonwealth. And who will clean it up?}}
+|-
+| 
+| {{Inline quote|This simply will not do. No kids will play here now.}}
+|-
+| [[Federal Surveillance Center K-21B]], gantry overlook
+| {{Inline quote|Look at all that. We should go into all the shacks now.}}
+|-
+| [[Faneuil Hall]], the hall
+| {{Inline quote|Oh, Faneuil Hall. It would be even better without all the intestines.}}
+|-
+| [[Concord Civic Access]], near tunnel before [[When Freedom Calls]]
+| {{Inline quote|What is that noise? Oh, it is some sort of animal.}}
+|-
+| [[Fairline Hill Estates]], at the entrance to the cul-de-sac
+| {{Inline quote|Where are all the people?}}
+|-
+| [[Egret Tours Marina]]
+| {{Inline quote|Oh, can we take the tour?}}
+|-
+| [[Easy City Downs]], northern corner fence hole to the racetrack, next to the stands
+| {{Inline quote|Is this... horse racing?}}
+|-
+| [[East Boston Preparatory School]], third floor torture chamber
+| {{Inline quote|Oh, the poor prisoners. They may need medical attention.}}
+|-
+| [[Dunwich Borers]], near the flooded pit
+| {{Inline quote|I wonder if any organisms live in the pool? Shall we collect a sample?}}
+|-
+| Dunwich Borers, at the edge
+| {{Inline quote|What a strange place for a quarry.}}
+|-
+| 
+| {{Inline quote|I wonder what they were studying here.}}
+|-
+| [[Cutler Bend]], near the boat bridge
+| {{Inline quote|Surely those boats were not put there intentionally? Such great chaos after the bombs.}}
+|-
+| [[USS Constitution|USS ''Constitution'']], after [[Last Voyage of the U.S.S. Constitution]]
+| {{Inline quote|Up there? In the skyscraper? Is that a boat?}}
+|-
+| [[Weatherby Savings and Loan]], before Last Voyage of the U.S.S. Constitution
+| {{Inline quote|The boat. It is on the building. That is the USS Constitution. Mon dieu.}}
+|-
+| [[D.B. Technical High School]], basement, either near the throne or recently killing [[Bosco]]
+| {{Inline quote|My word, what is that?}}
+|-
+| D.B. Technical High School, generator room
+| {{Inline quote|Oh, it leads to the subway.}}
+|-
+| [[Croup Manor]], basement
+| {{Inline quote|I have heard of the Croups. Very influential back in the day. And now...}}
+|-
+| [[Crater House]], edge of crater
+| {{Inline quote|So much devastation from the bombs.}}
+|-
+| [[Mass Pike Tunnel east]] 
+| {{Inline quote|Those Raiders guard that tunnel quite ferociously.}}
+|-
+| [[Corvega assembly plant]], entrance of the assembly line room
+| {{Inline quote|I read that the Corvega Blitz is quite economical and family friendly. But, not so much any more.}}
+|-
+| {{cut}} [[Coast Guard pier]]
+| {{Inline quote|Your new Coast Guard is quite strange, I think.}}
+|-
+| [[Wreck of the USS Riptide|Wreck of the USS ''Riptide'']]
+| {{Inline quote|Boats belong in marinas. Not drawbridges.}}
+|-
+| [[Chestnut Hillock Reservoir]]
+| {{Inline quote|Look at the little row boat.}}
+|-
+| [[Shaw High School]], library
+| {{Inline quote|Look at all the books. But where are the students? There is so much to learn.}}
+|-
+| Shaw High School, cafeteria
+| {{Inline quote|We've missed lunch, I think.}}
+|-
+| [[Charles View Amphitheater]]
+| {{Inline quote|Do they have a schedule here? I would love some Mozart.}}
+|-
+| 
+| {{Inline quote|I wonder. What happened to all the satellites? Are some still working in the darkness of space?}}
+|-
+| {{cut}} [[Billy's fridge]], south of [[University Point]]
+| {{Inline quote|Oh, there is someone inside. We must rescue them.}}
+|-
+| [[Cambridge Polymer Labs]], laboratory during [[Cambridge Polymer Labs (quest)|Cambridge Polymer Labs]]
+| {{Inline quote|Oh, laboratories. We must see what they were researching.}}
+|-
+| [[Breakheart Banks]], shack
+| {{Inline quote|Oh. The poor farmers.}}
+|-
+| [[Boston Public Library]], main hall
+| {{Inline quote|Those are not sorted in the proper Dewey Decimal System. Hmph.}}
+|-
+| Boston Public Library, main entrance
+| {{Inline quote|Oh, a library! Please, we must go in.}}
+|-
+| [[Boston mayoral shelter]], basketball court
+| {{Inline quote|Ah. Basketball. I have read about this. Now, you must dribble.}}
+|-
+| {{cut}} [[Bedford Station]], control tower
+| {{Inline quote|Taking the easy way out, sadly, popular choice.}}
+|-
+| [[Beantown Brewery]], bottling room floor
+| {{Inline quote|Do they have beer tasting here? I hear those are quite entertaining.}}
+|-
+| [[Fallon's department store]], by the escalators
+| {{Inline quote|Oh, shopping!}}
+|-
+| [[Joe's Spuckies sandwich shop]], speakeasy stairway
+| {{Inline quote|Ah, I have heard of these. This is a speak easy.}}
+|-
+| [[The Switchboard]], central foyer
+| {{Inline quote|Oh, it's a secret base. Just like the detective books.}}
+|-
+| [[BADTFL regional office]], evidence lockup
+| {{Inline quote|We must be careful. We don't want to tamper with evidence, yes?}}
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | General location comments
+
+|-
+! Location/Requirement
+! Comment
+|-style="vertical-align:top;"
+| width=50% |
+
+|-
+| rowspan="3"| Entering a watery/flooded area
+|''"We should wear life preservers here."''
+|-
+|''"Modern water is quite contaminated. Be careful."''
+|-
+|''"It is very wet."''
+
+|-
+| rowspan="3"| Entering a high-tech area
+|''"Perhaps we can find some useful data here?"''
+|-
+|''"What wonders man can build. When they aren't trying to kill each other."''
+|-
+|''"I feel almost at home here."''
+
+|-
+| rowspan="3"| Entering a creepy area
+|''"I feel... uneasy."''
+|-
+|''"This place is most unsettling."''
+|-
+|''"Be careful."''
+
+|-
+| rowspan="3"| Entering a dark area
+|''"I have more than my fill of darkness."''
+|-
+|''"Be careful to not stub your toe."''
+|-
+|''"Someone should turn on the light."''
+
+|-
+| rowspan="3"| Entering a bright area
+|''"So bright."''
+|-
+|''"It was never this... bright in the Vault."''
+|-
+|''"It's very bright."''
+
+|-
+| rowspan="3"| Entering a smelly area<ref name="ConditionedLines" group="Note"/>
+|''"What is...? Oh. The smell."''
+|-
+|''"Why have a nose at all with things... like this?"''
+|-
+|''"{{tooltip|My nose is so broken. Ack.|It smells bad}}"''
+
+|-
+| rowspan="3"| Entering a quiet area
+|''"It is very... still, is it not?"''
+|-
+|''"I am tired of silence."''
+|-
+|''"There is no noise at all."''
+
+|-
+| rowspan="3"| Entering a noisy area
+|''"Can you hear me?"''
+|-
+|''"Too noisy!"''
+|-
+|''"Can someone turn it down?"''
+
+|-
+| rowspan="3"| Entering a messy area
+|''"So dirty. Whoever owns this place should be ashamed."''
+|-
+|''"Have they no pride?"''
+|-
+|''"The Commonwealth is a very filthy place. For shame."''
+
+|-
+| rowspan="3"| Entering a cleaned area
+|''"I wonder, have they hired a maid? Good job."''
+|-
+|''"So clean."''
+|-
+|''"I think all the Commonwealth should look this way."''
+
+|-
+| rowspan="3"| Entering a deserted area
+|''"What happened to the people here?"''
+|-
+|''"It is so quiet now."''
+|-
+|''"I hope wherever the people went they are safe."''
+
+|-
+| rowspan="3"| Entering an abandoned area
+|''"I hope you have no allergies. This place is filthy."''
+|-
+|''"And here I am with no duster."''
+|-
+|''"So dirty. Whoever owns this place should be ashamed."''
+
+|-
+| rowspan="3"| Entering a safe area
+|''"This looks like a good place to rest."''
+|-
+|''"Ahh, refuge."''
+|-
+|''"I like it here."''
+
+|-
+| rowspan="3"| Entering a fortified area
+|''"It looks quite defensible."''
+|-
+|''"These defenses are quite sturdy, yes?"''
+|-
+|''"They went to great trouble to defend this place."''
+
+|-
+| rowspan="3"| Entering a gory area
+|''"Fascinating. I should collect samples."''
+|-
+|''"Perhaps a tissue sample is in order."''
+|-
+|''"Tisk tisk. The dead should be handled more carefully than this."''
+
+|-
+| rowspan="3"| Entering a disgusting area
+|''"This offends my sensibilities."''
+|-
+|''"I want to leave this place."''
+|-
+|''"How disturbing."''
+
+|-
+| rowspan="3"| Entering a beautiful area
+|''"Oh, how wonderful."''
+|-
+|''"When I imagined the world outside the Vault, this is what I was hoping for."''
+|-
+|''"Oh, can we stay here?"''
+
+|-
+| rowspan="5"| Idling in [[Boston Airport]]
+|''"Oh no, the airplanes no longer fly. I was hoping to see the world from the air."''
+|-
+|''"And to think, this was once a bustling sea of disease carriers and delivery vectors."''
+|-
+|''"I have extensive quarantine protocols for airports in case of outbreak. I think that information can be safely deleted now."''
+|-
+|''"The airport used to be a nightmare for outbreak planning. Now, not so much."''
+|-
+|''"My pre-industrial outbreak models are far more pertinent with the demise of the airport."''
+
+|-
+| rowspan="5"| Idling in a brewery
+|''"The desire to infuse the blood stream with ethanol is truly perplexing."''
+|-
+|''"If you are pregnant, I recommend abstaining from the alcohol."''<ref group="Note">This line is conditioned to be exclusively available for a female [[Sole Survivor]].</ref>
+|-
+|''"Ethanol consumption can result in impaired cognitive functioning and violent behavior."''
+|-
+|''"Should this place not be brimming with the people intent on damaging their livers?"''
+|-
+|''"From my data, I expected the breweries to be a lot busier."''
+
+|-
+| rowspan="5"| Idling in a cave
+|''"How wonderful. We are underground. Again."''
+|-
+|''"If I were a geologist, this place would be fascinating. But, as such..."''
+|-
+|''"Caves have little relevant data."''
+|-
+|''"Might I recommend an extra layer of clothing? Caves can be quite cold."''
+|-
+|''"I hope his{{sic}} is not some animal's den."''
+
+|-
+| rowspan="5"| Idling in a campsite
+|''"This location looks well-suited for sleeping. If your batteries are running low again, that is."''
+|-
+|''"So you need to sleep every single day in places like this? Organic beings have so many interesting characteristics."''
+|-
+|''"Maybe other humans have stopped here."''
+|-
+|''"There are signs of previous human occupants here."''
+|-
+|''"I believe this is what they call a 'camp.'"''
+
+|-
+| rowspan="5"| Idling in a factory
+|''"I was constructed in a place not unlike this."''
+|-
+|''"The industrial capabilities of the Commonwealth seem very bad now."''
+|-
+|''"Have you had your tetanus shot? The metal here is quite rusty."''
+|-
+|''"This factory has many sharp edges. Be careful."''
+|-
+|''"I wonder what they made here?"''
+
+|-
+| rowspan="3"| Idling in the [[Glowing Sea]]
+|''"{{tooltip|We must be very careful. The radiation levels are very bad.|Alarmed}}"''
+|-
+|''"{{tooltip|This Glowing Sea could prove to be quite fatal.|Worried}}"''
+|-
+|''"{{tooltip||A doctor giving important advice}}"''
+
+|-
+| rowspan="5"| Idling in a hospital
+|''"Where all the doctors? The nurses? This is a hospital, yes?"''
+|-
+|''"And if anyone in the Commonwealth gets sick or injured, how will they get help here?"''
+|-
+|''"Who can I share medical knowledge with here? This is most unsatisfactory."''
+|-
+|''"If I were the hospital administrator, I would fire the janitorial staff."''
+|-
+|''"Perhaps we can find some medical records here. Or something worthwhile."''
+
+|-
+| rowspan="5"| Idling in a laboratory
+|''"I wonder what discoveries or breakthroughs were made here."''
+|-
+|''"One can almost sense the science here. Long ago."''
+|-
+|''"Hello Messieurs Scientists, are you here?"''
+|-
+|''"No one to talk of meaningful matters here. Is this not a laboratory?"''
+|-
+|''"Are the scientists hiding?"''
+
+|-
+| rowspan="5"| Idling in a subway station or tunnels
+|''"And the subways are not working, as well? The mayor has something to answer for."''
+|-
+|''"Do you think we'll make our train?"''
+|-
+|''"With the subway out of commission, yet another delivery vector is offline. That's good, yes?"''
+|-
+|''"Can you get one of the trains working? It would be interesting to get first-hand data of their acceleration."''
+|-
+|''"Hello? Is anyone here? The subway is supposed to be a busy place, yes?"''
+
+|-
+| rowspan="5"| Idling at a pre-[[Great War|War]] military site
+|''"Ah no, this belongs to the military. It is illegal to trespass here."''
+|-
+|''"I hope the army does not shoot at us. Tell them we are here for science."''
+|-
+|''"I expected some sort of general to yell at us by now."''
+|-
+|''"You should talk with the Governor. The military here is quite primitive."''
+|-
+|''"Such a shame. So many weapons of war."''
+
+|-
+| rowspan="3"| Idling at a pre-War monument
+|''"Ah, what does this place commemorate?"''<ref group="Note" name="UnusedLines 2">This line is conditioned to not occur and will not appear in normal gameplay.</ref>
+|-
+|''"And where are the crowds? People here seem to have little interest in history."''
+|-
+|''"I wonder what this looked like before... everything."''
+
+|-
+| rowspan="5"| Idling in an office
+|''"And this is where all the people worked."''
+|-
+|''"Stress in the office can pose considerable long-term health complications. Perhaps not so much now."''
+|-
+|''"Should we talk over a water cooler? Is this still done?"''
+|-
+|''"I imagine this place has seen more productive days."''
+|-
+|''"Did we miss the office's hours?"''
+
+|-
+| rowspan="5"| Idling in a park
+|''"This is a park, yes? Make sure you have your rabies shots."''
+|-
+|''"Look out for ticks. They can carry Lime disease{{sic}} and other maladies."''
+|-
+|''"Do you feel the need to picnic?"''
+|-
+|''"The outdoor air used to be good for you. I'm still evaluating if it's good now."''
+|-
+|''"A good walk outdoors is an excellent way of maintaining one's vigor."''
+
+|-
+| rowspan="3"| Idling in a quarry
+|''"I have very few medical records of places like this. They farm rocks here, yes?"''
+|-
+|''"Mining accidents, though rare, can be quite devastating for those involved. Take care when mining here."''
+|-
+|''"I wonder what was unearthed here."''
+
+|-
+| rowspan="5"| Idling in a ruined town
+|''"This used to be a place where all the people lived. It's much quieter than I expected."''
+|-
+|''"A few nuclear weapons, and look, no people here. What a shame."''
+|-
+|''"Watch where you step. You could trip on the rubble and maybe hurt your ankle."''
+|-
+|''"The population density is far less than I expected."''
+|-
+|''"The housing prices here must be quite affordable."''
+
+|-
+| rowspan="5"| Idling in urban ruins
+|''"This must be the 'downtown.' How exciting."''
+|-
+|''"I hope we are not mugged. This is common in urban environments."''
+|-
+|''"I think the cars need some repair. Maybe check the engine?"''
+|-
+|''"We must remember to cross at the crosswalk."''
+|-
+|''"I have made it to the big city. I must record this."''
+
+|-
+| rowspan="3"| Idling in a junkyard
+|''"Ah, so many parts. Let me know if you find something useful."''
+|-
+|''"If I suffer from deterioration, many good replacements parts can be found here."''
+|-
+|''"This whole place is quite unsanitary."''
+
+|-
+| rowspan="5"| Idling in a school
+|''"I think this community has a lot of truants."''
+|-
+|''"And there aren't even teachers here to talk to?"''
+|-
+|''"Learning is one of the most important virtues."''
+|-
+|''"A child's formative years has a profound effect on many things in adulthood."''<ref name="CurieSpecLines 1" group="Note">This line is conditioned not to occur at [[University Point]] or in the [[C.I.T. ruins]].</ref>
+|-
+|''"I do not mean to alarm you, but I think the children are missing."''<ref name="CurieSpecLines 1" group="Note"/>
+
+|-
+| rowspan="5"| Idling in a wrecked ship<ref group="Note">These lines are conditioned not to occur in the ''[[Yangtze]]'' or the [[USS Constitution|USS ''Constitution'']].</ref>
+|''"I have little desire to sail the ocean. So if we could not, I would appreciate this."''
+|-
+|''"I prefer to stay on land. It is more stable."''
+|-
+|''"Should we wear our life vests?"''
+|-
+|''"If you feel seasick, might I recommend medication?"''
+|-
+|''"And the water is all around us. Most unnatural."''
+
+|-
+| rowspan="5"| Idling in a ruined skyscraper<ref group="Note">These lines are conditioned to occur only after passing a certain height threshold.</ref>
+|''"We are so high above the ground now."''
+|-
+|''"And to think people worked and lived at such heights. One little accident and a terrible fall."''
+|-
+|''"Don't get too close to the edge. Acceleration trauma is most dangerous."''
+|-
+|''"Taking atmospheric readings."''
+|-
+|''"Someone should contact the landlord. I think this building is in need of repairs."''
+
+|-
+| rowspan="5"| Idling in a store
+|''"Oh, see if they have any scientific literature."''
+|-
+|''"I could use some quality oil. The good stuff."''
+|-
+|''"Perhaps he has word of scientists?"''<ref group="Note" name="UnusedLines 2">This line is conditioned to not occur and will not appear in normal gameplay.</ref>
+|-
+|''"Is this the one who loves the little bottle caps?"''<ref group="Note" name="UnusedLines 2"/>
+|-
+|''"Barter is such a curiously human quality."''
+
+|-
+| rowspan="5"| Idling in underground tunnels
+|''"I have had a long, long time to stare at tunnels. Perhaps we could leave?"''
+|-
+|''"More tunnels. This is not what I was hoping for."''
+|-
+|''"It saddens me that tunnels have survived so very well when other things have fallen."''
+|-
+|''"I wonder where this tunnel goes."''
+|-
+|''"I think I will take this time to review old data."''
+
+|-
+| rowspan="3"| Idling in a utility area
+|''"The power here appears to be off."''
+|-
+|''"These machines provide a service, yes? Why are they off?"''
+|-
+|''"Maybe the workers are striking?"''
+
+|-
+| rowspan="4"| Idling in a [[Vault]]
+|''"A vault. You do know I wanted to study the world, yes?"''
+|-
+|''"I have seen more than my fill of vaults."''
+|-
+|''"I wonder what purpose this vault serves."''
+|-
+|''"Perhaps there is some modicum of new knowledge to learn here."''
+
+|-
+| rowspan="4"| Idling in a warehouse
+|''"I wonder what they stored here?"''
+|-
+|''"I am thinking the rent here must be cheap now."''
+|-
+|''"So much refuse here. It is a health hazard."''
+|-
+|''"Rusted metal everywhere. Don't cut yourself."''
+
+|-
+| rowspan="5"| Idling at a beach or waterfront
+|''"Ah, the beach. Are we on holiday?"''
+|-
+|''"I wonder if the entire ocean is irradiated. Or is the water purer far from land?"''
+|-
+|''"Converting the ocean's waters to potable radiation-free water would greatly improve the life of all. I must study this."''
+|-
+|''"I recommend against swimming here. The water is quite cold. And irradiated. And potentially full of enemies. So, bad idea."''
+|-
+|''"Maybe I should get some swimming trunks?"''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]
+|''"The Brotherhood seems to have much knowledge they could share."''
+|-
+|''"The Brotherhood's technology is superb. This must be studied."''
+|-
+|''"How can the Brotherhood expand their knowledge if they do not share their findings with fellow academics?"''
+|-
+|''"I wonder, can one such as myself join this Brotherhood of Steel?"''
+|-
+|''"With their vertibirds, airship, and other accoutrements the Brotherhood is what I expected of the outside world."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought mutated insects
+|''"I wonder if insects were particularly susceptible to the environmental factors after the War. So many different species."''
+|-
+|''"The biomass of all the insects of this world, how does it compare to the surviving human population?"''
+|-
+|''"Though I am not an etymologist, these insects are a rich source of data."''
+|-
+|''"If only the insects were less voracious. It would make them easier to study."''
+|-
+|''"Fear of insects was a common phobia Pre-War. I think this fear is far more reasonable now."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Church of the Children of Atom|Children of Atom]]
+|''"These Children. They are very odd, yes?"''
+|-
+|''"So these Children of Atom worship radiation? Would not the sun be a more appropriate focus for their adorations?"''
+|-
+|''"I think these Children should seek psychiatric attention."''
+|-
+|''"The Children's willing exposure to radiation makes them fascinating specimens."''
+|-
+|''"Someone should tell the Children about the dangers of radiation, I think."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Deathclaw (Fallout 4)|deathclaws]]
+|''"I find no records of these Deathclaws. They are new to this world, yes?"''
+|-
+|''"In this biosphere, I believe humans are not the apex predator. The Deathclaw, I believe he sits at the top."''
+|-
+|''"I would prefer we avoid Deathclaws. If I am destroyed, there is no more science that can be done."''
+|-
+|''"Are Deathclaws always violent? Perhaps play some music for them? Or poetry?"''
+|-
+|''"We should maintain vital statistics of the people. For causes of death, I think Deathclaw related injuries must be high on that list."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Feral ghoul (Fallout 4)|feral ghouls]]
+|''"Some 'ghouls' are in possession of their mental faculties. Others are not. Why?"''
+|-
+|''"Should ghouls be considered a new species?"''
+|-
+|''"I wonder if my oaths apply to ghouls, as well?"''
+|-
+|''"If you find any scientific journal articles on ghouls, I would be much obliged."''
+|-
+|''"I should give a ghoul a full physical. I am certain the data would be very interesting."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought members of the [[Gunners]]
+|''"These Gunners should be careful. Some of their actions, I think, are illegal."''
+|-
+|''"I would stay clear of the Gunners. They seem a most surly bunch."''
+|-
+|''"Gunners. Common mercenaries. Of little interest to science."''
+|-
+|''"I do not like the Gunners. They have no thirst for science."''
+|-
+|''"Why aren't these Gunners in prison?"''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Mirelurk (Fallout 4)|mirelurks]]
+|''"It stands to reason that aquatic animals would succumb to the ravages of radiation."''
+|-
+|''"Are Mirelurk claws a great delicacy?"''
+|-
+|''"So their carapace did not protect their ancestors from mutation."''
+|-
+|''"The aquatic ecosystem is worthy of study. The Mirelurks role in this, I am sure, is quite fascinating."''
+|-
+|''"I hypothesize that the initial cause of many animal mutations was mankind's research. The Mirelurk, for example."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Mole rat (Fallout 4)|mole rats]]
+|''"Was the ancestor of the mole rat a mole or a rat? Does anyone know?"''
+|-
+|''"Potentially mole rat meat may be quite nutritious. A healthy diet requires a great deal of protein, after all."''
+|-
+|''"Mole rats exhibit pack behavior."''
+|-
+|''"These mole rats are little more than pests, yes?"''
+|-
+|''"Mole rats are a curious species."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Raiders (Fallout 4)|raiders]]
+|''"These raiders are quite a problem."''
+|-
+|''"The raiders have no respect for personal property."''
+|-
+|''"Does anyone up here engage in civilized discourse?"''
+|-
+|''"I suppose raiders are technically still homo sapiens."''
+|-
+|''"I feel no remorse for terminating raiders. They offend me."''
+
+|-
+| rowspan="5"| Idling in a location infested by, or recently fought [[Fallout 4 robots and computers|robots]]
+|''"Are there more robots left than man? Sometimes, it feels as such."''
+|-
+|''"Are any other Ms. Nannies about? Before I was modified this was my original model, you know."''
+|-
+|''"Robots have proven quite adaptable, yes?"''
+|-
+|''"And even the robots have the itchy trigger fingers. What bad manners."''
+|-
+|''"I sometimes wish that RobCo made its robots a little less... deadly."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Super mutant (Fallout 4)|super mutants]]
+|''"The curious case of the FEV virus. Does anyone know its origins?"''
+|-
+|''"I believe Super Mutants must be sterile. Otherwise, surely, they would be found in even greater numbers."''
+|-
+|''"If the FEV virus mutates and becomes airborne, then all the surviving humans would be at risk."''
+|-
+|''"If I found a peaceful Super Mutant, I have many questions about their condition. Their pain tolerances. Do they get illnesses. Longevity. So many questions."''
+|-
+|''"It is a shame these Super Mutants force us to dispatch them."''
+
+|-
+| rowspan="5"| Idling in a location controlled by, or recently fought [[Synth|Institute synths]]
+|''"What a technological marvel these synths are."''
+|-
+|''"Madame Fowler posited the idea that robotic evolution could surpass that of their creators. The synths prove this quite neatly."''
+|-
+|''"To talk with the Institute would be a dream. So many marvels they have created."''
+|-
+|''"Do synths have a psychology? Or are they merely sophisticated machines?"''
+|-
+|''"I dislike the idea of destroying such works of engineering and science."''
+|}
+
+===Quest comments===
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Main quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| [[When Freedom Calls]]
+| Killed the [[Deathclaw (Fallout 4)|deathclaw]] in [[Concord]]; chose ''"Thoughts?"''
+| ''"{{tooltip|It is good you were here. The offensive capabilities of this Deathclaw are quite advanced.|Clinical}}"''
+
+|-
+| rowspan="2"| [[Jewel of the Commonwealth]] - [[Diamond City]] exterior
+| Tell [[Piper Wright|Piper]] you believe in freedom of the press
+| ''"Without free and unbiased information, an electorate's decisions would be all wrong."''
+
+|-
+| Tell Piper newspapers only cause more trouble
+| ''"{{tooltip|But isn't the free flow of information worth any bumps along the way?|Objecting to what the player just said}}"''
+
+|-
+| [[Unlikely Valentine]]
+| Exited [[Vault 114]] with [[Nick Valentine]]; chose ''"Thoughts?"''
+| ''"{{tooltip|A real private investigator. I hope he can find your little boy.|Very excited / Amused}}"''
+
+|-
+| rowspan="5"| [[Reunions]]
+| Gave the [[San Francisco Sunlights]] to [[Dogmeat (Fallout 4)|Dogmeat]] to track down [[Conrad Kellogg|Kellogg]]; chose ''""Thoughts?"''
+| ''"{{tooltip|The olfactory glands of the canine are quite advanced. We will find this Kellogg.|Happily explaining the science / Happy}}"''
+
+|-
+| Stopping at various spots during the search for Kellogg
+| ''"It appears the little doggy has found a clue."''<br>''"We must be getting closer to this Kellogg."''<br>''"Monsieur Dogmeat has something for us."''<br>''"This Kellogg is a very cold man, no?"''<br />''"I fear we will be upon Monsieur Kellogg any moment."''
+
+|-
+| Discovered the wrecked [[Assaultron (Fallout 4)|Assaultron]] near [[Forest Grove marsh]]
+| ''"Oh, it's just dreadful what Kellogg did to this poor thing."''
+
+|-
+| Led to Kellogg's base at [[Fort Hagen]] by Dogmeat
+| ''"{{tooltip|So many breeds of canis familiaris. But I think this may be one of the best. Good dog. He led us straight to Kellogg.|Friendly}}"''
+
+|-
+| Killed Kellogg in the [[Fort Hagen Command Center]]; chose ''"Thoughts?"''
+| ''"{{tooltip|For what this man has done to your family. His end is well deserved.|Serious, empathic / Confident}}"''
+
+|-
+| rowspan="2"| ''[[The Enemy of My Enemy]]''
+| Witnessed [[The Prydwen|the ''Prydwen'']]{{'}}s arrival
+| ''"If mankind can still do something like... that. There is hope."''
+
+|-
+| Witnessed the ''Prydwen''{{'}}s arrival; chose ''"Thoughts?"''
+| ''"{{tooltip|We simply must find a way onto the Brotherhood's airship. Think of all the things they must know.|Giddy / Impressed}}"''
+
+|-
+| [[Dangerous Minds]] - [[Memory Den]]
+| Exited the [[memory lounger]] after viewing Kellogg's memories; chose ''"Thoughts?"''
+| ''"{{tooltip|I should write a paper on this. The science of your neurological journey is quite fascinating.|Excited / Concerned}}"''
+
+|-
+| [[The Glowing Sea]]
+| Encountered the [[Super mutant (Fallout 4)|mutated]] [[Brian Virgil]] in the [[rocky cave]]; chose ''"Thoughts?"''
+| ''"{{tooltip|This Virgil is a fascinating fellow. I look forward to dealing with him more.|Excited / Impressed}}"''
+
+|-
+| [[Hunter/Hunted]]
+| Killed the [[courser]] [[Z2-47]] at [[Greenetech Genetics]] to obtain the [[courser chip]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Such a wonder. The Institute has advanced bioengineering to such a degree. So much power is contained in such a small tiny chip.|A little awe-struck / Concerned}}"''
+
+|-
+| [[The Molecular Level]]
+| Built and powered on the [[signal interceptor]]; chose ''"Thoughts?"''
+| ''"{{tooltip|You simply must survive. I need to conduct a full battery of tests on you when you return. Such a marvel.|Excited about the science / Impressed}}"''
+
+|-
+| [[Institutionalized]]
+| [[Fast travel]]ed out of [[The Institute (location)|the Institute]] for the first time; chose ''"Thoughts?"''
+| ''"{{tooltip|You survived the transmission to the Institute? Such luck! Now I can begin my testing. All your molecules are here, yes?|Cheery / Relieved}}"''
+
+|-
+| The Nuclear Option
+| Observed the destruction of the Institute with a chosen faction; chose ''"Thoughts?"''
+| ''"{{tooltip|Science when used to advance the species is a most wondrous thing. To see such knowledge perverted...|Solemn, sad / Thinking}} {{tooltip|This is a tragedy beyond words. But I think you did the right thing.|Quiet, mourning}}{{Inline quote|sound=Curie 0021C9DF_1.ogg}}"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[Commonwealth Minutemen|Minutemen]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[The First Step]] - [[Sanctuary Hills]]
+| Listen to [[Preston Garvey|Preston's]] request to become Minutemen General
+| ''"You do have a certain something, no?"''
+
+|-
+| Join the Minutemen
+| ''"It feels like I have witnessed something historic."''
+
+|-
+| Refuse to join the Minutemen
+| ''"Oh... This is too bad."''
+
+|-
+| rowspan="7"| [[Taking Independence]] - [[The Castle]]
+| Agreed to retake the Castle; chose ''"Thoughts?"''
+| ''"{{tooltip|Retaking Fort Independence... Oh, this would make a good movie.|Excited}}"''
+
+|-
+| Choose the "all-out attack" battle plan
+| ''"If you think this is best."''
+
+|-
+| Choose the "pincer move" battle plan
+| ''"This sounds clever, yes?"''
+
+|-
+| Choose the "firing line" battle plan
+| ''"We are going to do what?"''
+
+|-
+| Cleared the Castle courtyard of [[Mirelurk (Fallout 4)|mirelurks]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Mirelurks prove no match to humanity working in concert.|Proud}}"''
+
+|-
+| Go with Preston to clear out the remaining mirelurk eggs
+| ''"If we are to do this, let's do it."''
+
+|-
+| Killed the [[Mirelurk (Fallout 4)#Mirelurk queen|mirelurk queen]]; chose ''"Thoughts?"''
+| ''"{{tooltip|We must study this fascinating creature. Do all mirelurks come from such a beast? Or is this a case of parallel evolution?|Utterly entranced by the science}}"''
+
+|-
+| rowspan="5" | [[Old Guns]] - The Castle
+| Apologize to [[Ronnie Shaw]] after questioning her Minutemen ties
+| ''"{{tooltip|No offense was meant, madame.|Apologetic}}"''
+
+|-
+| Incite Ronnie Shaw into a fistfight
+| ''"{{tooltip|I know how this will end.|Concerned}}"''
+
+|-
+| Agreed to unlock the armory with Ronnie; chose ''"Thoughts?"''
+| ''"{{tooltip|Hopefully the armory is still accessible. Time ravages all things.|Passing curiosity}}"''
+
+|-
+| Acquired the [[artillery schematic]]s from the Castle armory; chose ''"Thoughts?"''
+| ''"I hope the Minutemen will use their old armaments to help people."''
+
+|-
+| Completed the test fire of the Castle's new [[Artillery piece (Fallout 4)|artillery]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Given the technological levels of the Commonwealth, this artillery may tip the balance favorably for the Minutemen.|Considering}}"''
+
+|-
+| [[Sanctuary]] - Sanctuary Hills
+| Agree to help [[Sturges]]
+| ''"Let me know if I can help, too."''
+
+|-
+| rowspan="2"| [[Returning the Favor]] - [[Abernathy farm]]
+| Tell [[Blake Abernathy]] you know the pain of losing a child
+| ''"This world is full of terrible loss."''
+
+|-
+| Tell Blake that [[Mary Abernathy|Mary's]] death was her own stupid fault
+| ''"That's a terrible thing to say."''
+
+|-
+| rowspan="4" | [[Troubled Waters]] - [[Graygarden]]
+| Tell [[Supervisor White]] the use of robots as gardeners is ingenious
+| ''"Among many other benefits."''
+
+|-
+| Tell Supervisor White that robots still follow a human's orders
+| ''"From what I have seen of human decision making, perhaps you are not one to throw stones. I said it right, yes?"''
+
+|-
+| Ask Supervisor White if there is even one person around
+| ''"And this is a surprise? Robots are quite capable."''
+
+|-
+| Listen to Supervisor White remarking about the robots' unique personalities
+| ''"It is quite common for owners to modify a robot's pre-installed personality."''
+
+|-
+| rowspan="2" | [[Greenskins|Warwick Homestead: Greenskins]] - [[Warwick homestead]]
+| Tell [[Roger Warwick]] you're amazed that the family's crops have grown so well in old sewage
+| ''"And Old World fertilizer means your crops would be safer for human consumption."''
+
+|-
+| Tell Roger the smell around the farmstead reeks
+| ''"Does no one have manners any more?"''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[Brotherhood of Steel (Fallout 4)|Brotherhood]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="4"| [[Fire Support]] - [[Cambridge Police Station]]
+| Agree to help [[Danse|Paladin Danse's]] team
+| ''"Surely, you find this a reasonable request?"''
+
+|-
+| Refuse to help Paladin Danse's team
+| ''"Where are your manners?"''
+
+|-
+| Demand payment to help Paladin Danse's team
+| ''"Can't we just help those who need it?"''
+
+|-
+| Agreed to help Paladin Danse's team; chose ''"Thoughts?"''
+| ''"{{tooltip|It is encouraging to see not everyone had devolved to... barbarism. We must help this Brotherhood.|Approving}}"''
+
+|-
+| [[Call to Arms]]
+| Helped Paladin Danse obtain the [[deep range transmitter]] from ArcJet Systems; chose ''"Thoughts?"''
+| ''"{{tooltip|I cannot wait to meet more of this Brotherhood.|Excited}}"''
+
+|-
+| [[Semper Invicta]]
+| Joined the Brotherhood and met the other members of [[Recon Squad Gladius]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Now that you are in this order, we simply must see what this Brotherhood knows. Of medicines, diseases, pathogens.|Beside herself, excited}}"''
+
+|-
+| rowspan="4"| [[Shadow of Steel]]/[[Reveille]] - Cambridge Police Station, [[The Prydwen]]
+| Tell Paladin Danse that the [[Brotherhood of Steel (Fallout 4)|Brotherhood]] will have a "quick war"
+| ''"Who could stand against that?"''
+
+|-
+| Tell Paladin Danse the Prydwen's arrival means "starting a war"
+| ''"And war is the last thing the Commonwealth needs."''
+
+|-
+| Tell [[Arthur Maxson|Elder Maxson]] you agree the Brotherhood is needed to help the Commonwealth<sup>{{tooltip|*|Elder Maxson: "Exactly. I just hope we're here in time. I refuse to allow the mistakes of the past to be repeated."}}</sup>
+| {{BugOut}} ''"Learning cannot be contained, by stifling it, it can make the flames burn ever brighter."''<ref name="QuestCommBugOut 1" group="Note">A bug causes Curie not to respond after [[Arthur Maxson|Elder Maxson's]] dialogue during normal gameplay.</ref>
+
+|-
+| Tell Elder Maxson the Commonwealth should be left to its own devices
+| {{BugOut}} ''"Treating them like children is no way to ensure mistakes are not made again."''<ref name="QuestCommBugOut 1" group="Note"/>
+
+|-
+| rowspan="5"| [[Show No Mercy]] - The Prydwen, [[Fort Strong]]
+| Agree to eliminate the [[Super mutant (Fallout 4)|super mutants]] at Fort Strong
+| ''"If we are to fight, this is a good cause."''
+
+|-
+| Tell Maxson that assaulting Fort Strong is a "waste of time"
+| ''"Perhaps it is a good idea to kill these Super Mutants, then."''
+
+|-
+| Tell Danse you believe super mutants are "no different" from people<sup>{{tooltip|*|Danse: "Have you taken leave of your senses?"}}</sup>
+| ''"The ravages of the FEV has demonstrable physiological and psychological ramifications. But a noble sentiment, I think."''
+
+|-
+| Tell Danse it was a pleasure to eradicate the super mutants
+| ''"This thirst for blood, is most unsettling."''
+
+|-
+| Eliminated the super mutants at Fort Strong; chose ''"Thoughts?"''
+| ''"{{tooltip|The FEV virus is a virtual miracle. To transform base homo sapiens into something so... rigorous. Amazing.|Astounded}}"''
+
+|-
+| rowspan="6"| [[Liberty Reprimed]] - The Prydwen, [[General Atomics Galleria]], [[Sentinel site]]
+| Learn from [[Duff]] about the missing [[Professor Scara]]<sup>{{tooltip|*|"Her normal field expeditions never last more than a few days, but it's been over a week now. I'm afraid something terrible has happened to her."}}</sup>
+| ''"We should help find her."''
+
+|-
+| Listen to Scara explaining her first name of "Professor"<sup>{{tooltip|*|"My name's Professor Scara. And in answer to what I expect to be your next question, "Professor" is my first name, not my title. The whole thing's rather complicated, perhaps I'll explain it to you sometime."}}</sup>
+| ''"Aww. I was hoping she could direct me to her university."''
+
+|-
+| Tell Dr. Li to help because the Brotherhood cares about the Commonwealth
+| ''"Many lives are at stake, Doctor Li."''
+
+|-
+| Tell Dr. Li to help by threatening to shoot her
+| ''"Isn't that rude?"''
+
+|-
+| Listen to [[Henri|Brother Henri]] explaining protecting the [[Mark 28]] bombs.<sup>{{tooltip|*|"Atom has no need of help from non-believers. When He returns to us, these relics will carry his Word and his Glory to all corners of the earth. That is why they must be safeguarded."}}</sup>
+| ''"I believe some psychological counseling is in order."''
+
+|-
+| Helped the Brotherhood start the rebuilding of [[Liberty Prime]]; chose ''"Thoughts?"''
+| ''"{{tooltip|I cannot wait to see this Liberty Prime fully operational!|Excited}}"''
+
+|-
+| rowspan="10"| [[Blind Betrayal]] - The Prydwen, [[Listening Post Bravo]]
+| Tell Maxson Danse deserves a chance to explain himself
+| ''"What he asks is just wrong. Monsieur Danse is our friend."''
+
+|-
+| Tell Maxson there must be "some other way"
+| ''"Please, you surely must see reason."''
+
+|-
+| Tell Maxson you don't know what to way
+| ''"Please, do not be swayed by his words. Monsieur Danse is our friend."''
+
+|-
+| Tell Maxson you agree to eliminate Danse for his lies
+| '''Miss Nanny:''' ''"Why does a group so scientifically advanced despise this wonder of technology...?"''<hr>'''Synth:''' ''"{{tooltip|Surely you can think of some synths that do not deserve to die. Surely.|Curie is alarmed, because she IS a Synth, and the player is agreeing to kill another Synth. She uses doublespeak in front of the synth hater.}}"''
+
+|-
+| Listen to Haylen's plea for sparing Danse
+| ''"Is not compassion a worthy virtue?"''
+
+|-
+| Received the mission to hunt down the missing Danse; chose ''"Thoughts?"''
+| ''"{{tooltip|Time and time again, scientific understanding is at odds with basic morality. Danse has served the Brotherhood well.|Very upset}} {{tooltip|Why should it matter if he's a synth or not?|Still upset}}{{Inline quote|sound=Curie 0021C9BA_1.ogg}}"''
+
+|-
+| Tell Maxson to execute Danse himself
+| ''"Goodbye, Monsieur Danse."''
+
+|-
+| Convince Maxson to spare Danse's life
+| ''"And the Brotherhood thinks we are the barbarians."''
+
+|-
+| Observed Danse's execution; chose ''"Thoughts?"''
+| ''"{{tooltip|Danse should not have met an end like that. It is not right.|Sad, upset}}"''
+
+|-
+| Ensured Danse was spared execution; chose ''"Thoughts?"''
+| ''"{{tooltip|At least Danse is free. But this whole attitude about synths...|Conflicted}}"''
+
+|-
+| rowspan="8"| [[Spoils of War]] - The Prydwen, [[Mass Fusion building]]
+| Listen to [[Ingram|Proctor Ingram]] deciding for herself to come on the mission<sup>{{tooltip|*|"That's where we're headed. Hope you don't mind a little company, because I'm coming with you."}}</sup>
+| ''"Is she coming with us? Oh, there is so much science we could talk about."''
+
+|-
+| Eliminated the synths around the rooftop [[Mass Fusion executive suite|executive suite]]
+| ''"Indeed. Mass Fusion's technology is fasinating."''
+
+|-
+| Discovered the [[beryllium agitator]] was moved
+| ''"Where could it be?"''
+
+|-
+| Got stuck in the powered-down elevator
+| ''"This makes things a little more complicated."''
+
+|-
+| Listen to Ingram remarking on the design of the reactor seen from the control room<sup>{{tooltip|*|"There it is... Mass Fusion's reactor. Don't make them like that anymore."}}</sup>
+| ''"What a technological marvel. And it is still working."''
+
+|-
+| Listen to Ingram's warning about [[radiation]] before entering the decon room connected to the reactor<sup>{{tooltip|*|"Radiation levels are dangerously high in there. Let me know if you need any radiation protection."}}</sup>
+| ''"Without protection, the radiation will surely be lethal. Be careful."''
+
+|-
+| Reaching the lobby floor with sounds of battle nearby
+| ''"Oh, this is not good."''
+
+|-
+| Retrieved the beryllium agitator with the Brotherhood; chose ''"Thoughts?"''
+| ''"{{tooltip|One piece away from resurrecting such a formidable technology. Are you excited, too?|Giddy}}"''
+
+|-
+| [[Tactical Thinking]]
+| Helped the Brotherhood wipe out [[the Railroad]]: chose ''"Thoughts?"''
+| ''"{{tooltip|This Railroad only sought to help synths. Do they really deserve... this?|Sad, conflicted}}"''
+
+|-
+| [[Ad Victoriam]]
+| Powered up Liberty Prime to attack the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Mankind's technoligcal achievements in war are unmatched. Perhaps when this Institute is dealt with, we can further other fields, as well.|A little awed, even Curie doesn't believe her optimism at the end}}"''
+
+|-
+| rowspan="2"| [[The Lost Patrol]]
+| Found [[Tara Astlin|Knight Astlin's]] body inside the [[National Guard training yard]]
+| ''"The human survival instinct is fascinatingly strong."''
+
+|-
+| Found [[Faris|Scribe Faris]]'s body at the [[Revere satellite array]]
+| ''"I suspect the soldier had his femoral artery severed. His death would've been excruciating."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[The Railroad|Railroad]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="2"| [[Road to Freedom]]
+| Started the trek along the [[Freedom Trail]]; chose ''"Thoughts?"''
+| ''"{{tooltip|To find this Railroad, we must follow the Trail. Oh, I hope we can find a tour guide.|Excited}}"''
+
+|-
+| Convinced [[Desdemona]] you are an ally of [[the Railroad]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Truly, the Railroad goes to such extremes to rescue synths? This is noble, yes?|Trying to understand}}"''
+
+|-
+| rowspan="7"| [[Tradecraft]] - [[Old North Church]], [[The Switchboard]]
+| Tell [[Deacon]] no one would help the Railroad if welcomed by guns drawn
+| ''"But surely caution is a reasonable thing in such a situation?"''
+
+|-
+| Tell Deacon you know Desdemona was just being cautious
+| ''"It must put all of you in a very delicate situation."''
+
+|-
+| Tell Deacon you oppose [[slavery]], man or synth
+| ''"What the Institute does to synths is terrible. I am glad you agree."''
+
+|-
+| Tell Deacon you only think of synths as machines
+| ''"I'd like to think even machines deserve some respect. Unlike you, apparently."''
+
+|-
+| Convince [[Ricky Dalton]] to attack the synth blockade as a distraction
+| ''"You have put Monsieur Dalton at great risk."''
+
+|-
+| Entered the Switchboard: chose ''"Thoughts?"''
+| ''"{{tooltip|What a formidable base. It is a shame the Railroad was forced to flee.|A little sad}}"''
+
+|-
+| Join the Railroad; chose ''"Thoughts?"''
+| ''"{{tooltip|Joining this Railroad. I think I approve.|Considering}}"''
+
+|-
+| rowspan="7"| [[Precipice of War]] - Old North Church, [[Cambridge Police Station]]
+| You promise [[Glory]] you will protect the Railroad
+| ''"Rest easy, noble warrior."''
+
+|-
+| Ask Glory how bad her injuries are
+| ''"Multiple gunshot wounds. She's losing a great deal of blood."''
+
+|-
+| Tell Glory you don't have time to listen to her last request
+| ''"But... she's our friend, yes?"''
+
+|-
+| Defended the Railroad against the Brotherhood's attack; chose ''"Thoughts?"''
+| ''"{{tooltip|If you had not been there, I sincerely think the Railroad would be all gone.|A little stunned}}"''
+
+|-
+| Tell [[Tinker Tom]] to relax, it will be alright
+| ''"Excellent advice. The effect of hypertension and stress on health is often underestimated."''
+
+|-
+| Tell Tinker Tom he's just having another paranoid fantasy
+| ''"But Monsieur Tinker is a friend, yes? Surely he deserves a kind word."''
+
+|-
+| Eliminated the Brotherhood forces at the [[Cambridge Police Station]] and acquire the [[Vertibird (Fallout 4)|vertibird]]; chose ''"Thoughts?"''
+| ''"{{tooltip|Flying, this would be so exhilarating. If we were perhaps not going to our destruction on the other side.|Excited - then nervous}}"''
+
+|-
+| [[The Nuclear Option (Railroad)]]
+| Preparing to start the attack on the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Ever since I heard of them, I wanted to visit this Institute. But under very different circumstances. Mon dieu.|Nervous}}"''
+
+|-
+| rowspan="3"| [[Boston After Dark]] - [[Bunker Hill]]
+| Tell [[Old Man Stockton|Stockton]] no one likes delays
+| ''"Umm... What are we talking about?"''
+
+|-
+| Ask Stockton bluntly if "cargo" means synths
+| ''"Oh, that's what this is about!"''
+
+|-
+| Tell Stockton a trader must move merchandise efficiently
+| ''"Are we traders now? I am so confused."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | [[The Institute|Institute]] quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="7"| [[Synth Retention]] - [[Libertalia]]
+| Agreed to infiltrate Libertalia and recover the rogue synth; chose ''"Thoughts?"''
+| ''"{{tooltip|This synth we are after, clearly he deserves this fate.|Thoughtful}}"''
+
+|-
+| Meeting [[X6-88]] at the [[Nahant Wharf]]
+| ''"He seems most eager for violence, no?"''
+
+|-
+| Tell X6 you won't use the [[recall code]]<sup>{{tooltip|*|"I'm not going to destroy this man's identity and free will. Killing him would be more humane."}}</sup>
+| ''"I agree. What you are suggesting is akin to murder."''
+
+|-
+| Tell X6 you want to avoid unnecessary violence
+| ''"Surely there are alternatives? There is already so much needless bloodshed in the world."''
+
+|-
+| Refuse [[Gabriel (Fallout 4)|Gabriel]]'s offer
+| ''"I fear this will not end well."''
+
+|-
+| Threaten Gabriel with force
+| ''"We will not associate with the likes of you."''
+
+|-
+| Convince Gabriel you accept his offer
+| ''"So we are working with pirates now? You cannot trust them, all the stories say so."''
+
+|-
+| rowspan="2"| [[The Battle of Bunker Hill]] - [[Bunker Hill]]
+| Listened to [[Shaun]] giving the mission at Bunker Hill; chose ''"Thoughts?"''
+| ''"{{tooltip|But these synths only wanted to be free. Is that really wrong?|Conflicted}}"''
+
+|-
+| Listen to the courser [[X4-18]] explaining the plan to recover the synths
+| ''"And with so many civilians around we should be extra careful, yes?"''
+
+|-
+| rowspan="3"| [[End of the Line]] - [[Railroad HQ]]
+| Tell [[Desdemona]] the Railroad must be destroyed
+| ''"We do this with a heavy heart."''
+
+|-
+| Tell Desdemona you won't destroy the Railroad
+| ''"The situation is highly complicated."''
+
+|-
+| Helped the Institute wipe out the Railroad; chose ''"Thoughts?"''
+| ''"{{tooltip|Did the Railroad really need to die? Truly, there were no other alternatives?|Sad, rhetorical question at the end}}"''
+
+|-
+| rowspan="6"| [[Mass Fusion (quest)|Mass Fusion]] - [[Mass Fusion building]]
+| Agreed to [[Allie Filmore]]'s plan to obtain the [[beryllium agitator]] in spite of the [[Brotherhood of Steel (Fallout 4)|Brotherhood]]; chose ''"Thoughts?"''
+| ''"{{tooltip|I suppose the Brotherhood must be dealt with. It is a shame there is no peaceful alternative.|Tragic}}"''
+
+|-
+| Listened to [[Allie Filmore]]'s observation of the [[Brotherhood of Steel (Fallout 4)|Brotherhood]] soldiers on the [[Mass Fusion executive suite|rooftop]]<sup>{{tooltip|*|"Well, you were right. The Brotherhood sure is here. Guess we'll have to go through them."}}</sup>
+| ''"This may be easier said than done."''
+
+|-
+| Discovered the beryllium agitator was moved
+| ''"Where could it be?"''
+
+|-
+| Got stuck in the powered-down elevator<sup>{{tooltip|*|"They cut the power to the elevators... It's clever, I'll give them that."}}</sup>
+| ''"Then we go on foot."''
+
+|-
+| Listen to Allie remarking on the design of the reactor seen from the control room<sup>{{tooltip|*|"There's the reactor. Not a bad piece of work, for its time."}}</sup>
+| ''"It is a true marvel of engineering."''
+
+|-
+| Reaching the lobby floor with sounds of battle nearby<sup>{{tooltip|*|"These guys just don't know when they're beaten, do they?"}}</sup>
+| ''"Indeed, they are vexingly tenacious."''
+
+|-
+| rowspan="6"| [[Pinned]] - [[Graygarden homestead]]
+| Convince the [[Minuteman|Minutemen soldiers]] the scientist is not in danger
+| ''"Do not let this become a tragedy."''
+
+|-
+| Threaten the Minutemen soldiers to back down or die
+| ''"Please, do not let it come to this."''
+
+|-
+| Tell the Minutemen soldiers the Institute wants peace too
+| ''"No one here wants more blood spilt."''
+
+|-
+| Scold [[Enrico Thompson]] for messing up the negotiation
+| ''"So many lives are in danger because of you."''
+
+|-
+| Tell Enrico Thompson the negotiation must continue
+| ''"This is all so... distasteful."''
+
+|-
+| Recruited [[T.S. Wallace]] for the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Perhaps this alliance will be the start of something truly great. With the Institute helping the people... The possibilities!|Excited}}"''
+
+|-
+| [[Powering Up (Fallout 4)|Powering Up]]
+| Delivered a broadcast to the Commonwealth from the Institute; chose ''"Thoughts?"''
+| ''"{{tooltip|Everyone is abuzz about your broadcast. Many are quite afraid about the Institute... I hope they needn't be.|Nervous}}"''
+
+|-
+| [[Airship Down]]
+| Destroyed [[The Prydwen|the ''Prydwen'']] with the Institute
+| ''"So many people... And so much technology lost."''<br />''"{{tooltip|It is such a shame that such a worthy scientific community required such a final end.|Sad}}"''
+
+|-
+| [[Nuclear Family]]
+| Powered on the [[Institute reactor]]; chose ''"Thoughts?"''
+| ''"{{tooltip|The price for this victory has been so high. I hope you use this opportunity wisely.|Solemn}}"''
+
+|-
+| rowspan="3"| [[Building a Better Crop]] - [[Warwick homestead]], [[The Third Rail]]
+| Listen to [[Roger Warwick]] explain how [[Bill Sutton]] has worked against him
+| ''"Sounds very complicated. We can help him, yes?"''
+
+|-
+| Tell [[Cedric Hopton]] he's pathetic for demanding a bribe
+| ''"This is abhorrent."''
+
+|-
+| Convince Cedric he should help for the sake of the Warwick family
+| ''"Please, we would like to help."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Side quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="3"| [[Kid in a Fridge]] - Ruined house near [[University Point]]
+| Agreed to bring [[Billy (Fallout 4)|Billy]] home
+| ''"Don't worry, everything will be fine."''
+
+|-
+| Refuse to help Billy
+| ''"Are we not supposed to protect the young? Well, he's old... But he's still young."''
+
+|-
+| Tell Billy his parents are probably dead
+| ''"Such a cruel thing to say."''
+
+|-
+| rowspan="8"| [[The Silver Shroud]] - [[Goodneighbor]], [[Milton General Hospital]]
+| Tell [[Kent Connolly]] it's good he's trying to improve the world
+| ''"A Ghoul with such fine aspirations. What a complex sub-species they are."''
+
+|-
+| Chose "Speak like Shroud" with [[Wayne Delancy]]<sup>{{tooltip|*|"Your crimes have gone unpunished for too long."}}</sup>
+| ''"You are speaking just like the radio. How bizarre."''
+
+|-
+| Chose "Speak like Shroud" the second time with [[AJ]]<sup>{{tooltip|*|"Stop selling to children, miscreant. Or face my wrath."}}</sup>
+| ''"What you are doing is quite illegal."''
+
+|-
+| Acceot AJ's bribe
+| ''"So now no one will stop him. Hmpf."''
+
+|-
+| Completed the contract to kill [[Shelly Tiller]]
+| ''"You murdered that poor woman."''
+
+|-
+| Killed [[Kent Connolly]] before talking to [[Sinjin]]
+| ''"You shot your little friend."''
+
+|-
+| Chose "Intimidate as Shroud" with Sinjin
+| ''"Oh no."''
+
+|-
+| {{cut}} Encourage Kent to fight back against Sinjin
+| {{cut}} ''"He is free."''
+
+|-
+| [[The Devil's Due]]
+| Returned the [[pristine deathclaw egg]] to the nest near [[Lynn Woods]]
+| ''"{{tooltip|And so we preserve the fragile ecosystem. Although, perhaps the Deathclaw is not so fragile?|Happy}}"''
+
+|-
+| rowspan="5"| [[The Disappearing Act]] - [[Diamond City]]
+| Say "screw this" and threaten [[Crocker|Doc Crocker]]
+| ''"And again with the killing... '''sigh'''"''
+
+|-
+| Convince Doc Crocker to surrender for arrest<sup>{{tooltip|*|"You've killed a man, doctor. You're going to pay for it. Put the gun down, and come with me."}}</sup>
+| ''"You would be wise to listen. This is a mercy being offered to you."''
+
+|-
+| Persuade Doc Crocker to do the right thing and surrender
+| ''"Is it not the duty of the doctor or scientist to learn from their failures. You cannot deny the data."''
+
+|-
+| Observed Doc Crocker commit suicide by overdose
+| ''"Is the world full of such... tragedy? I thought this was only in books. But you tried to make it better, at least."''
+
+|-
+| Killed Doc Crocker yourself
+| ''"This doctor went so very wrong. But surely there were other options...?"''
+
+|-
+| rowspan="13" | <u>MS09</u><br />[[Special Delivery]] - [[Parsons State Insane Asylum]]<br />[[Emogene Takes a Lover]] - [[Charles View Amphitheater]]<br />[[The Secret of Cabot House]] - Parsons State Insane Asylum
+| Tell [[Jack Cabot]] his theory about ancient civilizations is interesting
+| ''"I put my trust in the scientific method. Not this pseudo-spirituality."''
+
+|-
+| Tell Jack you don't care about his beliefs, just payment
+| ''"I heartily agree."''
+
+|-
+| Tell Jack your only concern is the job
+| ''"I tire of Monsieur Cabot's nonsense."''
+
+|-
+| Ask Jack if he really believes in aliens on Earth
+| ''"Do not listen to this absurd nonsense."''
+
+|-
+| Insult [[Maria (Fallout 4)|Maria]] for waiting idly and not dealing with the raiders
+| ''"We are supposed to be working together, no?"''
+
+|-
+| Tell Maria thanks for her help finding the raiders
+| ''"It is appreciated."''
+
+|-
+| Apologize to Maria for insulting her earlier
+| ''"So now all is well."''
+
+|-
+| Tell Maria you're not afraid of a few raiders
+| ''"Doesn't anyone have manners any more?"''
+
+|-
+| Taunt Maria saying Edward would not have hired you if her men were competent
+| ''"{{tooltip|Is there any reason to provoke this lady?|Puzzled}}"''
+
+|-
+| Convince [[Thomas (Fallout 4)|Brother Thomas]] you are a "friend of the family"
+| ''"Please, surely you will let us just talk."''
+
+|-
+| Bribe Brother Thomas to release [[Emogene Cabot]]
+| ''"If this is what it takes to avoid the bloodshed... '''sigh'''"''
+
+|-
+| Threaten the new leader of the Pillars claiming to have killed Thomas
+| ''"You should know that we are regrettably quite skilled in the use of violence."''
+
+|-
+| Agree to hand over the single vial of [[mysterious serum]] to Emogene
+| ''"And you're giving it away? Think of the tremendous opportunity for study."''
+
+|-
+| rowspan="11" | [[Last Voyage of the U.S.S. Constitution]] - [[USS Constitution]]
+| Ask the [[First mate (robot)|first mate]] if it intends to kill you
+| ''"Yes, this makes no sense."''
+
+|-
+| Tell the first mate you were invited on board the ship
+| ''"And your core programming dictates guests cannot be harmed."''
+
+|-
+| Threaten the first mate
+| ''"If we shoot him, then the others will certainly return fire."''
+
+|-
+| Attempt to pacify the first mate
+| ''"It is against your core programming to use lethal force against an invited guest. It is illegal."''
+
+|-
+| Ask [[Ironsides]] how the ship became lodged on a building
+| ''"That is curious. Are not boats supposed to be in the water?"''
+
+|-
+| Tell Ironsides the crew should abandon the ship
+| ''"But without the machines, others would strip the ship bare."''
+
+|-
+| Tell Ironsides the ship faces a sad state of affairs
+| ''So much history. To remain here is... sad."''"
+
+|-
+| Tell [[Mandy Stiles|Mandy]] you need to think on her offer
+| ''"Might I ask we help Captain Ironsides. He is a cut above these people."''
+
+|-
+| Agree to Mandy's plan to sabotage the ''Constitution''
+| ''"And another piece of history goes poof."''
+
+|-
+| Refuse Mandy's offer and side with Ironsides
+| ''"All you do is for purely material gain. Captain Ironsides is a robot of vision."''
+
+|-
+| Obtain the [[sabotaged turbopump bearings]] from Mandy
+| ''"I wonder what will be left of the ship."''
+
+|-
+| rowspan="14"| <u>MS13</u><br>[[Diamond City Blues]] - [[Colonial Taphouse]]<br>[[The Marowski Heist]] - [[Hotel Rexford]]
+| Refuse [[Paul Pembroke|Paul's]] request to confront [[Henry Cooke|Cooke]]
+| ''"Matters like these are so complicated. Is there some sort of manual for it?"''
+
+|-
+| Demand payment from Paul to accept his request
+| ''"Is it typical to charge for this kind of service?"''
+
+|-
+| Confront Cooke without Paul - Convince Cooke that Darcy is not worth it
+| ''"Yes, please listen."''
+
+|-
+| Confront Cooke without Paul - Threaten Cooke by counting down from three
+| ''"Why are you counting?"''
+
+|-
+| Confront Cooke with Paul - Convince Paul and Cooke not to let things get out of hand
+| ''"Please, listen, otherwise this will not end well I fear."''
+
+|-
+| Confront Cooke with Paul - Convince Paul to put his gun away
+| ''"Life is too precious to throw away."''
+
+|-
+| Confront Cooke with Paul - Tell Paul to go ahead and shoot
+| ''"I do not think this is helping."''
+
+|-
+| Confront Cooke with Paul - Convince Paul to let Cooke explain himself
+| ''"Monsieur Cooke, please choose your words with great care."''
+
+|-
+| Killed Henry Cooke alone or with Paul
+| ''"Perhaps this is for the best."''
+
+|-
+| Intimidate Paul to take a 70-30 split of the loot
+| ''"Perhaps this is fair. This would never have worked without us."''
+
+|-
+| Betray Paul by taking all of the loot
+| ''"Where is the honor in this?"''
+
+|-
+| Convince [[Marowski]] to pay more caps for the hit job
+| ''"You aren't seriously considering... this?"''
+
+|-
+| Refuse Marowski's hit job
+| ''"I cannot believe he asked this of us."''
+
+|-
+| Agree to Marowski's hit job
+| ''"Is this what we are reduced to?"''
+
+|-
+| rowspan="16" | [[Confidence Man]] - [[Dugout Inn]], [[Diamond City Radio (location)|DCR station]], [[Beantown Brewery]]
+| Agree with [[Vadim Bobrov|Vadim]] that [[Travis Miles|Travis]] must be dealt with<sup>{{tooltip|*|Vadim Bobrov: "All right! Now, it has to be quietly, with no fuss. Maybe lead him out of town..."}}</sup>
+| ''"I think he is talking about... murder!"''
+
+|-
+| Remark that Travis disappearing is "one way to handle [the problem]"<sup>{{tooltip|*|Vadim Bobrov: "It would be quick, and probably mostly painless. You just first lead him out of town..."}}</sup>
+| ''"You cannot be suggesting... murder?"''
+
+|-
+| Telling Vadim his idea is horrible<sup>{{tooltip|*|Vadim Bobrov: "I tell you, it would be easier than you think. You just talk him into following you out of town..."}}</sup>
+| ''"What a criminal suggestion, monsieur."''
+
+|-
+| Admit to Vadim you "haven't met a man [you] couldn't lay out"
+| ''"And this is a good thing?"''
+
+|-
+| Tell Vadim you are "not some thug"
+| ''"Some of us are civilized, you know?"''
+
+|-
+| Tell Vadim you can "hold [your] own"
+| ''"Hold your own... what?"''
+
+|-
+| Tell Travis you have his back in the fight<sup>{{tooltip|*|Travis Miles: "Well, if you think it would work..."}}</sup>
+| ''"You will be fine, you'll see."''
+
+|-
+| Tell Travis that nothing changes until he makes it happen
+| ''"Take charge, monsieur."''
+
+|-
+| Taunt Travis calling him a coward before the fight<sup>{{tooltip|*|Travis Miles: "I'm not a coward!"}}</sup>
+| ''"You must stand up for yourself."''
+
+|-
+| Calm Travis saying Vadim's capture was not his fault<sup>{{tooltip|*|Travis Miles: "But if I hadn't gotten into that fight with them, maybe this wouldn't have happened."}}</sup>
+| ''"They have played us all the fool."''
+
+|-
+| Insult Travis saying Vadim's capture was his fault<sup>{{tooltip|*|Travis Miles: "Oh, man. I can't believe this."}}</sup>
+| ''"This will not help Monsieur Miles."''
+
+|-
+| Calm Travis saying it'll be fine<sup>{{tooltip|*|Travis Miles: "Okay, okay. Good. I mean, I can do this. Totally."}}</sup>
+| ''"Together we will triumph."''
+
+|-
+| Tell Travis to keep a cool head and not think too much<sup>{{tooltip|*|Travis Miles: "Okay, right. Sure. Yeah."}}</sup>
+| ''"Breath. Get plenty of oxygen into your blood. It will help."''
+
+|-
+| Tell Travis it's likely someone will die fighting the raiders<sup>{{tooltip|*|Travis Miles: "Oh. Okay... Not, uhh, not exactly the pep-talk I was looking for..."}}</sup>
+| ''"Oh dear."''
+
+|-
+| Tell Travis his epiphany is good to hear
+| ''"Your accomplishments are most impressive."''
+
+|-
+| Insult Travis saying you're tired of his "shitty, whiny attitude"
+| ''"But he... Fine."''
+
+|-
+| rowspan="6"| [[Human Error]] - [[Covenant]], [[Compound|The Compound]]
+| Tell [[Honest Dan]] you won't help him anymore
+| ''"But we gave him our word."''
+
+|-
+| Refuse [[Jacob Orden]]'s bribe
+| ''"You cannot put a price on life."''
+
+|-
+| Convince Jacob to accept a compromise
+| ''"You sound sincere, monsieur. But you must see our position in this."''
+
+|-
+| Agree to let [[Roslyn Chambers|Dr. Chambers]] continue her work and betray Honest Dan
+| ''"What else could we do?"''
+
+|-
+| Reject Dr. Chambers' deal
+| ''"You have violated your most sacred oaths."''
+
+|-
+| Killed Dr. Chambers in the Compound
+| ''"She went too far, but could we have spared her?"''
+
+|-
+| rowspan="3"| [[Out in Left Field]] - [[Diamond City market]]
+| Tell [[Moe Cronin]] that baseball was America's pastime and (mostly) nonviolent.
+| ''"And so many statistics were involved. RBIs, batting averages."''
+
+|-
+| Tell Moe the definition of "spectator sport"
+| ''"Which game exactly did you go to?"''
+
+|-
+| Tell Moe the actual rules of baseball
+| ''"As far as sports go, it is fairly straight forward."''
+
+|-
+| rowspan="6"| [[In Sheep's Clothing]] - Diamond City
+| Tell [[Danny Sullivan]] that Curie can heal his injuries
+| ''"I will administer first aid and trauma stabilizers..."''
+
+|-
+| Tell Danny to hold on until you return
+| ''"Do not wait too long, his injuries are most severe."''
+
+|-
+| Tell Danny to just let go so it will "be over soon"
+| ''"But, we could save him!"''
+
+|-
+| Attack [[McDonough]]
+| ''"Shouldn't we have negotiated with him? Killing a public official is a grave crime."''
+
+|-
+| Let McDonough leave unharmed
+| ''"Killing a mayor is a most foul crime. I am glad he is unharmed."''
+
+|-
+| Tell McDonough he is going to face a trial of justice
+| ''"Oh, the mayor is dead. This is not good."''
+|}
+
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="3" | Misc. & other quest comments
+
+|-
+! Quest and Location{{Tooltip|*|If applicable}}
+! Context
+! Comment(s)
+
+|-
+| rowspan="2"| ''[[Nuka Cola Needs]]'' - [[Diamond City]]
+| Give [[Sheffield]] a [[Nuka-Cola (Fallout 4)|Nuka-Cola]]
+| ''"This only provides temporary relief. But it is a mercy, to be sure."''
+
+|-
+| Ask if Sheffield is wanting a soda
+| ''"Some studies show drinking Nuka-Cola can be extremely habit forming. Bordering on addiction. Poor man."''
+
+|-
+| rowspan="2"| ''[[A Pillar of the Community]]'' - [[Charles View Amphitheater]]
+| Listen to [[Thomas (Fallout 4)|Brother Thomas]]'s speech about giving up your possessions
+| ''"Oh, no good can come from this."''
+
+|-
+| Gave up all your items to the Pillars of the Community
+| ''"Do not listen to him. All my readings indicate enlightenment is never so cheaply won."''
+
+|-
+| <u>DN036</u><br />Meeting [[Phyllis Daily]] - [[Egret Tours Marina]]
+| Listen to Phyllis explaining how the Institute might make her go crazy and attack
+| ''"{{tooltip|I could see this being most distressing.|Empathy for the unhinged lady / Thinking}}"''
+
+|-
+| rowspan="2"| [[UFO crash site|Crashed UFO]]
+| Observed the UFO fly by
+| ''"Look, in the sky!"''
+
+|-
+| Observed the crash landing
+| ''"We simply must investigate the crashed vessel. Remarkable."''
+|}
+
+===Companion swap comments===
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan=3| Swapping in Curie
+
+|- valign="top"
+! Previous companion
+! Comment
+! Curie's comment
+
+|-
+| [[Cait]]
+| ''"Gonna replace me with the egghead, eh? Well, good luck in a firefight."''
+| ''"No need to worry, Mademoiselle Cait. My offensive capabilities are quite formidable."''
+
+|-
+| [[Codsworth]]
+| '''Miss Nanny''': ''"Ah, Miss Curie. Never was there a more suitable replacement."''<hr />{{BugOut}} '''Synth''': ''"Miss Curie, do take the utmost care of my [master/mistress]. I trust you're fully capable of handling your new body?"''<ref name="SwapBugOut 3" group="Note">A bug causes Curie, [[Codsworth]], and [[Danse|Paladin Danse]] to only ever use the swapping-in dialogue with her Miss Nanny body and never switch over to the alternate version with her synth body during normal gameplay.</ref>
+| '''Miss Nanny''': ''"So gracious of you, Monsieur Codsworth. Until we meet again."''<hr />{{BugOut}} '''Synth''': ''"But of course, Monsieur Codsworth. I assure you, no harm will befall your [master/mistress]."''<ref name="SwapBugOut 3" group="Note"/>
+
+|-
+| [[Danse]]
+| '''Miss Nanny''': ''"Being replaced by a machine... embarrassing."''<hr />{{BugOut}} '''Synth''': ''"Get out of my way, synth."''<ref name="SwapBugOut 3" group="Note"/>
+| '''Miss Nanny''': ''"There's no need to be embarrassed, we merely possess different skills."''<hr /> {{BugOut}} '''Synth''': ''"But Monsieur Danse, how have I offended you?"''<ref name="SwapBugOut 3" group="Note"/>
+
+|-
+| [[Deacon]]
+| '''Miss Nanny''': ''"Getting traded out for the tin can? How humiliating. Hey, Curie."''<hr />'''Synth''': ''"I like the new look, Curie. And people give me a hard time just for swapping out my face."''
+| '''Miss Nanny''': ''"I assure you, Monsieur Deacon, I am fully equipped and quite capable of dealing with a multitude of situations."''<hr />'''Synth''': ''"Unlike you, I did not undergo such a procedure on a whim."''
+
+|-
+| [[John Hancock|Hancock]]
+| ''"So, you gonna be able to take care of yourself out there?"''
+| ''"I have read all available materials on the subject. Will that not be sufficient?"''
+
+|-
+| [[Robert MacCready|MacCready]]
+| ''"Well Curie, I guess you're up. Have fun out there."''
+| ''"Mon dieu! Always so polite. Au revoir to you, MacCready."''
+
+|-
+| [[Nick Valentine]]
+| ''"You two watch yourselves out there."''
+| ''"Oh monsieur. We do not watch. We observe."''
+
+|-
+| [[Piper Wright]]
+| ''"Have fun you two. Don't pick any fights I wouldn't."''
+| ''"Well I hope to not have to pick any at all."''
+
+|-
+| [[Strong]]
+| ''"When metal man is all smashed, come find Strong."''
+| ''"Don't worry, Monsieur Strong. I don't rust so easily."''{{Ref|1}}
+
+|-
+| [[X6-88]]
+| ''"In my judgement, you're not ready for this, Curie. I hope you'll prove me wrong."''
+| '''Miss Nanny''': ''"I am the top of the line of RobCo technology. I assure you I am capable of this."''<hr />'''Synth''': ''"I have survived centuries more than you, monsieur."''
+|}
+: {{small|'''Note:''' Curie does not have unique dialogue when swapping out [[Dogmeat (Fallout 4)|Dogmeat]] or [[Preston Garvey]].}}
+: {{Note|1}} {{small|Curie has the same unique dialogue when swapping out [[Strong]] in both her Miss Nanny and synth body.}}
+
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan=3| Swapping out Curie
+
+|- valign="top"
+! New companion
+! Curie's comment
+! Comment
+
+|-
+| [[Cait]]
+| ''"I think if you travel with Cait, you may need to bring a little more ammo."''
+| ''"You're just jealous because you'll be missin' all the fun."''
+
+|-
+| [[Codsworth]]
+| ''"If it isn't Monsieur Codsworth. It is a pleasure to see you again."''{{Inline quote|sound=Curie IfItIsn'tMonsieurCodsworth.ogg}}
+| ''"Doubly so for me, Miss Curie. Don't worry, I'll keep the Master safe."''{{Ref|2}}
+
+|-
+| [[Danse]]
+| ''"Oh, it is Monsieur Danse. One day soon we must talk of the technological marvels of the Brotherhood."''
+| ''"Sharing technological information isn't permitted. However, if you wish to donate yourself for study, I'm certain our scribes would be pleased."''
+
+|-
+| [[Deacon]]
+| ''"Do not get [him/her] into any trouble, Monsieur Deacon."''
+| ''"Me? Get into trouble? I am the very definition of innocence. We're just going to spend all day playing canasta. Promise."''
+
+|-
+| [[Dogmeat (Fallout 4)|Dogmeat]]
+| {{BugOut}} ''"(playful bark)"''<ref name="SwapBugOut 2" group="Note"/>
+| {{BugOut}} ''"Fascinating the bond between human and animal."''<ref name="SwapBugOut 2" group="Note"/>
+
+|-
+| [[John Hancock|Hancock]]
+| ''"You are such a fascinating specimen, Monsieur Hancock."''
+| {{BugOut}} ''"You just love me for my body, baby. Happens all the time."''<ref name="SwapBugOut 1" group="Note">A bug causes [[John Hancock|Hancock]], [[Nick Valentine]], and [[Strong]] not to respond to Curie's comment when swapping in during normal gameplay.</ref>
+
+|-
+| [[Robert MacCready|MacCready]]
+| ''"Do you have any new injuries for me to treat today, Monsieur MacCready?"''
+| ''"Feeling fine, thanks. But if a couple Stimpaks fall my way, I wouldn't object."''
+
+|-
+| [[Nick Valentine]]
+| ''"You are a scientific marvel, Monsieur Nick."''
+| {{BugOut}} ''"Oh, I'm sure you say that to all the junk in the scrap heap."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Piper Wright]]
+| ''"You know, your Publick Occurrences should have scientific articles."''
+| ''"You've never met our readers, have you?"''
+
+|-
+| [[Preston Garvey]]
+| ''"I think with more people like you, Monsieur Garvey, civilization will rise again."''
+| ''"That's the goal, ma'am."''
+
+|-
+| [[Strong]]
+| ''"To see a Super Mutant up so close. It is amazing."''
+| {{BugOut}} '''Miss Nanny''': ''"Keep robot away from Strong. Strong no like."''<ref name="SwapBugOut 1" group="Note"/><hr />{{BugOut}} '''Synth''': ''"Keep little woman away from Strong. Strong no like."''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[X6-88]]
+| {{BugOut}} ''"I am so curious about just everything in the Institute."''<ref name="SwapBugOut 2" group="Note">A bug causes Curie, [[Dogmeat (Fallout 4)|Dogmeat]], and [[X6-88]] not to respond when the latter two are swapping in during normal gameplay.</ref>
+| {{BugOut}} ''"Watch it, Curie. The graveyard's full of people who got too curious."''<ref name="SwapBugOut 2" group="Note"/>
+|}
+: {{small|{{Note|2}} [[Codsworth]] uses the title "Master" when swapping out Curie regardless of the Sole Survivor's gender.}}
+
+==Inventory==
+===Miss Nanny===
+{{Inventory
+|apparel   =
+|weapon    =Built-in [[Mr. Handy buzz blade (Automatron)|buzzsaw]] and [[Laser gun (Fallout 4)|laser gun]]
+|otheritem =
+|ondeath   =empty
+}}
+
+===Synth===
+{{Inventory
+|apparel   =[[Flannel shirt and jeans (Fallout 4)|Flannel shirt and jeans]]<br />(can be given other clothes and armor)
+|weapon    =[[Laser gun (Fallout 4)|Laser rifle]]
+|otheritem =
+|ondeath   =empty
+}}
+
+==Notes==
+*In the [[Vault 81 terminal entries|Vault 81 terminal entry]] "[[Vault 81 terminal entries#Boot Up|Boot Up]]," the robot that would become Curie is referred to as a [[Mister Handy (Fallout 4)|Mr. Handy]]. However, Curie specifically refers to herself as an original [[Miss Nanny (Fallout 4)|Miss Nanny]] model when at the [[General Atomics factory]].<ref>Curie: ''"Are any other Ms. Nannies about? Before I was modified this was my original model, you know."''<br />([[CompanionCurie.txt/COM|Curie's companion dialogue]])</ref> Curie also shares a voice actress, [[Sophie Cortina]], with other Miss Nannies.
+*If Emergent Behavior is completed and Curie switches to a synth body, anything in her inventory will not transfer to her new body. However, Curie's old Miss Nanny body can be found in the Memory Den's basement with all previous items that can safely be picked up from the inanimate robot body. Note that if she has been modified at a robot workbench, her robot body will revert to its default state during the transfer.
+*Despite becoming a synth and liking when the player character says positive things about synths, Curie seems to have sympathy for the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]], as she likes it when the player character joins or helps them, excluding the destruction of [[the Railroad]].
+* If brought to [[Medford Memorial Hospital]], Curie remarks on possibly taking over the abandoned hospital and restoring it as a place of medicine after journeying with the Sole Survivor.<ref>Curie: ''"Perhaps after our journeys, I could use this place. It is well suited for medicine."''<br />([[CompanionCurie.txt#91|Curie's dialogue]])</ref>
+*Idle comments made by Curie indicate that she is aware of both the [[Nutritional Alternative Paste Program]] (NAPP) used at the [[Suffolk County Charter School]] (if brought there)<ref>Curie: ''"Monsieur Platt predicted this condition, it seems he was correct.''"<br />([[CompanionCurie.txt|Curie's dialogue]])</ref> as well as the [[Forced Evolutionary Virus]] (when encountering [[Super mutant (Fallout 4)|super mutants]]).<ref>Curie: ''"Ah, the FEV virus. There were rumors of this."''<br />''"And they maintain brain functions and motor control even after the FEV? Fascinating."''<br />''"If the FEV virus mutates and becomes airborne, then all the surviving humans would be at risk."''<br />([[CompanionCurie.txt/COM|Curie's companion dialogue]])</ref>
+* When exploring any area associated with super mutants, Curie may theorize that Institute super mutants are physically sterile as an explanation of why there are not more of them in the Commonwealth.<ref>Curie: ''"I believe Super Mutants must be sterile. Otherwise, surely, they would be found in even greater numbers."''<br />([[CompanionCait.txt/COM#1038|Curie's companion dialogue]])</ref> While this is never explicitly confirmed as a trait of Institute super mutants, it is known to affect the [[Super mutant (Fallout)|West Coast super mutants]] produced at [[Mariposa Military Base]],<ref>[[Vree's autopsy report]]</ref> as well as the [[Super mutant (Fallout 3)|Vault 87 super mutants]] created under the [[Evolutionary Experimentation Program]].<ref name="FO3OGGGYE" group="Non-game">[[Fallout 3 Official Game Guide]] Game of the Year Edition p. 42: ''"'''Super Mutants'''"''<br />''"The Super Mutants that infest the urban ruin of Washington D.C. originated in Vault 87. Those unlucky enough to have reserved space in Vault 87 soon found themselves forcefully taken to a secure part of the vault, where they were locked in airtight chambers and exposed to a concentrated form of the F.E.V. The Overseer and his security force had no real idea what to expect; they were simply following the "plan." When the exposed vault dwellers started transforming into Super Mutants, nearly the entire vault population had been exposed. Those who hadn't yet metamorphosed knew what was coming, and, well...it didn't end well for humanity.''<br />''The dwellers of Vault 87 were turned into Super Mutants in 2078, and have been a presence in the Capital Wasteland ever since. Most of those original Super Mutants have long since been killed. But whether it's because of the nature of the F.E.V. they were exposed to, or a simple underlying human instinct, the Super Mutants of the Capital Wasteland are obsessed with the preservation of their species. Super Mutants are asexual and incapable of procreation, so their only way of reproducing is to kidnap other humans, drag them back to the Vault 87 chambers, and infect them with F.E.V. And so they have done, for nearly 200 years.''<br />''Super Mutant society is loosely hierarchical, with the weaker (most recently transformed) Super Mutants generally giving way to the stronger. The Super Mutant hierarchy, as defined by the Capital Wasteland contingent of the Brotherhood of Steel, is as follows: Grunt, Brute, Master, and Behemoth. Generally speaking, the Super Mutants of the Capital Wasteland get bigger, stronger, and dumber as they age. The Behemoths are so strong and savage that they’re the only thing feared by the other Super Mutants."''<br />([[Fallout 3 Official Game Guide faction profiles]])</ref>
+* When fighting [[Radroach (Fallout 4)|radroaches]], one of Curie's comments has her surmise that the species evolved from the [[wikipedia:American cockroach|American cockroach]], including accurately stating its scientific name, ''Periplaneta americana''.<ref>Curie: ''"This species must have evolved from the common roach. Periplaneta americana."''<br />([[CompanionCait.txt/COM#772|Curie's companion dialogue]])</ref>
+
+==Notable quotes==
+{{Notable content
+| {{Inline quote|We must find the men of science and institutes of learning, surely they are out there still.}}
+| {{Inline quote|I find myself... humming inside. I feel so very... happy, this is the word!}}
+|{{Inline quote|My systems are eager to acquire new data. I find that traveling agrees with me.}}
+| {{Inline quote|Stimpaks are a marvelous invention, don't you think?|When giving the player character a [[Stimpak (Fallout 4)|stimpak]].}}
+| {{Inline quote|It is so hard to wrap my head around what I feel for [[Sole Survivor|you]]. Before, there was only duty. Now, something more.|When asked about your relationship.}}
+| {{Inline quote|Though dangerous, combat is quite vigorous exercise.|After combat.}}
+| {{Inline quote|Perhaps you have missed your calling. With skills like this, you could be a Mr. Handy.|Using a workbench.}}
+| {{Inline quote|I believe the term is..."Yahoo"?|After killing an enemy.}}
+| {{Inline quote|Ah, my Vault. Please, let's go elsewhere.|Upon entering [[Vault 81]].}}
+| {{Inline quote|My control of feelings is worse than before. And you, you are no help. With your teasing of poor little Curie.|During her third approval talk, even if the Sole Survivor hasn't flirted with her.}}
+| {{Inline quote|What a contradiction a human is. To be lacking in so many capabilities, but being blessed with such a tapestry of emotions.}}
+| {{Inline quote|Visibility has decreased, perhaps you should do one of your sleeps?|When it gets dark out near a Settlement.}}
+| {{Inline quote|Someone is nearby. Perhaps they are friendly.|When nearby an enemy.}}
+| {{Inline quote|Well, you look quite dashing in that.|When entering power armor.}}
+| {{Inline quote|The boat! It is on the building! That is the USS Constitution. Mon dieu.|Upon visiting the [[USS Constitution|USS ''Constitution'']].}}
+| {{Inline quote|If mankind can still do something like... that. There is hope.|Upon witnessing the Brotherhood of Steel's arrival in the Commonwealth.}}
+| {{Inline quote|We simply must find a way onto the Brotherhood's [[The Prydwen|airship]]. Think of all the things they must know.|When the Sole Survivor asked for thoughts on the Brotherhood of Steel.}}
+| {{Inline quote|Please... don't let me... power...|Last dying words.}}
+|Talking to [[Takahashi]] in the [[Diamond City market]]:
+** Curie: {{Inline quote|Power Noodles. Sounds very nutritious.}} [to Takahashi] {{Inline quote|What type of noodles do you serve?}}<br />Takahashi: {{Inline quote|Nan-ni shimasho-ka?}}<br />Curie: {{Inline quote|Oh, Japanese. Watashi wa Curie desu.}}<br />Takahashi: {{Inline quote|Nan-ni shimasho-ka?}}<br />Curie: {{Inline quote|You know, I think this robot is broken.|Conversation between Curie and [[Takahashi]].}}
+|Talking to [[Deezer]] in [[Covenant]]:
+** Curie: {{Inline quote|Oh, it is a Mr. Handy.}} [to Deezer] {{Inline quote|What is your function?}}<br />Deezer: {{Inline quote|Don't be the last person on the block to try fabulous Deezer's lemonade.}}<br />Curie: {{Inline quote|Lemonade, truly? But I see no lemons.}}<br />Deezer: {{Inline quote|The secret recipe is a tightly guarded secret. But here, try a complementary beverage.}}<br />Curie: {{Inline quote|He is very odd, no?|Conversation between Curie and [[Deezer]].}}
+|When looting a body:
+** {{Inline quote|I believe we are supposed to file a police report, yes? And all the little things go in baggies for evidence.}}
+** {{Inline quote|Shouldn't a coroner be doing that instead?}}
+** {{Inline quote|You should wash your hands after that. It can be unsanitary to handle the deceased.}}
+|After being romanced:
+** {{Inline quote|I may be getting this out of order. But, I love you.|When romanced with the "Start a relationship" option}}
+** {{Inline quote|Perhaps we can conduct further nocturnal experiments? Tonight.}}
+** {{Inline quote|I thought the greatest challenge to advancing science would be the limitations of the human brain. But it is instead you, so deliciously distracting.}}
+** {{Inline quote|You have no need to ask. As long as we are together, I... I have no words.}}
+** {{Inline quote|You must be very careful. The idea of you coming to harm. There, my heart is fluttering again.}}
+** {{Inline quote|I must warn you, the thought of you being... close with someone else causes very complicated emotions in me.}}
+|Walking around naked:
+** {{Inline quote|Put something on at once. You could catch a cold.}}
+** {{Inline quote|Well, this makes it easy for me to conduct a physical inspection, at least.}}
+** {{Inline quote|I believe not wearing clothes is considered taboo? But maybe that data is old..}}
+| {{Inline quote|It pains me to say goodbye. But we will be together again soon, yes?|When dismissing romanced Curie.}}
+}}
+
+==Appearances==
+Curie appears {{In|FO4}} and {{In|FOSO|noin}}.
+
+==Behind the scenes==
+* Curie was written by quest designer [[Ferret Baudoin]].<ref group="Non-game">[https://youtu.be/-vS0lrmXjo4?t=120 Bethesda Fallout 76 Interview ~ QuakeCon At Home 2020]:<br />Ferret Baudoin: ''"I was a designer on Fallout 4, I did the Railroad, I did Deacon, I did Curie, I did all sorts of fun quests there. And I was the lead quest designer at launch for all the content for Fallout 76, and then post-launch, I was lead designer."''</ref>
+* Curie is voiced by multilingual actress [[Sophie Cortina]], who also voiced other Miss Nanny robots, including [[Miss Edna]].
+** In localized versions of the game, Curie's voice is dubbed by Ana Esther Alborg (Spanish), Naoko Sakakibara (Japanese) and Francesca Perilli (Italian).
+===[[Fallout 4 cultural references|Cultural references]]===
+* Curie is named after [[wikipedia:Marie Curie|Marie Curie]], the Polish-French physicist and chemist who conducted pioneering research on radioactivity, a fact reinforced by Curie herself and the entries on her terminal in Vault 81.
+** The [[wikipedia:Curie (unit)|curie]] is also the name of the unit of radioactivity (as in the explicit number of nuclear disintegrations per second, distinct from the unit of absorbed dose, the [[wikipedia:Rad (unit)|rad]]), and though it was officially named for Marie Curie's husband [[wikipedia:Pierre Curie|Pierre]] in 1910, it is widely accepted now that the contributions they made to science as a team are indivisible.
+* If Curie is brought to the ''[[Yangtze]]'' in [[Boston Harbor]], she will comment, "Are we going on an undersea voyage? Like [[Jules Verne]]!" This is a reference to Verne's 1896 novel ''[[wikipedia:Twenty Thousand Leagues Under the Seas|Twenty Thousand Leagues Under the Seas]]'', which details the adventures of the crew of the ''Nautilus'', an advanced submarine led by the eccentric Captain Nemo.
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} As a Miss Nanny, she is able to equip the [[Bowler hat (Fallout 4)|bowler hat]] and [[Triggerman bowler]], just like Codsworth. This has no effect on her total health, despite the item's +1 Endurance bonus.{{verify|Verified}}
+* {{Platforms|pc,ps4,xboxone}} Curie in her synth body does not have any sneak ability which causes constant detection, all other companions have at least Sneak level 4 by default.{{Verify|verified}} 
+** {{platforms|pc}} Workaround: each level of sneak can be added with the console: {{console|00102249.addperk 0004c935}} then {{console|00102249.addperk 000b9882}} then {{console|00102249.addperk 000b9883}} then {{console|00102249.addperk 000b9884}}
+* {{Platforms|pc}} Sometimes (only confirmed in synth body) no other dialogue options will be available outside of the ones in the Talk menu. {{verify|verified}} 
+** {{Platforms|pc}} This can be fixed by shooting Curie with a weapon.{{verify|verified}}
+;Transfer-related
+* {{platforms|pc}} Curie's robot body may disappear following the transfer, thus potentially losing any items still stored in her inventory before the transfer. To relocate it, type {{console|prid 865d1}} into the console, followed by {{console|moveto player}}, which will bring back Curie's old body to the player character.
+* {{Platforms|pc,ps4,xboxone}} On occasion Curie, if she has been turned into a synth already, will still be accessible in the [[robot workbench]]. If selected, this will revert her to her Miss Nanny body.{{Verify|verified}}
+* {{Platforms|pc}} If Curie is modified using the robot workbench and the player character does the quest "Emergent Behavior" Curie will not talk during the entirety of the player character's conversation with Doctor Amari. If the player character sits on the bench and waits for a day, she will revert to her Miss Nanny self and all modifications will be lost.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} [[Diamond City security]] and other NPCs will continue to comment on having Curie as a companion as if she were a robot even if she has been moved into the body of a synth.{{Verify|verified}}
+;Behavior
+* {{Platforms|pc,ps4,xboxone}} Curie may unequip her base weapon and start collecting any and all dropped weapons to use instead. Even when given more powerful weapons, she will collect things like pipe pistols or swords as the player character defeats enemies. She also tends to loot ammo from dead enemies; even when possessing a weapon that uses that ammo type she will not use the weapon.{{Verify|verified}} 
+** {{platforms|pc}} To lock Curie to using her base laser rifle and stop picking things up type {{console|00102249.equipitem 0022cc13 1}} into the console.
+* {{Platforms|pc,ps4,xboxone}} When Curie is transferred into her new body, she will still have her old battle AI, meaning for long-range attacks, she will use her default laser rifle. In close range, she will not have the cutting saw arm and will use her fists unless she has found or has been given a melee weapon. This can be fixed by recruiting a different companion, then going back to Curie. She will then behave like a normal humanoid companion.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} If Curie is given clothing or armor, or if she steps into power armor, her default outfit will disappear; once she steps out of the armor, or the clothing item is removed from her inventory, she will be naked.{{Verify|verified}} 
+** {{platforms|pc}} To fix this issue with her clothing and inventory, her default outfit can be forcibly equipped and made unremovable by typing in this command {{console|00102249.equipitem 00117EB9 1}} in the console.
+;Dismissal and travel
+* {{Platforms|pc,ps4,xboxone}} Sometimes Curie will not go to the location specified when dismissed and will not return to the original location, known locations, settlements, or any other feasible location, and as such simply disappears, even after sleep/resting for several in-game days.{{verify|verified}} 
+** Possible fix: Track her with the [[Vault-Tec Population Management System]].
+* {{Platforms|pc,ps4,xboxone}} Upon dismissal Curie will reappear outside the medical room in Vault 81, regardless of where she is dismissed, even if dismissed to Sanctuary while in Sanctuary, she will immediately sprint toward Vault 81.{{Verify|verified}} 
+** Workaround: Reload an earlier save file and don't give the cure to Dr. Forsythe at the end of the "Hole in the Wall" quest until after speaking to Curie inside the doctor's clinic. She won't actually enter the room herself, so the player character has to get behind Curie and push her into the clinic. She will then initiate the proper dialogue to become a companion and will stay at the player character's chosen settlement. Alternatively, {{console|resetquest comcurie}} followed by {{console|setstage comcurie 83}} will trigger the join companion dialogue, after which Curie can be moved as required.
+* {{Platforms|pc,ps4}} Sometimes, if she is transferred into synth body, she will have a smoking animation while idle with no weapon equipped. The animation may be normal and may normally stop after she equips the weapon, but is still out of character, though technically synths can smoke.{{Verify|verified}} 
+** Workaround: Take her to the end of the catacombs in [[Old North Church]], where the Sole Survivor first meets [[Desdemona]]. She'll stand on the platform and finish her cigarette.
+;Affinity
+* {{Platforms|pc,ps4,xboxone}} Curie will dislike the player character for entering [[Covenant]] for the first time, regardless of whatever the player character says during the SAFE test ''or'' the fact that she will comment on how cute it is and suggest going inside.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Curie will not have any dialogue when asked how the relationship with the player character is going if the player character did not romance her.{{Verify|verified}} 
+** {{platforms|pc}} Workaround: To fix this, open the console and click on Curie. In the console, type: {{console|setav CA_WantsToTalkRomanceRetry 1}}
+* {{Platforms|pc,ps4,xboxone}} Curie's arm will sometimes get stuck in a pointing downwards position through the floor, resulting in her shooting her laser into the ground in combat. The only fix appears to be traveling to a different location.{{Verify|verified}}
+* {{Platforms|pc}} Curie's [[Perception (Fallout 4)|Perception]] and [[Intelligence (Fallout 4)|Intelligence]] stats will each be 1 higher than the value that they are set to. In-game she has 5 Perception; if setting the value to 8, she will have 9 Perception.{{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} Curie is missing the form id for Inspirational perks to work with her as a companion.{{Verify|verified}} 
+** {{platforms|pc}} Workaround: add the companion inspirational perk with the console {{console|00102249.addperk 001d33d7}}
+* {{platforms|pc}} After reaching the highest level of affinity with her, there is a conversation bug when you go to -> Talk -> press on Relationship and nothing happens. Just jumps back to Talk section. To fix this use console commands {{console|prid 102249}}, {{console|getav ca_affinity}} and {{console|getav CA_WantsToTalkRomanceRetry}} and try again. If she does not respond {{console|setav CA_WantsToTalkRomanceRetry 1}}.{{verify|verified}}
+
+==Gallery==
+<gallery widths="200" captionalign=center>
+Hole in the Wall.jpg|First sighting with Curie in Vault 81 during the quest [[Hole in the Wall]]
+FSO UI C ShopIcon Curie.png|Curie's hero card in ''[[Fallout Shelter Online]]''
+FSO UITex YS C Bg HeroShare juli.png|Curie's maxed hero card in ''Fallout Shelter Online''
+UI_C_ShopIcon_Curie01.png|Shop icon in ''Fallout Shelter Online''
+UI_C_ShopIcon_Curie02.png|Shop icon in ''Fallout Shelter Online''
+FOSO Curie wallpaper.jpg|''Fallout Shelter Online'' wallpaper
+FOWW Curie unit card.png|Curie's unit card from ''[[Fallout: Wasteland Warfare]]''
+Fallout magic Curie, Emergent Intelligence.png|''[[Magic: The Gathering]]'' card
+Fallout magic Curie, Emergent Intelligence Extended Art.png|Extended Art
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group=Non-game}}
+'''Notes'''
+{{References|group="Note"}}
+
+{{Navbox characters FO4}}
+{{Navbox companions FO4}}
+{{Navbox Vault 81}}
+{{Navbox robots}}
+
+[[Category:Fallout 4 companions]]
+[[Category:Fallout 4 doctors]]
+[[Category:Fallout 4 robots and computers]]
+[[Category:Miss Nanny characters]]
+[[Category:Fallout 4 synth characters]]
+[[Category:Fallout Shelter characters]]
+[[Category:Fallout Shelter Online characters]]
+
+[[de:Curie]]
+[[es:Curie]]
+[[fr:Curie]]
+[[pl:Curie]]
+[[pt:Curie]]
+[[ru:Кюри]]
+[[uk:Кюрі]]
+[[zh:居礼]]

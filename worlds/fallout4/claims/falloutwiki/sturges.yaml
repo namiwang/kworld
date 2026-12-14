@@ -1,0 +1,100 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/sturges
+  kind: wiki
+  title: Sturges
+  work: falloutwiki
+  text: sources/falloutwiki/sturges.wikitext
+  url: https://fallout.fandom.com/wiki/Sturges
+  license: CC BY-SA 3.0
+  revision: "4737717"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Sturges
+    id: sturges
+    type: Person
+    summary: Sturges is a handyman and former resident of Quincy in the Commonwealth before being forced to flee with Preston Garvey's Minutemen group after the town was destroyed by the Gunners during the Quincy Massacre in 2287, becoming one of the few surviving group members by the time they were forced to shelter from a raider attack in the Museum of Freedom at Concord. He appears .
+    payload:
+      falloutwiki:
+        quests: When Freedom Calls; Sanctuary; The Molecular Level (optional); Inside Job (optional); The Nuclear Option (Minutemen) (optional)
+        level: "6"
+        derived: "Hit Points: 190"
+        class: Citizen
+        categories:
+          - Fallout 4 synth characters
+          - "Fallout: Wasteland Warfare characters"
+          - Concord characters
+          - Commonwealth Minutemen characters
+          - Fallout Shelter Online characters
+        infobox: character
+claims:
+  - subject: Sturges
+    prop: race
+    value: Synth
+    quote: "[[Synth]]{{Ref|Note}}<!--Don't change the race, confirmed dropping a synth component in the CK.-->"
+  - subject: Sturges
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Sturges
+    prop: memberOf
+    ref: Quincy ruins
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Quincy ruins|Quincy]] (formerly)<br />[[Commonwealth Minutemen]]"
+  - subject: Sturges
+    prop: memberOf
+    ref: Commonwealth Minutemen
+    soft: true
+    quote: "[[Quincy ruins|Quincy]] (formerly)<br />[[Commonwealth Minutemen]]"
+  - subject: Sturges
+    prop: occupation
+    value: Handyman
+    quote: Handyman<br />[[Settler (Fallout 4)|Settler]] (optional)
+  - subject: Sturges
+    prop: occupation
+    value: Settler
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: Handyman<br />[[Settler (Fallout 4)|Settler]] (optional)
+  - subject: Sturges
+    prop: foundAt
+    ref: Quincy ruins
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"
+  - subject: Sturges
+    prop: foundAt
+    ref: Lexington
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"
+  - subject: Sturges
+    prop: foundAt
+    ref: Concord
+    soft: true
+    qualifiers: &a1
+      note: Museum of Freedom
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"
+  - subject: Sturges
+    prop: foundAt
+    ref: Museum of Freedom
+    soft: true
+    qualifiers: *a1
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"
+  - subject: Sturges
+    prop: foundAt
+    ref: Sanctuary Hills
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"

@@ -1,0 +1,292 @@
+{{Infobox character
+|displayname =Squire Maxson {{Icon|FO3}}<br />Elder Maxson {{Icon|FO4}}
+|name        =Elder Arthur Maxson
+|shortname   =Maxson {{Icon|FO4}}
+|games       =FO3, FO4, FOS, FOSO, FOWW
+|mentions    =FORPG, FOTV
+|label       =2287
+|image       =Fo4 Arthur Maxson.png
+|image desc  =Elder Maxson in [[Timeline (2250-2300)#2287|2287]]
+|label2      =2277
+|image2      =Arthur Maxson.jpg
+|image desc2 =Squire Maxson in [[Timeline (2250-2300)#2277|2277]]
+|label3      =FOS
+|image3      =FOS Arthur Maxson 01.png
+|image desc3 =Fallout Shelter
+|label4      =FOSO
+|image4      =FSO UI C ShopIcon Maxon.png
+|image desc4 =Maxson's hero card in [[Fallout Shelter Online]]
+|race        =[[Human]]{{Ref|(Note)}}
+|gender      =Male
+|nicknames   =Maxie (by [[Cait]])<ref>[[Cait]]: ''"Yeah, Maxie... you should let the kids play with matches. How else are they gonna learn that it burns?"''<br />([[CompanionCait.txt|Cait's dialogue]])</ref><ref>[[Cait]]: ''"Don't worry, Maxie. We'll take care of your little pest problem."''<br />([[CompanionCait.txt|Cait's dialogue]])</ref>
+|affiliation =[[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]
+|role        =Trainee {{Icon|FO3|link=Fallout 3}}<br />Supreme commander {{Icon|FO4|link=Fallout 4}}
+|rank        =[[Brotherhood of Steel ranks#Squire|Squire]] {{Icon|FO3|link=Fallout 3}}<br />[[Brotherhood of Steel ranks#Elder|Elder]] {{Icon|FO4|link=Fallout 4}}
+|location    =[[the Citadel|Citadel]]'s [[Citadel B ring|B ring]] {{Icon|FO3|link=Fallout 3}}<br />[[The Prydwen|The ''Prydwen'']] {{Icon|FO4|link=Fallout 4}}
+|family      =[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancestor {{Icon|dead}}<br />[[Maxson II]] - ancestor {{Icon|dead}}<br />[[John Maxson]] - ancestor {{Icon|dead}}<br />[[Owyn Lyons]] - guardian {{Icon|dead}}<br />[[Sarah Lyons]] - guardian {{Icon|dead}}
+|dob         =[[Timeline (2250-2300)#2267|2267]]<ref name="Scribe" />
+|dob verified=yes
+|age         =10 {{Icon|FO3|link=Fallout 3}}<br />20 {{Icon|FO4|link=Fallout 4}}<br />29 {{Icon|FOTV|link=Fallout (TV series)}}
+|age verified=yes
+|hair color  =Dark gray {{Icon|FO3|link=Fallout 3}} <br />{{tooltip|Cool brown|HairColor12CoolBrown}} {{Icon|FO4|link=Fallout 4}}
+|eye color   =Blue {{Icon|FO3|link=Fallout 3}}
+|facial hair ={{tooltip|Doomsday Prepped|BigBeard16}}
+|hairstyle   =HairChildMShort03 {{Icon|FO3|link=Fallout 3}}<br />{{Tooltip|Urban Ranger|HairMale02}}{{Icon|FO4|link=Fallout 4}}
+|height      =0.80 {{Icon|FO3|link=Fallout 3}}<br />1.00 {{Icon|FO4|link=Fallout 4}}
+|quests      ='''[[Shadow of Steel]]'''<br />'''[[Tour of Duty]]'''<br />'''[[Show No Mercy]]'''<br />'''[[The Molecular Level]]'''<br />'''[[From Within]]'''<br />'''[[The Battle of Bunker Hill]]'''<br />'''[[Blind Betrayal]]'''<br />'''[[Ad Victoriam]]'''<br />'''[[The Nuclear Option (Brotherhood of Steel)|The Nuclear Option]]'''<br />'''[[A New Dawn]]'''<br />'''[[Rockets' Red Glare]]'''<br />'''[[Airship Down]]'''
+|level       =2 {{Icon|FO3|link=Fallout 3}}<br />33 {{Icon|FO4|link=Fallout 4}}
+|special     ={{SPECIAL|5,5,5,5,5,5,5|icon=FO3}}
+|derived     ={{derived stats|hp=35|dr=0|drmod=2|carry weight=210|crit chance=5|unarmed damage=0.75|poison resist=20|rad resist=8}} {{Icon|FO3|link=Fallout 3}}<hr />{{derived stats FO4|hp=375|dr=0|drmod=50}} {{Icon|FO4|link=Fallout 4}}
+|karma       =Good {{Icon|FO3|link=Fallout 3}}
+|aggression  =Unaggressive {{Icon|FO3|link=Fallout 3}}
+|confidence  =Cowardly {{Icon|FO3|link=Fallout 3}}
+|assistance  =Helps friends and allies {{Icon|FO3|link=Fallout 3}}
+|factions    =BrotherhoodSteelFaction {{Icon|FO3|link=Fallout 3}}<br />CitadelResidentFaction {{Icon|FO3|link=Fallout 3}}<br />BrotherhoodofSteelFaction {{Icon|FO4|link=Fallout 4}}<br />CIS_ChatWithNPCFaction_Danse {{Icon|FO4|link=Fallout 4}}
+|class       =BrotherhoodSoldier {{Icon|FO3|link=Fallout 3}}<br />CourserClass {{Icon|FO4|link=Fallout 4}}
+|combat style=Default {{Icon|FO3|link=Fallout 3}}
+|GECK race   =CaucasianChild {{Icon|FO3|link=Fallout 3}}<br />HumanRace {{Icon|FO4|link=Fallout 4}}
+|actor       =[[Sean McCoy]] {{Icon|FO3|link=Fallout 3}}<br />[[Derek Phillips]] {{Icon|FO4|link=Fallout 4}}
+|dialogue    =[[SquireMaxson.txt]] {{Icon|FO3|link=Fallout 3}}<br />[[BoSElderMaxson.txt]] {{Icon|FO4|link=Fallout 4}}
+|voice type  =MaleChild01<br />NPCMElderMaxson
+|edid        =BoSElderMaxson {{Icon|FO4}}
+|formid      ={{ID|0156e2}} {{Icon|FO3|link=Fallout 3}}<br />{{ID|000642B8}} {{Icon|FO4|link=Fallout 4}}
+|refid       ={{ID|0210e7}} {{Icon|FO3|link=Fallout 3}}<br />{{ID|0001cc18}} {{Icon|FO4|link=Fallout 4}}
+}}
+
+{{Quotation|Look around you, [[Danse]]. Look at the scorched earth and the bones that litter the wasteland. Millions... perhaps even billions, died because science outpaced man's restraint! They called it a 'new frontier' and 'pushing the envelope,' completely disregarding [[Great War|the repercussions]]. Can't you see the same thing is happening again?|Maxson to Danse on why [[synth]]s need to be destroyed.|sound=Maxson's Philosophy.ogg}}
+
+'''Elder Arthur Maxson''' ([[Brotherhood registration|registration]] '''MX-001E''') is a prominent member of the [[Brotherhood of Steel]] in being the furthest known descendant of the bloodline of [[Roger Maxson]], the Brotherhood's founder. Raised within the [[Brotherhood of Steel (Fallout 3)|Capital Wasteland chapter]] and serving as a [[Brotherhood of Steel ranks#Squire|squire]] in [[Timeline (2250-2300)#2277|2277]], the subsequent decade saw the young Maxson rise to the position of [[Brotherhood of Steel ranks#Elder|elder]] in the reformed [[Brotherhood of Steel (Fallout 4)|East Coast division of the Brotherhood]], later leading as its supreme commander<ref name="Supcom">[[Sole Survivor]]: ''"Can you tell me anything about Elder Maxson?"''<br />[[Kells]]: ''"Elder Maxson is the supreme commander of the Brotherhood. Without his tenacity and his vision, we'd still be a small group of complacent stragglers occupying the Citadel in the Capital Wasteland. In a mere decade, he's grown the Brotherhood of Steel into a major military force."''<br />([[BoSLancerCaptainKells.txt|Lancer-Captain Kells' dialogue]])</ref><ref>The [[Sole Survivor]]: ''"On whose authority?"''<br />[[Brotherhood soldier (Fallout 4)|Brotherhood soldier]]: ''"{{Tooltip|By the authority of Elder Arthur Maxson, Supreme Commander of the Brotherhood of Steel.|Confident}} {{Tooltip|Now, I'll repeat my question. What are you doing here?|irritated/hostile (talking to a trespasser) / Irritated}}"''<br />([[BoSQuests.txt|Brotherhood soldier's dialogue during Reveille]])</ref> on an expedition to oppose [[the Institute]] in the [[war of the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]].
+
+==Background==
+===Early life (2267-2277)===
+Born in [[Timeline (2250-2300)#2267|2267]] to [[Jonathan Maxson|Jonathan]] and [[Jessica Maxson]], Arthur is a descendant of [[Roger Maxson]], founder of the Brotherhood of Steel. His father, a high-ranking paladin serving just outside the [[New California Republic]], was soon killed in battle during the [[NCR-Brotherhood War]], and his mother, Lady Maxson, sent the boy east to be raised under the tutelage of the then respected [[Owyn Lyons|Elder Owyn Lyons]].<ref name="steeleternal"/> Squire Maxson tends toward timidity, which is the main reason his mother sent him to the Citadel.<ref name="FO3OGGGYE" group="Non-game">''[[Fallout 3 Official Game Guide]] Game of the Year Edition'' p.98: ''"'''Squire Arthur Maxson'''''<br />''Squire Maxson is a descendant of the legendary Roger Maxson, founder of the Brotherhood of Steel. His father, a high-ranking Paladin serving just outside the N.C.R. (New California Republic), was recently killed in battle, and his mother, the Lady Maxson, sent the boy east to be raised under the tutelage of the respected Elder Lyons. Squire Maxson tends toward timidity, which is the main reason his mother sent him to the Citadel."''<br />([[Fallout 3 Official Game Guide Game of the Year Edition Wasteland Census]])</ref> Part of the reason were internal conflicts in the Brotherhood out west, which created an unsafe environment for Arthur.<ref name="Scribe">[[Citadel terminal entries#New Entry: Scribe Arthur Maxson|Citadel terminal entries; Maxson Archive terminal, New Entry: Scribe Arthur Maxson]]</ref> 
+
+====Studies====
+Ever since arriving at the Citadel, Arthur was an attentive student, with a good knowledge of the Brotherhood's triumphs and history.<ref name="Enclave">The [[Lone Wanderer]]: ''"What do you make of the Enclave, Squire?"''<br />Arthur Maxson: ''"Y... You're asking me what I think of the Enclave? Well... The Brotherhood of Steel has actually faced the Enclave before. Back West. More than thirty years ago, according to our chronicles. Judging from those records, I'd say their soldiers are outfitted in Advanced Power Armor Mark II. It's... pretty strong. Better than our Power Armor. And some of their technology is amazing! Vertibirds! Plasma weapons that can turn a man to goo! Does... that help?"''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref> He has also proven himself to be a keen observer, making accurate observations of [[Super mutant (Fallout 3)|the local super mutant threat]] and even observing a [[Super mutant (Fallout 3)#Super mutant behemoth|behemoth]] from the Citadel walls once.<ref name="SM">The [[Lone Wanderer]]: ''"I don't suppose you know anything about the Super Mutants?"''<br />Arthur Maxson: ''"Oh yes! I've studied them quite a bit since I've been here! They're not all the same, you know. Besides the regular ones, there are also Brutes. And after them, the Masters -- they're really tough. But the worst of all? The Behemoth! He's a giant! I saw one once, outside the Citadel walls. Sooo scary. {{Tooltip|The Super Mutants are all over the city ruins, but Elder Lyons doesn't think they're actually from there, or we would have found their home by now.|Emphasis on from}} It kind of seems like they're looking for something, but we're not really sure what that is."''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref> Overall, he received a top notch education, thanks to excellent teachers and trainers at the Citadel.<ref name="polite"/> Of course, he learned the [[Codex]] by heart, though the protocols gave him particular trouble,<ref name="polite">The [[Lone Wanderer]]: ''"Relax, Squire. I don't bite."''<br />Arthur Maxson: ''"I plead for your pardon if my behavior offends {{Tooltip|you, sir|Male}}/{{Tooltip|ma'am|Female}}. We don't get many visitors in the Citadel. The Brothers and Elder Lyons are excellent teachers, but I get nervous about the protocols. The codex says that outsiders are not to be trusted. Shield yourself from those not bound to you by steel, for they are the blind. Aid them when you can, but lose not sight of yourself, it says."''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref> especially when it came to encounters with outsiders. The Codex deemed them untrustworthy, yet Elder Owyn Lyons was content to violate them as he saw fit, such as when accepting the [[Lone Wanderer]] into the Citadel without taking the Oath of Fraternity. For a boy whose only real encounters with outsiders were Brotherhood members visiting the Citadel,<ref name="polite2">The [[Lone Wanderer]]: ''"You seem nervous, kid. Do I make you nervous?"''<br />Arthur Maxson: ''"Well... yes, sir. If I may speak my will: You do, sort of. We don't have many guests in the Citadel. And when we do, they're usually visiting Brothers. Outsiders are not to be trusted, so says the Codex. Shield yourself from those not bound to you by steel, for they are the blind. Aid them when you can, but lose not sight of yourself."''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref> he was surprised by the decision, but deferred to Elder Lyons' judgement, despite his reservations.<ref>The [[Lone Wanderer]]: ''"Understandable. I've met a lot of dangerous people myself."''<br />Arthur Maxson: ''"It's not simply the outsiders that we are wary of, anybody who has not taken the Oath of Fraternity is suspicious to us. The Codex says: "Fear those who do not pledge to the Brotherhood for though their eyes may be opened through service, they are now blind" But it also tells us "Give way your suspicions to the wisdom of thine Elder. Where he shows trust, so shall you". Elder Lyons trusts you, so you are free to stay here."''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref><ref>The [[Lone Wanderer]]: ''"There's no need to be nervous. You can trust me."''<br />Arthur Maxson: ''"It is not personal, anybody who has not taken the Oath of Fraternity is suspicious to us. The Codex says: "Fear those who do not pledge to the Brotherhood for though their eyes may be opened through service, they are now blind" But it also tells us "Give way your suspicions to the wisdom of thine Elder. Where he shows trust, so shall you". Elder Lyons trusts you, so you are free to stay here."''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref><ref>The [[Lone Wanderer]]: ''"You should be nervous. Who says that I'm not here to kill you all?"''<br />Arthur Maxson: ''"I... don't... I mean... if Elder Lyons chooses to show trust in you, then by the oath, I must trust you as well. Give way your suspicions to the wisdom of thine Elder. Where he shows trust, so shall you, says the Codex. Even if I don't understand why he would trust someone like you, I obey him and welcome you here. I only hope that you are a {{Tooltip|man|Male}}/{{Tooltip|woman|Female}} of honor."''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref>
+
+He was also trained in combat by Sentinel [[Sarah Lyons]], who on one occasion showed him how to kill people by stabbing them in the kidneys.<ref>[[Citadel terminal entries#Diary Entry 2|Citadel terminal entries; Squire Maxson's terminal, Diary Entry 2]]</ref>
+
+====Expectations====
+{{Quotation|Oh, well... You see, I am descended from the great Roger Maxson, founder of our order. I am the last of his line. They say my soul was forged from eternal steel, but I don't believe that. I'm really just a normal boy.|sound=F3 Arthur Maxson descended from Roger Maxson.ogg}}
+Despite being a young boy, Maxson was faced with high expectations as the last of the Maxson line. He was expected to become the Brotherhood's great new leader, and he was told his "''soul was forged from eternal steel.''" He never believed this claim.<ref name="steeleternal">The [[Lone Wanderer]]: ''"Aren't you a little young for all this?"''<br />Arthur Maxson: ''"Oh, well... You see, I am descended from the great Roger Maxson, founder of our order. I am the last of his line. They say my soul was forged from eternal steel, but I don't believe that. I'm really just a normal boy. I was sent to the Citadel many years ago, to be fostered by Elder Lyons. But that was before the Western Elders lost, um... faith... in the Elder. I really don't know if I'll ever get home. But, well... I kind of like it here. Sentinel Lyons has been very kind to me. She's taught me so much."''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref> 
+
+Loneliness also weighed heavily on the young Maxson. As the only child at the Citadel, he grew up surrounded by adults, with no one of equal age to spend time with. Given that everyone he worked with was a soldier, he didn't receive kindness or warmth, merely schooling and training.<ref>The [[Lone Wanderer]]: ''"The honor is all mine, Squire."''<br />Arthur Maxson: ''"Oh! Well... Thank you! Your words are... very kind. Kinder than those I usually hear.... Is there... something I can help you with?"''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref> His closest friend was [[Liberty Prime]], an inanimate robot. [[Reginald Rothchild|Scribe Rothchild]] banned him from the laboratory, emphasizing the futility of trying to make friends with a machine.<ref>[[Citadel terminal entries#Diary Entry 1|Citadel terminal entries; Squire Maxson's terminal, Diary Entry 1]]</ref> He snuck into the Lyons Den to read [[Vargas (Brotherhood of Steel)|Paladin Vargas]]' copy of ''[[Guns and Bullets]]'' without his knowledge since he wouldn't give it to him otherwise.<ref>[[Citadel terminal entries#Guns and Bullets|Citadel terminal entries; Squire Maxson's terminal, Guns and Bullets]]</ref> 
+
+As a result, the ten-year-old Arthur had a timid and reserved demeanor. It wasn't helped by the fact that the young boy was barred from patrols due to accidentally shooting Sarah during one outing.<ref name="outing">The [[Lone Wanderer]]: ''"They don't actually... make you fight. Do they?"''<br />Arthur Maxson: ''"{{Tooltip|No.|disgusted}} But I could! I know I'm ready! I mean, it would be scary, but... It's not fair that I have to sit inside while the knights go on patrol! I did go out one time, you know! Sarah... Um... Sentinel Lyons took me out. Just to show me. I killed a Super Mutant, too! I swear! I, um... I also sort of shot Sarah. But just a little! It was just a flesh wound..."''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref> Arthur's reservations and apprehension helped him maintain a level of politeness and decency that would later translate into unmatched charisma.<ref>Arthur Maxson: ''"{{Tooltip|H... hail to you, stranger. I am Squire Maxson, loyal servant of steel. It is... an honor to make your acquaintance.|Very unsure of himself. The greetings of the Brotherhood do not come easily to him.}}"''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref><ref>Arthur Maxson: ''"{{Tooltip|Greet... greetings to you.|Very unsure of himself. The greetings of the Brotherhood do not come easily to him.}}"''<br />([[SquireMaxson.txt|Arthur Maxson's dialogue]])</ref><ref name="polite"/><ref name="polite2"/>
+
+===Ascent to leadership (2277-2287)===
+The key change in Arthur Maxson's life came with adolescence and the death of Elder Owyn Lyons, and subsequently that of Elder Sarah Lyons soon after. While the crumbling [[Brotherhood of Steel (Fallout 3)|Lyons' Brotherhood of Steel]] chafed under the leadership of one ineffectual elder after another,<ref>[[The Prydwen terminal entries#Enter Maxson|The ''Prydwen'' terminal entries; Proctor Quinlan's terminal, Enter Maxson]]</ref> Maxson rapidly developed his talents. Around 2279 to 2280, at age 12, he managed to kill two raiders on a training patrol, saving the squad that was supposed to escort him. A year later, he managed to single-handedly kill a [[deathclaw]], taking grave wounds in the process and a disfiguring scar that marred his face forever. His key achievement came not long after, at age 15, when he killed a super mutant leader named [[Shepherd]], who was trying to reorganize the remnants of the Capital Wasteland super mutant infestation. This achievement revealed another secret: that the West Coast elders were still monitoring their errant brethren. With Maxson's achievement came leadership and promotion to a provisional elder.<ref>[[The Prydwen terminal entries#Accomplishments|The ''Prydwen'' terminal entries; Proctor Quinlan's terminal, Accomplishments]]</ref>
+
+Though young, Maxson was ready to lead and reunite the fragmented Brotherhood of Steel forces on the East Coast. He proved to be as effective a diplomat as a warrior at age 16, not long after defeating Shepherd, when he brokered a peace deal with the [[Brotherhood Outcasts]] and reintegrated them into the Brotherhood of Steel. The full force of the Brotherhood of Steel appointed Arthur Maxson as the elder, the youngest in Brotherhood of Steel history,<ref name="newleader">[[The Prydwen terminal entries#Our New Leader|The ''Prydwen'' terminal entries; Proctor Quinlan's terminal, Our New Leader]]</ref> and supreme commander of the entire Brotherhood of Steel, with the ability to strike anywhere on the East Coast because of the ''Prydwen'', launched just a year before his rise to power.<ref name="newleader" />
+
+As of 2287, Elder Maxson's reign in the Capital Wasteland was uncontested, and his authority and influence were spreading across the East Coast. The ''Prydwen'' was a key element of the Brotherhood's power projection, rallying people to his cause. In addition, Maxson had been in contact with other chapters over the years. In the words of [[Quinlan|Proctor Quinlan]], who documented Maxson's rise, "He has the full support of the Elders back on the West Coast, who have proudly reported that they've begun eradicating cults that have popped up, worshipping Maxson as though he's some kind of god." Maxson was offended by the idea of being deified, as it went against his beliefs.<ref name="Aftermath">[[The Prydwen terminal entries#Aftermath|The ''Prydwen'' terminal entries; Proctor Quinlan's terminal, Aftermath]]</ref> 
+
+Maxson's authority is reinforced by his accomplishments, growing the Brotherhood in the East from a moribund group of complacent stragglers occupying a single Citadel into a major military force capable of projecting power along the Eastern Seaboard. Thanks to his tenacity and singular vision,<ref>The [[Sole Survivor]]: ''"Can you tell me anything about Elder Maxson?"''<br />[[Kells]]: ''"{{Tooltip|Elder Maxson is the supreme commander of the Brotherhood. Without his tenacity and his vision, we'd still be a small group of complacent stragglers occupying the Citadel in the Capital Wasteland. In a mere decade, he's grown the Brotherhood of Steel into a major military force. He's an inspiration to us all.|Impressed}}"''<br />([[BoSLancerCaptainKells.txt|Kells' dialogue]])</ref> the men that serve under his command do so with pride<ref>{{Color|Gray|Brotherhood dialogue: ''"I'm proud to be serving under Elder Maxson. I had enough of Lyons and his foolish ways."''}}</ref> and unmatched loyalty, with one soldier mentioning they were ready to invade hell itself.<ref>{{Color|Gray|Brotherhood dialogue: ''"If Elder Maxson ordered me to follow him to the Gates of Hell, I'd be the first one to kick them open."''}}</ref>
+
+===Maxson's ideals===
+Although his beard and facial features give him the aura of an older man, Maxson is still close to being a teenager, and he is relatively idealistic as a result. He has established an amalgam between the ways of his predecessor and tutor Elder Owyn Lyons, who used technology to help others, and the traditional Brotherhood approach of coveting and preserving advanced technology to prevent its abuse. As a result, he is more lenient about technology being in the hands of outsiders. He allows teams of soldiers to combat dangers that would otherwise harm or kill the people of the wasteland (even if some of these missions, or the personnel directing them, have some ulterior motives)<ref>[[The Prydwen terminal entries#Teagan TG-477PR CP-39|The Prydwen terminal entries; Captain Kell's{{sic}} terminal, Teagan TG-477PR CP-39]]</ref> while he has other teams scouring the ruins for technology that could be misused in the wrong hands. Maxson also strongly insists that the Brotherhood has the best interests of the Commonwealth in mind. He is aware that by coming to the Commonwealth, he will spark a war that will cause severe casualties, but he firmly believes this is necessary to prevent worse conflict in the future.<ref>[[Arthur Maxson|Elder Maxson]]: ''"{{Tooltip| I care about them, you know. The people of the Commonwealth.|Somber}}"''<br />The [[Sole Survivor]]: ''"Care about them? I thought we were preparing for war."''<br />Elder Maxson: ''"{{Tooltip|The Brotherhood is here to prevent a war by starting one of our own. The difference is our war won't reduce civilization to ashes.|Confident}}"''<br />([[BoSElderMaxson.txt|Elder Arthur Maxson's dialogue]])</ref>
+
+Maxson deeply cares for everyone under his command and does not wish for them to risk their lives unnecessarily. For example, he was reluctant to allow [[Ingram|Proctor Ingram]] into the field despite [[Cade|Knight-Captain Cade]]'s professional opinion that her power armor frame makes her more than suitable for combat.<ref>[[The Prydwen terminal entries#Cade CD-440KC - Proctor Ingram|The Prydwen terminal entries; Elder Maxson's terminal, Cade CD-440KC - Proctor Ingram]]</ref> His reasoning was that Ingram's role on the ''Prydwen'' was too important, and that it would also endanger her comrades' lives if her frame failed during combat.<ref>[[The Prydwen terminal entries#Maxson MX-001E MT-02|The Prydwen terminal entries; Proctor Ingram's terminal, Maxson MX-001E MT-02]]</ref>
+
+===Continued leadership===
+As of 2296, Maxson continues to lead as the elder of the Commonwealth Brotherhood of Steel.<ref name="make deal">[[McRae]]: ''"Emissary."''<br />[[Thaddeus]]: ''"Emissary. Uh... yeah, yeah, that's me!"''<br />McRae: ''"(sighs) I'm Elder McRae. Yosemite chapter."''<br />Thaddeus: ''"Yeah, uh, obviously."''<br />McRae: ''"Can I get a word?"''<br />Thaddeus: ''"Uh... A-Absolutely?"''<br />[...]<br />McRae: ''"As you're probably aware, there's an ideological gap between my chapter and Quintus."''<br />Thaddeus: ''"Uh-huh?"''<br />McRae: ''"So, even if you weren't here, I would have nothing to do with Quintus' little insurrection."''<br />Thaddeus: ''"Uh, no, I bet."''<br />McRae: ''"But if you were to promise..."''<br />[[Coronado elder]]: ''"What are we talkin' here? She making deals? You know, Coronado chapter can make deals, too."''<br />Thaddeus: ''"Oh, yeah. Oh, I bet. Coronado, you guys are, mm!"''<br />Coronado elder: ''"We'll give you Quintus' head on a spike today if you guarantee us 300 fusion cores."''<br />McRae: ''"Yosemite chapter will do it for nothing. All we hope is that Elder Maxson will remember us better in the future."''<br />({{FOTV|2|4}})</ref> His authority seems to have moved the locus of Brotherhood power to the Commonwealth away from the West Coast. That year, under his leadership, Maxson's chapter ordered the [[Knights of San Fernando]], a western Brotherhood chapter, to hunt down [[Siggi Wilzig]] and retrieve the [[cold fusion diode]] he was carrying, as they intended to use it for their own needs.
+
+The change in Brotherhood leadership was not uncontested, with [[Quintus|Elder Cleric Quintus]] of the San Fernando chapter willing to instigate a civil war in the wider Brotherhood to return power to the West under his leadership. Maxson's chapter sent [[Xander Harkness|Paladin Xander Harkness]] as an emissary to prevent the rebellion and acquire the diode.<ref name="make deal" /> However, events led to Quintus and his former allies turning on each other, sparking a [[Brotherhood civil war|smaller civil war]] that derailed his vendetta against the Commonwealth.
+
+==Daily schedule==
+===''Fallout 3''===
+He can usually be found in the [[Citadel B ring]], where his room (and personal terminal) is located.
+
+===''Fallout 4''===
+Maxson, along with [[the Prydwen|the ''Prydwen'']], will show up in the Commonwealth once the quest [[Reunions]] is completed. He can usually be found in the main command deck of the ''Prydwen'' or in his living quarters.
+
+He will join the Brotherhood attack on [[the Institute]] during the quest [[Ad Victoriam]], and become a temporary follower in [[the Nuclear Option (Brotherhood of Steel)|The Nuclear Option]]. If the player character sides with the Institute, during the quest [[Airship Down]] he will arrive from the ''Prydwen'' in a [[Vertibird (Fallout 4)|vertibird]]. He will be wearing his personal [[T-60 power armor (Fallout 4)|T-60 power armor]] wielding his unique Gatling laser, [[Final Judgment]].
+
+In [[the Railroad]] main quests, he is largely unmentioned only until [[Rockets' Red Glare]], where he can be confronted while or after sabotaging the ''Prydwen''. He will be wearing his [[Maxson's battlecoat|battlecoat]] and wielding Final Judgment, but not his power armor. If the [[Commonwealth Minutemen]] destroy the ''Prydwen'' during [[With Our Powers Combined]], he will not be present during the Brotherhood's retaliation on [[the Castle]]. 
+
+If one sides with the Brotherhood and assists in their victory, Maxson will promote the [[Sole Survivor]] to the rank of sentinel. He will ask that while they are free to carry out their own missions, to keep the Brotherhood's interests in mind throughout their journeys.
+
+==Interactions with the player character==
+===''Fallout 3''===
+====Interactions overview====
+{{Interactions FO3
+|essential       =yes
+|enslave         =
+|ear             =
+|finger          =
+|temp companion  =
+|perm companion  =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|quests started  =
+|quests involved =
+}}
+
+===''Fallout 4''===
+====Interactions overview====
+{{Interactions FO4
+|essential       =
+|enslave         =
+|ear             =
+|finger          =
+|temp companion  =yes
+|perm companion  =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|quests started  =* [[Tour of Duty]]
+* [[Show No Mercy]]
+* [[Outside the Wire]]
+* [[From Within]]
+* [[Blind Betrayal]]
+* [[A New Dawn]]
+|quests involved =* [[Ad Victoriam]]
+* [[The Nuclear Option (Brotherhood of Steel)|The Nuclear Option]]
+* [[Rockets' Red Glare]]
+* [[Airship Down]]
+}}
+
+===Quests===
+* [[Tour of Duty]]: After [[Danse|Paladin Danse]] brings the Sole Survivor to the ''Prydwen'' after its arrival in the Commonwealth, Maxson promotes them to the rank of knight and asks them to tour the Prydwen and get to know her crew.
+* [[Show No Mercy]]: Maxson orders the Sole Survivor to clear [[Fort Strong]], a cache of [[Fat Man (Fallout 4)|Fat Man]] ammunition, from its [[Super mutant (Fallout 4)|super mutant]] occupiers.
+* [[Outside the Wire]]: Maxson (rather than [[Ingram|Proctor Ingram]]) will start this quest if the [[network scanner]] holotape was obtained from a faction other than the Brotherhood. 
+* [[From Within]]: Maxson orders the Sole Survivor to find [[Madison Li|Doctor Madison Li]] in [[The Institute (location)|the Institute]] and convince her to work for the Brotherhood of Steel.
+* [[Blind Betrayal]]: Maxson orders the Sole Survivor to execute Danse, who turns out to be a [[synth]].
+* [[Ad Victoriam]]: Maxson appears as [[Liberty Prime]] reaches the [[C.I.T. ruins]], helping the Brotherhood against the Institute synths.
+* [[The Nuclear Option (Brotherhood of Steel)|The Nuclear Option]]: Maxson follows the player character inside the Institute and helps them clear out the Institute.
+* [[Rockets' Red Glare]]: Maxson defends the Prydwen against the Sole Survivor, sent there by the Railroad to plant explosives in the airship.
+* [[Airship Down]]: Maxson appears in a full set of T-60f power armor and wielding his [[Final Judgment|unique Gatling laser]] at the [[Boston Airport]] to defend it from the Sole Survivor and the synths as they try to hack Liberty Prime.
+
+==Inventory==
+===''Fallout 3''===
+{{Inventory
+|apparel   =[[Junior officer outfit]]
+|weapon    =
+|otheritem =[[Whiskey (Fallout 3)|Whiskey]]
+|ondeath   =empty
+}}
+
+===''Fallout 4''===
+{{Inventory
+|apparel   =[[Maxson's battlecoat]]<br />[[T-60 power armor (Fallout 4)|T-60f power armor]] <small>([[Airship Down]] only)</small>
+|weapon    =[[Final Judgment]]<br />[[Laser gun (Fallout 4)|Laser rifle]]<br />[[Combat knife (Fallout 4)|Combat knife]]
+|otheritem =
+|ondeath   =empty
+}}
+
+==Notes==
+;''Fallout 3''
+* Despite being a child, Arthur may grab a bottle of whiskey or beer from around the Citadel and drink it, similar to other characters.
+* One of his dialogue lines identifies the [[Enclave power armor (Fallout 3)|Enclave power armor of ''Fallout 3'']] as the [[advanced power armor Mk II]] which Enclave soldiers wore in ''Fallout 2''.<ref name="Enclave"/> The ''[[Fallout 3 Official Game Guide]]'' explicitly affirms this.<ref group="Non-game">''[[Fallout 3 Official Game Guide]]'' Game Of The Year Edition p. 130: ''"This is also known as Advanced Power Armor Mark 2. The Enclave sacriﬁce part of the Strength bonus, but there is less Agility penalty with this armor. It is also slightly more hard-wearing."''</ref>
+* Maxson's rank is "squire," a rank which first appeared in ''[[Fallout Tactics: Brotherhood of Steel|Fallout Tactics]]''.
+* Maxson is one of two characters in ''Fallout 3'' who will recite excerpts from the [[Codex]]; the other is [[Cross|Star Paladin Cross]].
+
+;''Fallout 4''
+* {{Note|(Note)}} Within a terminal entry written by Proctor Quinlan, Arthur Maxson is described as being "enhanced" by advanced technology alongside defending his humanity with the use of this technology. The extent of Maxson's enhancements are not stated, however, leaving the exact nature of Maxson's enhancements up to interpretation.<ref name="Aftermath" />
+* The [[T-60 power armor (Fallout 4)|T-60 power armor]] Maxson wears during [[Airship Down]] in ''Fallout 4'' is the only suit that can be found already upgraded to the highest tier (F), and bears the unique elder paint job. This paint scheme cannot be crafted by the Sole Survivor, so it is lost forever if one decides to recolor the armor parts after acquiring them. PC players who inadvertently do so, or failed to loot the armor during Airship Down or led someone other than the Institute to victory can add it to their inventory with the command {{Console|command= player.additem 197994}}.
+* It is impossible to pickpocket Maxson, even with the level 4 [[Pickpocket (Fallout 4)|Pickpocket]] perk.
+* When fighting Maxson during Airship Down, it is possible to gain a unique power armor frame called "Elder Maxson's Power Armor" by shooting the fusion core out of his suit. This has no unique effects, but it is one of three named power armor frames in the base game, the other two being that of [[Gavil|Knight-Sergeant Gavil]] and Paladin Brandis.
+* Several concept art drafts of Maxson's appearance can be seen in ''[[The Art of Fallout 4]]''. His name is also erroneously written as "Maxon."
+* {{Icon|atom}} The description of the [[Elder's battlecoat]] item from the [[Atomic Shop]] in ''[[Fallout 76]]'' claims it is common attire among the Elders, indicating it is not exclusive to Arthur Maxson. 
+
+;''Fallout Shelter''
+* {{Icon|FOS}} Maxson appears as a hostile quest NPC during [[Steelhead Fishing]], part of the [[Betrayal of Steel]] limited-time quest line available during the ''[[Synthetic Identity]]'' [[Fallout Shelter seasons|season]]. He uses the same hairstyle as [[Xander Harkness]].
+
+==Notable quotes==
+===''Fallout 3''===
+* {{Inline quote|Shield yourself from those not bound to you by steel, for they are the blind. Aid them when you can, but lose not sight of yourself, it says.|sound=Fo3_SquireMaxson_ShieldYourself.ogg}}
+* {{Inline quote|I did go out one time, you know! Sarah... Um... Sentinel Lyons took me out. Just to show me. I killed a Super Mutant, too! I swear! I, um... I also sort of shot Sarah. But just a little! It was just a flesh wound...|sound=Fo3 SquireMaxson ShotSarah.ogg}}
+
+===''Fallout 4''===
+* {{Inline quote|You truly have become one of us, sister/brother.|sound=Maxson_Brotherhood_One_of_us.ogg}} (Said in response to the Sole Survivor after telling him they defeated the Institute for the people of the Commonwealth.)
+* {{Inline quote|Our mission in the Commonwealth is clear: the Institute and its creations need to be destroyed in order to preserve our future. Which leaves me facing the most difficult order I've ever given.|sound=Maxson_Brotherhood_Order.ogg}}
+* {{Inline quote|Brothers and Sisters, the road behind us has been long and fraught with difficulty. Each and every one of you has surpassed my expectations by rapidly facilitating our arrival in the Commonwealth. You have accomplished this amazing feat without a hint of purpose or direction, and most impressively, without question. Now that the ship is in position, it is the time to reveal our purpose and our mission. Beneath the Commonwealth, there is a cancer known as "The Institute", a malignant growth that needs to be cut before it infects the surface. They are experimenting with dangerous technologies that could prove to be the world’s undoing for the second time in recent history. The Institute Scientists have created a weapon that transcends the destructive nature of the atom bomb. They call their creation the "synth", a robotic abomination of technology that is free-thinking and masquerades as a human being. This notion that a machine can be granted free will is not only offensive, but horribly dangerous. And like the atom, if it isn’t harnessed properly, it has the potential of rendering us extinct as a species. I am not prepared to allow the Institute to continue this line of experimentation. Therefore, the Institute and their "synths" are considered enemies of the Brotherhood of Steel, and should be dealt with swiftly and mercilessly. This campaign will be costly and many lives will be lost. But in the end, we will be saving humankind from its worst enemy... itself. Ad Victoriam!|sound=Maxson_Brotherhood_Speech.ogg}}
+
+==Appearances==
+Arthur Maxson appears in ''[[Fallout 3]]'', ''[[Fallout 4]]'', ''[[Fallout: Wasteland Warfare]]'', ''[[Fallout Shelter]]'', and ''[[Fallout Shelter Online]]''. Arthur is also mentioned in ''[[Fallout: The Roleplaying Game]]'' and the [[Fallout (TV series)|''Fallout'' TV series]].
+
+==Behind the scenes==
+* Maxson is voiced by [[Sean McCoy]] and [[Derek Phillips]] in the English versions of ''Fallout 3'' and ''Fallout 4'', respectively.
+** In localized versions of ''Fallout 3'', his voice is dubbed by Atsushi Abe (Japanese) and Sara Vivas (Spanish).
+** In localized versions of ''Fallout 4'', his voice is dubbed by Michael Lott (German), Shōta Chōnan (Japanese), Alessandro Germano (Italian) and Juan Navarro Torelló (Spanish).
+* Arthur Maxson's name pays homage to [[wikipedia:King Arthur|King Arthur]], alongside the [[wikipedia:Prydwen|Prydwen]], which shares the name of King Arthur's ship.
+* Arthur Maxson appears in ''Fallout Shelter Online'' as a playable hero character. He is also mentioned in [[Sarah Lyons]]' in-game biography, in which it is stated Maxson viewed Sarah like an older sister; she was gentle and caring to him, and taught him about fighting and leadership. ''Fallout Shelter Online'' was developed by an outside studio ([[Shengqu Games]]) exclusively for the Asian mobile market and has not been placed in the main series continuity.
+
+==Gallery==
+===''Fallout 4''===
+<gallery widths=200 captionalign="center">
+Fo4 launch trailer BoS leader.png|Arthur Maxson in the launch trailer
+Arthur Maxson profile.jpg|Arthur Maxson aboard the ''Prydwen''
+Fo4 Elder Maxson.png|Aboard the ''Prydwen''
+Fo4 BoS armor concept art.jpg|Maxson concept art (middle)
+Arthur Maxson concept art.png|From ''[[The Art of Fallout 4]]''
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery captionalign="center">
+FOWW,Maxson.jpg|Elder Maxson in ''[[Fallout: Wasteland Warfare]]''
+FOWW,MaxsonPowerArmorVariant.jpg|Elder Maxson Power Armor variant model
+Ana-roman-elder-maxson-06.jpg|Model designed by Ana Roman
+FOWW,MaxsonUnitCard.jpg|Unit card
+Fo-promo-brotherhood-character-box-2-low-res orig.jpg
+FOWW,Maxson&KellsSet.webp
+</gallery>
+
+===''Fallout Shelter Online''===
+<gallery captionalign="center">
+UI C ShopIcon Maxon01.png|Shop icon in ''[[Fallout Shelter Online]]''
+UI C ShopIcon Maxon03.png|Shop icon in ''Fallout Shelter Online''
+FSO UI C ShopIcon Maxon.png|Maxson's hero card in ''Fallout Shelter Online''
+FSO UITex YS C Bg HeroShare maikesenzhanglao.png|Maxson's maxed hero card in ''Fallout Shelter Online''
+</gallery>
+
+===''Magic: The Gathering''===
+<gallery>
+Fallout Magic Elder Arthur Maxson.png|Elder Arthur Maxson
+Fallout Magic Elder Arthur Maxson Extended Art.png|Extended art
+Fallout Magic Intangible Virtue.png|Intangible Virtue
+Fallout Magic Intangible Virtue art.jpg|Card art
+</gallery>
+
+==References==
+{{Ref box}}
+'''Non-game''' 
+{{References|group=Non-game}}
+
+{{Navbox characters FO3}}
+{{Navbox characters FO4}}
+{{Navbox Citadel}}
+{{Navbox The Prydwen}}
+{{Navbox Brotherhood}}
+
+[[Category:Fallout 3 human characters]]
+[[Category:Fallout 3 Brotherhood of Steel characters]]
+[[Category:Fallout 4 human characters]]
+[[Category:Fallout 4 Brotherhood of Steel characters]]
+[[Category:Fallout TV series mentioned-only characters]]
+[[Category:Fallout Shelter characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Fallout: The Roleplaying Game characters]]
+[[Category:Fallout Shelter Online characters]]
+[[Category:Citadel characters]]
+[[Category:The Prydwen characters]]
+[[Category:Characters who appear in multiple Fallout games]]
+
+[[de:Arthur Maxson]]
+[[es:Arthur Maxson]]
+[[fa:آرتور ماکسون]]
+[[fr:Arthur Maxson]]
+[[pl:Arthur Maxson]]
+[[pt:Arthur Maxson]]
+[[ru:Артур Мэксон]]
+[[uk:Артур Мексон]]
+[[zh:亞瑟·麥克森]]

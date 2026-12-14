@@ -1,0 +1,81 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/great-war
+  kind: wiki
+  title: Great War
+  work: falloutwiki
+  text: sources/falloutwiki/great-war.wikitext
+  url: https://fallout.fandom.com/wiki/Great_War
+  license: CC BY-SA 3.0
+  revision: "4763172"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Great War
+    id: great-war
+    type: Event
+    summary: "The Great War, also simply referred to as The War, was a pivotal event in the setting of the Fallout series: a global thermonuclear exchange that took place on Saturday, October 23, 2077, as a result of the then-ongoing Sino-American War between China and the United States of America. It resulted in the destruction of all participating nations and abroad, global disruption of the climate and billions of casualties as a result of nuclear blasts, exposure to radiation and the subsequent collaps..."
+    payload:
+      falloutwiki:
+        date: Saturday, October 23, 2077; 9:17 AM
+        forces1: United States Armed Forces
+        forces2: People's Liberation Army
+        forces3: Vault-Tec Corporation; RobCo Industries; Big MT; West Tek; REPCONN Aerospace
+        leader1: Last President of the United States
+        leader2: Chairman Cheng
+        leader3: U.S. corporate leaders:; Barb Howard; Robert House; Frederick Sinclair; Bud Askins; Julia Masters; Leon Von Felden
+        previous: Resource Wars; Battle of Anchorage; European Civil War; Sino-American War; [[United States annexation of Canada|United States; annexation of Canada]]
+        next: Scorched Plague
+        categories:
+          - Events
+          - United States Armed Forces conflicts
+          - People's Liberation Army conflicts
+        infobox: event
+claims:
+  - subject: Great War
+    prop: foundAt
+    ref: Fallout world
+    soft: true
+    quote: "[[Fallout world|Earth]]"
+  - subject: Great War
+    prop: result
+    value: Global societal disruption, including the collapse of existing nation states
+    quote: "* Global societal disruption, including the collapse of existing nation states"
+  - subject: Great War
+    prop: result
+    value: Severe damage to the environment and accelerated global warming
+    quote: "* Global societal disruption, including the collapse of existing nation states"
+  - subject: Great War
+    prop: result
+    value: Widespread radioactive pollution leads to the emergence of mutations
+    quote: "* Global societal disruption, including the collapse of existing nation states"
+  - subject: Great War
+    prop: result
+    value: Activation of United States continuity of government plans, subverted by the U.S. shadow government
+    quote: "* Global societal disruption, including the collapse of existing nation states"
+  - subject: Great War
+    prop: participant
+    ref: United States of America
+    soft: true
+    quote: "[[File:US Flag.svg|x14px]] [[United States of America|United States]]"
+  - subject: Great War
+    prop: participant
+    ref: China
+    soft: true
+    quote: "[[File:Flag of the People's Republic of China.svg|x14px]] [[China]]"
+  - subject: Great War
+    prop: participant
+    ref: Pre-War companies
+    soft: true
+    quote: "[[Pre-War companies|U.S. corporations]]"
+  - subject: Great War
+    prop: participant
+    ref: Enclave
+    soft: true
+    quote: "[[Pre-War companies|U.S. corporations]]"
+events:
+  - type: historical
+    title: Great War
+    time: 2077-10-23
+    about: Great War
+    quote: Saturday, [[Timeline (2050-2099)#2077|October 23, 2077]]; {{Tooltip|9:17 AM|Eastern Standard Time, DEFCON 1 and launch o

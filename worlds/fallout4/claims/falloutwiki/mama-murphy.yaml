@@ -1,0 +1,93 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/mama-murphy
+  kind: wiki
+  title: Mama Murphy
+  work: falloutwiki
+  text: sources/falloutwiki/mama-murphy.wikitext
+  url: https://fallout.fandom.com/wiki/Mama_Murphy
+  license: CC BY-SA 3.0
+  revision: "4656747"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Mama Murphy
+    id: mama-murphy
+    type: Person
+    summary: Mama Murphy is a chem-addicted fortune teller who allegedly wields a precognitive power called "the Sight". Formerly residing in the town of Quincy in the Commonwealth until it was attacked by the Gunners during the Quincy Massacre, Murphy escaped along with Preston Garvey and her fellow settlers and eventually sheltered in the Museum of Freedom within Concord. She appears .
+    payload:
+      falloutwiki:
+        hair color: White
+        eye color: Hazy blue
+        hairstyle: Public Defender
+        quests: Jewel of the Commonwealth; The Sight
+        level: "6"
+        categories:
+          - Fallout 4 human characters
+          - Concord characters
+          - Commonwealth Minutemen characters
+          - "Fallout: Wasteland Warfare characters"
+          - Fallout Shelter Online characters
+          - "Fallout: The Roleplaying Game characters"
+        infobox: character
+claims:
+  - subject: Mama Murphy
+    prop: race
+    value: Human
+    qualifiers:
+      note: psychic
+    quote: "[[Human]] ([[psychic]])"
+  - subject: Mama Murphy
+    prop: gender
+    value: Female
+    quote: Female
+  - subject: Mama Murphy
+    prop: memberOf
+    ref: Quincy ruins
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Quincy ruins|Quincy]] (formerly)<br />[[Commonwealth Minutemen]]"
+  - subject: Mama Murphy
+    prop: memberOf
+    ref: Commonwealth Minutemen
+    soft: true
+    quote: "[[Quincy ruins|Quincy]] (formerly)<br />[[Commonwealth Minutemen]]"
+  - subject: Mama Murphy
+    prop: occupation
+    value: Fortune teller
+    quote: Fortune teller<br />[[Settler (Fallout 4)|Settler]]
+  - subject: Mama Murphy
+    prop: occupation
+    value: Settler
+    quote: Fortune teller<br />[[Settler (Fallout 4)|Settler]]
+  - subject: Mama Murphy
+    prop: foundAt
+    ref: Quincy ruins
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Museum of Freedom]]<br />[[Sanctuary Hills]] (optional)"
+  - subject: Mama Murphy
+    prop: foundAt
+    ref: Lexington
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Museum of Freedom]]<br />[[Sanctuary Hills]] (optional)"
+  - subject: Mama Murphy
+    prop: foundAt
+    ref: Museum of Freedom
+    soft: true
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Museum of Freedom]]<br />[[Sanctuary Hills]] (optional)"
+  - subject: Mama Murphy
+    prop: foundAt
+    ref: Sanctuary Hills
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Museum of Freedom]]<br />[[Sanctuary Hills]] (optional)"

@@ -1,0 +1,99 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/danse
+  kind: wiki
+  title: Danse
+  work: falloutwiki
+  text: sources/falloutwiki/danse.wikitext
+  url: https://fallout.fandom.com/wiki/Danse
+  license: CC BY-SA 3.0
+  revision: "4762275"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Danse
+    id: danse
+    type: Person
+    names:
+      - M7-97
+    summary: Paladin Danse (registration DN-407P) is a member of the East Coast division of the Brotherhood of Steel, serving as the commanding officer of Recon Squad Gladius in the Commonwealth in 2287. He is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        name: Paladin Danse
+        quests: Fire Support; Call to Arms; Semper Invicta; Shadow of Steel / Reveille; Tour of Duty; Show No Mercy; Liberty Reprimed; Blind Betrayal; The Lost Patrol
+        level: 10→ (player level)
+        aggression: Aggressive
+        confidence: Foolhardy
+        assistance: Helps Friends and Allies
+        hair color: Warm Black
+        eye color: Light Brown
+        hairstyle: HairMale15
+        height: "1.00"
+        categories:
+          - Fallout 4 synth characters
+          - Fallout 4 companions
+          - Fallout 4 Brotherhood of Steel characters
+          - Fallout Shelter characters
+          - Fallout Shelter Online characters
+          - "Fallout: The Board Game companions"
+          - "Fallout: Wasteland Warfare characters"
+          - Recon Squad Gladius
+        infobox: character
+claims:
+  - subject: Danse
+    prop: race
+    value: Synth
+    quote: "[[Synth]]"
+  - subject: Danse
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Danse
+    prop: memberOf
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    quote: "[[Commonwealth Brotherhood of Steel|East Coast Brotherhood of Steel]]<br />[[Recon Squad Gladius]]<br />[[Sole Survivor]"
+  - subject: Danse
+    prop: memberOf
+    ref: Recon Squad Gladius
+    soft: true
+    quote: "[[Commonwealth Brotherhood of Steel|East Coast Brotherhood of Steel]]<br />[[Recon Squad Gladius]]<br />[[Sole Survivor]"
+  - subject: Danse
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Commonwealth Brotherhood of Steel|East Coast Brotherhood of Steel]]<br />[[Recon Squad Gladius]]<br />[[Sole Survivor]"
+  - subject: Danse
+    prop: occupation
+    value: Soldier
+    quote: Soldier<br>Squad commander<br />[[Fallout 4 companions|Companion]]
+  - subject: Danse
+    prop: occupation
+    value: Squad commander
+    quote: Soldier<br>Squad commander<br />[[Fallout 4 companions|Companion]]
+  - subject: Danse
+    prop: occupation
+    value: Companion
+    quote: Soldier<br>Squad commander<br />[[Fallout 4 companions|Companion]]
+  - subject: Danse
+    prop: office
+    value: Paladin
+    quote: "[[Brotherhood of Steel ranks#Paladin|Paladin]]"
+  - subject: Danse
+    prop: foundAt
+    ref: Cambridge Police Station
+    soft: true
+    quote: "[[Cambridge Police Station]]<hr />'''''Complete Tour of Duty:'''''<br>[[The Prydwen]]<hr>'''''Start Blind Betrayal:'''''"
+  - subject: Danse
+    prop: foundAt
+    ref: The Prydwen
+    soft: true
+    quote: "[[Cambridge Police Station]]<hr />'''''Complete Tour of Duty:'''''<br>[[The Prydwen]]<hr>'''''Start Blind Betrayal:'''''"
+  - subject: Danse
+    prop: foundAt
+    ref: Listening Post Bravo
+    soft: true
+    quote: "[[Cambridge Police Station]]<hr />'''''Complete Tour of Duty:'''''<br>[[The Prydwen]]<hr>'''''Start Blind Betrayal:'''''"

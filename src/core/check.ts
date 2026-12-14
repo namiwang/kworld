@@ -165,7 +165,11 @@ function findConflicts(world: World, out: Diagnostic[]) {
   }
   const show = (v: Value) => (isRef(v) ? v.ref : String(v));
   for (const claims of groups.values()) {
-    const timeless = claims.filter((c) => !c.from?.span && !c.to?.span);
+    // Source ranking and claim rank settle a disagreement: only the best-ranked claims can conflict.
+    const undated = claims.filter((c) => !c.from?.span && !c.to?.span);
+    const score = (c: Claim) => (c.rank === "preferred" ? 0 : 1e6) + Math.floor(world.sourceOrder(world.sources.get(c.source) ?? { id: c.source, kind: "authored" }) / 1e6);
+    const best = Math.min(...undated.map(score));
+    const timeless = undated.filter((c) => score(c) === best);
     const values = [...new Set(timeless.map((c) => show(c.value)))];
     if (values.length < 2) continue;
     const c = timeless[0];

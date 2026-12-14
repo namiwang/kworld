@@ -1,0 +1,72 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/covenant
+  kind: wiki
+  title: Covenant
+  work: falloutwiki
+  text: sources/falloutwiki/covenant.wikitext
+  url: https://fallout.fandom.com/wiki/Covenant
+  license: CC BY-SA 3.0
+  revision: "4738756"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Covenant
+    id: covenant
+    type: Place
+    summary: Covenant is a location and possible settlement in the Commonwealth in 2287.
+    payload:
+      falloutwiki:
+        type: settlement
+        crafting: Workshop
+        population: "10"
+        robots: Deezer
+        quests: Human Error; Ghoul Problem; Raider Troubles
+        categories:
+          - Covenant
+          - Fallout 4 locations
+          - Fallout Shelter locations
+        infobox: location
+claims:
+  - subject: Covenant
+    prop: containedIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Covenant
+    prop: resident
+    ref: Patricia Montgomery
+    soft: true
+    quote: "[[Patricia Montgomery|Doctor Patricia]]"
+  - subject: Covenant
+    prop: leader
+    ref: Jacob Orden
+    soft: true
+    quote: "[[Jacob Orden]]"
+  - subject: Covenant
+    prop: resident
+    ref: Penny Fitzgerald
+    soft: true
+    qualifiers:
+      note: general
+    quote: "[[Penny Fitzgerald]] (general)<br />[[Patricia Montgomery|Doctor Patricia]] (medical)"
+  - subject: Covenant
+    prop: resident
+    ref: Patricia Montgomery
+    soft: true
+    qualifiers:
+      note: medical
+    quote: "[[Penny Fitzgerald]] (general)<br />[[Patricia Montgomery|Doctor Patricia]] (medical)"
+  - subject: Covenant
+    prop: faction
+    ref: Covenant (faction)
+    soft: true
+    quote: "[[Covenant (faction)|Covenant]]<br />[[Commonwealth Minutemen|The Minutemen]] (optional)"
+  - subject: Covenant
+    prop: faction
+    ref: Commonwealth Minutemen
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Covenant (faction)|Covenant]]<br />[[Commonwealth Minutemen|The Minutemen]] (optional)"

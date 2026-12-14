@@ -1,0 +1,116 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/deacon
+  kind: wiki
+  title: Deacon
+  work: falloutwiki
+  text: sources/falloutwiki/deacon.wikitext
+  url: https://fallout.fandom.com/wiki/Deacon
+  license: CC BY-SA 3.0
+  revision: "4761114"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Deacon
+    id: deacon
+    type: Person
+    summary: Deacon is a member of the Railroad and master of disguise, acting as a spy while performing field reconnaissance for their war against the Institute in the Commonwealth in 2287. He is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        name: '"Deacon"'
+        quests: Road to Freedom; Tradecraft; Precipice of War; Rockets' Red Glare; The Nuclear Option; Tactical Thinking; End of the Line
+        level: 10→
+        aggression: Aggressive
+        confidence: Foolhardy
+        assistance: Helps Allies
+        hair color: Default
+        eye color: Blue
+        hairstyle: Boot camp
+        height: "1.00"
+        facial hair: Lazy morning
+        categories:
+          - Fallout 4 human characters
+          - Fallout 4 companions
+          - Fallout 4 Railroad characters
+          - "Fallout: Wasteland Warfare characters"
+          - Fallout Shelter Online characters
+          - "Fallout: The Roleplaying Game characters"
+        infobox: character
+claims:
+  - subject: Deacon
+    prop: race
+    value: Human
+    quote: "[[Human]]<!-- CK HumanRace -->"
+  - subject: Deacon
+    prop: gender
+    value: Male
+    quote: Male{{Ref|(Note)}}
+  - subject: Deacon
+    prop: memberOf
+    ref: University Point Deathclaws
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[University Point Deathclaws]] (formerly)<br />[[The Railroad]]<br />[[Sole Survivor]] (optional)"
+  - subject: Deacon
+    prop: memberOf
+    ref: The Railroad
+    soft: true
+    quote: "[[University Point Deathclaws]] (formerly)<br />[[The Railroad]]<br />[[Sole Survivor]] (optional)"
+  - subject: Deacon
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[University Point Deathclaws]] (formerly)<br />[[The Railroad]]<br />[[Sole Survivor]] (optional)"
+  - subject: Deacon
+    prop: occupation
+    value: Spy
+    quote: Spy<br />Field operative<br />[[Fallout 4 companions|Companion]]
+  - subject: Deacon
+    prop: occupation
+    value: Field operative
+    quote: Spy<br />Field operative<br />[[Fallout 4 companions|Companion]]
+  - subject: Deacon
+    prop: occupation
+    value: Companion
+    quote: Spy<br />Field operative<br />[[Fallout 4 companions|Companion]]
+  - subject: Deacon
+    prop: foundAt
+    ref: Diamond City
+    soft: true
+    qualifiers:
+      note: disguised
+    quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
+  - subject: Deacon
+    prop: foundAt
+    ref: Goodneighbor
+    soft: true
+    qualifiers:
+      note: disguised
+    quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
+  - subject: Deacon
+    prop: foundAt
+    ref: Bunker Hill
+    soft: true
+    qualifiers:
+      note: disguised
+    quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
+  - subject: Deacon
+    prop: foundAt
+    ref: Old North Church
+    soft: true
+    quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
+  - subject: Deacon
+    prop: foundAt
+    ref: Railroad HQ
+    soft: true
+    quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
+  - subject: Deacon
+    prop: relative
+    ref: Barbara
+    soft: true
+    quote: "[[Barbara]] - wife {{Icon|dead}}"

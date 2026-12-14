@@ -1,0 +1,44 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/commonwealth-provisional-government
+  kind: wiki
+  title: Commonwealth Provisional Government
+  work: falloutwiki
+  text: sources/falloutwiki/commonwealth-provisional-government.wikitext
+  url: https://fallout.fandom.com/wiki/Commonwealth_Provisional_Government
+  license: CC BY-SA 3.0
+  revision: "4748777"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Commonwealth Provisional Government
+    id: commonwealth-provisional-government
+    type: Organization
+    summary: The Commonwealth Provisional Government (CPG) was a proposed post-War provisional government planned for the Commonwealth.
+    payload:
+      falloutwiki:
+        type: Provisional government
+        members: Commonwealth Minutemen; The Institute; Diamond City; Local settlements
+        government: Representative council made up of settlement delegates
+        ideology: Federal republicanism
+        structure: Citizens elect delegates to represent their needs and are protected by local minutemen
+        categories:
+          - Fallout 4 mentioned-only associations
+        infobox: faction
+claims:
+  - subject: Commonwealth Provisional Government
+    prop: presentIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+events:
+  - type: founding
+    title: Commonwealth Provisional Government is founded
+    time: "2187"
+    about: Commonwealth Provisional Government
+    quote: Pre-[[Timeline (2150-2199)#2187|2187]]
+  - type: dissolution
+    title: Commonwealth Provisional Government is dissolved
+    time: "2229"
+    about: Commonwealth Provisional Government
+    quote: "[[Timeline (2200-2249)#2229|2229]] - [[Timeline (2200-2249)#2240|2240]]"

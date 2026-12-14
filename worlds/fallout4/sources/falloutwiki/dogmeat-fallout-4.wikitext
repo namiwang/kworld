@@ -1,0 +1,488 @@
+{{Split|Split off FOS/FOSO and WW, article has close to nothing about them}}
+{{Infobox character
+|games       =FO4, FOS, FOWW, FOSO
+|subtitle    =
+|nicknames   =Pooch<ref>[[John Hancock]]: ''"You're up, pooch."''<br />([[Hancock.txt/COM|Hancock's companion dialogue]])<br />{{small|'''Note:''' This dialogue only occurs when swapping out Hancock for Dogmeat as the new active [[Fallout 4 companions|companion]].}}</ref>
+|label       =FO4
+|image       =FO4 Dogmeat Infobox.png
+|image desc  =Appearance {{In|FO4}}
+|label2      =FOS
+|image2      =German_Shepherd.png
+|image desc2 =Appearance {{In|FOS}}
+|label3      =FOSO
+|image3      =FSO UI C ShopIcon Dogmeat.png
+|image desc3 =Hero card {{In|FOSO}}
+|race        =[[Dog (Fallout 4)|Dog]] (German Shepherd)
+|gender      =Male
+|affiliation =[[Nick Valentine]] (formerly)<br />[[Preston Garvey]] (temporary)<br />[[Sole Survivor]] (optional)
+|role        =Tracker<br />Good boy<br />[[Fallout 4 companions|Companion]]
+|location    =[[The Commonwealth]]
+* [[Red Rocket truck stop]]
+|perks       =[[Attack Dog]]
+|quests      ='''[[Getting a Clue]]'''<br />'''[[Reunions]]'''
+<!--|special     ={{SPECIAL|4,14,4,4,8,14,4}}-->
+|str         =4
+|per         =14
+|end         =4
+|chr         =4
+|int         =8
+|agi         =14
+|lck         =4
+|level       =1→100
+|tag skills  =Immobilize
+|derived     ={{Derived stats FO4|hp=150|hp max=645|ap=100|carry weight=150|rad resist=Immune}}
+|actor       =[[River (dog)|River]]
+|dialogue    =[[Dogmeat.txt]]
+|aggression  =Aggressive
+|confidence  =Foolhardy
+|assistance  =Helps Allies
+|combat style=csDogmeatRevised
+|CK race     =DogmeatRace
+|edid        =dogmeat
+|formid      ={{ID|0001d15c}}
+|refid       ={{ID|0001d162}}
+}}{{For|about=the ''[[Fallout 4]]'' [[Fallout 4 companions|companion]]|other characters named "Dogmeat"|Dogmeat|the consumable item in ''[[Fallout 3]]'', ''[[Fallout: New Vegas]]'' and ''[[Van Buren]]''|Dog meat}}
+
+{{Quotation|Let's go, pal.|Sole Survivor to Dogmeat|sound=FO4 Protag Trailer LetsGoPal.ogg}}
+{{Quotation|Who's a good boy? Dogmeat is!|[[Fallout 4 Vault Dweller's Survival Guide]]}}
+
+'''Dogmeat''', initially named just '''Dog''', is a [[Dog (Fallout 4)|dog]] residing around the [[Red Rocket truck stop]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]]. He is a possible [[Fallout 4 companions|companion]] of the [[Sole Survivor]].
+
+==Background==
+A typical Commonwealth canine, though distinctly unlike a [[Mongrel (Fallout 4)|mongrel]], Dogmeat is noted as having a sense of smell capable of tracking a man's scent for miles.<ref>The [[Sole Survivor]]: ''"We'll never find him."''<br />[[Nick Valentine]]: ''"Dammit, drop the doom-and-gloom act. We can work through this... What about Dogmeat? A Commonwealth mutt like him can track a scent for miles.."''<br />([[CompanionNickValentine.txt#1830|Nick Valentine's dialogue]])</ref> While he does not really have an owner and is "his own man," along with supposedly never staying in one place for long,<ref>The [[Sole Survivor]]: ''"Any suggestions, Nick?"''<br />[[Nick Valentine]]: ''"Hmm... Guess it's time to call in a favor. I know a specialist. He's never in one place for long, but he'll show up if I ask."''<br />([[CompanionNickValentine.txt#1836|Nick Valentine's dialogue]])</reF> he is said to be a loyal and faithful companion to those he chooses to accompany.<ref>The [[Sole Survivor]]: ''"So he's your dog?"''<br />[[Mama Murphy]]: ''"Oh he ain't my dog. No sir. Dogmeat, he's what you'd call his own man. You can't own a free spirit like that. But he chooses his friends, and sticks with 'em. He'll stay by you now. I saw it."''<br />([[MamaMurphy.txt|Mama Murphy's dialogue]])</ref><ref name="ASpecialist" />
+
+Prior to the Sole Survivor waking up in [[Vault 111]] in 2287, Dogmeat had assisted the [[synth]] detective [[Nick Valentine]] on a number of cases using his tracking skills, leading to the detective considering him a "specialist." Nick even has a special signal, on a frequency not audible to humans, that he can use to call Dogmeat no matter where he is in the Commonwealth.<ref name="ASpecialist">The [[Sole Survivor]]: ''"There's gotta be someone who can help."''<br>[[Nick Valentine]]: ''"Yeah... Let me think... There is someone I know. A specialist, of a kind. Always goes his own way, but I can get him here."''<br />The Sole Survivor: ''"Who's this friend of yours, Nick?"''<br />Nick Valentine: ''"Worked with him a few times, but he only likes certain people. Got a feeling you'll get on, though. You'll meet soon enough. Gonna send out the signal. It's a special frequency, so you won't hear it, but he will."''<br />([[CompanionNickValentine.txt#1825|Nick Valentine's dialogue]])</ref>
+
+Dogmeat was apparently with [[Preston Garvey]]'s group of refugees from [[Quincy ruins|Quincy]], who had fled from the [[Quincy Massacre]], when they reached [[Concord]] in late October that year. Dogmeat split off during or prior to the attack on the group by [[Gristle]]'s [[Raiders (Fallout 4)|raiders]], with [[Mama Murphy]] believing that Dogmeat had gone to search for help. He wandered as far as a [[Red Rocket truck stop]] near [[Sanctuary Hills]], where he may have then met the [[Sole Survivor]].<ref>The [[Sole Survivor]]: ''"He led me right to you."''<br />[[Mama Murphy]]: ''"{{Tooltip|He led you to us cause he knew we needed your help. Dogmeat's thoughtful like that.|Friendly}} {{Tooltip|And now he's gonna stick by you. I saw it.|emphasize "I saw it" as if you had seen it in a vision / Friendly}}"''<br />([[MamaMurphy.txt|Mama Murphy's dialogue]])</ref><ref name="dogmeat brought">[[Mama Murphy]]: ''"{{Tooltip|Now look who Dogmeat brought to us.|Dogmeat lead the Player here to help you / Friendly}}"''<br />''"{{Tooltip|You're not what I expected Dogmeat would find in that little neighborhood. But oh, so much better.|Dogmeat lead the Player here to help you / Friendly}}"''<br />''"{{Tooltip|Dogmeat sure did find us some help. Just look at ya.|Dogmeat lead the Player here to help you / Friendly}}"''<br />([[MamaMurphy.txt|Mama Murphy's dialogue]]) {{Small|Mama Murphy uses one of these three lines at random to greet the player during [[When Freedom Calls]] only if Dogmeat is with them.}}</ref>
+
+Later in 2287, whether following his companion or meeting the Sole Survivor for the first time, Dogmeat traveled to [[Diamond City]] when the Sole Survivor was working with Nick Valentine to figure out how to locate their missing son [[Shaun]],<ref>Events of [[Getting a Clue]] in ''Fallout 4''</ref> subsequently being enlisted to track down the mercenary [[Conrad Kellogg]] with his keen sense of smell. With Dogmeat's help, the Sole Survivor was led all the way to the [[Fort Hagen Command Center]], where Kellogg was sheltering.<ref>Events of [[Reunions]] in ''Fallout 4''</ref>
+
+==Interactions with the player character==
+===Interactions overview===
+{{Interactions FO4
+|essential       =yes
+|temp companion  =
+|perm companion  =yes
+|perk            =
+|caravan_player  =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =Greet the Dog
+|quests involved =* '''[[Getting a Clue]]'''
+* '''[[Reunions]]'''
+}}
+
+====Other interactions====
+* When first encountered at the Red Rocket truck stop, an objective entitled "Greet the dog" will appear in the "Miscellaneous" section of the "Quests" tab in the player character's Pip-Boy. The objective is completed when the player character first initiates a "conversation" with Dogmeat.
+* Like with every companion character, the player character can command Dogmeat to do certain tasks, such as commanding him to go to a certain location of their choosing or fetching a specific item for the player character.
+* If brought to [[the Slog]], Dogmeat may engage in a [[The Slog conversations#DialogueTheSlogJonesDogmeat|ambient interaction scene]] with [[Jones (Fallout 4)|Jones]], in which Jones praises Dogmeat as a "handsome fella" and a "good boy." {{BugOut}} Jones is also supposed to pet Dogmeat, but the scene does not call the right script, so the animation does not play.
+
+====Effects of player's actions====
+* When first met at the Red Rocket truck stop, Dogmeat's name is simply "Dog" and remains that way until one either enters the [[Museum of Freedom]] during When Freedom Calls and talks to [[Mama Murphy]] or, if Dogmeat was not met, he will be called by Nick Valentine with a whistle during [[Getting a Clue]], at which point he will be called Dogmeat.
+** During When Freedom Calls, Mama Murphy's initial greetings with the player character differ depending on whether or not Dogmeat is present in the Museum of Freedom. If Dogmeat is not present, Mama Murphy simply greets the player character as a hero, but with Dogmeat present, she will instead say that Dogmeat brought the player character to help them, expressing approval.<ref name="dogmeat brought" />
+** If the player character has Dogmeat with them yet he is still named "Dog" due to them deliberately avoiding meeting Preston Garvey, the player character can become aware of Dogmeat's name anyway using the positive (bottom) dialogue response. The Sole Survivor suggests using Dogmeat as the name, despite not having heard of it before.
+* By reading the [[Astoundingly Awesome Tales (Fallout 4)|Astoundingly Awesome Tales]] issue "Have Dog, Will Travel!", the Sole Survivor can boost Dogmeat with a perk that reduces damage by 10%.
+
+====Equipment====
+Dogmeat can be equipped with a variety of cosmetic items, according to the type of item, into four distinct slots. These slots are: "eyes," "headband," "neck" and "torso." However, none of the items (including any "armor") provide any actual protection for Dogmeat, though they do take up inventory weight.
+
+{| class="va-table sortable"
+!Equipment
+!Dog equipment slot
+!Location
+|-
+
+|[[Welding goggles (Fallout 4)|Welding goggles]]
+|Eyes
+|Abundant
+|-
+
+|[[Dog helmet]]
+|Headband
+|Heavy armored dog at [[Hyde Park]]<br />Armored Dog at [[Thicket Excavations]]
+|-
+
+|[[Spiked muzzle]]
+|Headband
+|Attack dogs
+|-
+
+|[[Dog collar]]
+|Neck
+|Attack dogs
+|-
+
+|[[Double dog collar]]
+|Neck
+|Attack dogs
+|-
+
+|[[Chain dog collar]]
+|Neck
+|Attack dogs
+|-
+
+|[[Spiked dog collar]]
+|Neck
+|Attack dogs
+|-
+
+|[[Reinforced dog collar]]
+|Neck
+|Attack dogs
+|-
+
+|[[Red bandana (Fallout 4)|Red bandana]]
+|Neck
+|Abundant
+|-
+
+|[[Blue bandana]]
+|Neck
+|Abundant
+|-
+
+|[[Gunner's camo bandana]]
+|Neck
+|Can be found by killing attack dogs
+|-
+
+|[[Gunner's green bandana]]
+|Neck
+|Abundant
+|-
+
+|[[Jangles bandana]]
+|Neck
+|Abundant
+|-
+
+|[[Leopard print bandana]]
+|Neck
+|Abundant
+|-
+
+|[[Skull bandana]]
+|Neck
+|Abundant
+|-
+
+|[[Stars and Stripes bandana]]
+|Neck
+|Abundant
+|-
+
+|[[Striped bandana]]
+|Neck
+|Abundant
+|-
+
+|[[Light dog armor]]
+|Torso
+|Attack dogs
+|-
+
+|[[Dog armor]]
+|Torso
+|Attack dogs
+|-
+
+|[[Heavy dog armor]]
+|Torso
+|Attack dogs
+|}
+
+====Range of interests====
+Dogmeat loves the Sole Survivor unconditionally and thus is neither negatively nor positively influenced by their actions, not using the [[affinity]] system. Apart from [[Fallout 4 add-ons|add-on]]-specific companions and temporary followers during quests, he is the only permanent companion who is considered to be truly neutral.
+
+====Companion swap comments====
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan="3" | Swapping in Dogmeat
+
+|- valign="top"
+! Previous companion
+! Comment
+! Dogmeat's comment
+
+|-
+| [[Cait]]
+| {{BugOut}} ''"I'm tellin' you right now. If Dogmeat gets you killed, I'm turnin' him into a fur coat."''<ref name="SwapBugOut 1" group="Note">A bug causes Dogmeat, [[Cait]], [[Codsworth]], [[Danse|Paladin Danse]], [[Deacon]], [[Robert MacCready]], [[Nick Valentine]], [[Piper Wright]], [[Preston Garvey]], [[Strong]], and [[X6-88]] not to respond when the latter ten are swapping out during normal gameplay.</ref>
+| {{BugOut}} ''"(playful growl)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Codsworth]]
+| {{BugOut}} ''"Replaced by man's best friend. I suppose I can't be too dismayed."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"(sad whimper)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Danse]]
+| {{BugOut}} ''"I doubt this canine can match my tactical prowess in battle, but it's your decision."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"(sad whimper)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Deacon]]
+| {{BugOut}} ''"Being benched for the mutt. Ouch."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"(playful growl)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[John Hancock|Hancock]]
+| ''"You're up, pooch."''
+| ''"(yawn)"''
+
+|-
+| [[Robert MacCready]]
+| {{BugOut}} ''"Oh come on, you're replacing me with a dog? Now that's just insulting."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"(yawn)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Nick Valentine]]
+| {{BugOut}} ''"Taking up with Dogmeat, huh? You two play nice out there."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"(curious sound)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Piper Wright]]
+| {{BugOut}} ''"Don't let this one get you in too much trouble, boy."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"(playful growl)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Preston Garvey]]
+| {{BugOut}} ''"You'll keep an eye on [him/her], won't you, boy?"''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''(playful growl)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[Strong]]
+| {{BugOut}} ''"That thing food, not fighter. After human eats it, come find Strong."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"(curious sound)"''<ref name="SwapBugOut 1" group="Note"/>
+
+|-
+| [[X6-88]]
+| {{BugOut}} ''"You can't be serious."''<ref name="SwapBugOut 1" group="Note"/>
+| {{BugOut}} ''"(playful growl)"''<ref name="SwapBugOut 1" group="Note"/>
+|}
+: {{small|'''Note:''' Dogmeat does not have unique dialogue when swapping out [[Curie]].}}
+
+{|class="va-table va-table-full va-table-center mw-collapsible mw-collapsed"
+! colspan="3" | Swapping out Dogmeat
+
+|- valign="top"
+! New companion
+! Dogmeat's omment
+! Comment
+
+|-
+| [[Cait]]
+| ''"(curious sound)"''
+| ''"Don’t look at me that way, you dirty little mole rat."''
+
+|-
+| [[Codsworth]]
+| ''"(sad whimper)"''
+| ''"Not to worry there, pup. Your [master/mistress] is in good hands."''{{Inline quote|sound=Codsworth NotToWorryTherePup.ogg}}
+
+|-
+| [[Curie]]
+| {{BugOut}} ''"(playful bark)"''<ref name="SwapBugOut 2" group="Note">A bug causes Dogmeat and [[Curie]] not to respond when the latter is swapping in during normal gameplay.</ref>
+| {{BugOut}} ''"Fascinating the bond between human and animal."''<ref name="SwapBugOut 2" group="Note"/>
+
+|-
+| [[Danse]]
+| ''"(curious sound)"''
+| ''"Don't worry, boy. I'll make sure this soldier comes home alive."''
+
+|-
+| [[John Hancock|Hancock]]
+| ''"(sad whimper)"''
+| ''"Sorry, pooch. Stay."''
+
+|-
+| [[Robert MacCready]]
+| ''"(sad whimper)"''
+| ''"Aw come on, Dogmeat. Quit trying to make me feel guilty for taking your place."''
+
+|-
+| [[Nick Valentine]]
+| ''"(pained whimper)"''
+| ''"It's all right, boy. I'll take it from here."''
+
+|-
+| [[Piper Wright]]
+| ''"(sad whimper)"''
+| ''"Sorry, boy. Time for you to head home."''
+
+|-
+| [[Porter Gage]] {{Icon|FO4Nw}}
+| ''"(sad whimper)"''
+| ''"Beat it, mutt."''
+
+|-
+| [[Preston Garvey]]
+| ''"(curious sound)"''
+| ''"Don't worry, Dogmeat, I'll take good care of [him/her]."''
+
+|-
+| [[Strong]]
+| ''"(pained whimper)"''
+| ''"Go away, dog!"''
+
+|-
+| [[X6-88]]
+| ''"(curious sound)"'' 
+| ''"Good riddance."''
+|}
+: {{small|'''Note:''' Dogmeat does not have unique dialogue when swapping in [[Deacon]].}}
+<!--
+==Inventory==
+{{Inventory
+|apparel   =
+|weapon    =
+|otheritem =
+|ondeath   =empty
+}}-->
+
+==Notes==
+<!-- 
+ATTENTION: ANY notes about Dogmeat being the same as the one from ''Fallout 3'' are strictly considered FALSE and WILL BE REMOVED.
+ -->
+* During Reunions, dismissing Dogmeat after finding [[Fort Hagen]] will make him stay there until the end of the quest, regardless of the location the player asks him to go.
+* Dogmeat is the only companion with an associated perk ([[Attack Dog]]) that must be unlocked via raising one's [[level]] and using perk points instead of raising [[Affinity]].
+* When the player character is rebuilding a settlement, they can place a doghouse for him to stay in. If he is dismissed to a settlement before that he will go and live in or around one of any existing dog houses. If a site has more than one dog house (i.e., [[Sanctuary Hills]]), Dogmeat will pick a doghouse at random and may be found in different locations on different visits.
+* Dogmeat can be healed during battle if a [[Stimpak (Fallout 4)|stimpak]] is used on him when he is down. 
+* Dogmeat is able to "fetch," detecting the surrounding for the choice of items, enemies or containers. Upon finding something, Dogmeat will either stand in front of the item (if on the floor), bite the enemy (triggers enemy detection) or pull out the items from the container. If told to fetch an item near [[Custom House Tower]], he will run to a rubble pile near some existing mannequins in the display windows and pull out random hats. One of these hats can apparently be the [[lieutenant's hat]] or [[Captain Ironsides' hat]].
+* When traveling with Dogmeat, he may occasionally detect enemies and containers on his own without being asked to do so by the Sole Survivor, which prompts the player character with messages such as "Dogmeat found something," when he finds a container or "Dogmeat found an enemy," when he detects enemy presence nearby.
+* Upon detecting containers or enemies, no matter if told to or otherwise, Dogmeat will react accordingly: he growls if an enemy is detected and keeps doing so while he tracks them, or, when he finds a container, gives the player character a warning bark, runs towards it, and then happily stomps his front paws, while pointing his head to whatever he has found.
+** If not able to reach a container he found, he will still point his head towards the direction of what he found, giving the player character a hint on chests, trunks and other containers with valuable loot usually placed in the top of buildings.
+* Despite being considered a companion, the benefits of the [[Lone Wanderer (Fallout 4)|Lone Wanderer]] perk still apply if one travels with Dogmeat.
+* If sent to wait at the [[Red Rocket truck stop]] where he is first met, one of Dogmeat's idle animations is putting his front legs on certain objects, like the hole in the pillars. Other dogs encountered, such as the [[Junkyard dog|one]] sold by [[Gene (Fallout 4)|Gene]], will also do this.
+* If Dogmeat is sent back to a settlement (by dismissal) and is then asked to trade, the Sole Survivor will refer to him by his real name, regardless of whether they know it yet.
+* Dogmeat does not count as a settler when in a settlement and will not respond to the "Settler Rally" bell. He will stay wherever he is at the time, likely near the closest doghouse.
+* If entering the "Command" menu while crouched, the Sole Survivor will whisper to Dogmeat. If entering after telling Dogmeat to stay and being a fair distance from him, they will shout and whistle.
+* When not in combat, Dogmeat will occasionally pull out a teddy bear and will chew on it and throw it into the air, playing with it. The teddy bear will not be "consumed" and remain in his inventory for storage. This happens regardless of whether Dogmeat has a teddy bear in his inventory or not.
+* If an ally of any faction is killed, Dogmeat will give a "mournful howl," as called by subtitles.
+* When listening to [[Arthur Maxson]]'s speech aboard the ''[[The Prydwen|Prydwen]]'', Dogmeat will walk to the center of the room and will be unable to be interacted with for its duration. Once Maxson finishes it with his "Ad Victoriam" salute, Dogmeat will perform his "bunny trick."
+* Dogmeat appears in ''[[Fallout Shelter]]'' as a legendary [[Fallout Shelter pets|German Shepherd]].
+* When engaged in combat against humanoid enemies, Dogmeat can trigger a variety of melee moves during the fight, such as a limb bite move, which he uses to hold an enemy in place by biting their limbs, which works with humans, synths, super mutants and feral ghouls, and a neck bite finishing move, which can eventually trigger when he engages a human enemy with health low enough to be instantly killed by his attacks, on which he jumps and knocks them down to finally kill them with a deadly neck bite.
+* Dogmeat has the highest stealth compared to other companions.
+* He is the only dog of the German Shepherd breed to appear in the game, making him unique among other canines in the Commonwealth.
+** Despite appearing to be a purebred German Shepherd, a few companions including [[Deacon]], [[Cait]] and [[Codsworth]] will refer to Dogmeat as a mutt, usually when he is injured.
+* Most of the armor/apparel items that can be worn by Dogmeat (specifically armor, collars and bandanas) cannot be scrapped.
+
+==Appearances==
+<!-- Any notes about Dogmeat being the same as the one from Fallout 3 are false and will be removed.-->
+This version of Dogmeat appears in ''[[Fallout 4]]'', ''[[Fallout Shelter]]'', ''[[Fallout: Wasteland Warfare]]'', and ''[[Fallout Shelter Online]]''.
+
+==Behind the scenes==
+* Dogmeat is modeled after and voiced by [[River (dog)|River]], a female German Shepherd who was the pet of [[Joel Burgess|Joel]] and [[Michelle Burgess]].<ref group="Non-game">[https://web.archive.org/web/20150813030610/https://twitter.com/MichelleBurgess/status/616278826016972801 Michelle Burgess on Twitter]</ref>
+** After River passed away in June 2021, Joel Burgess wrote a Twitter thread talking about River's role in development. Dogmeat was designed as a companion first and a combat ally second, which is why [[Bethesda Game Studios|Bethesda]] chose a more personable dog than a professionally-trained one. Much of Dogmeat's in-game behavior was inspired by River, who would attend meetings and hang out with the team during development, in addition to providing modeling references and audio. Dogmeat's brown eyes are replications of River's own eyes. Dogmeat's walking behavior, and emphasis on stalling enemies rather than direct damage were all inspired by River.<ref group="Non-game" name="Joel">[https://web.archive.org/web/20210627155502/https://twitter.com/JoelBurgess/status/1409013849584504833 Joel Burgess on Twitter (see full thread for further references)]</ref>
+** Dogmeat's item-fetching and seeking functionality, developed by [[Jon Paul Duvall]] and [[Jay Woodward]], among others, was inspired by River's tendency to retrieve large objects as a show of affection.<ref group="Non-game" name="Joel" />
+** Audio director [[Mark Lampert]] recorded the sounds of River in various places, from catching Frisbees in a park to eating food in Bethesda's studio.<ref group="Non-game">[https://podcasts.apple.com/us/podcast/the-sound-of-fallout-from-iconic-games-to-prestige-tv/id1171270672 "The Sound of Fallout: From Iconic Games to Prestige TV"] podcast episode from ''[[wikipedia:Twenty Thousand Hertz|Twenty Thousand Hertz]]''</ref>
+* Dogmeat's ability to wear [[dog armor]], bandanas, and other clothing items was developed by [[Mark Teare]] and [[Ryan Sears]].<ref group="Non-game">[https://markteare.tumblr.com/post/169303599518/decorating-dogmeat-there-are-2-kinds-of-people-in "Decorating Dogmeat" on Mark Teare's Tumblr]</ref> Another team member who contributed to Dogmeat's development was producer [[Tim Lamb]].<ref group="Non-game">[https://www.youtube.com/watch?v=_zknfAghd-s Bethesda Game Studios Developer Spotlight - Tim Lamb]</ref>
+* Joel Burgess stated that Dogmeat is "trapped out of time" and "does not belong" in 2287, just like the Sole Survivor. As such, Dogmeat's origin is intentionally left vague, with differing clues in-game, so players can develop their own theories about his past.<ref group="Non-game" name="Joel" />
+{{FO4CC}}
+* Originally, the Sole Survivor was going to be able to have a full-fledged companion (such as Nick Valentine) as well as Dogmeat as a "pet" companion simultaneously, for a total of 2 companions, like with ''Fallout 3''{{'}}s [[Dogmeat (Fallout 3)|Dogmeat]] or [[ED-E]]/[[Rex (Fallout: New Vegas)|Rex]] in ''[[Fallout: New Vegas]]''. However, the concept was scrapped due to the risk of the system breaking during gameplay. Dialogues revolving around this system,such as companions commenting when Dogmeat is hurt,<ref>[[Nick Valentine]]: ''"Damn. You have any Stims? Dogmeat's hurt."''<br />([[CompanionNickValentine.txt/COM|Nick Valentine's dialogue]])</ref> or [[Scott Edwards]] asking "what about his/her friend and the dog?", are still left in the game's files. The companion reactions to Dogmeat being hurt can still be triggered under narrow circumstances (i.e. the player purposefully injuring Dogmeat when in the same location as another companion).
+{{FO4CC|end}}
+
+==Bugs==
+* {{Platforms|pc,ps4,xboxone}} In [[Survival mode]], when Dogmeat is downed there is no quest marker to heal him as there is with other companions. {{Verify|verified}}
+* {{Platforms|pc,ps4,xboxone}} In Survival mode, Dogmeat's carry weight is set as 25 by default, and will be increased to 150 when Dogmeat has a piece of equipment on (i.e. any bandana, armor, or dog collar). Welding goggles do not count. In the PS5 version, welding goggles do count. {{Verify|verified}}
+
+==Gallery==
+===''Fallout 4''===
+<gallery captionalign="center">
+DogFO4.png|Dogmeat in the [[Fallout 4 trailer|''Fallout 4'' trailer]]
+Fo4-stand-concept.jpg|A [[Brotherhood of Steel (Fallout 4)|Brotherhood]] paladin, the [[Sole Survivor]], Dogmeat and [[Preston Garvey]].
+FO4 charactercomp thumb06.png|Portrait
+Dogmeat equipped items.jpg|Dogmeat with equipped items
+Fo4 Dogmeat's trick.png|"Bunny" trick
+Fo4 dogs apparel.png|Dogmeat with all four equipment apparel slots in use: [[welding goggles]], [[dog helmet]], [[chain dog collar]] and [[heavy dog armor]]
+Dogmeat in doghouse.jpg|Dogmeat in a doghouse
+FO4 Loading Screen Dogmeat.png|Dogmeat sitting on the loading screen
+FO4 ending scene3 05.jpg|Dogmeat in an [[Fallout 4 endings|endings slide]]
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery captionalign="center">
+Fo-promo-dogmeat.png|Dogmeat in ''[[Fallout: Wasteland Warfare]]''
+WastelandWarfareDogmeatcard.png|Unit card
+FOWW,DogmeatGuardDog.jpg|Dogmeat guard dog
+FOWW,DogmeatGuardDogUnitCard.jpg
+Fo-promo-dogmeat-goggles.jpg|Dogmeat scout
+FOWW,DogmeatScoutUnitCard.jpg
+FOWW,HeroesOfSanctuaryHillsSet.webp
+FOWW,HeroesOfSanctuaryHillsSetOverview.webp
+</gallery>
+
+===''Fallout Shelter Online''===
+<gallery captionalign="center">
+FSO UI C ShopIcon Dogmeat.png|Dogmeat's hero card in ''[[Fallout Shelter Online]]''
+FSO UITex YS C Bg HeroShare gourou.png|Dogmeat's maxed hero card in ''Fallout Shelter Online''
+FSO Dogmeat Splash 1.gif
+FSO Dogmeat Loop 1.gif
+FSO Dogmeat Splash 2.gif
+FSO Dogmeat Loop 2.gif
+</gallery>
+
+===Magic: The Gathering===
+<gallery captionalign="center">
+Fallout Magic Scrappy Survivors Red-Green-White deck.png|Scrappy Survivors Red-Green-White deck
+Fallout Magic Dog Meat Scrappy Survivors Packaging Art.jpg|Packaging Art
+Fallout Magic Dogmeat, Ever Loyal.png|Dogmeat, Ever Loyal
+Fallout Magic Dogmeat, Ever Loyal (Etched Foil).jpg|(Etched Foil)
+Fallout Magic Dogmeat, Ever Loyal (Showcase Pip-Boy).png|(Showcase Pip-Boy)
+Fallout Magic Island full art Sole Survivor.png|Island
+Fallout Magic Swamp full art Sole Survivor.png|Swamp
+Fallout Magic Mountain full art Sole Survivor.png|Mountain
+Fallout Magic Forest full art Sole Survivor.png|Forest
+Fallout Magic Basilisk Collar.png|Basilisk Collar
+Fallout Magic Basilisk Collar Extended Art.png|Basilisk Collar (Extended Art)
+</gallery>
+===Secret Lair x Fallout®: Greet the Dog===
+<gallery captionalign="center">
+Yoshimaru, Ever Faithful as Dogmeat Constant Companion.webp|Oshimaru, Ever Faithful as Dogmeat Constant Companion 
+Sol Ring.webp|Sol ring
+Patchwork Banner.webp|Patchwork Banner
+bartek-fedyczak-patchwork-art.jpg|Full art
+Arcane Signet.webp|Arcane Signet
+Lightning Greaves.webp|Lightning Greaves
+bartek-fedyczak-greaves-art.webp|Full art
+</gallery>
+
+==External links==
+*[[Wikipedia:Dogmeat (Fallout)|Dogmeat on Wikipedia]]
+
+==References==
+{{References}}
+'''Notes'''
+{{References|group=Note}}
+'''Non-game'''
+{{References|group=Non-game}}
+'''Non-canon'''
+{{References|group=Non-canon}}
+
+{{Navbox companions FO4}}
+{{Navbox characters FO4}}
+
+[[Category:Dog characters]]
+[[Category:Fallout 4 animal characters]]
+[[Category:Fallout 4 companions]]
+[[Category:Fallout Shelter characters]]
+[[Category:Fallout: Wasteland Warfare characters]]
+[[Category:Fallout Shelter Online characters]]
+
+[[de:Dogmeat (Fallout 4)]]
+[[es:Albóndiga (Fallout 4)]]
+[[fr:Canigou (Fallout 4)]]
+[[hu:Dogmeat (Fallout 4)]]
+[[it:Dogmeat (Fallout 4)]]
+[[ja:Dogmeat (Fallout 4)]]
+[[ko:도그미트 (폴아웃 4)]]
+[[pl:Ochłap (Fallout 4)]]
+[[pt:Dogmeat (Fallout 4)]]
+[[ru:Псина (Fallout 4)]]
+[[uk:Псина (Fallout 4)]]
+[[zh:狗肉（辐射4）]]

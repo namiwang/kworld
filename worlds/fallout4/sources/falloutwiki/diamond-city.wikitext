@@ -1,0 +1,443 @@
+{{Infobox location
+|games            =FO4, FOSO, FORPG
+|type             =diamond city
+|image desc       ="The Great Green Jewel of the Commonwealth"
+|label            =Location
+|image            =Diamond City overview.jpg
+|label2           =Icon
+|image2           =Diamond City icon Recreated.png
+|map marker       ='''Diamond City'''
+|map marker image =FO4 map Diamond City.jpg
+|local map        =Diamond City map.jpg
+|part of          =[[The Fens]]
+|sections         =
+|buildings        =[[#Buildings|See all]]
+|crafting         =[[Armor workbench (Fallout 4)|Armor workbench]] (outside, east)
+|doctors          =[[Crocker|Doc Crocker]]<br />[[Sun|Doctor Sun]]
+|leaders          =[[Henry Roberts]] (formerly)<br />[[McDonough|Mayor McDonough]] (2282-2288)<br />City council<ref>[[Diamond City security officer]]: ''"Not sure what's gonna happen now. City council takes over, I guess. It's gonna be a long time till anyone trusts another election."''<br />([[EncSecurityDiamondCity.txt|Diamond City security dialogue]])</ref><ref>[[Piper Wright]]: ''" Without a Mayor, the city council will be next in line to pick up the pieces. Let's hope they do a better job."''<br />([[CompanionPiper.txt|Piper Wright's dialogue]])</ref>
+|merchants        =[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Polly (Fallout 4)|Polly]]<br />[[Scarlett (Fallout 4)|Scarlett]]<br />[[Sheng Kawolski]]<br />[[Solomon]]<br />[[Takahashi]]<br />[[Vadim Bobrov]]<br />[[Wellingham]]<br/>[[Henry Cooke]]<br/>[[Paul Pembroke]] (optional)
+|owners           =
+|factions         =[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optional)<br />[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]] (optional)<br />[[The Institute]] (optional)<br />[[Commonwealth Minutemen|The Minutemen]] (optional)<br />[[The Railroad]] (optional)
+|creatures        =[[Brahmin (Fallout 4)|Brahmin]]<br />[[House cat]]s
+|robots           =[[Eyebot (Fallout 4)|Eyebots]]<br />[[Mister Handy (Fallout 4)|Mister Handy]]<br />[[Protectron (Fallout 4)|Protectrons]]<br />[[Takahashi]]
+|quests           =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsible-content">[[Confidence Man]]<br />[[Diamond City Blues]]<br />[[Getting a Clue]]<br />[[In Sheep's Clothing]]<br />[[Jewel of the Commonwealth]]<br />[[Out in Left Field]]<br />[[Painting the Town]]<br />[[Powering Up]]<br />[[Story of the Century]]<br />[[The Big Dig]]<br />[[The Devil's Due]]<br />[[The Disappearing Act]]<br />[[The Gilded Grasshopper]]<br />[[The Marowski Heist]]<br />[[Unlikely Valentine]]<br />''[[Botany Class]]''<br />''[[Brother Against Brother]]''<br />''[[Detective Case Files (Fallout 4)|Detective Case Files]]''<br />''[[Diamond City's Most Wanted]]''<br />''[[Fly Fishing]]''<br />''[[Home Plate (quest)|Home Plate]]''<br />''[[Nuka Cola Needs]]''<br />''[[Pool Cleaning]]''<br />''[[Wedding Day]]''</div></div>
+|terminal         =[[Diamond City terminal entries]]
+|cell name        =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">cell names:<div class="mw-collapsible-content">DiamondCityExt<br />DiamondCityExt01<br />DiamondCityExt03<br />DiamondCityEntrance<br />DiamondCityOrigin<br />DiamondCityOutfield01<br />DiamondCityOutfield02<br />DiamondCityUpperStands<br />DiamondCityWall<br />DiamondCityWhatever</div></div>
+|refid            =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">refids:<div class="mw-collapsible-content">{{ID|0000e50c}}<br />{{ID|0000e50d}}<br />{{ID|0000e50b}}<br />{{ID|00000fc9}}<br />{{ID|00000fee}}<br />{{ID|00000fe9}}<br />{{ID|00000fea}}<br />{{ID|00000fda}}<br />{{ID|00000fed}}<br />{{ID|00000fe8}}</div></div>
+|other names      =Fenway Park<br />The Great Green Jewel of the Commonwealth
+|population       =700-900 (as of 2086) <ref group="Non-game">''[[Fallout: The Roleplaying Game]]: [[Winter of Atom]]'' Rulebook p.100: ''"'''Population:''' 700-900 settlers"''</ref>
+}}
+
+{{Rotating content
+|content1={{Quotation|Even good people do crazy things when they're scared. Ought to be Diamond City's motto.|[[Nick Valentine]]}}
+|content2={{Quotation|Diamond City holds answers, but they're locked tight. You ask them what they know, but people's hearts are chained up with fear and suspicion.|[[Mama Murphy]]}}
+}}
+
+'''Diamond City''', also referred to as the "Great Green Jewel," is a fortified post-[[Great War|War]] settlement in [[the Fens]] neighborhood of [[Boston]] in [[the Commonwealth]],<ref>[[McDonough|Mayor McDonough]]: ''"Welcome to the great green jewel of the Commonwealth. Safe. Happy. A fine place to come, spend your money, settle down."''<br />([[MayorMcDonough.txt|McDonough's dialogue]])</ref> built within the structure of '''Fenway Park''', a pre-War [[Baseball (sport)|baseball]] stadium.<ref group=" Non-game" name="Fenway2" /><ref group="Non-game" name="Fenway">''[[Fallout: The Roleplaying Game]]'' Rulebook p. 288: ''"Before the Great War, the area Diamond City was based on was a popular baseball stadium known as Fenway Park, leading to its grounds becoming a location which multiple people flocked to as it provided a great deal of protection from both the elements as well as a symbol of civilization which dissuaded nefarious groups from attacking. As time went on, it developed its own minor economy, and individuals of greater or lesser means stratified themselves in a society which had both prosperous “Upper Stands” and an area known as the “Lower Fields” where the rest of the residents lived."''</ref>
+
+==Background==
+===Pre-War===
+Before the Great War, Fenway Park was Boston's baseball stadium, which hosted the [[Swatting Sultans]]. On the afternoon of October 23, 2077, Fenway Park would have hosted the seventh game of the 2077 World Series, featuring the Swatting Sultans against a rival team from [[State#Texas|Texas]]. If the Sultans won, they would have obtained the first World Series win for Boston since 1918.<ref name="news">[[Newscaster]]: ''"And now a look at sports. Something that is, unquestionably, inescapably, American. I am referring of course, to our great national pastime, baseball. This afternoon, right here in the city, Boston's swatting sultans will swing for the fences. Led by star pitcher Matt "The Missile" Murtagh, Boston hopes to defeat Texas, and deliver their first World Series victory since 1918."''<br />([[MQ101TVAnchorman VoiceOnly.txt|Newscaster's dialogue]])</ref> However, this never came to pass, as the Great War struck on the morning of October 23. Boston's star pitcher [[Matt Murtagh]] and two of his teammates, [[Nathan Broadhurst]] and [[Jim Walker]], had been warming up in Fenway Park when the war struck, and the stadium's high walls spared them from the initial nuclear devastation.<ref>[[Nathan Broadhurst's autobiogrophy]]</ref>
+
+===Post-War settlement===
+In [[Timeline (2100-2149)#2130|2130]],<ref>''Fallout Shelter Online'' description: ''"Diamond City was transformed from Fenway Park in 2130."''</ref> the settlement of Diamond City was founded within Fenway Park. Its distinctive green color is visible on the tall, reinforced [[The Wall|wall]], earning the left-field wall nickname the "Green Monster."<ref name="world renown">[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"Diamond City was constructed in the remains of Boston's world-renowned baseball stadium."''</ref>
+
+The stadium's tall wall offered security to the city within, and the city eventually developed all of the other necessities it needed for survival, and some amenities, such as power generated by a nuclear reactor,<ref>[[Nick Valentine]]: ''"{{Tooltip|Almost makes Diamond City's reactor look quaint.|Walking into a massive engine room. / Neutral}}"''<br />([[CompanionNickValentine.txt|Nick Valentine's dialogue]]) {{Small|This is a location comment that Nick makes if brought to the engine room of the ''[[Yangtze]]''.}}</ref> working plumbing, a dedicated police force, public schools, working plumbing, and robust agriculture and industry. These factors have made Diamond City by far the safest and most prosperous settlement in the Commonwealth, affording it a great deal of economic influence across the region.<ref name="world renown" /><ref>The [[Sole Survivor]]: ''"This place. Diamond City. What is it?"''<br />[[Piper Wright]]: ''"Oh, the 'green jewel'? She's a sight. Everyone who's anyone in the Commonwealth is from here, settled here, or got kicked out of here. A big wall, some power, working plumbing, schools, and some security goons are what make Diamond City the big monster it is."''<br />([[CompanionPiper.txt|Piper Wright's dialogue]])</ref><ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"Diamond City, the 'Great Green Jewel' of the Commonwealth, is the area's largest and most secure settlement."''</ref> Another symbol of its status is [[Diamond City Radio]], which can be heard across the Commonwealth.
+
+Despite this, Diamond City is still a shantytown contained within a baseball stadium, showing humanity's struggle for survival in 2287 and the difficulties involved with trying to reclaim the Boston area. The city developed a degree of social stratification as it grew, as wealthier residents came to occupy properties in the settlement's exclusive Upper Stands neighborhood, built in the elevated stadium seating. These overlooked the Lower Fields (the baseball field itself), where those with less means took up residence.<ref>[[Fallout 4 loading screens#Diamond City|''Fallout 4'' loading screens]]: ''"The Colonial Taphouse is Diamond City's upscale tavern, where the settlement's more wealthy residents drink, socialize, and generally look down on everyone else."''</ref><ref group="Non-game" name="Fenway" />
+
+The stadium and its residents have experienced several significant events since the War. In [[Timeline (2150-2199)#2180|2180]], the [[Commonwealth Minutemen]] were able to [[Battle of Diamond City|defend the city]] from an attacking horde of [[Super mutant (Fallout 4)|super mutants]], causing the militia's rise to prominence.<ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"The Minutemen first rose to prominence in the year 2180, when they defended Diamond City against a horde of Super Mutant attackers."''</ref> The [[Broken Mask incident]] that occurred fifty years later, in [[Timeline (2200-2249)#2229|2229]], had a far more lasting impact. A visitor named [[Carter (Fallout 4)|Mr. Carter]] suddenly opened fire at a centrally located Diamond City [[Diamond City market|bar]], killing several citizens. After Diamond City security took him down, an examination of his remains revealed that he was a [[synth]].<ref>[[Sole Survivor]]: ''"How considerate.''"<br />[[Roslyn Chambers]]: ''"What would you do if your family was destroyed by a synth, right in front of you, when you were but a child? Would you roll over and accept it? Or would you do something about it?''"<br />Sole Survivor: ''"What happened to you?''"<br />Roslyn Chambers: ''"In Diamond City, a lifetime ago, my parents and eight others were massacred by someone. At first we thought the maniac was human. But that was the day we learned of the Institute's latest creations. The synths. As long as the Institute walks invisibly amongst us, they strike without warning and control us from the shadows.''"<br />([[RoslynChambers.txt|Roslyn Chambers' dialogue]])</ref> This single incident planted seeds of fear that eventually blossomed into full-scale paranoia about [[the Institute]] and its abductions.<ref>[[Fallout 4 loading screens#Diamond City|''Fallout 4'' loading screens]]: ''"In the year 2229, a mysterious visitor to Diamond City killed several people. It was only after he was shot dead by city security that the stranger was revealed to be a synth. The people of the Commonwealth have feared The Institute ever since."''</ref> Since the event, the fear has only escalated due to regular and unexplained disappearances that have persisted for over half a century.<ref>[[Sole Survivor]]: ''"Your husband was taken by the Institute?"''<br />[[Becky Fallon]]: ''"Well he ain't here anymore, that's for sure. Not like the Institute leaves a trail besides those damn synths."''<br />Sole Survivor: ''"What do you know about synths?"''<br />Becky Fallon: ''"Just what I read in the papers. That the Institute builds 'em, and some even look human. So much you can't tell the real difference. Lucky me, huh? Institute takes my Charlie, and doesn't even bother replacing him."''<br />([[BeckyFallon.txt|Becky Fallon's dialogue]])</ref>
+
+The city continued to grow despite these troubles, affecting the Commonwealth in many ways. One of its more dubious contributions is [[Goodneighbor]], a settlement founded in [[Timeline (2200-2249)#2240|2240]] by a group of criminals banished from the city, who quickly turned the new town into a haven for activities frowned upon in Diamond City.<ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: ''"Goodneighbor was founded in the year 2240, by a group of criminals who were banished from Diamond City."''</ref> In [[Timeline (2250-2300)#2272|2272]], a new restaurant named [[Power Noodles]] was established in the city market, with a [[Protectron (Fallout 4)|Protectron]] known as [[Takahashi]] at the helm. The restaurant rapidly became a staple of Diamond City culture. [[Piper Wright]] and her sister [[Nat Wright|Nat]] also immigrated to the city to found ''[[Publick Occurrences]]'', a newspaper dedicated to changing the city for the better. Her activism has galvanized support for fixing the city's problems, such as corruption among the security officers or poorly maintained infrastructure, including lack of maintenance on the Wall separating the city from the wasteland.<ref>[[Piper Wright]]: ''"Eventually I saved up enough to book us both passage with a caravan and then we moved on up to the big city. Called it home ever since."''<br />([[CompanionPiper.txt|Piper's dialogue]])</ref><ref>[[Piper Wright]]: ''"Crooked guards, lousy infrastructure. Heh. There was a hole in the exterior wall that was patched over with a bookcase. One bookcase. That's it. I started the paper more as an act of desperation than anything else. It turned out, I wasn't the only one who wanted things to change."''<br />([[CompanionPiper.txt|Piper's dialogue]])</ref>
+
+By the early 2280s, Diamond City had experienced a surge of anti-[[ghoul]] sentiment, fanned by mayoral candidate [[McDonough]] and his anti-ghoul political platform, "Mankind for McDonough." Support for ghouls was not helped by the fact that there was at least one previous case of a ghoul resident who went feral and attacked someone.<ref>The [[Sole Survivor]]: ''"Why did the mayor throw you out?"''<br>[[Wiseman]]: ''"We're ugly, we turn feral and kill people, we gives the kids nightmares, all the usual stuff we get from you smoothskins. Now it's true that there was one incident in Diamond City where a ghoul turned feral and someone got hurt. But I ask you this - how many humans have suddenly turned violent and killed someone?{{Inline quote|sound=Fo4 MaleGhoul 000FA41D 1.ogg}}"''<br>([[Wiseman.txt|Wiseman's dialogue]])</ref> With this platform, McDonough won the election thanks to the votes of the Upper Stands citizens, and issued the [[anti-ghoul decree of 2282]] in his inaugural speech. The resulting pogrom was carried out by people the ghouls once called their neighbors, and saw entire families thrown out of the city to perish in the surrounding ruins. The ghouls' abandoned belongings were confiscated by the remaining humans, pacifying the poorer residents of the Lower Fields.<ref name=":0">The [[Sole Survivor]]: ''"Thanks. You're not so bad yourself."''<br />[[John Hancock]]: ''"{{Tooltip|I never get many complaints.|Confident}} {{Tooltip|It's just real rare these days, find someone who's not just willing to take things the way they're handed to them.|Friendly}} {{Tooltip|Too many good folks not willing to get their hands dirty and too many assholes taking advantage of it.|Stern}} {{Tooltip|Look at what happened to Diamond City. Before McDonough took over, it was a half-decent place to live.|Neutral}} {{Tooltip|A little stricter than I usually go for, but not terrible. I thought he and I had a pretty happy childhood.|Neutral}} {{Tooltip|But then he decides he's gonna try and get elected with his anti-Ghoul crusade - "Mankind for McDonough."|Irritated}} {{Tooltip|Before ya know it, you got families with kids lining up to drag folks they called "neighbor" out of their homes and throw 'em to the ruins.|Angry}}"''<br />The Sole Survivor: ''"How could they do something like that?"''<br />John Hancock: ''"{{Tooltip|There'd always been a pretty big gulf between the folks living in the stands and folks down on the field.|Neutral}} {{Tooltip|McDonough ran on it because he thought enough of those Upper Stands assholes would vote for him. Guess he was right.|Neutral}}"''<br />The Sole Survivor: ''"It could have gone worse. At least they left with their lives."''<br />John Hancock: ''"{{Tooltip|And how long do you think those folks lasted in the ruins? The city condemned those Ghouls to die. Cowards just got someone else to pull the trigger.|Stern}} {{Tooltip|I remember storming into his office above the stands after the inauguration speech. He was just standing there, staring out the window, watching as the city turned on the Ghouls. He didn't even look at me, just said:|Stern}} {{Tooltip|"I did it, John. It's finally mine."|Neutral}} {{Tooltip|Should have killed him right there, but I don't think it would have changed anything. Instead I pleaded with him, begged him to call it off.|Stern}} {{Tooltip|He said he couldn't. He had nothing against the Ghouls. He was just carrying out the will of the people. And he couldn't betray the voters.|Disgust}} {{Tooltip|And then he smiled. That hideous, fucking mile-long smile. He never smiled like that when we were kids. I didn't even recognize him.|Cold rage. You loathe the person you're talking about. / Disgust}}"''<br />([[Hancock.txt|Hancock's dialogue]])</ref>
+
+{{FORPG}}
+In 2286, [[Pastor Clements]] lost control over the [[All Faiths Chapel]] when it was occupied by a sect of the [[Church of the Children of Atom|Children of Atom]], who opposed the exile of the ghouls. During their brief time in the city, the cult was well-liked among the people of the Lower Fields for their vocal criticism of the Upper Stands residents. They were also supported for opposing the authority of the [[Commonwealth Minutemen|Minutemen]], who were active in the city at this time.<ref group="RPG">''[[Winter of Atom]]'' p.102: ''"The Children of Atom are taking over the All Faiths Chapel, citing that they need a place from which they can help the locals. Pastor Clements strongly opposes their occupation of the chapel. Most Lower Field residents trust the Children of Atom and support their speaking out about the resource hoarding of the Upper Stand residents. Lower Stands locals frequently agree with the Church’s critical view of the Minutemen—who they claim are nothing more than a self-serving militia looking for a foothold in the city."''</ref> The city faced a refugee crisis in the particularly brutal winter that year as severe crop failures led to settlers from across the region trying to find refuge in Diamond City. The cult ultimately attacked Diamond City under the leadership of the [[Last Son of Atom]] and were subsequently driven out of Boston.
+{{FORPG|end}}<!--Extra line needed -- end template does not sufficiently separate paragraphs-->
+
+
+As of October [[Timeline (2250-2300)#2287|2287]], McDonough remains in power, posing as the city's defender while secretly ensuring the city does not interfere with [[the Institute]]'s plans. As an infiltrator, he is very capable in his role, with one of his priorities being to uphold anti-ghoul sentiment as a means of scapegoating ghouls and keeping the populace divided.<ref>[[McDonough]]: ''"{{Tooltip|Welcome, welcome. Good to see you again. I trust you've been sent by our mutual friend, Mister Ayo? I hope he's doing well.|Polite, friendly / Friendly}}"''<br />[[Sole Survivor]]: ''"He's fine."''<br />McDonough: ''"{{Tooltip|I'm glad to hear it.|Polite / Friendly}} {{Tooltip|There's a farm out there run entirely by Ghouls, if you can believe it. They might be a problem in the future.|Amused, almost incredulous}} {{Tooltip|I ran on a campaign of strict "No Ghouls Allowed" politics. When you build up a scapegoat, you need them to remain distant and scary. But Ghoul settlements breed Ghoul sympathizers. Let our mutual friends know we might need to... give them a reason to be less friendly...|Annoyed}} The full details are in my report, along with some other points of interest. {{Tooltip|Here it is. Make sure that nobody sees this. Better you destroy it than let it fall into the wrong hands.|Stern}}"''<br />([[MayorMcDonough.txt|McDonough's dialogue]])</ref> However, McDonough's cover is starting to fray at the edges. Some [[Resident (Diamond City)|residents]] have come to believe McDonough has been replaced by a synth, a suspicion spread by Piper and Nat as part of their investigative journalism. These rumors, while still unproven in the eyes of most, have become prominent enough that McDonough has been forced to start publicly acknowledging and denying them.
+
+===Society===
+Diamond City is divided between people living on the former baseball field, now known as the Lower Fields, and those residing above in the stadium seating stands, now known as the Upper Stands. The former comprise the city's laborers, craftsmen, farmers, and other workers, while the latter are caravan owners, merchants, and other individuals who control the lion's share of the city's wealth. McDonough exploited this divide and favored the city's elite, who supported his wish to remove the city's ghoul residents.<ref name=":0" />
+
+Diamond City is the only settlement in the Commonwealth that guarantees a free education to all children, regardless of their social or financial status.<ref>[[Fallout 4 loading screens|''Fallout 4'' loading screens]]: "''The Diamond City Schoolhouse offers a free education to all of the settlement's children, regardless of family or social status.''"</ref> It also hosts a non-denominational chapel open to all [[Religion|religious]] adherents, giving them a quiet, safe space to pray and worship. Power is provided by a fusion generator tower in the heart of the city's market, giving its denizens access to cheap electricity.<ref group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]] Collector's Edition'' p.433-438: ''"[9.08] DIAMOND CITY MARKET''<br />''This is the most well-known, well-defended settlement in the entire Commonwealth. Located in the remains of Boston’s revered baseball stadium, the city houses several businesses and scores of people in divergent social classes. Every resident shares a common bond; they survived under the shadow of the great green wall—that monument to the ingenuity of humankind and their consummate protector.''<br />''[01] All Faiths Chapel''<br />''A multidenominational church open 24 hours a day, run by the friendly Pastor Clements. Sit on a pew in the church to gain benefits of the Quiet Reflection perk.''<br />''[02] Publick Occurrences''<br />''This location is named after the newspaper, which is written, edited, and published by Piper. Her little sister Nat sells copies at the front of their office. She also publishes stories, such as “The Synthetic Truth,” and is currently on the outs with the mayor. Inside the office, you can read her terminal notes and steal some chems and ammo.''<br />''[04] Fallon’s Basement''<br />''This premiere (and only) clothing store sells a variety of prewar attire at the best prices, as well as helpful outfits, like hazmat suits. The proprietor Becky Fallon tells everyone she’s a direct descendant of the original Fallon family. Aside from a large supply of cram, the only item of note is a Holotape you can listen to regarding the Railroad.''<br />''[05] Power Noodles''<br />''This noodle bar was built up against the fusion generator tower in the center of the settlement, where the pitcher’s mound was. The Protectron chef, Takahashi, has a single phrase—“Nan-ni shimasho-ka?” or “What would you like to have?”—and a single item to trade. Noodles, naturally.''<br />''[10] Swatters''<br />''“A swatter never runs out of bullets!” as Moe Cronin is fond of saying. He runs this store specializing in baseball equipment and almost nothing else. Barter with Moe to obtain a unique bat, and speak to him for a couple of quests that can net you some Caps.''<br />''[13] Chem-I-Care''<br />''This is a popular establishment, thanks to the genial owner, Solomon. Selling a complete variety of chems and healing supplies, Solomon may have convinced the populace that the benefits of his wares outweigh the risks. Pick the lock of his house (Novice) for a few more chems to steal inside.''<br />''[14] Mega Surgery''<br />''Despite the corrugated roof, this is a state-of-the-art medical facility offering healing, cybernetic grafts, and even facial reconstruction. Fancy a change in appearance? Sit down under Doctor Sun’s scalpel! There are some other goings on here too; check the listed side quest before descending into the surgery cellar (Advanced).''<br />''[15] Choice Chops''<br />''Fresh Brahmin meat is available from the sullen butcher, Polly (who’s a frustrated poet), or Mole Rat meat if you’re feeling adventurous. You can break into Polly’s house (Novice) if you want to hack her terminal (Novice).''<br />''[18] The Wall''<br />''The great green wall has protected Diamond City for as long as anyone can remember. Only Abbot spends time here keeping the stage from falling into disrepair, the Brahmins fed, and the wall painted.''<br />''[22] Science! Center''<br />''The foremost center of scientific experimentation and discovery in Diamond City, run by the enthusiastic Doctor Duff. Her colleague is a little tired of Duff’s prattling. Take a quiz with Duff if you want. Snoop on Scara’s terminal (Master) if you can.''<br />''[27] Dugout Inn''<br />''This is the primary watering hole of Diamond City. Many of the residents go here in the evenings to grab a drink. Occasionally, the place has guests who are traveling through the Commonwealth, as there are rooms available (and mattresses to sleep on) for 100 Caps. Though the Russian twins who run this place are identical in their features, their personalities are completely different.''<br />''[30] Colonial Taphouse''<br />''The snobbish denizens of the upper area sip their alcohol from this establishment. Receive a dressing down from Wellington in the exterior seating area, then head inside for a pint and a punch if you’re not careful. Look for the Holotape and a floor safe (Advanced) behind the bar.''<br />''[32] Codman Residence''<br />''Break in through the door (Advanced) to the home of the oldest family in Diamond City. The Codmans own the orchard."''<br />([[Fallout 4 Vault Dweller's Survival Guide Map]])</ref> The irony of nuclear power first destroying the world and then giving Diamond City its main advantage is not lost on the more scientifically-inclined members of the community.<ref>[[Duff (Fallout 4)|Duff]]: ''"Nuclear power destroyed the world, but without it, Diamond City wouldn't have any electricity!"''<br />([[DoctorDuff.txt|Duff's dialogue]])</ref>
+
+Food is provided to the city by independent farms across the Commonwealth, such as [[Abernathy farm]]. However, a much larger supplier is the Codman family, who own both the orchard within the walls and the Codman family farms, which provide [[Brahmin meat (Fallout 4)|brahmin meat]] to [[Choice Chops]].<ref>[[ConnieAbernathy.txt|Connie Abernathy's dialogue]]</ref><ref name="Ranch">The [[Sole Survivor]]: ''"Wait. What kind of meat is this?"''<br />[[Polly (Fallout 4)|Polly]]: ''"{{Tooltip|You've never heard of Brahmin? Big, dumb, got four legs and two heads? They're the only cattle around.|player says "Wait. What kind of meat is this?" / Puzzled}} {{Tooltip|Everything's fresh from the Codman family farms. Sometimes we get weird stuff from the caravans, too.|billboard "weird stuff" just a bit}}"''<br />([[Polly.txt|Polly's dialogue]])</ref>
+
+The community of Diamond City tolerates synths living within as long as they serve the community, allowing [[Nick Valentine]] to even run his own public detective agency. Nick gained entry to Diamond City by saving the daughter of the city's former mayor, [[Henry Roberts]], when she eloped with a caravan hand (who turned out to be part of a gang of kidnappers). Over time, Nick was able to cultivate a level of respect amongst the populace, as he never hid his identity as a synth (and with his face and body couldn't have anyway), and worked several odd jobs to prove his worth to the community until he started his detective agency.<ref>The [[Sole Survivor]]: ''"Why'd they let you in?"''<br />[[Nick Valentine]]: ''"{{Tooltip|Because I'd rescued the mayor's daughter. Gal of about fifteen, pride and joy of the mayor back then, man by the name of Henry Roberts.|Neutral}} {{Tooltip|The young miss Roberts decided she'd run off with some caravan hand she'd known for an evening.|Clears throat between "she'd" and "known." / Neutral}} {{Tooltip|Turns out the guy was part of a gang of kidnappers. I didn't even know who I was rescuing, just stumbled on a crying girl and four toughs. I took her home and the Mayor dubbed me a hero, offered me a place in town. Lots of folks protested, said I was a spy, but he wouldn't have it. Taking up in the city was tricky at first, but I never tried to hide what I was and people seemed to warm to that.|Neutral}}"''<br />([[CompanionNickValentine.txt/COM#385|Nick Valentine's dialogue]])</ref> Despite this, some other residents are shown to be scornful of synths, not wishing to affiliate with them. [[Myrna]] of [[Diamond City Surplus]] is particularly paranoid, openly questioning all visitors to her store, voicing conspiracy theories about synths and their behavior, and even planning to start a full anti-synth movement.<ref>[[Diamond City terminal entries#Plans: Anti-Synth Movement|Diamond City terminal entries; Myrna's terminal, Plans: Anti-Synth Movement]]</ref>
+
+==Layout==
+[[File:Diamond_City.jpg|thumb|250px|An aerial view with various locations marked.]]
+Diamond City is split into social classes, with the rich and powerful residing in the Upper Stands, and the common people living in the Lower Fields below. The center of the city is the market, which is approached by the main entrance stairs from the southwest. Surrounding the market are four main streets laid out along the old baselines: First Street to the south, Second Street to the east, Third Street to the north, and Home Street to the west. The poorest residents sleep under shelters in the area north of Third Street, where they tend a small number of crops (consisting of [[Mutfruit (Fallout 4)|mutfruit]] and [[Tato (Fallout 4)|tato]] plants). The northern section of the city beyond these shelters features an outdoor auditorium, a [[Brahmin (Fallout 4)|brahmin]] pen, and a much larger crop field. There is also a small irradiated lake to the east of Second Street, where the city's water is purified and sold by [[Sheng Kawolski]].
+
+Food can be harvested from the small and large crop fields or the greenhouse, or bought from vendors. Purified water can only be obtained from vendors. All standard crafting stations are available for use in the market. A [[Bed (Fallout 4)|bed]] may be rented at the [[Dugout Inn]], or permanently obtained by gaining access to either [[Home Plate]] or [[Kellogg's house]].
+
+==Buildings==
+{{small|''Unmarked locations are in italic type.''}}
+{{Columns|3|
+* ''[[Abbot's house]]''
+* ''[[All Faiths Chapel]]''
+* ''[[Choice Chops]]''
+* ''[[Codman residence]]''
+* ''[[Colonial Taphouse]]''
+* ''[[Cooke residence]]''
+* [[Diamond City market]]
+** ''[[Chem-I-Care]]''
+** ''[[Commonwealth Weaponry]]''
+** ''[[Diamond City Surplus]]''
+** ''[[Fallon's Basement]]''
+** ''[[Kathy & John's Super Salon]]''
+** ''[[Mega Surgery Center]]''
+** ''[[Power Noodles]]''
+** ''[[Swatters]]''
+* ''[[Diamond City Radio (location)|Diamond City Radio]]''
+* ''[[Doc Crocker's house]]''
+* ''[[Doctor Sun's house]]''
+* ''[[Dugout Inn]]''
+* ''[[Earl Sterling's house]]''
+* ''[[Greenhouse (Fallout 4)|Greenhouse]]''
+* ''[[Hawthorne residence]]''
+* [[Home Plate]]
+* ''[[Kellogg's house]]''
+* ''[[Latimer residence]]''
+* ''[[Mayor McDonough's office|Mayor's office]]''
+* ''[[Pembroke residence]]''
+* ''[[Publick Occurrences (location)|Publick Occurrences]]''
+* ''[[Schoolhouse]]''
+* ''[[Science! Center]]''
+* ''[[Security office]]''
+* ''[[Sheng Kawolski's house]]''
+* ''[[The Wall]]''
+* ''[[Valentine Detective Agency]]''
+}}
+
+==Inhabitants==
+;Companions
+* [[Nick Valentine]]
+* [[Piper Wright]]
+
+;Residents
+{{Columns|3|
+* [[Abbot]]
+* [[Ann Codman]]
+* [[Arturo Rodriguez]]
+* [[Becky Fallon]]
+* [[Cathy (Fallout 4)|Cathy]]
+* [[Clarence Codman]]
+* [[Danny Sullivan]]
+* [[Darcy Pembroke]]
+* [[Crocker|Doc Crocker]]
+* [[Duff (Fallout 4)|Doctor Duff]]
+* [[Sun|Doctor Sun]]
+* [[Ellie Perkins]]
+* [[Erin Reische]]
+* [[Eustace Hawthorne]]
+* [[Gavin Everitts]]
+* [[Geneva]]
+* [[Hawthorne]]
+* [[Henry Cooke]]
+* [[John (Fallout 4)|John]]
+* [[Kyle (Fallout 4)|Kyle]]¹
+* [[Malcom Latimer]]
+* [[McDonough|Mayor McDonough]]
+* [[Miss Edna]]
+* [[Zwicky|Mister Zwicky]]
+* [[Moe Cronin]]
+* [[Myrna]]
+* [[Nat Wright]]
+* [[Nelson Latimer]]
+* [[Nina Rodriguez]]
+* [[Clements|Pastor Clements]]
+* [[Paul Pembroke]]
+* [[Percy (Fallout 4)|Percy]]
+* [[Pete Pembroke]]
+* [[Phil Wallace]]
+* [[Polly (Fallout 4)|Polly]]
+* [[Professor Scara]]
+* [[Riley (Fallout 4)|Riley]]¹
+* [[Scarlett (Fallout 4)|Scarlett]]
+* [[Sheffield]]
+* [[Sheng Kawolski]]
+* [[Solomon]]
+* [[Takahashi]]
+* [[Travis Miles]]
+* [[Vadim Bobrov]]
+* [[Wellingham]]
+* [[Yefim Bobrov]]
+}}
+
+;Animals
+* 2 [[Brahmin (Fallout 4)|brahmin]]
+* 27 [[house cat]]s
+* [[Toro]]
+
+;Generic
+* 20 [[Diamond City security officer]]s
+* 18 unnamed [[Resident (Diamond City)|residents]]²
+* 2 [[Eyebot (Fallout 4)|Eyebots]]
+* 1 [[Protectron (Fallout 4)#Police Protectron|Police Protectron]] (inactive)
+
+;Former residents
+{{Columns|3|
+* [[Conrad Kellogg]]
+* [[Deirdre (Fallout 4)|Deirdre]]
+* [[John Hancock]] 
+* [[Wiseman]] 
+* [[Zeke (Fallout 4)|Zeke]] 
+* [[Earl Sterling]] {{Icon|dead}}
+* [[Evelyn Black]] {{Icon|FO4NW|link=Nuka-World (add-on)}} {{Icon|mentioned}}
+* [[Lizzie Wyath]] {{Icon|FO4NW|link=Nuka-World (add-on)}} 
+* [[Mags Black]] {{Icon|FO4NW|link=Nuka-World (add-on)}} 
+* [[William Black]] {{Icon|FO4NW|link=Nuka-World (add-on)}}
+* Brother Bennet {{Icon|forpgwoa|link=Winter of Atom}}
+* [[Bryce Tucker]] {{Icon|forpgwoa|link=Winter of Atom}}
+* Evie {{Icon|forpgwoa|link=Winter of Atom}}
+* Sister Iris {{Icon|forpgwoa|link=Winter of Atom}}
+* Shoeshine Parker {{Icon|forpgwoa|link=Winter of Atom}}}}
+: {{small|¹ Replaces an unnamed [[Resident (Diamond City)|resident]] while present}}
+: {{small|² Two residents will be replaced by faction members after completion of the [[Fallout 4 quests#Main quests|main questline]]}}
+
+==Notable loot==
+* Nine [[Nuka-Cola Quantum (Fallout 4)|Nuka-Cola Quantums]] are found throughout the city:
+** Two are in [[Kellogg's house]], in the hidden room.
+** Two are in the [[Cooke residence]], on the tables on the second floor.
+** Two are around [[Power Noodles]], on the counters.
+** One is in the [[Dugout Inn]], on the shelves behind the bar.
+** One is in Polly's house at [[Choice Chops]], on an end table opposite the entrance.
+** One is outside [[Sheng Kawolski's house]], on the metal shelves to the left of the entrance.
+* Eight [[Nuka-Cherry (Fallout 4)|Nuka-Cherrys]] are found throughout the city:
+** Three are in Kellogg's house, in the hidden room.
+** Three are in the Dugout Inn, with two on the shelves behind the bar, and the third under the bar.
+** One is in Myrna's house at Diamond City Surplus, on a table near the first-floor entrance.
+** One is in Doc Crocker's house, on the wooden shelves to the left of the first-floor entrance.
+* Three [[Join the Railroad]] holotapes are found throughout the city:
+** One is in Abbot's house, on the metal shelves opposite the entrance.
+** One is in the Dugout Inn, on a nightstand in the bedroom opposite the kitchen.
+** One is in Fallon's Basement, on the dresser on the upper platform.
+* [[Gwinnett ale brewing subroutines]] holotape - In the Colonial Taphouse, on a shelf under the bar.
+* ''[[RobCo Fun (Fallout 4)|RobCo Fun]]'' with the [[Zeta Invaders (Fallout 4)|Zeta Invaders]] mini-game holotape - In Valentine Detective Agency, on the desk in the back.
+* ''[[Live & Love (Fallout 4)|Live & Love]]'' issue #9 - In the schoolhouse, near the beds on the first floor.
+* [[Mini nuke (Fallout 4)|Mini nuke]] - In Arturo's house at Commonwealth Weaponry, on a table opposite the bed on the first floor.
+* [[Big Boy]], a unique [[Fat Man (Fallout 4)|Fat Man]] - Sold by Arturo Rodriguez.
+* [[Old Faithful]], a unique [[Laser gun (Fallout 4)|laser pistol]] - Sold by Arturo Rodriguez.
+* [[Protector's armor]] - Sold by Arturo Rodriguez.
+* [[Rockville Slugger]] - Sold by Moe Cronin.
+* [[Champion armor|Champion chest piece and right arm]] - Sold by Becky Fallon.
+* [[Hazmat suit (Fallout 4)|Hazmat suit]] - Often sold by Becky Fallon.
+* [[Wastelander's armor|Wastelander's chest piece]] - Sold by Myrna or Percy.
+* [[Geneva's ensemble]] - Worn by Geneva.
+* [[Red leather trench coat]] and [[press cap]] - Both worn by Piper Wright.
+
+==Related quests==
+{{Columns|3|
+* [[Jewel of the Commonwealth]]
+* [[Unlikely Valentine]]
+* [[Getting a Clue]]
+* [[Confidence Man]]
+* [[Diamond City Blues]]
+* [[Out in Left Field]]
+* [[Painting the Town]]
+* [[Story of the Century]]
+* [[The Big Dig]]
+* [[The Devil's Due]]
+* [[The Disappearing Act]]
+* [[The Gilded Grasshopper]]
+* [[The Marowski Heist]]
+* [[Political Leanings]]
+* [[In Sheep's Clothing]]
+* {{cut}} [[Off the Grid]]
+* ''[[Detective Case Files (Fallout 4)|Detective Case Files]]''
+* ''[[Botany Class]]''
+* ''[[Diamond City's Most Wanted]]''
+* ''[[Fly Fishing]]''
+* ''[[Home Plate]]''
+* ''[[Nuka Cola Needs]]''
+* ''[[Pool Cleaning]]''
+* ''[[Brother Against Brother]]''
+* ''[[Wedding Day]]''
+* [[Taking out the Trash]] {{Icon|FO4NW}}
+* [[Collaring Outside the Lines]] {{Icon|FO4NW}}
+* [[Way Back Home (quest)|Way Back Home]] {{Icon|FO4CC}}
+}}
+
+==Notes==
+* The first time one enters Diamond City, Mayor McDonough can be found standing on a podium near [[the Wall]] where he gives his [["I am not a synth" speech]] and praises the Wall.
+* According to [[Nick Valentine]], during "one summer" sometime in the past, the settlement's Upper Stands district suffered a partial takeover by an unspecified nest of mutated insects; he admits to finding the whole affair humorous.<ref>[[Nick Valentine]]: ''"{{tooltip|A nest of these things set up one summer in Diamond City's Upper Stands. I don't think I've ever laughed so hard.|Walking through an area with mutated insects. / Amused}}"''<br />([[CompanionNickValentine.txt/COM#1005|Nick Valentine's companion dialogue]])</ref>
+* After the [[Sole Survivor]] finishes the quest [[Jewel of the Commonwealth]], the front gate remains raised. By using a [[Jet pack (Fallout 4)|jet pack]] (or console commands if on PC), one can reach the platform with the crane arms above. There, one can interact with either crane, which will instantly reset the gate to its original position and then slowly raise it again.
+* If the Sole Survivor completes the main quest line for a [[Fallout 4 factions|major faction]], all the flags in the city will be replaced with the faction's flag, and members of that faction will be wandering the city.
+* If [[the Institute]] ending is chosen, Gen 1 synths will be found in the market. If the Sole Survivor communicates with them, they state they're in the city to spread the presence of the Institute. [[Diamond City security]] will explain that the synths suddenly appeared, but as they weren't causing any trouble, they were allowed to stay. Some synths will be crafting weapons or armor, while others may be browsing the stores in the market. Myrna, who previously seemed to have an aversion to synths, allows them to browse her store, and will no longer comment about hating synths.
+* On the in-game dates of Halloween and Christmas, the market is decorated appropriately for the corresponding holiday. On Halloween, the decorations include banners, plastic pumpkins, and paper cutouts of cats, skeletons, and pumpkin men. The Christmas decorations consist of strings of colorful lights and Christmas trees. Furthermore, the Christmas decorations will be displayed from Christmas day through New Year's Eve. However, in order for these decorations to appear, the Sole Survivor must visit Diamond City at least once on Christmas Day; otherwise, the decorations will not appear on any of the subsequent days.
+* Four baseball bases around the city are labeled with tally marks as home plate, first base, second base, and third base; Diamond City security will occasionally encourage the Sole Survivor to run the bases, hinting that doing so would be worthwhile. Starting and ending at home plate, running over each of the bases in order will grant the [[Homerun!]] trophy/achievement. Also, the city's street names are named after their respective bases, including Home Street.
+* There are two wanted posters in the city: one is next to Swatters, and another is just inside the Dugout Inn. Upon reading the posted notices, both assign the same [[Diamond City's Most Wanted|radiant quest]] tasking the Sole Survivor with killing a raider, ghoul, or super mutant marked on the map at a randomly selected location. Although the notice indicates there is no reward except what is looted from the targets' corpses, some quest completion XP will be granted upon killing the marked enemy. A new bounty will appear on the posters as soon as the current one is complete.
+* There is a [[hidden diner]] just outside Diamond City; see that location page for details on how to access the area and its contents. Heading west from the diner along the edge of the Diamond City roof leads to the upper section of the entrance gate (near a rubble-filled area with a skeleton, two [[Ammo box (Fallout 4)|ammo boxes]], and a [[First aid (Fallout 4)|first aid box]]). From there, careful jumping or use of a jet pack provides access to one of the large yellow beams holding the main gate in place, which may be activated to close the gate. The gate will not immediately close; the player character will need to first enter an interior cell for the gate to properly close. Once closed, the player character can open the gate from the ground by simply activating it.
+* Climbing the partially destroyed building outside the northwest corner of Diamond City and using a jet pack to reach the city roof affords access to a [[Duffle bag (Fallout 4)|duffle bag]] and an [[Wooden crate (Fallout 4)|explosives box]] to the south. Other minor loot is found on the east side of the city roof accessible by jet pack, including a [[large toolbox]] near a skeleton, a [[Cooler (Fallout 4)|cooler]], and two [[Stimpak (Fallout 4)|stimpaks]] and a dose of [[Addictol (Fallout 4)|Addictol]] on a crate.
+* Despite ghouls being banned from Diamond City, if [[John Hancock|Hancock]] or [[Billy Peabody]], an intelligent child ghoul found during the quest [[Kid in a Fridge]], is taken to the city, they will be allowed inside. [[Edward Deegan]] may also be encountered inside the Dugout Inn to initiate the quest [[Special Delivery]].
+* When approaching Diamond City for the first time, it is possible to find the security forces and turrets fighting against [[Super mutant (Fallout 4)|super mutants]] at the [[Brookline building]]. The player is free to assist, but if they do not, talking to patrolling security soon after may result in a comment about the player not wanting to get involved.<ref>[[Diamond City security officer|Diamond City security]]: ''"Not eager to get into a fight with mutants, huh? *sigh* I guess I can't blame ya."''<br />([[EncSecurityDiamondCity.txt#408|Diamond City security's dialogue]])</ref> On the other hand, they will also thank the player if they chose to help. The super mutants and guards are respawning, so they may fight repeatedly, but the guards' comments do not repeat.
+
+===Companion comments===
+* When at this location, [[Fallout 4 companions|companions]] make comments, which are activated at the entrance after coming through the main gate.
+{| class="va-table va-table-full mw-collapsible"
+! colspan="2" | Location comments
+|-
+! style="width: 15%;" | Character
+! style="width: 85%;" | Comment
+|-
+| [[Cait]]
+| "If we're looking for some action, I'm bettin' we'll find it here."
+|-
+| [[Codsworth]]
+| "{{Tooltip|So this is the famous Diamond City. I suppose I hoped to find more of a gem than a dusty home base. Civilization "in the rough" if you will!|Neutral}}"
+|-
+| [[Curie]]
+| "Are we going to see this baseball game? How exciting!"
+|-
+| [[Danse]]
+| "It's a shame these people have to live in fear, sheltering in this old stadium when all those perfectly good buildings are still standing outside."
+|-
+| [[Deacon]]
+| "Diamond City. Watch what you say. If the Institute chose one place to infiltrate - we're walking right into it."
+|-
+| [[John Hancock]]
+| "{{Tooltip|Diamond City, huh? You know they ain't real fond of Ghouls in this town.|Neutral}}"
+|-
+| [[Robert MacCready]]
+| "Haven't been to Diamond City in years, but I'll tell you... nothing's changed."
+|-
+| [[Nick Valentine]]
+| "{{Tooltip|Even good people do crazy things when they're scared. Ought to be Diamond City's motto.|Neutral}}"
+|-
+| [[Piper Wright]]
+| "{{Tooltip|It's big, loud, full of corrupt officials and brown-nosing citizens. But it's home.|Neutral}}"
+|-
+| [[Preston Garvey]]
+| '''Before [[In Sheep's Clothing]]:'''<br>"{{Tooltip|Mayor McDonough has always been against the Minutemen. I never quite understood why.|Disgust}}"<hr>'''After In Sheep's Clothing:'''<br>"{{Tooltip|Things are looking up around here now that McDonough's gone.|Confident}}"
+|-
+| [[Strong]]
+| "Stinks like humans here."
+|-
+| [[X6-88]]
+| "{{Tooltip|Good place to stock up on supplies, if you can stand the smell.|Disdain}}"
+|}
+
+==Appearances==
+Diamond City appears in ''[[Fallout 4]],'' ''[[Fallout Shelter Online]]'', and ''[[Winter of Atom]]''.  It is mentioned in [[Zoe's diary]] in the ''[[Automatron (add-on)|Automatron]]'' [[Fallout 4 add-ons|add-on]]<ref>[[Zoe's diary]]</ref> and by [[Lizzie Wyath]] in the ''[[Nuka-World (add-on)|Nuka-World]]'' add-on.<ref>The [[Sole Survivor]]: ''"Wonderful."''<br />[[Lizzie Wyath]]: ''"{{Tooltip|So, first up, something to manipulate a target. It's a homemade distillation brewed to mimic human flight pheromones.|Neutral}} {{Tooltip|Toss one these grenades at the feet of your target and convincing the wary settler suddenly becomes a much simpler affair.|Amused}} {{Tooltip|Now, to function effectively, I had to make the formula... precise...|Adding a caveat you're not proud of. / Neutral}} {{Tooltip|... so it's not going to work on people in any of the big towns like Bunker Hill or Diamond City nor on caravaners. But for your purposes, hitting settlements out in the Commonwealth, it ought to give you a serious edge.|Neutral}}"''<br />([[DLC04LizzieWyath.txt|Lizzie Wyath's dialogue]])</ref> It is also mentioned in a question in the ''[[Fallout Shelter]]'' weekly quest [[Game Show Gauntlet]].
+
+==Behind the scenes==
+* Diamond City is modeled on the real-world [[wikipedia:Fenway Park|Fenway Park]]. For example, the Wall is based on the real-world location of "[[Wikipedia:Green Monster|the Wall]]" or the "Green Monster," popular nicknames for the 37-foot (11.33-meter) left-field wall at Fenway Park. Both the in-game and real-world versions of the Wall feature a manual scoreboard. In the real-world Fenway Park, there is also a large Coca-Cola sign approximately in the same location and style as the Nuka-Cola sign in the game. Likewise, the [[Mass Fusion (company)|Mass Fusion]] billboard mounted on a building behind the Wall mirrors the placement of a large real-world advertisement for the Citgo gasoline company made of neon lights. The real sign was rigged so that it could light up the letters C, IT, and GO in sequence ("See it go") when a home run was hit. Finally, there is a single red seat in the northeast bleachers near the GNN sign, representing the "Lone Red Seat" where Ted Williams hit the farthest ball in Fenway Park history in 1946, 502 feet from home plate.
+* Quest designers who contributed to the writing of Diamond City as a whole included [[William Shen]], [[Liam Collins]] and [[Emil Pagliarulo]], who also worked on the Diamond City companions [[Piper Wright]] and [[Nick Valentine]].<ref group="Non-game">[https://www.youtube.com/live/PsOjwbwA-X4?feature=shared&t=655 Design Leadership with William Shen - Indie Game Lunch Hour (10:55)]</ref>
+* Artist [[Nathan Purkeypile]] designed much of Diamond City's layout, lighting, and cluttering.<ref group="Non-game">[https://twitter.com/NPurkeypile/status/1184889321666596864 Nate Purkeypile on Twitter]: ''"Various settlements I have made on the Fallout series over time. / Also, to clarify, I did the layout, lighting and cluttering. So not just the world art side of things. I enjoy thinking about how a city is laid out and functions. Designers handled the actual NPCs, quests and dialogue."''</ref><ref group="Non-game">[https://www.artstation.com/artwork/0XQWYy ArtStation - Portfolio, Nathan Purkeypile]</ref> It was the first location he worked on for the game, as the developers knew from the beginning that they wanted iconic stadium lights, and that the main quest would point towards the stadium as a "beacon" or landmark that could help the player navigate the Boston area.<ref group="Non-game" name="Fenway2">[https://youtu.be/QKn9yiLVlMM?t=4261 The History of Bethesda Game Studios] - [[Nathan Purkeypile]]: ''"That was designed to be that way from the start, like, that was the very first thing I worked on on {{sic}} Fallout 4, was starting out building Fenway. From the beginning, we knew we wanted, like, those stadium lights and... we knew the player was going to have, like, their first quest pointing towards that. So, I always wanted this beacon. I always like to build worlds in a way where you have these landmarks that you can help orient yourself with, too, and that way, you don't have to pull up the map all the time, like 'where the hell am I?'"''</ref>
+** Purkeypile also implemented the seasonal decorations seen in Diamond City, a feature he had in mind since the first designs for Diamond City were created in 2011.<ref group="Non-game">[https://web.archive.org/web/20220902171513/https://mobile.twitter.com/NPurkeypile/status/665366275326156802 Nate Purkeypile on Twitter]: ''"Holidays were already on my list of things to do when I started building the DC back in 2011, heh. It was important. (to me)"''</ref>
+** In designing locations like Diamond City, Purkeypile aimed to include individual, personalized parts of the city to make it feel lived-in, rather than just a backdrop. He also was specific in his intention to include all of the [[Diamond City market]] vendors in one place so the player would not have to move between different interior cells. In general, Purkeypile's philosophy was to think about the design as if he was a resident of that location, which led to giving visual representations of things in the residents' daily lives like power and water.<ref group="Non-game">[https://www.youtube.com/shorts/SploZAK7b4E "Nate Purkeypile | Wasteland Jamboree 2026" by AtlasOmnicorp]</ref>
+* Atop the press box serving as the mayor's office above the main entrance are five red flags reading "World Series Champions" with the years [[wikipedia:1903 World Series|1903]], [[wikipedia:1912 World Series|1912]], [[wikipedia:1915 World Series|1915]], [[wikipedia:1916 World Series|1916]], and [[wikipedia:1918 World Series|1918]]. Banners displaying these years also hang from the stands at intervals on the south and west sides of the stadium. In the ''Fallout'' universe, the team never won the World Series again after 1918, and the [[wikipedia:Curse of the Bambino|Curse of the Bambino]] was never broken. In the real world, the Red Sox finally won the World Series after an 86-year drought in 2004.
+* The team's retired numbers in the game, as seen on the bleachers below the Nuka-Cola sign, were 1, 4, 6, 11, 13, 21, and 33. The first three of those numbers are equal to retired numbers of the [[Wikipedia:Boston Red Sox|Boston Red Sox]], and belong to [[Wikipedia:Bobby Doerr|Bobby Doerr]], [[Wikipedia:Joe Cronin|Joe Cronin]] and [[Wikipedia:Johnny Pesky|Johnny Pesky]], respectively. Diamond City resident [[Moe Cronin]] also shares his last name with Joe Cronin.
+* At one point in development, Diamond City was intended to have an additional business, "Safe at Home Hotel and Bar". The business appears on an early placeholder texture for the city's signs, and proper texture for the business's signage can be found in the game's texture archives.
+* Among the game's texture files for Diamond City is a cropped image of the real-world Fenway Park and its surroundings from a satellite mapping service, labeled as "TestLayout01." This image is likely a leftover from very early development, when the layout of Diamond City was still being determined.
+* The cell for Diamond City still exists in the files of ''[[Fallout 76]]'', but it is empty.
+* Diamond City also appears in ''Minecraft'' as a location in the cross-promotional [[Fallout Mash-Up (Minecraft)|Fallout Mash-Up Pack]].
+
+==Bugs==
+* {{Platforms|pc,xboxone}} Sometimes, when using the exterior lift from the mayor's office, then activating the second button before the elevator reaches the bottom, the guard rail will extend as if the player were to disembark, then retract upon arrival as if the player is still riding the elevator. Activating the elevator and leaving Diamond City, or entering a building before the elevator stops moving and reloading the game, may fix this. {{Verify|verified}}
+* {{Platforms|pc}} Sometimes, when using the elevator to the mayor's office with a companion, the companion may be transported to the green trash can at the base of the main entrance stairs in Diamond City, and become stuck there. Walking outside of Diamond City to the Fens (manually, without fast-travel) will sometimes free the companion in this situation. Using the console command {{Console|moveto.player}} after selecting the companion's refID can also rectify this issue. {{Verify|verified}}
+* {{Platforms|pc,ps4}} Any items placed in the mailboxes, including the one in front of the Sole Survivor's Home Plate residence, will be displayed as owned. Stealing will then be the only way to access the items. {{Verify|verified}}
+* {{Platforms|ps4,xboxone}} After completing the quest [[Unlikely Valentine]], two Triggermen may spawn in Diamond City each time you travel to the city. Most of the civilians in Diamond City will attack the mobsters. There is currently no fix for this issue. {{Verify|verified}}
+
+==Gallery==
+<gallery widths=200>
+FO4 DC Exterior 6.jpg|Exterior
+DiamondCityEntrance.png|Exterior
+DiamondCity Approach.png|Exterior
+FO4 DC Exterior 4.jpg|Exterior
+FO4 DC Exterior 1.jpg|Exterior sign
+FO4 RR wall art (2).jpg|Exterior sign
+FO4 DC Exterior 5.jpg|Exterior sign
+FO4 DC Exterior 2.jpg|Exterior security
+FO4 DC Exterior 3.jpg|Exterior security
+FO4 Diamond City Close Gate Secret.jpg|Main gate beam from above (left); main gate closed (right)
+DiamondCityMayor-Fallout4.jpg|Mayor's office
+FO4 Diamond City Geneva's desk.png|Mayor's office
+FO4 Diamond City Mayors office overlook.jpg|Mayor's office view
+FO4 DC Infield 7.jpg|Entrance stairs
+DiamondCityStands-Fallout4.jpg|Upper stands
+FO4 DC Infield 1.jpg|First Street
+FO4 D City signs 2.png|Second Street
+FO4 D City signs 3.png|Third Street
+DiamondCityStreet-Fallout4.jpg|Third Street
+Fo4 D City signs home.png|Home Street
+FO4 DC Infield 2.jpg|Home Street
+FO4 DC Infield 5.jpg|Home Street
+Fo4 D city base 1.png|First base
+Fo4 D city base 2.png|Second base
+Fo4 D city base 3.png|Third base
+FO4 DC Infield 6.jpg|Third base
+FO4 D City bases home 2.jpg|Home plate
+FO4 D City bases home.jpg|Home plate
+Fo4 DiamondCity Inside.png|Street scene
+DiamondCityMain.png|Market by day
+DiamondCity AtNight.png|Market by night
+Diamond City Christmas style FO4.png|Market with Christmas décor
+Diamond City Halloween style FO4.png|Market with Halloween décor
+Diamond City market centre Halloween style FO4.png|Market with Halloween décor
+Diamond City GroundView.png|Power Noodles
+FO4 DC Infield 3.jpg|Swatters sign
+FO4 DC Infield 4.jpg|Moe Cronin
+DiamondCityStage-Fallout4.jpg|Northern area
+FO4 DC Outfield 2.jpg|Northern area
+FO4 DC Outfield 3.jpg|Northern area
+FO4 DC Outfield 1.jpg|The Wall
+FO4 DC Boston logo.jpg|Boston logo
+FO4 DC Left field foul pole.jpg|Left-field foul pole
+FO4 DC Right field foul pole.jpg|Right-field foul pole
+FO4_red_seat.jpg|"Lone Red Seat"
+FO4 DC Outfield numbers.jpg|Retired numbers
+FO4 DC Banner 2.jpg|1903 banner
+FO4 DC Banner 1.jpg|1912 banner
+FO4 DC Banner 3.jpg|1915 banner
+FO4 DC Banner 4.jpg|1916 banner
+DiamondCity-Diner-Fallout4.jpg|Hidden diner
+FO4 Street sign Ivy Leag bridge.png|Street sign
+Armor workbench east of Diamond City.jpg|[[Armor workbench (Fallout 4)|Armor workbench]]
+BaseballBases01.png|Base texture file
+Safe At Home Signage.png|Cut signage textures for the "Safe at Home Hotel and Bar"
+FOSO Diamond City.png|Diamond City visitable in chapter 4 of ''Fallout Shelter Online''
+</gallery>
+
+===Concept art===
+<gallery widths="200">
+Art of Fallout 4 Diamond City.png|From [[wikipedia:E3 2015|E3 2015]] and ''[[The Art of Fallout 4]]''
+FO4 E3 Diamond city Concept.png
+Diamond City panorama.png
+Fo4-diamond-city-concept.png
+Diamond City concept art.png
+Diamond City color studies.png
+Diamond City outside.png
+Fo4-diamond-city-concept2.png
+FO4 Art book D City alley.png
+Diamond City TestLayout01.png|Development leftover from the game's texture archives, labeled "TestLayout01"; likely used as a reference for developing the city's layout.
+</gallery>
+
+==References==
+{{Ref box}}
+'''''[[Fallout: The Roleplaying Game]]'''''
+{{References|group="RPG"}}
+'''Non-game'''
+{{Ref box|Non-game}}
+
+{{Navbox Diamond City}}
+{{Navbox locations FO4}}
+
+[[Category:Diamond City| ]]
+
+[[de:Diamond City]]
+[[es:Diamond City]]
+[[fr:Diamond City]]
+[[hu:Gyémántváros]]
+[[it:Diamond City]]
+[[ja:Diamond City]]
+[[ko:다이아몬드 시티]]
+[[pl:Diamond City]]
+[[pt:Diamond City]]
+[[ru:Даймонд-сити]]
+[[uk:Даймонд-Сіті]]
+[[zh:鑽石城]]

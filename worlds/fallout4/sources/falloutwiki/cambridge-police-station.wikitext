@@ -1,0 +1,178 @@
+{{Infobox location
+|games            =FO4
+|type             =police station
+|image            =Cambridge Police Station.png
+|map marker       ='''Cambridge Police Station'''
+|map marker image =FO4 map Cambridge Police.jpg
+|local map        =Cambridge Police Station local map.png
+|part of          =[[Cambridge]]
+|sections         =
+|crafting         =[[Power armor station (Fallout 4)|Power armor station]] (outside)
+|leaders          =[[Danse|Paladin Danse]]
+|factions         =[[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]
+*[[Recon Squad Gladius]]
+|residents        =[[Haylen|Scribe Haylen]]<br />[[Rhys|Knight L. Rhys]]
+|quests           =See [[#Related quests|below]]
+|terminal         =[[Cambridge Police Station terminal entries]]
+|cell name        =CambridgePDExt<br />CambridgePDExt02<br />POIBoS101 (bridge)<br />CambridgePD01 (interior)<br />POIJS018 (pier southwest)
+|refid            ={{ID|00dfc6}}<br />{{ID|00dfc7}}<br />{{ID|00dfc8}} (bridge)<br />{{ID|01fa25}} (interior)<br />{{ID|00dfe9}} (pier southwest)
+}}
+
+{{Quotation|The old Cambridge Police Station has been occupied by the Brotherhood of Steel, and now serves as an important listening post and resupply depot.|[[Fallout 4 loading screens]]}}
+
+The '''Cambridge Police Station''' is a [[Fallout 4 locations|location]] within [[Cambridge]] in [[the Commonwealth]] {{in|Fo4}}.
+
+==Background==
+===Pre-War===
+Before the [[Great War]], the station was shared between Cambridge law enforcement and the [[Boston Police Department]], the latter consisting of [[Jonathan Widmark|Captain Jonathan Widmark]] and his team. Widmark was working on taking down crime boss [[Eddie Winter]] as part of [[Operation Winter's End (police task force)|Operation Winter's End]]. He chose the Cambridge station as a base of operations outside Boston as he suspected the Boston Police Department was being compromised by Winter's informants.<ref>[[Operation Winter's End]]</ref>
+
+===Post-War===
+The station is currently being used as the forward base of operations for the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]] [[Recon Squad Gladius]]. Sometime after [[Timeline (2250-2300)#2280|2280]],<ref>[[Danse|Paladin Danse]]: "''{{Tooltip|It might surprise you to learn that my recon team isn't the first to visit the Commonwealth. Over the last seven years, two other teams were sent here by the Brotherhood to gather technology. The first team's mission was a huge success. They came back with crates full of pre-war artifacts and historical documents. The second wasn't so fortunate. Shortly after they arrived, we lost contact with them and they haven't been heard from since.|re-record, you are running along on the way to a location}} {{Tooltip|As far as my team goes, we've lost four good men to this godforsaken wasteland. We've been a target from the moment we arrived.|re-record, you are running along on the way to a location RE-RECORD PLEASE - match voice ref in 00192E67_2}} {{Tooltip|But despite our setbacks, I don't intend to give up and head home... or end up missing.|re-record, you are running along on the way to a location}}''"<br />([[BoSPaladinDanse.txt|Paladin Danse's dialogue]])</ref> the Brotherhood of Steel's Recon Squad Gladius, led by [[Danse|Paladin Danse]], traveled for several months across the [[East Coast]] from the [[Capital Wasteland]] with the goal of gathering pre-War technology to salvage as well as locating clues related to the disappearance of a previous recon squad, [[Recon Squad Artemis]]. However, their arrival was met with frequent hostile encounters from local threats, such as [[Raiders (Fallout 4)|raiders]],<ref>[[Cambridge Police Station terminal entries#Log 012287-1|Cambridge Police Station terminal entries; Gladius personnel terminal, Paladin Danse personal logs, log 012287-1]]</ref> that forced them to re-route through Cambridge. They then discovered and garrisoned the intact police station as an outpost due to its stockpile of supplies and ammunition.<ref>[[Cambridge Police Station terminal entries#Log 022287-2|Cambridge Police Station terminal entries; Gladius personnel terminal, Paladin Danse personal logs, log 022287-2]]</ref> Though they had hoped to utilize the station's long-range transmission equipment to reconnect with Brotherhood leadership in [[the Citadel]], an assault by [[Super mutant (Fallout 4)|super mutants]] damaged it, and it is now in need of repairs.<ref>[[Cambridge Police Station terminal entries#Log 102287-7|Cambridge Police Station terminal entries; Gladius personnel terminal, Paladin Danse personal logs, log 102287-7]]</ref> Furthermore, the heavy infestation of [[Feral ghoul (Fallout 4)|feral ghouls]] around Cambridge meant that the squad was constantly on alert for attack, with the latest claiming the life of [[Keane|Knight Keane]],<ref>[[Cambridge Police Station terminal entries#Paladin Danse Personal Logs|Cambridge Police Station terminal entries; Scribe Haylen's terminal, medical files, Medical File KN-100K [Deceased] ]]</ref> and leading to [[Rhys|Knight Rhys]] being injured while Paladin Danse had to hold off the attacking hordes alone.<ref>Events of [[Fire Support]] in ''Fallout 4''</ref>
+	
+Should the [[Sole Survivor]] arrive at the station, they will find it under heavy attack from a large horde of [[Feral ghoul (Fallout 4)|feral ghouls]], and can assist the Brotherhood soldiers in ending the siege. Once the attack is over, the player character can talk to Paladin Danse. If they agree to help him, the quest [[Call to Arms]] is started, and the station will become accessible. Upon entering, one will discover that the station is mostly in ruins. If [[Shadow of Steel]] is started, the station receives reinforcements from [[the Prydwen|the ''Prydwen'']] and will be refitted into an official outpost. It is the largest Brotherhood outpost in the Commonwealth, apart from the [[Boston Airport]] where the ''Prydwen'' is stationed.
+
+==Layout==
+===Exterior===
+Heading south from [[College Square]], the station will be on the right, with a makeshift barricade on the perimeter. Going through the closest gap in the barricade then turning right before the steps up to the station entrance, one will see an [[Ammo box (Fallout 4)|ammo box]]. A nearby gate to the west leads out of the defended area to an alley on the north side of the building.
+
+To the east is a stairway to the outer barricade gantry. On the gantry, the body of Knight Keane and a feral ghoul can be found, along with two ammo boxes and a [[First aid (Fallout 4)|first aid box]]. Exiting the barricade to the south and turning right leads to the motor pool (garage) on the south side of the building, which can only be opened from inside the station.
+
+===First floor===
+Upon entering through the main entrance, a short stairway leads up to the station's reception area. Immediately in front is the station's reception desk. On the east side of the room is the [[Cambridge Police Station terminal entries|Gladius personnel terminal]]. Three [[Sleeping bag (Fallout 4)|sleeping bags]], one for each surviving member of the Gladius squad, can be used by the Sole Survivor.
+
+Along the northern wall of the reception area is a doorway to the left and a hole in the wall to the right. The doorway leads to the stairs up to the roof exit, and the hole in the wall opens into a small room with a couch against the opposite wall. After the Brotherhood of Steel's reinforcements arrive, this room will be converted into a barracks, with two [[Bed (Fallout 4)|beds]] as well as a [[Chemistry station (Fallout 4)|chemistry station]] where the couch was originally placed.
+
+The southern door out of the reception area leads to the office area. To the east past a set of [[File cabinet (Fallout 4)|file cabinets]] are two small rooms: a restroom to the left, and the police chief's office to the right. The chief's office contains a desk with the Advanced-locked recon data terminal (after the Brotherhood reinforcements arrive) and an Expert-locked safe near a bank of file cabinets.
+
+Through the western door of the office area is a corridor, with the lockup containing three cells and a storage closet at the northern end; a lockup terminal appears here after the Brotherhood reinforcements arrive. The other two rooms to the west along the corridor are the interrogation room and the evidence room, the latter containing the Novice-locked evidence terminal. Beyond the door at the south end of the corridor is the stairwell down to the motor pool exit.
+
+===Motor pool===
+Inside the motor pool, a [[Power armor station (Fallout 4)|power armor station]] is against the western wall. On the southern wall is a set of shelves and cabinets, with a [[Weapons workbench (Fallout 4)|weapons workbench]] appearing after the Brotherhood reinforcements arrive. The button to open the motor pool door is to the left of the door itself. A [[Cooking station (Fallout 4)|cooking station]] will appear just outside the motor pool after the Brotherhood reinforcements arrive.
+
+===Roof===
+Upon leaving the building via the roof exit, there is a fence directly ahead. Moving slightly to the right and following the fence will lead to a short set of steps down to the helipad, which will be occupied by a [[Vertibird (Fallout 4)|vertibird]] after the Brotherhood's main forces arrive in the Commonwealth.
+
+Returning to the exit door and facing east, one can see the satellite post with a Brotherhood flag attached and a small collapsed outbuilding to its north. Passing between the exit door and the collapsed outbuilding, one can see another nearby rooftop to the north with a fire escape installed on the opposite end. Jumping to this rooftop will allow access to the fire escape and a return to ground level.
+
+==Notable loot==
+* [[Scribe Haylen's personal log]] - Holotape. Prior to Shadow of Steel, it is located on a small round table to the right through the hole in the northern wall of the reception area. After Shadow of Steel starts, the holotape is moved to a shelf in the office with the safe in the eastern corner.
+* [[Operation Winter's End]] - Holotape. In the evidence room, on the metal shelves closest to the file cabinets.
+* [[Fallout 4 keys#Cambridge Police Station key|Cambridge Police Station key]] - Taken from Paladin Danse's corpse if the player character kills him before entering the station after the initial fight with the ghouls.
+* [[BOS hood (Fallout 4)|BOS hood]] - Worn by Paladin Danse.
+* ''[[Guns and Bullets (Fallout 4)|Guns and Bullets]]'' issue #8 - Appears only after Shadow of Steel starts. The magazine will be inside the Expert-locked safe in the chief's office. If the player character had looted this safe before the Brotherhood reinforcements arrived, the safe will be locked and filled again after their arrival as though it had never been looted. One can also hack the Advanced-locked recon data terminal on the desk in the same room to unlock the safe.
+* [[Mini nuke (Fallout 4)|Mini nuke]] - Appears only after Shadow of Steel starts. The mini nuke will be on the roof, on top of a silver crate on the west side of the helipad.
+* [[Fallout 4 keys#Cambridge Police Station safe key|Cambridge Police Station safe key]] - Can be found at the main counter after completing [[The Molecular Level]].
+
+==Related quests==
+{{columns|3|
+* [[Call to Arms]]
+* [[Cleansing the Commonwealth]]
+* [[Fire Support]]
+* [[Quartermastery]]
+* [[Semper Invicta]]
+* [[Shadow of Steel]]
+* [[Precipice of War]]
+* [[Long Time Coming]] (optional objective)
+}}
+
+==Notes==
+* The interior of the police station is modified several times over the course of the main story. It is refurbished and reinforced by Brotherhood soldiers after Shadow of Steel starts. Various props and items, including spotlights, are added after The Molecular Level is completed. Rubble and damages will appear during and after [[Precipice of War]].
+* The safe in the eastern office can be unlocked using the Cambridge Police Station safe key; this applies to both versions of the safe, both the one before Shadow of Steel and the one holding the ''Guns and Bullets'' magazine afterwards. However, the key itself cannot be obtained until some time after Shadow of Steel.
+* It is possible to access the interior of the police station prior to completing the "Assist the Soldiers" segment of Fire Support by ordering a companion to "Inspect" the garage door button while viewing it through the broken window on the southern wall of the garage.
+* Danse explains that the police station was chosen as an outpost because Scribe Haylen detected "disturbing energy readings" in the area, which are short-lived and on a frequency indicating a high level of technology. Given the station's proximity to the [[C.I.T. ruins]], the signals in question are likely the teleportation of synths in and out of the Institute's underground facility.
+
+===Companion comments===
+When at this location, [[Fallout 4 companions|companions]] make comments which are activated at the outer barricade after starting [[Shadow of Steel]]/[[Reveille]] resulting in [[Brotherhood soldier (Fallout 4)|Brotherhood soldiers]] appearing there. [[Danse|Paladin Danse]] and [[Strong]] have no unique comments.
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Location comments
+|-
+! style="width: 15%;" | Character
+! style="width: 85%;" | Comment
+|-
+| [[Cait]]
+| {{Inline quote|{{Tooltip|Brotherhood of Steel, eh? These blokes pack some serious firepower.|Noticing some well maintained barricades. / Concerned}}}}
+|-
+| [[Codsworth]]
+| {{Inline quote|{{Tooltip|Someone sure was thorough when it came to proper defenses.|Impressed - Brotherhood of Steel barricades and defenses around the police station. / Impressed}}}}
+|-
+| [[Curie]]
+| {{Inline quote|Look at their technology. Can we talk to them?}}
+|-
+| [[Deacon]]
+| {{Inline quote|A Brotherhood of Steel base is up ahead. At the police station.}}
+|-
+| [[John Hancock]]
+| {{Inline quote|{{Tooltip|Hey. Hold up. We got company.|Noticing some well maintained barricades. / Neutral}}}}
+|-
+| [[Robert MacCready]]
+| {{Inline quote|{{Tooltip|Oh great, the Brotherhood of Steel. As if the day couldn't get any better.|Noticing some well maintained barricades. - sarcasm / Sarcastic}}}}
+|-
+| [[Nick Valentine]]
+| {{Inline quote|{{Tooltip|Let's hope they don't mistake us for Ghouls.|Noticing some well maintained barricades. / Neutral}}}}
+|-
+| [[Piper Wright]]
+| {{Inline quote|{{Tooltip|These weren't here... wait, are those Brotherhood markings?|Noticing some well maintained barricades. / Puzzled}}}}
+|-
+| [[Preston Garvey]]
+| {{Inline quote|{{Tooltip|We don't want to mess with these guys.|Urging caution, looking at a Brotherhood of Steel base / Worried}}}}
+|-
+| [[X6-88]]
+| {{Inline quote|{{Tooltip|I advice{{Sic}} that we not engage the Brotherhood here.|Urging caution, looking at a Brotherhood of Steel base}}}}
+|}
+
+==Appearances==
+The Cambridge Police Station appears only in ''[[Fallout 4]]''.
+
+==Behind the scenes==
+On the [[Cambridge Police Station terminal entries#Log 072287-5|Gladius personal terminal]], entry 072287-5 in [[Danse|Paladin Danse's]] personal logs notes that the team suffered a casualty at "grid reference A113." A113 is a well-known Easter egg that has appeared in many films produced by Pixar and Disney; the sequence itself is a reference to the graphic design and character animation teaching room numbered 'A113' in the California Institute of the Arts, where many members of both studios' creative teams received their educations.
+
+==Gallery==
+<gallery widths=200>
+FO4 Cambridge Police station exterior 1.png|Exterior
+FO4 Cambridge Police station exterior 3.png|Exterior
+FO4 Cambridge Police station exterior 2.png|Exterior
+CambridgeStation-Reception-Fallout4.jpg|Reception desk
+FO4 Cambridge Police station reception 3.png|Reception desk
+FO4 Cambridge Police station reception 1.png|Reception area
+FO4 Cambridge Police station reception 2.png|Reception area
+FO4 Cambridge Police station breakroom 1.png|Northern room before reinforcements
+FO4 Cambridge Police station breakroom 2.png|Northern room after reinforcements
+CambridgeStation-Desks-Fallout4.jpg|Office area after reinforcements
+CambridgeStation-Cells-Fallout4.jpg|Lockup
+CambridgeStation-Interrogation-Fallout4.jpg|Interrogation room
+FO4 Cambridge Police station evidence room 1.png|Evidence room
+FO4 Cambridge Police station evidence room 2.png|Evidence room
+FO4 Cambridge Police station motor pool stairs.png|Motor pool stairs
+FO4_Scribe_Haylen's_personal_log.png|[[Scribe Haylen's personal log]] holotape
+FO4_Operation_Winter's_End.png|[[Operation Winter's End]] holotape
+Guns and bullets bears location.jpg|Safe containing ''[[Guns and Bullets (Fallout 4)|Guns and Bullets]]'' issue #8
+FO4 Cambridge Police station motor pool1.png|Motor pool before reinforcements
+CambridgeStation-Garage-Fallout4.jpg|Motor pool after reinforcements
+FO4 Cambridge Police station motor pool2.png|Motor pool door and button
+FO4 Cambridge Police station rooftop 1.png|Roof
+FO4 Cambridge Police station rooftop 3.png|Roof
+FO4 Cambridge Police station rooftop 2.png|Roof
+FO4 Cambridge Police station rooftop 4.png|Roof
+Power armor station Cambridge PS.jpg|[[Power armor station (Fallout 4)|Power armor station]]
+VT lunchbox Cambridge police station.jpg|[[Vault-Tec lunchbox]]
+SignCambridgePD02 d.png|Sign texture file
+</gallery>
+
+==References==
+{{References}}
+
+{{Navbox locations FO4}}
+
+[[Category:Cambridge]]
+[[Category:Brotherhood of Steel locations‎ (Fallout 4)]]
+[[Category:Recon Squad Gladius]]
+[[Category:Police stations]]
+
+[[de:Polizeirevier Cambridge]]
+[[es:Comisaría de Cambridge]]
+[[fr:Commissariat de Cambridge]]
+[[pl:Posterunek Cambridge]]
+[[pt:Delegacia de Cambridge]]
+[[ru:Кембриджский полицейский участок]]
+[[uk:Кембриджський поліцейський відділок]]
+[[zh:劍橋警察局]]

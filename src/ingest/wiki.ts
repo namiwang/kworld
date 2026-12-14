@@ -11,10 +11,11 @@ import { KworldError } from "../core/types.ts";
 
 const fieldSpec = z.strictObject({
   prop: z.string().optional().describe("Property the field becomes."),
-  kind: z.enum(["text", "refs"]).optional().describe("refs: one claim per link; text: one claim per line of text."),
+  kind: z.enum(["text", "refs", "names"]).optional().describe("refs: one claim per link; text: one claim per line of text; names: each line is another name of the entity."),
   many: z.boolean().optional(),
   event: z.string().optional().describe("Make a timeline event of this type from the first year in the field."),
   title: z.string().optional().describe("Title of that event; {name} is the page title."),
+  effect: z.strictObject({ prop: z.string(), value: z.union([z.string(), z.number(), z.boolean()]) }).optional().describe("What that event changes on the page's entity."),
 });
 
 export const wikiConfigSchema = z.strictObject({
@@ -25,7 +26,7 @@ export const wikiConfigSchema = z.strictObject({
     license: z.string(),
   }),
   infoboxes: z.record(z.string(), z.strictObject({ type: z.string(), event: z.string().optional(), date: z.string().optional() })),
-  fields: z.record(z.string(), fieldSpec),
+  fields: z.record(z.string(), fieldSpec).describe("Keyed by field name, or by `<infobox kind>.<field>` when a field means different things in different infoboxes."),
   ignore: z.array(z.string()).optional(),
 });
 export type WikiConfig = z.infer<typeof wikiConfigSchema>;
@@ -214,7 +215,8 @@ export function extractWikiPage(cfg: WikiConfig, page: WikiPage, textPath: strin
   const kindCfg = box ? cfg.infoboxes[box.kind] : undefined;
   const key = page.title;
   const plainName = key.replace(/\s*\([^)]*\)$/, "");
-  const names = [...new Set([plainName, page.redirectedFrom].filter((n): n is string => !!n && n !== key))];
+  // A title with a disambiguating suffix keeps it: "The Institute (location)" must not answer to "The Institute".
+  const names = [page.redirectedFrom].filter((n): n is string => !!n && n !== key);
   const payload: Record<string, unknown> = {};
   const claims: NonNullable<ClaimsFile["claims"]> = [];
   const events: NonNullable<ClaimsFile["events"]> = [];
@@ -228,7 +230,7 @@ export function extractWikiPage(cfg: WikiConfig, page: WikiPage, textPath: strin
 
   for (const [field, raw] of box?.fields ?? []) {
     if (PRESENTATION.test(field) || cfg.ignore?.includes(field)) continue;
-    const spec = cfg.fields[field];
+    const spec = cfg.fields[`${box!.kind}.${field}`] ?? cfg.fields[field];
     const items = fieldItems(raw);
     if (!spec) {
       const text = items.map((i) => (i.note ? `${i.text} (${i.note})` : i.text)).join("; ");
@@ -238,7 +240,20 @@ export function extractWikiPage(cfg: WikiConfig, page: WikiPage, textPath: strin
     const quote = quoteFor(field);
     if (spec.event) {
       const when = toEdtf(items.map((i) => `${i.text} ${i.note ?? ""}`).join(" "));
-      if (when) events.push({ type: spec.event, title: (spec.title ?? `{name}: ${field}`).replace("{name}", plainName), time: when, about: key, ...(quote ? { quote } : {}) });
+      if (when) {
+        events.push({
+          type: spec.event,
+          title: (spec.title ?? `{name}: ${field}`).replace("{name}", plainName),
+          time: when,
+          about: key,
+          ...(spec.effect ? { effects: [{ subject: key, ...spec.effect }] } : {}),
+          ...(quote ? { quote } : {}),
+        });
+      }
+    }
+    if (spec.kind === "names") {
+      for (const item of items) if (item.text && item.text.length <= 40 && !names.includes(item.text) && item.text !== key) names.push(item.text);
+      continue;
     }
     if (!spec.prop) continue;
     const many = spec.many ?? spec.kind === "refs";

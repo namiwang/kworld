@@ -1,0 +1,96 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/nick-valentine
+  kind: wiki
+  title: Nick Valentine
+  work: falloutwiki
+  text: sources/falloutwiki/nick-valentine.wikitext
+  url: https://fallout.fandom.com/wiki/Nick_Valentine
+  license: CC BY-SA 3.0
+  revision: "4761316"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Nick Valentine
+    id: nick-valentine
+    type: Person
+    names:
+      - Nicky
+      - Nicholas
+    summary: Nick Valentine is a synth residing in Diamond City in the Commonwealth in 2287, solving cases as the owner and sole detective of Valentine Detective Agency. He appears as a possible companion of the Sole Survivor and is expanded upon in the Far Harbor add-on.
+    payload:
+      falloutwiki:
+        former occupation: Handyman
+        age: 200+ (personality construct); 100+ (synth body)
+        age verified: yes
+        quests: Unlikely Valentine; Getting a Clue; Reunions; Dangerous Minds; Long Time Coming
+        height: "1.00"
+        level: 10→99
+        aggression: Aggressive
+        confidence: Foolhardy
+        assistance: Helps Allies
+        categories:
+          - Fallout 4 synth characters
+          - Fallout 4 companions
+          - Far Harbor synth characters
+          - "Fallout: The Board Game companions"
+          - Diamond City characters
+          - "Fallout: Wasteland Warfare characters"
+          - Fallout Shelter characters
+          - Fallout Shelter Online characters
+        infobox: character
+claims:
+  - subject: Nick Valentine
+    prop: race
+    value: Synth
+    qualifiers:
+      note: Gen 2 prototype
+    quote: "[[Synth]] ([[Synth#Second generation|Gen 2]] prototype)"
+  - subject: Nick Valentine
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Nick Valentine
+    prop: memberOf
+    ref: The Institute
+    soft: true
+    qualifiers:
+      note: formerly
+    rank: deprecated
+    quote: "[[The Institute]] (formerly)<br>[[Valentine Detective Agency]]<br />[[Sole Survivor]] (optional)"
+  - subject: Nick Valentine
+    prop: memberOf
+    ref: Valentine Detective Agency
+    soft: true
+    quote: "[[The Institute]] (formerly)<br>[[Valentine Detective Agency]]<br />[[Sole Survivor]] (optional)"
+  - subject: Nick Valentine
+    prop: memberOf
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[The Institute]] (formerly)<br>[[Valentine Detective Agency]]<br />[[Sole Survivor]] (optional)"
+  - subject: Nick Valentine
+    prop: occupation
+    value: Detective
+    quote: Detective<br />[[Fallout 4 companions|Companion]]
+  - subject: Nick Valentine
+    prop: occupation
+    value: Companion
+    quote: Detective<br />[[Fallout 4 companions|Companion]]
+  - subject: Nick Valentine
+    prop: relative
+    ref: DiMA
+    soft: true
+    quote: '[[DiMA]] - "brother"'
+  - subject: Nick Valentine
+    prop: foundAt
+    ref: Vault 114
+    soft: true
+    quote: "[[Vault 114]]<hr />'''''Rescue Nick in Vault 114:'''''<br />[[Diamond City]]"
+  - subject: Nick Valentine
+    prop: foundAt
+    ref: Diamond City
+    soft: true
+    quote: "[[Vault 114]]<hr />'''''Rescue Nick in Vault 114:'''''<br />[[Diamond City]]"

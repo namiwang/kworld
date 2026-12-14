@@ -1,0 +1,51 @@
+# How wiki pages become claims. `kworld ingest wiki "<Page title>"` reads this.
+# After changing it, `kworld ingest wiki --offline` re-extracts the saved pages.
+wiki:
+  site:
+    id: falloutwiki
+    api: https://fallout.fandom.com/api.php
+    page: https://fallout.fandom.com/wiki/
+    license: CC BY-SA 3.0
+  # Infobox kind -> entity type. `event` also puts the page on the timeline.
+  infoboxes:
+    character: { type: Person }
+    faction: { type: Organization }
+    location: { type: Place }
+    creature: { type: Creature }
+    event: { type: Event, event: historical, date: date }
+  # Infobox field -> property. refs: one claim per link. text: one claim per line.
+  # A key of the form `<infobox>.<field>` applies to that infobox only.
+  fields:
+    race: { prop: race, kind: text }
+    gender: { prop: gender, kind: text }
+    nicknames: { kind: names }
+    aliases: { kind: names }
+    other names: { kind: names }
+    affiliation: { prop: memberOf, kind: refs }
+    character.factions: { prop: memberOf, kind: refs }
+    role: { prop: occupation, kind: text, many: true }
+    rank: { prop: office, kind: text }
+    family: { prop: relative, kind: refs }
+    character.location: { prop: foundAt, kind: refs }
+    event.location: { prop: foundAt, kind: refs }
+    dob: { event: birth, title: "{name} is born", effect: { prop: alive, value: true } }
+    dod: { event: death, title: "{name} dies", effect: { prop: alive, value: false } }
+    leader: { prop: leader, kind: refs }
+    leaders: { prop: leader, kind: refs }
+    owners: { prop: owner, kind: refs }
+    headquarters: { prop: headquarters, kind: refs, many: false }
+    locations: { prop: presentIn, kind: refs }
+    founded by: { prop: founder, kind: refs }
+    founded: { event: founding, title: "{name} is founded" }
+    dissolved: { event: dissolution, title: "{name} is dissolved" }
+    part of: { prop: containedIn, kind: refs, many: false }
+    location.factions: { prop: faction, kind: refs }
+    merchants: { prop: resident, kind: refs }
+    doctors: { prop: resident, kind: refs }
+    residents: { prop: resident, kind: refs }
+    connects to: { prop: adjacentTo, kind: refs }
+    party1: { prop: participant, kind: refs }
+    party2: { prop: participant, kind: refs }
+    party3: { prop: participant, kind: refs }
+    result: { prop: result, kind: text, many: true }
+  ignore: [edid, formid, refid, cell name, actor, dialogue, designer, terminal, ck race, geck race, voice type, combat style, head add ons, displayname, shortname, signage]

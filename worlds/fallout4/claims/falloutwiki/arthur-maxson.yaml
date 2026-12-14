@@ -1,0 +1,137 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/arthur-maxson
+  kind: wiki
+  title: Arthur Maxson
+  work: falloutwiki
+  text: sources/falloutwiki/arthur-maxson.wikitext
+  url: https://fallout.fandom.com/wiki/Arthur_Maxson
+  license: CC BY-SA 3.0
+  revision: "4731130"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Arthur Maxson
+    id: arthur-maxson
+    type: Person
+    names:
+      - Maxie
+    summary: Elder Arthur Maxson (registration MX-001E) is a prominent member of the Brotherhood of Steel in being the furthest known descendant of the bloodline of Roger Maxson, the Brotherhood's founder. Raised within the Capital Wasteland chapter and serving as a squire in 2277, the subsequent decade saw the young Maxson rise to the position of elder in the reformed East Coast division of the Brotherhood, later leading as its supreme commander on an expedition to oppose the Institute in the war of the ...
+    payload:
+      falloutwiki:
+        name: Elder Arthur Maxson
+        dob verified: yes
+        age: 10; 20; 29
+        age verified: yes
+        hair color: Dark gray; Cool brown
+        eye color: Blue
+        facial hair: Doomsday Prepped
+        hairstyle: HairChildMShort03; Urban Ranger
+        height: 0.80; 1.00
+        quests: Shadow of Steel; Tour of Duty; Show No Mercy; The Molecular Level; From Within; The Battle of Bunker Hill; Blind Betrayal; Ad Victoriam; The Nuclear Option; A New Dawn; Rockets' Red Glare; Airship Down
+        level: 2; 33
+        karma: Good
+        aggression: Unaggressive
+        confidence: Cowardly
+        assistance: Helps friends and allies
+        class: BrotherhoodSoldier; CourserClass
+        categories:
+          - Fallout 3 human characters
+          - Fallout 3 Brotherhood of Steel characters
+          - Fallout 4 human characters
+          - Fallout 4 Brotherhood of Steel characters
+          - Fallout TV series mentioned-only characters
+          - Fallout Shelter characters
+          - "Fallout: Wasteland Warfare characters"
+          - "Fallout: The Roleplaying Game characters"
+          - Fallout Shelter Online characters
+          - Citadel characters
+          - The Prydwen characters
+          - Characters who appear in multiple Fallout games
+        infobox: character
+claims:
+  - subject: Arthur Maxson
+    prop: race
+    value: Human
+    quote: "[[Human]]{{Ref|(Note)}}"
+  - subject: Arthur Maxson
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Arthur Maxson
+    prop: memberOf
+    ref: Brotherhood of Steel (Fallout 4)
+    soft: true
+    quote: "[[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]]"
+  - subject: Arthur Maxson
+    prop: occupation
+    value: Trainee
+    quote: Trainee {{Icon|FO3|link=Fallout 3}}<br />Supreme commander {{Icon|FO4|link=Fallout 4}}
+  - subject: Arthur Maxson
+    prop: occupation
+    value: Supreme commander
+    quote: Trainee {{Icon|FO3|link=Fallout 3}}<br />Supreme commander {{Icon|FO4|link=Fallout 4}}
+  - subject: Arthur Maxson
+    prop: office
+    value: Squire
+    quote: "[[Brotherhood of Steel ranks#Squire|Squire]] {{Icon|FO3|link=Fallout 3}}<br />[[Brotherhood of Steel ranks#Elder|Elder]]"
+  - subject: Arthur Maxson
+    prop: foundAt
+    ref: the Citadel
+    soft: true
+    quote: "[[the Citadel|Citadel]]'s [[Citadel B ring|B ring]] {{Icon|FO3|link=Fallout 3}}<br />[[The Prydwen|The ''Prydwen'']] {{I"
+  - subject: Arthur Maxson
+    prop: foundAt
+    ref: Citadel B ring
+    soft: true
+    quote: "[[the Citadel|Citadel]]'s [[Citadel B ring|B ring]] {{Icon|FO3|link=Fallout 3}}<br />[[The Prydwen|The ''Prydwen'']] {{I"
+  - subject: Arthur Maxson
+    prop: foundAt
+    ref: The Prydwen
+    soft: true
+    quote: "[[the Citadel|Citadel]]'s [[Citadel B ring|B ring]] {{Icon|FO3|link=Fallout 3}}<br />[[The Prydwen|The ''Prydwen'']] {{I"
+  - subject: Arthur Maxson
+    prop: relative
+    ref: Jonathan Maxson
+    soft: true
+    quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
+  - subject: Arthur Maxson
+    prop: relative
+    ref: Jessica Maxson
+    soft: true
+    quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
+  - subject: Arthur Maxson
+    prop: relative
+    ref: Roger Maxson
+    soft: true
+    quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
+  - subject: Arthur Maxson
+    prop: relative
+    ref: Maxson II
+    soft: true
+    quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
+  - subject: Arthur Maxson
+    prop: relative
+    ref: John Maxson
+    soft: true
+    quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
+  - subject: Arthur Maxson
+    prop: relative
+    ref: Owyn Lyons
+    soft: true
+    quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
+  - subject: Arthur Maxson
+    prop: relative
+    ref: Sarah Lyons
+    soft: true
+    quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
+events:
+  - type: birth
+    title: Arthur Maxson is born
+    time: "2267"
+    about: Arthur Maxson
+    effects:
+      - subject: Arthur Maxson
+        prop: alive
+        value: true
+    quote: "[[Timeline (2250-2300)#2267|2267]]"

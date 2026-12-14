@@ -1,0 +1,69 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/cait
+  kind: wiki
+  title: Cait
+  work: falloutwiki
+  text: sources/falloutwiki/cait.wikitext
+  url: https://fallout.fandom.com/wiki/Cait
+  license: CC BY-SA 3.0
+  revision: "4763182"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Cait
+    id: cait
+    type: Person
+    names:
+      - Little bird
+    summary: Cait is a cage fighter working at the Combat Zone in the Commonwealth in 2287. She is a possible companion of the Sole Survivor.
+    payload:
+      falloutwiki:
+        quests: The Combat Zone; Benign Intervention
+        level: 10→pc-10
+        perks: Locksmith
+        aggression: Aggressive
+        confidence: Foolhardy
+        assistance: Helps Allies
+        hair color: Deep red
+        eye color: Green
+        hairstyle: Nuclear breezed
+        height: "1.00"
+        categories:
+          - Fallout 4 human characters
+          - Fallout 4 companions
+          - "Fallout: The Board Game companions"
+          - "Fallout: Wasteland Warfare characters"
+          - Fallout Shelter Online characters
+        infobox: character
+claims:
+  - subject: Cait
+    prop: race
+    value: Human
+    quote: "[[Human]]"
+  - subject: Cait
+    prop: gender
+    value: Female
+    quote: Female
+  - subject: Cait
+    prop: memberOf
+    ref: Tommy Lonegan
+    soft: true
+    quote: "[[Tommy Lonegan]]<br />Sole Survivor (optional)"
+  - subject: Cait
+    prop: occupation
+    value: Slave
+    quote: Slave<br />Cage fighter<br />[[Fallout 4 companions|Companion]]
+  - subject: Cait
+    prop: occupation
+    value: Cage fighter
+    quote: Slave<br />Cage fighter<br />[[Fallout 4 companions|Companion]]
+  - subject: Cait
+    prop: occupation
+    value: Companion
+    quote: Slave<br />Cage fighter<br />[[Fallout 4 companions|Companion]]
+  - subject: Cait
+    prop: foundAt
+    ref: Combat Zone
+    soft: true
+    quote: "[[Combat Zone]]"

@@ -1,0 +1,58 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/tinker-tom
+  kind: wiki
+  title: Tinker Tom
+  work: falloutwiki
+  text: sources/falloutwiki/tinker-tom.wikitext
+  url: https://fallout.fandom.com/wiki/Tinker_Tom
+  license: CC BY-SA 3.0
+  revision: "4656727"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Tinker Tom
+    id: tinker-tom
+    type: Person
+    summary: Thomas Weatherby, colloquially known as Tinker Tom (or TT in code), is the quartermaster and primary repairman for the Railroad, operating in the Commonwealth in 2287.
+    payload:
+      falloutwiki:
+        quests: The Molecular Level; Weathervane; Rockets' Red Glare; The Nuclear Option
+        aggression: Aggressive
+        confidence: Average
+        assistance: Helps Allies
+        categories:
+          - Fallout 4 human characters
+          - Fallout 4 merchants
+          - Fallout 4 Railroad characters
+          - "Fallout: Wasteland Warfare characters"
+          - Fallout Shelter Online characters
+          - "Fallout: The Roleplaying Game characters"
+        infobox: character
+claims:
+  - subject: Tinker Tom
+    prop: race
+    value: Human
+    quote: "[[Human]]"
+  - subject: Tinker Tom
+    prop: gender
+    value: Male
+    quote: Male
+  - subject: Tinker Tom
+    prop: memberOf
+    ref: The Railroad
+    soft: true
+    quote: "[[The Railroad]]"
+  - subject: Tinker Tom
+    prop: occupation
+    value: Quartermaster
+    quote: Quartermaster<br />Repairman
+  - subject: Tinker Tom
+    prop: occupation
+    value: Repairman
+    quote: Quartermaster<br />Repairman
+  - subject: Tinker Tom
+    prop: foundAt
+    ref: Railroad HQ
+    soft: true
+    quote: "[[Railroad HQ]]"

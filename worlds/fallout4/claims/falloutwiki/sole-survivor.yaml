@@ -1,0 +1,183 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/sole-survivor
+  kind: wiki
+  title: Sole Survivor
+  work: falloutwiki
+  text: sources/falloutwiki/sole-survivor.wikitext
+  url: https://fallout.fandom.com/wiki/Sole_Survivor
+  license: CC BY-SA 3.0
+  revision: "4758313"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Sole Survivor
+    id: sole-survivor
+    type: Person
+    names:
+      - The backup
+      - Killer
+      - Blue
+      - Gumshoe
+      - Boss/Chief
+      - Vault Dweller
+      - Mainlander
+    summary: The Sole Survivor is the player character and main protagonist . Depending on the player character's gender, the Sole Survivor is either the husband or wife (name determinant) in a pre-War family and has a son, Shaun.
+    payload:
+      falloutwiki:
+        age: ~230+
+        age verified: yes
+        height: "1.00"
+        titles: "Optional: General (Minutemen); Initiate, Knight, Paladin, or Sentinel (Brotherhood); Player-chosen codename (Railroad); Director (Institute); Honorary lieutenant (USS Constitution crew); Overseer (Vault 88); Inquisitor/Crusader (Children of Atom); Overboss (Nuka-World raiders); AHS-1 to AHS-8 (Hu..."
+        categories:
+          - Fallout 4 human characters
+          - Fallout 4 player characters
+          - Automatron human characters
+          - Far Harbor human characters
+          - "Fallout: Wasteland Warfare characters"
+          - Sanctuary Hills characters
+          - Vault 111 characters
+          - Nuka-World human characters
+        infobox: character
+claims:
+  - subject: Sole Survivor
+    prop: race
+    value: Human
+    quote: "[[Human]]"
+  - subject: Sole Survivor
+    prop: gender
+    value: Player's choice
+    quote: Player's choice
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: United States Army
+    soft: true
+    qualifiers:
+      note: pre-War, male only
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Vault 111
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Commonwealth Minutemen
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: The Railroad
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: The Institute
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Atom Cats
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Pillars of the Community
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: USS Constitution crew
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Vault 88
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Acadia (faction)
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Church of the Children of Atom
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Harbormen
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Hubologists
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: memberOf
+    ref: Nuka-World raiders
+    soft: true
+    quote: "[[File:Fo4 Army Seal.png|x14px]] [[United States Army|U.S. Army]] (pre-War, male only)<br />[[Vault 111]]<hr><div class="
+  - subject: Sole Survivor
+    prop: occupation
+    value: Player character
+    quote: "[[Character#Player character|Player character]]"
+  - subject: Sole Survivor
+    prop: office
+    value: "Optional: Initiate, Knight, Paladin, or Sentinel"
+    qualifiers:
+      note: Brotherhood
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Optional:<div class="mw-collaps
+  - subject: Sole Survivor
+    prop: foundAt
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]<br />[[The Island]] {{Icon|FO4FH}}<br />[[Nuka-World (location)|Nuka-World]] {{Icon|FO4NW}}"
+  - subject: Sole Survivor
+    prop: foundAt
+    ref: The Island
+    soft: true
+    quote: "[[The Commonwealth]]<br />[[The Island]] {{Icon|FO4FH}}<br />[[Nuka-World (location)|Nuka-World]] {{Icon|FO4NW}}"
+  - subject: Sole Survivor
+    prop: foundAt
+    ref: Nuka-World (location)
+    soft: true
+    quote: "[[The Commonwealth]]<br />[[The Island]] {{Icon|FO4FH}}<br />[[Nuka-World (location)|Nuka-World]] {{Icon|FO4NW}}"
+  - subject: Sole Survivor
+    prop: relative
+    ref: Nate
+    soft: true
+    quote: "[[Nate]]/[[Nora]] - spouse {{Icon|Dead}}<br />[[Shaun]] - son<br />[[Shaun (synth)]] - adopted son (optional)<br />[[Fal"
+  - subject: Sole Survivor
+    prop: relative
+    ref: Nora
+    soft: true
+    quote: "[[Nate]]/[[Nora]] - spouse {{Icon|Dead}}<br />[[Shaun]] - son<br />[[Shaun (synth)]] - adopted son (optional)<br />[[Fal"
+  - subject: Sole Survivor
+    prop: relative
+    ref: Shaun
+    soft: true
+    quote: "[[Nate]]/[[Nora]] - spouse {{Icon|Dead}}<br />[[Shaun]] - son<br />[[Shaun (synth)]] - adopted son (optional)<br />[[Fal"
+  - subject: Sole Survivor
+    prop: relative
+    ref: Shaun (synth)
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Nate]]/[[Nora]] - spouse {{Icon|Dead}}<br />[[Shaun]] - son<br />[[Shaun (synth)]] - adopted son (optional)<br />[[Fal"
+  - subject: Sole Survivor
+    prop: relative
+    ref: Fallout 4 companions
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Nate]]/[[Nora]] - spouse {{Icon|Dead}}<br />[[Shaun]] - son<br />[[Shaun (synth)]] - adopted son (optional)<br />[[Fal"

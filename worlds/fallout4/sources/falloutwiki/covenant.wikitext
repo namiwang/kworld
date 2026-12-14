@@ -1,0 +1,237 @@
+{{Infobox location
+|games            =FO4
+|type             =settlement
+|image            =Covenant.jpg
+|local map        =
+|map marker       ='''Covenant'''
+|map marker image =FO4 map Covenant.jpg
+|signage          =FO4 Covenant sign.png
+|part of          =[[The Commonwealth]]
+|sections         =
+|buildings        =
+|crafting         =[[Workshop (Fallout 4)|Workshop]]
+|doctors          =[[Patricia Montgomery|Doctor Patricia]]
+|leaders          =[[Jacob Orden]]
+|merchants        =[[Penny Fitzgerald]] (general)<br />[[Patricia Montgomery|Doctor Patricia]] (medical)
+|owners           =
+|population       =10
+|factions         =[[Covenant (faction)|Covenant]]<br />[[Commonwealth Minutemen|The Minutemen]] (optional)<ref>The [[Sole Survivor]]: ''"I'd like to help further if I can."''<br />[[Jacob Orden]]: ''"{{Tooltip|Actually, I was wanting to help you.|Friendly}} {{Tooltip|We'd be honored to fly the Minuteman flag and contribute further to the safety and welfare of the Commonwealth.|Proud}}"''<br />([[JacobOrden.txt|Jacob Orden's dialogue]])</ref>
+|robots           =[[Deezer]]
+|quests           =[[Human Error]]<br />[[Ghoul Problem]]<br />[[Raider Troubles]]
+|terminal         =[[Covenant terminal entries]]
+|cell name        =CovenantExt<br />CovenantExt02
+|formid           ={{ID|0000de98}}<br />{{ID|0000de97}}
+}}
+
+{{Quotation|The men folk would say good old-fashion elbow grease keeps Covenant as the prettiest place in the Commonwealth, but between you and me, I think shrewd trading may play a big part.|Penny Fitzgerald}}
+
+'''Covenant''' is a [[Fallout 4 locations|location]] and possible [[Fallout 4 settlements|settlement]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]].
+
+==Background==
+A small village boasting pre-[[Great War|War]] architecture founded by a group of [[Settler (Fallout 4)|settlers]] who've made the site their home. The friendly inhabitants of the settlement are responsible for the overall pristine condition of the town's infrastructure. They attempt to attract traders to the settlement to keep it running and allow it to grow.<ref group="Non-game">''[[Fallout 4 Vault Dweller's Survival Guide]] Collector's Edition'' p. 290: ''"[2.25] COVENANT''<br />''Covenant is an impressively defended and seemingly prosperous community of settlers. The people are friendly, the amenities are quaint, and it appears to be safe. All you have to do is pass a simple test to enter. Many of the settlers at this location have keys to their own houses and the office establishments. The Covenant also have commandeered a sewer tunnel area across the lake to the west, just below a lake lookout east of Mystic Pines. To progress farther into the Covenant's secret headquarters, open the door from the initial chamber (Master) or use the compound key that Manny or one of the compound guards is carrying."''<br />(''[[Fallout 4 Vault Dweller's Survival Guide Map]]'')</ref>
+
+Sometime following the [[Broken Mask incident]], [[Roslyn Chambers|Doctor Roslyn Chambers]] and her scientific team arrived at Covenant with the intention to turn the settlement into a refuge for people who have suffered at the hands of [[the Institute]]'s [[synth]]s.<ref>The [[Sole Survivor]]: ''"What happened to you?''"<br />[[Roslyn Chambers]]: ''"{{Tooltip|In Diamond City, a lifetime ago, my parents and eight others were massacred by someone. At first we thought the maniac was human.|A far away traumatic memory / Sad}} {{Tooltip|But that was the day we learned of the Institute's latest creations. The synths.|Steely conviction}} As long as the Institute walks invisibly amongst us, they strike without warning and control us from the shadows.''"<br />([[RoslynChambers.txt#31|Roslyn Chambers' dialogue]])</ref><ref>The [[Sole Survivor]]: ''"There's nothing you can say that can excuse what I've seen here."''<br />[[Roslyn Chambers]]: ''"{{Tooltip|Everything we've done has been to stop the suffering of more innocents at the hands of the Institute and their synth menace.|Angry Fervent / Irritated}}"''<br />([[RoslynChambers.txt#22|Roslyn Chambers' dialogue]])</ref><ref>[[Roslyn Chambers]]: ''"{{Tooltip|Covenant is many things. A refuge for the broken people left in the wake of the Institute's rampages. A place of safety and healing.|Sharing her own perceived nobility}} {{Tooltip|But most importantly it is our one chance to end this age of paranoia.|But sharing the VISION}}"''<br />([[RoslynChambers.txt#50|Roslyn Chambers' dialogue]])</ref> She convinced the residents of the town to help with her work and subsequently set up a lab with her personnel inside a utility area in the nearby sewers, locally known as the [[Compound]]. From there, Chambers and her scientists attempt to discover and flush out the secret Institute agents widely feared and despised by the inhabitants of the Commonwealth.<ref>[[Roslyn Chambers]]: ''"{{Tooltip|I've dedicated my life to devising a test to detect these hidden synths.To root them out, so they can be extinguished.|Proud, zealot}} {{Tooltip|Isn't that a goal worth fighting for?|Full of her zealot conviction / Defiant}}"''<br />([[RoslynChambers.txt#39|Roslyn Chamber's dialogue]])</ref>
+
+Following the doctor's arrival, the town of Covenant's reputation and splendor were tainted by the development of a strong anti-synth sentiment within the community, and it became a trap for outsiders unlucky enough to become part of Chambers' experiments.
+
+The settlers support the Compound's mission of validating a psychological assessment that is meant to identify synths.<ref>[[Roslyn Chambers]]: ''"{{Tooltip|A living synth is indistinguishable from a human by any medical test yet devised.|Describing the problem she's been trying to solve her whole life}} {{Tooltip|But, it turns out, psychology can detect a difference. Enter the SAFE test.|But sharing her epiphany, proud}} {{Tooltip|The test is in its infancy, but through sacrifice and perseverance our success rate is improving.|Conviction!}}"''<br />([[RoslynChambers.txt#41|Roslyn Chambers' dialogue]])</ref>  This assessment is called the [[SAFE test]] and is the focus of a continuous experiment whereby visitors to Covenant are screened and are possibly later kidnapped, interrogated, and killed in order to discover how effective the SAFE test is at identifying synths. Those who the SAFE test designates "probable synths" are also subject to interrogation and torture in an attempt to further refine their assessment.<ref>The [[Sole Survivor]]: ''"But your methods are barbaric. It's torture."''<br />[[Roslyn Chambers]]: ''"{{Tooltip|To improve the SAFE test intense psychological pressure must be applied to our test subjects. It is distasteful but necessary.|Barely distasteful at all, full of conviction}}"''<br />([[RoslynChambers.txt#44|Roslyn Chambers' dialogue]])</ref>
+
+Any belongings, goods, or junk left behind by kidnapped travelers are looted by Dr. Chambers' men and turned over to Penny for sale. Despite these ill-gotten gains, the low prices deliberately set in order to attract travelers mean her shop is unable to make an overall profit. As a result, the town has a deficit of 250 caps.<ref>[[Compound terminal entries#RE: Dr. Rogers' rant|Compound terminal entries; terminal, RE: Dr. Rogers' rant]]</ref>
+
+==Layout==
+Covenant is a small settlement along the eastern shore of [[Mystic River|Mystic Lake]], inhabited by nine people, one visitor, a [[Mister Handy (Fallout 4)|Mister Handy]] named [[Deezer]] and a [[house cat]] named [[Dora]]. There is a large wall surrounding the whole settlement with nine heavy machine gun turrets on small wooden platforms. Inside the wall are four houses and a small garden. The houses are intact as if they had barely been touched by the Great War. The [[Sole Survivor]] may comment on this by saying that all the buildings look almost pre-War.
+
+There is a workbench in a shack near the garden. Three of the buildings will be locked at various times, but the inhabitants will occasionally go in and out the doors of every building and they can then be followed without needing to resort to lockpicking. They do not leave the room while they are aware the Sole Survivor is inside, but they may still close the door behind them and lock the Sole Survivor in if the player character is hidden.
+
+The guesthouse (last house on the left when entering from the main gate) contains a bed that can be freely used by the player. The containers in this house can be used for storage without the items becoming owned by the settlement and the items in this house can be freely taken even if one is not allied to the settlement. There are a few other unowned junk items up for grabs, mostly around the backs and sides of the houses, and some near the workshop. The cabinet under the toolbox in the workshop shack can also be freely used as a container. There is a farm plot with 7 [[Corn (Fallout 4)|corn]], 5 [[Tato (Fallout 4)|tato]], and several [[Mutfruit (Fallout 4)|mutfruit]] (including an owned [[Wild mutfruit (Fallout 4)|wild mutfruit]]), which are cultivated by the settlers and will respawn. Apart from the "owned" wild mutfruit these can be freely harvested by the player. There is a water pump beside the main gate.
+
+==Inhabitants==
+{{columns|3|
+* [[Brian Fitzgerald]]
+* [[Deezer]]
+* [[Patricia Montgomery|Dr. Patricia Montgomery]]
+* [[Jacob Orden]]
+* [[Penny Fitzgerald]]
+* [[Swanson]]
+* [[Talia McGovern]]
+* [[Ted Huntley]]
+* Two [[Settler (Fallout 4)|settlers]] (one male, one female)
+* [[Dora]] ([[house cat]])
+* [[Honest Dan]]
+}}
+
+==Notable loot==
+* [[Justice]] - A unique combat shotgun that can be bought from Penny Fitzgerald.
+* [[Destroyer's helmet]] - Also sold by Penny.
+* [[Penny's ledger]] note - Found on the safe in Penny's shop.
+* [[Fallout 4 keys#Covenant shop key|Covenant shop key]] - Carried by Penny and Patricia Montgomery, and found inside Penny's cash register.
+* [[SAFE report]] - Found on the desk in the office building.
+* [[Fallout 4 keys#Covenant office key|Covenant office key]] - Carried by Jacob Orden and Brian Fitzgerald, and found in a desk inside the office.
+* [[Raider report]] and another copy of the SAFE report - Found in a wall/floor safe hidden behind a crate in the office building.
+* Two [[Covenant reminder]] notes - One in the first house on the left, the other in a bin at [[Penny Fitzgerald]]'s place. Will prompt the Sole Survivor to make a comment.
+* [[Fallout 4 keys#Covenant house key|Covenant house key]] - Carried by most inhabitants, and found on Jacob's nightstand next to his bed.
+* [[Fallout 4 keys#Jacob's password|Jacob's password]] - A note in his house, on the nightstand next to his bed. Gives access to his office terminal.
+* [[Map to Compound]] - Carried by Ted Huntley.
+* [[Join the Railroad]] holotape - Found in the trash can next to the door in the house with the three beds and radio.
+* [[Caravan details]] - Given to the player character by [[Honest Dan]] during [[Human Error]].
+* An [[overdue book]] - Found in a toilet behind the shop.
+* A leveled suit of [[Power armor (Fallout 4)|power armor]] - Found northwest of Covenant in the lake, under the water, near the tail of the crashed [[Vertibird (Fallout 4)|Vertibird]].
+
+==Related quest==
+* [[Human Error]]
+* [[Fallout 4 quests#Radiant quests|Minutemen radiant quests]]
+
+==Notes==
+* It is possible to settle in Covenant if the player completes Human Error. 
+** If the Sole Survivor sides against the Compound then returns after completion, it will initiate a battle with the residents and settlers, after which it is possible to use the workshop. In order to take the settlement, everyone must be killed, except Dora and Deezer.
+** If the Sole Survivor decides to side with Covenant and completes the quest with dialogue options, then the town will allow the Sole Survivor to join without any conflict. Speak to Jacob Orden to obtain access to the workshop. 
+*** Only Huntley and the generic settlers can be assigned to tasks.
+*** Dr. Patricia will show as assigned as a doctor, but cannot be reassigned. 
+*** Talia, Swanson and Dr. Patricia can not be traded with. Penny can only be traded with outside of store hours (as is normal for shop keeper NPCs), including on her lunch break in the office.  Dr. Patricia can not be traded with even out of hours; she is effectively on duty as a doctor 24 hours a day.
+*** After allying with the settlement, new dialogue will be heard from the residents, in which they are much more open about Covenant's activities and goals. 
+*** Defense rating will be zero unless additional defenses are built.
+*** There is insufficient food (8 vs 9 needed) and water (3 vs 9 needed) for the existing population.
+*** Items, objects, containers and beds (except the lone wild mutfruit) will all show as green - not considered owned - and can be freely taken or used, provided there has been no hostile action with the Compound.
+*** Both Orden and Penny will state the shop will now offer "special deals" to the player character. It is unclear if this is actually the case.
+*** From this point on, Compound residents including Dr. Chambers can be openly killed without affecting relations with Covenant.
+**** Hostility to the Compound will revert object and item ownership to their initial states as when first entering Covenant.
+**** Hostility to the Compound may affect interactions between Covenant turrets and dismissed companions - see Bugs.
+* It is not possible to claim Covenant as a raider outpost without the use of console commands. 
+* [[Nick Valentine]], [[Preston Garvey]], [[Piper Wright]], [[Curie]], [[Deacon]] and [[John Hancock]] disapprove if they are accompanying the player character when they enter Covenant for the first time after passing the SAFE test. [[Robert MacCready]], [[Cait]] and [[Strong]] will approve of doing so.
+* Even though Curie states: "What a pleasant little place, we should go in yes?" she dislikes actually entering the town.
+* It is possible for Covenant to be a randomly selected settlement for the [[Feeding the Troops]] mission if Human Error has already been completed and become an allied settlement. Taking the crops by any means will result in a loss of allied settlement status. This includes access to the workshop and all allied perks.
+* The robot Deezer will not become hostile unless it is individually attacked or damaged.
+* Although they will fire on enemies (and turrets built by the player), the turrets on the walls cannot be moved and do not contribute any defense points to it. Nor can they be repaired or replaced in their previous location if destroyed.
+* One can use the Build screen to store all stealable items in the workshop and thereafter they will no longer be stolen items.
+* There is a wild mutfruit plant in a corner of the small garden which remains "owned" even after making Covenant an allied settlement. Being seen while harvesting the crops in the garden and picking from this plant will result in all the settlers becoming hostile.
+* It is possible to encounter [[Amelia Stockton]] before discovering Covenant or meeting [[Old Man Stockton]]. If one does this and decides to free her, the related quest step from Human Error will show as having been completed and the step to talk to Old Man Stockton will be presented, but the player will not be given the Human Error quest, and everyone in Covenant will react to the player character as if encountering them for the first time. This will allow the player to start the Human Error quest from the beginning and will not immediately register the completed steps. The player will not have the option to inform Honest Dan that they have already located and rescued Amelia Stockton upon meeting him. It is currently unknown how the residents of Covenant will react if the player chooses not to free Amelia Stockton or if the associated quest step will automatically complete itself upon receipt.
+* With the ''[[Vault-Tec Workshop]]'' add-on, building a [[Vault-Tec Population Management System]] allows one to assign a settler as a doctor without building a clinic store.
+* Entering Covenant by jumping over the fence (or landing within, or near, the walls in a Vertibird) results in all settlers turning permanently hostile to the player.
+** Likewise, if the Covenant gate is open and the player walks in without taking the GOAT, the settlers and Honest Dan will become hostile to the player.
+** This hostility does not appear to be cleared by the normal method of waiting three in-game days to re-enter the cell. 
+* The middle bed of the three beds in the guest house is unowned and can be slept in without being allied to the settlement.
+* A small number of items around the settlement are marked as unowned, including Talia's tools and other items near the workbench, many items in the back alleys and along the outer edges of the walls, and most items in the guest house.
+* There are G.O.A.T. posters with people in Vault 101 jumpsuits in Covenant.
+* Inside one of the houses, where Jacob Orden often can be found, there is a small-sized radio (almost half of a normal-sized radio).
+* If the residents spot the player trespassing inside of any of the lockable houses (anywhere except the guest house), they may shout a warning. If the player does not leave that lockable house, the residents will become hostile. 
+* Dora, Deezer, Honest Dan, and Dr. Patricia display as green (friendly) in V.A.T.S. (unless attacked). Most other residents may frequently display as red (hostile) even though they do not attack.
+* If the residents are left alive and the [[The Nuclear Option (Minutemen)|the Minutemen ending]] is completed, settlers will mention how some people from Covenant fought alongside the Minutemen when destroying the [[The Institute|Institute]].<ref>[[Settler (Fallout 4)|Settler]]: ''"A couple people from Covenant fought with the Minutemen in the Institute. Uh... General."''<br />([[DialogueCovenantGenericNPCs.txt#18|Settlers' dialogue in Covenant]])</ref><ref>[[Settler (Fallout 4)|Settler]]: ''"I'm so proud our Minutemen beat the Institute."''<br />([[DialogueCovenantGenericNPCs.txt#19|Settlers' dialogue in Covenant]])</ref>
+* Due to the large unscrappable buildings, the development area within the walls is very limited. Outside the walls, there is also limited build area, though there is enough space to craft a [[trade caravan post]] along the east side.
+** Despite this, some caravans, particularly [[Lucas Miller]], will still prefer to stop at the campfire located just outside the build area, along the road.
+* {{Icon|FOS}} Covenant appears in ''[[Fallout Shelter]]'' in the limited-time quest [[Convenient Covenant]], part of the [[Major Players]] quest line during the [[Fallout Shelter seasons|season]] ''[[Synthetic Identity]]''. It uses the same exterior theme as [[Filly]] and shares little story similarity with its appearance in ''Fallout 4''.
+
+===Companion comments===
+* When at this location, [[Fallout 4 companions|companions]] make comments, which are activated at the gate exterior.
+{| class="va-table va-table-full mw-collapsible mw-collapsed"
+! colspan="2" | Location comments
+|-
+! style="width: 15%;" | Character
+! style="width: 85%;" | Comment
+|-
+| [[Cait]]
+| "{{Tooltip|This place kind of reminds me of home... it's just missin' the abusive parents and the years of psychological torment.|deadpan sarcasm / Disgust}}"
+|-
+| [[Codsworth]]
+| "{{Tooltip|This place is actually quite quaint. Minus the prison walls of course!|Amused}}"
+|-
+| [[Curie]]
+| "Oh, what a pleasant little place. We should go in, yes?"
+|-
+| [[Danse]]
+| "{{Tooltip|Looks suspiciously like a prison camp. We should proceed with caution.|Concerned}}"
+|-
+| [[Deacon]]
+| "Covenant. For a new settlement, it's looking pretty good. I've been meaning to pay a visit."
+|-
+| [[John Hancock]]
+| "{{Tooltip|What kinda place you gotta take a test to enter?|Irritated}}"
+|-
+| [[Robert MacCready]]
+| "If paranoia started to fall like rain, this place would need to build an ark."
+|-
+| [[Nick Valentine]]
+| "{{Tooltip|Covenant. Never did feel terribly welcome here.|Neutral}}"
+|-
+| [[Piper Wright]]
+| "{{Tooltip|Always thought something was a bit... off, about Covenant. I mean, what good's an entry exam against Raiders?|Puzzled}}"
+|-
+| [[Preston Garvey]]
+| "This place seems to be doing all right on it's own. Makes you wonder what kind of deals they've made."
+|-
+| [[Strong]]
+| "Good wall. Hard to break."
+|-
+| [[X6-88]]
+| "{{Tooltip|This is the place with the so-called synth detector test. That's almost funny.|Amused}}"
+|}
+
+==Appearances==
+Covenant appears {{In|FO4}}. It also appears in ''[[Fallout Shelter]]'' during the multi-stage quest line [[Major Players]].
+
+==Bugs==
+Covenant is a particularly buggy location, in many cases due to internal logic errors in how the settlement and its related quests were designed and coded.
+* {{Platforms|pc}} If the game does not completely load upon approaching Covenant and the player character walks through the doorway before the doors load in, the town will be hostile.{{Verify|verified}}
+* {{Platforms|pc}} After completing the quest by killing [[Roslyn Chambers|Dr. Roslyn Chambers]] while Honest Dan is with the player character, one can repeatedly receive the reward of 300 caps by walking away and restarting the dialogue with him.{{Verify|Verified}}
+* {{Platforms|pc,ps4,xboxone}} If one first discovers Covenant after completing [[Nuclear Family]] or any variant of [[The Nuclear Option]], the settlement will act as if the player character has already completed the "SAFE" test and welcomes them with open arms. Any quests that are associated with Covenant are not able to be completed.{{Verify|verified}}
+* {{Platforms|ps4}} When approaching Covenant for the first time, if the Sole Survivor speaks with Swanson and agrees to take the test, they will be asked to take a seat. If the player character does not sit down straight away, once they return to the seat, it is possible Swanson will not be present in his normal position seated at the desk. If the player character then sits down, the SAFE Test will begin, but because Swanson is not present, one will hear him ask the first question but will not be able to answer, leaving the player character stuck in the chair.{{Verify|Verified}}
+* {{Platforms|pc,ps4,xboxone}} Having Tesla coils installed in a suit of power armor will randomly zap NPCs in the town, causing them to turn aggressive. It can happen during conversations.{{Verify|verified}}
+** The reason for this is that resident NPCs are frequently (but randomly and incorrectly) flagged as hostile. This can be seen in VATS. Despite being flagged as hostile, they are not aggressive to the player character unless attacked.
+*{{Platforms|pc,ps4,xboxone}} If the original inhabitants of Covenant have been killed, any remaining turrets in Covenant will be hostile towards new turrets built by the player character and hostiles. They are not hostile to the player character unless the player character attacked the turrets. {{Verify|verified}}
+** The turrets do not react to the player character killing the residents if the combat was initiated by the player character rather than initiated by the residents.
+*** In this case, it is possible to meet Defense requirements for the settlement by building and assigning [[Guard post (Fallout 4)|guard posts]] and still keep the existing turrets functional.
+** {{Platforms|pc}} The turrets can be removed permanently by selecting them with the console open, using {{Console|disable}} and then {{Console|markfordelete}}. The latter command ''permanently'' removes the selected object from the game for this savegame, so care should be taken that the turret was in fact selected.
+** The smoking ruins can also be removed in console by selecting them and then using {{Console|disable}} and then {{Console|markfordelete}}. Therefore, it might not be necessary to remove the original turrets until they are actually destroyed. The platform remains to place a newly constructed turret.
+** {{platforms|pc}} Newly built turrets start firing upon the existing ones, provoking their retaliation. This is because the old ones are not included in either the workshop or player factions. If one selects the old Covenant turrets in the console individually and uses the command {{Console|addtofaction 337f3 1}} (WorkshopNPCfaction), the old turrets and the turrets built by the player will coexist peacefully. Old turrets may be unremovable still and will not contribute to settlement defense value. To make these results more reliable, one can also use the command {{Console|addtofaction 1c21c 1}} (the player faction, all constructed turrets belong to it), {{Console|removefromfaction 74794}} (CovenantHQSecurityfaction) and {{Console|removefromfaction 62030}} (Covenant faction).
+* {{Platforms|pc,ps4,xboxone}} After completing the Human Error quest and acquiring Covenant as a settlement, all of the items and beds inside will still be marked as owned, making all settlers immediately hostile if anything is taken. This happens regardless of which path is taken in the quest, and applies to newly recruited (or moved) settlers, as well as the existing residents.  If the settlers become hostile, the town happiness rating will quickly erode to zero. Even new settlers summoned by a recruitment beacon after killing all the old settlers will arrive already hostile.{{Verify|verified}}
+** These items may be picked up by entering workshop mode and then selecting the "Store" option. Items will be transferred to the workbench and will not be marked as stolen. This also works for containers, both locked and unlocked.
+** The beds may be removed by placing a floor, moving the bed onto the floor, and then scrapping the floor.{{Verify|verified}}
+** Alternatively, the beds can be made usable by using the NPC Command function to assign a new settler to each bed in turn (it can be the same settler, moving from bed to bed). Once this is done, the beds are no longer marked as owned and can be used by the player character and companions. 
+** {{Platforms|pc}} On PC, ownership of these items can be manually transferred by selecting each item individually and then using the command {{Console|setownership}}. This does not work for beds, but {{Console|clearownership}} does.
+** {{platforms|pc}} Most resident aggression and item ownership problems after completing Human Error siding with Dan can be resolved by adding the player to the Covenant faction through the console command {{Console|player.addtofaction 62030}}. This will not grant ownership of the settlement by itself, but can be used after forcefully claiming the workshop to address ownership problems (except for some beds and a wild mutfruit) or before killing residents to turn Covenant into a peaceful, but unowned town.
+** {{platforms|pc}} For those who still wish to claim the settlement without violence, the proper way to do it is by clicking the workshop and using the console command {{Console|cf "workshopscript.setownedbyplayer" 1}}. The player must still add themself to the Covenant faction via the console at some point after exiting the Compound and before arriving to Covenant, if they do not wish to kill the default residents.
+* {{Platforms|pc,ps4,xboxone}} The corpses of Covenant residents never disappear and periodically respawn their inventory.{{Verify|verified}}
+* {{Platforms|ps4}} Covenant may un-ally itself, meaning the workshop and its contents become inaccessible, supply lines are voided and settlers can no longer be interacted with. Companions sent to Covenant may disappear.{{Verify|verified}}
+* {{Platforms|pc,xboxone}} If the player character searches Stockton's Caravan before they get the lemonade from Deezer, they will not be able to progress the story through Honest Dan.{{Verify|verified}}
+* {{Platforms|PC,ps4}} The root cause of some of the turret problems is that the Covenant turrets are incorrectly assigned to the Compound faction, CovenantHQSecurityFaction, not to the Covenant settlement faction, CovenantFaction. This means when the player character and companions (including Honest Dan) return to Covenant from fighting in the Compound, the turrets will be hostile to them even if they sided with Chambers in the end. If the turrets target the player character, Covenant residents who have the "helps allies" trait will also attack them, and if one fights back, that will trigger hostility from all Covenant residents (except Deezer and Dora).{{Verify|verified}}
+** Due to this bug, if one makes no decision in the dialogue with Dr. Chambers (avoiding or escaping the dialogue), Honest Dan will join the player character next time they go to Covenant and will immediately attack the turrets, usually triggering an all-out battle.
+* {{Platforms|pc,ps4}} If a companion is dismissed at Covenant, after having been in conflict with the Compound, the turrets and the companion will fight until the turrets are destroyed. Swanson will join in as he "helps allies" and is allied to the turret's faction (though not part of it himself). If Swanson is attacked, the whole town will join in. Neither the companion nor Swanson can be permanently killed, and will constantly get up in this battle.{{verify|verified}} 
+* {{Platforms|pc,ps4}} If a radiant quest of the [[Defend (Minutemen)|"Defend (Location Name)" type]] occurs at Covenant, the NPC audio dialogues for the settlers may not play. Furthermore, it may be impossible to turn the quest in to Jacob Orden.{{Verify|verified}}
+
+==Gallery==
+<gallery widths=200 captionalign=center>
+FO4 Covenant (1).jpg|Clinic and store
+FO4 Covenant (2).jpg|In guest house
+Covenant reminder.jpg|[[Covenant reminder]]
+Join_the_Railroad_Covenant.jpg|[[Join the Railroad]] tape in the trash can
+Penny's ledger.jpg|[[Penny's ledger]]
+Covenant raider and safe report.jpg|[[Raider report]] and [[SAFE report]] in the safe
+FO4 Covenant (Office terminal).jpg|Office terminal
+FO4 Covenant (Public terminal).jpg|Public terminal
+Jacob's_password_Covenant.jpg|Jacob's password
+Overdue book Covenant.jpg|[[Overdue book]]
+SignCovenant d.png|Sign texture file
+</gallery>
+
+==See also==
+* [[DialogueCovenantGenericNPCs.txt|Generic dialogue at Covenant]]
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group=Non-game}}
+
+{{Navbox locations FO4}}
+{{Navbox settlement FO4}}
+
+[[Category:Covenant| ]]
+[[Category:Fallout 4 locations]]
+[[Category:Fallout Shelter locations]]
+
+[[de:Covenant]]
+[[es:Covenant]]
+[[ja:Covenant]]
+[[pl:Przymierze]]
+[[pt:Covenant]]
+[[ru:Альянс]]
+[[uk:Альянс]]
+[[zh:聖約村]]

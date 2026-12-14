@@ -1,0 +1,247 @@
+{{Infobox faction
+|games        =FO3, FO4, FO4FH, FBG, FOWW
+|image        =FO4_Railroad_flag.png
+|image desc   =
+|type         =Abolitionist movement
+|headquarters =[[The Switchboard]] (formerly)<br />[[Old North Church]] {{Icon|FO4}}
+|locations    =[[#Locations|See list]]
+|related      =[[Abolitionists]]
+|leader       =[[Agamemnon]] (?-2266)<br />[[Wyatt]] (2266 - 2273)<br />[[Pinky Thompson]] (2273 - 2277)<br />[[Desdemona]] {{Icon|FO4}} (2277 - present)
+|members      =[[List of Railroad characters|See list]]
+|dialogue     =[[DialogueRailroadGenericNPCs.txt]]<br />[[RailroadHQPersonnel.txt]]<br />[[FFDiamondCityEndGameDialogue.txt]] (endgame dialogue)<br />[[ConvRailroadAnnouncementInstitute.txt]]<br />[[DialogueRailroadTiconderoga.txt]] ([[Ticonderoga]])<br />[[RR201Greeting.txt]] ([[Underground Undercover]])<br />[[RR303.txt]] ([[Rockets' Red Glare]])
+|ideology     =Synth liberation
+|actor        =[[Brandon Keener]] (male)<br />[[Misty Lee]] (female)
+|formid       ={{ID|00994f6}}
+}}
+
+{{Quotation|In a world full of suspicion, treachery and hunters - we're the [[synth]]s' only friends. We're the Railroad.|[[Desdemona]]|sound=Desdemona Dialogue We'reTheRailroad.ogg}}
+
+'''The Railroad''' is a secretive resistance organization based in [[the Commonwealth]], where they carry out a [[Synth abolitionism|shadow war]] against [[the Institute]] with the aim of liberating [[synth]]kind. Their core belief is that the artificial synth race deserves the right to freedom and free will.<ref>The [[Sole Survivor]]: ''"Why don't you tell me who you are first?"''<br />[[Desdemona]]: ''"{{Tooltip|In a world full of suspicion, treachery, and hunters - we're the synths' only friends. We're the Railroad. So answer my question.|Deep conviction}}"''<br />([[Desdemona.txt|Desdemona's dialogue]])</ref> Due to a recent series of [[Railroad safehouse raids|retaliatory raids]] on several of their safehouses and their [[The Switchboard|former headquarters]], the Railroad presently occupies [[Railroad HQ|a new base]] beneath the [[Old North Church]] in [[Boston]] in [[Timeline (2250-2300)#2287|2287]].
+
+==Background==
+===Origins===
+By 2287, the Railroad's origins are largely unknown, even to the organization itself; the Railroad's earliest records of its history begin at [[Timeline (2250-2300)#2266|2266]], but they evidence the organization as having existed even before that.<ref name="y2284">[[Railroad HQ terminal entries#2284|Railroad HQ terminal entries; PAM mainframe terminal, 2284]]</ref> [[Deacon]], one of the Railroad's top operatives in 2287, claims that he helped found the Railroad sometime around 2217 to 2227 alongside fellow members [[John D.|Johnny D.]] and [[Victoria Watts]]; however, this is of questionable veracity, as Deacon is known to lie about his past.<ref name=leader>The [[Sole Survivor]]: ''"You? You founded the Railroad?"''<br />[[Deacon]]: ''"Sure. Me and Johnny D and Watts. Hell, that was 60? 70 years ago? After awhile you lose count."''<br />The [[Sole Survivor]]: ''"Do you really think I'm going to fall for this?"''<br />Deacon: ''"Fall for what? Haven't you noticed when I say the word Desdemona does a 180."''<br />([[CompanionDeacon.txt/COM#373|Deacon's dialogue]])</ref> Given that the existence of [[generation 3 synth]]s—synths which could fully pass for flesh-and-blood [[human]]s—was first discovered by the people of the Commonwealth in the [[Broken Mask incident]] of [[Timeline (2200-2249)#2229|2229]],<ref>[[The Synthetic Truth]]</ref> that year is another plausible estimate as to when the earliest iteration of the Railroad could have formed; however, this cannot be verified.
+
+Regardless, it is known that a version of the Railroad was in full operation as of 2266, working in secret to help gen 3 synths escape the Institute. This earliest known iteration was led by a man called [[Agamemnon]] and used an operational system of multiple safehouses and a central headquarters, with runners working in between them, similar to the system used by the contemporary organization. They were ultimately shut down in November 2266 by an Institute raid on their headquarters which left only a single survivor, a runner named John D. Most surviving Railroad members abandoned the organization in the aftermath, leaving just thirteen members to carry on the Railroad's mission.<ref name="nov2266">[[Railroad HQ terminal entries#2266 Nov|Railroad HQ terminal entries; PAM mainframe terminal, 2266 Nov]]</ref>
+
+===Wyatt's efforts to rebuild===
+Among the thirteen who stayed, [[Wyatt]] was elected leader and took the responsibility of rebuilding the organization from the ground up. In order to keep the Railroad alive, Wyatt chose to keep the site for the new headquarters hidden upon its discovery. Seeking to learn from the mistakes of his predecessor, he theorized that too many people had known about the location of the old headquarters, meaning that once the Institute had attacked a safehouse, it would've been easy for them to track down the HQ.<ref name="nov2266" />
+
+It was from the remnants of this incarnation of the Railroad that the faction as it is known today came to be. By February [[Timeline (2250-2300)#2267|2267]], the revived Railroad, under the leadership of Wyatt, managed to get its first synth out of [[the Commonwealth]]. Under the motives of maintaining what he called "operational security," John D. did not reveal the names of the new tourists he had found to help. Following John D.'s example, Wyatt introduced multiple reforms to the Railroad's infrastructure. One of them was a clear hierarchy of gradually ascending power; a pyramidal structure with independent tourists and sympathizers on the bottom, safehouse operators and runners third, field agents second, and finally HQ members on top.<ref name="feb2267">[[Railroad HQ terminal entries#2267 Feb|Railroad HQ terminal entries; PAM mainframe terminal, 2267 Feb]]</ref> Furthermore, a dead drop system was established to create a more robust and secure method of communication between agents, safehouses and HQ.<ref>[[Railroad HQ terminal entries#2273 Mar|Railroad HQ terminal entries; PAM mainframe terminal, 2273 Mar]]</ref>
+
+===Under the leadership of Pinky Thompson===
+In a period when the Railroad was once again experiencing dark times, [[Pinky Thompson]] succeeded Wyatt's role as leader in December [[Timeline (2250-2300)#2273|2273]], the latter having lost his life after the old headquarters was uncovered and sacked by Institute [[courser]]s. With the aid of [[Deacon]], most of the survivors were able to make it out alive. After setting up shop at a new location, Pinky passed a new decree to tighten security at HQ, only giving heavies clearance to leave and ensuring that the organization moves to relay all packages out of the region as quick as possible.<ref>[[Railroad HQ terminal entries#2273 Dec|Railroad HQ terminal entries; PAM mainframe terminal, 2273 Dec]]</ref> He also recommended that all fugitive synths remain in custody of the Railroad until they are beyond the borders of the Commonwealth, following the assault on a homestead near [[Parsons State Insane Asylum]] by coursers, which resulted in the loss of a synth codenamed Lambda 8 and her spouse.<ref name="76jan">[[Railroad HQ terminal entries#2276 Jan|Railroad HQ terminal entries; PAM mainframe terminal, 2276 Jan]]</ref>
+
+When he received intel that a courser and a few other Institute operatives were on a mission taking them beyond the Commonwealth, Pinky assigned one of his agents, [[Victoria Watts]], to shadow them on their trek south.<ref name="76jan" /> She later settled down in the [[Capital Wasteland]] and rented an apartment in [[Rivet City]] to lie low while protecting the identity of a runaway, [[Harkness]], aka A3-21. Having risen up the ranks of the local [[Rivet City security force|security force]] to become their commander, Harkness was at greater risk of being tracked down and reclaimed by the [[Synth Retention Bureau]]. The arrival of the bureau's head, [[Zimmer|Dr. Zimmer]], and his synth escort [[Armitage]], made the possibility of this threat more likely. It was then imperative that agent Watts was to remain in the area to serve as a bodyguard for Harkness.
+
+In September [[Timeline (2250-2300)#2276|2276]], Pinky's leadership started to come under pressure after the loss of another safehouse, Trinity.<ref>[[Railroad HQ terminal entries#2276 Sep|Railroad HQ terminal entries; PAM mainframe terminal, 2276 Sep]]</ref> He later resigned from office and was succeeded by [[Desdemona]], who won against [[Stanley Carrington|Dr. Carrington]] in the election. The doctor later became Desdemona's right-hand man.<ref name="77dec">[[Railroad HQ terminal entries#2277 Dec|Railroad HQ terminal entries; PAM mainframe terminal, 2277 Dec]]</ref>
+
+===The Switchboard and P.A.M.===
+Immediately after Desdemona took office, the Railroad began to take a big step forward. The new leadership put focus on the fundamentals; operational security, lookouts, compartmentalization, and counterintelligence, analyzing and making improvements where Pinky went wrong.<ref name="77dec" /> [[Timeline (2250-2300)#2279|2279]] saw the arrival of [[Tinker Tom|Thomas Weatherby]] to HQ. Adopting the moniker "Tinker Tom," Weatherby, a highly intelligent individual, designed new weapons and other useful technologies for the Railroad as part of a complete rearmament program. Desdemona and her aides also made improvements to the dead drop network and introduced the [[railsign]] system to allow agents to covertly mark cache, safehouse, and dead drop locations, as well as the presence of allies and potential dangers. Simply put, it was like Christmas for the organization. No coursers were on the radar during the year.<ref name=":2279">[[Railroad HQ terminal entries#2279|Railroad HQ terminal entries; PAM mainframe terminal, 2279]]</ref>
+
+In [[Timeline (2250-2300)#2280|2280]], [[Glory]], unit designation G7-81, a recently liberated synth, opted out of the memory wipe and joined the Railroad under the leadership of Desdemona. She was promoted to heavy the same year.<ref>[[Railroad HQ terminal entries#2280|Railroad HQ terminal entries; PAM mainframe terminal, 2280]]</ref>
+
+The Railroad's initial success streak under Desdemona ended in [[Timeline (2250-2300)#2281|2281]], when the coursers discovered their incumbent headquarters, a location called the Farm. Even so, there were few casualties, and Desdemona's agents were able to burn as much of their materials as they could before they fled, reestablishing HQ at another site they called the Beast.<ref name="y2281">[[Railroad HQ terminal entries#2281|Railroad HQ terminal entries; PAM mainframe terminal, 2281]]</ref>
+
+Later that year, the faction's second heavy, [[Tommy Whispers]], discovered [[the Switchboard]]. After exploring the facility, Desdemona's agents uncovered the [[Predictive Analytic Machine]], an advanced pre-[[Great War|War]] computer [[AI]] that would become a vital asset to the Railroad for years to come. Even so, the year ended badly: a synth infiltrator at what was then Mercer Safehouse exposed their HQ and forced them to relocate it to another location called Bolthole.<ref name="y2281" />
+
+===Present day===
+In [[Timeline (2250-2300)#2283|2283]], an Institute insider named [[Liam Binet]], under the alias "PATRIOT," established contact with the outside world. Tinker Tom intercepted his messages and spent the entire year attempting to figure out his passphrase,<ref>[[Railroad HQ terminal entries#2283|Railroad HQ terminal entries; PAM mainframe terminal, 2283]]</ref> which was "Mass Fusion," finally succeeding in 2284. From then on, Patriot became the Railroad's main contact in the Institute, although he himself is totally unaware of this connection for security reasons.<ref name="y2284" />
+
+PATRIOT's assistance brought the Railroad a new flurry of activity, causing a jump in the number of escaped synths they rescued but also causing courser activity to rise as the Institute attempted to combat the escapes. In 2285, the Institute discovered and raided Bolthole, and the Railroad finally chose to relocate its HQ to the Switchboard. However, the Railroad also began facing another problem: amidst increasing paranoia about synths, anti-synth violence began rising, with both of their recorded synth losses that year being due to lynch mobs rather than the Institute.<ref>[[Railroad HQ terminal entries#2285|Railroad HQ terminal entries; PAM mainframe terminal, 2285]]</ref>
+
+The situation quieted down in 2286, with Institute sightings completely ceasing for three months and just four synths rescued; in the meantime, the Railroad worked on fortifying the Switchboard.<ref>[[Railroad HQ terminal entries#2286|Railroad HQ terminal entries; PAM mainframe terminal, 2286]]</ref> The following year, 2287, saw a return to previous levels of activity but also concerns from leadership that the organization was growing too large, with 12 safehouses and numerous agents between them, though Desdemona believed this was necessary to keep up with the increased stream of escapees sent to them by PATRIOT.<ref>[[Railroad HQ terminal entries#2287|Railroad HQ terminal entries; PAM mainframe terminal, 2287]]</ref>
+
+====Fall of the Switchboard====
+{{Main|Railroad safehouse raids}}
+However, this was once again the calm before the storm. Later that year, the Institute launched a series of simultaneous raids on both the Switchboard and many of the Railroad's safehouses. Though most of the Railroad's key leadership survived, many still died during the attack on the Switchboard, including Tommy Whispers. The Switchboard subsequently fell to Institute control, while many safehouses went dark, with their statuses left unknown to leadership until further confirmation.<ref>[[Railroad HQ conversations#ConvRailroadGenericNPC03|Railroad HQ conversations#ConvRailroadGenericNPC03]]</ref>
+
+The Railroad was forced to relocate once again, setting up their [[Railroad HQ|current, makeshift HQ]] in the catacombs beneath the [[Old North Church]]. As of October 2287, they are still reeling from their losses, working to confirm the statuses of their various agents, safehouses, and synth refugees.<ref>[[Railroad HQ conversations#ConvRailroadGenericNPC01|Railroad HQ conversations#ConvRailroadGenericNPC01]]</ref><ref>[[Railroad HQ conversations#ConvRailroadGenericCarrington01|Railroad HQ conversations#ConvRailroadGenericCarrington01]]</ref> The damage is to such an extent that Doctor Carrington is even floating the idea of having the Railroad "go underground" and halt operations for the time being, though Desdemona refuses to entertain this.<ref>[[Railroad HQ conversations#ConvRailroadGenericDesdemona02|Railroad HQ conversations#ConvRailroadGenericDesdemona02]]</ref> Another of their top priorities is to reclaim important materials which they were forced to leave behind in the Switchboard amidst the chaos of the Institute's attack.<ref>The [[Sole Survivor]]: ''"Your base was under a donut shop?"''<br />[[Deacon]]: ''"Our HQ was strong, defensible. Heck, we thought it was secure. Inside a minute the Institute troopers breached the doors and turned it into a shooting gallery. The survivors didn't have time to grab anything. So we're getting something important we had to leave behind."''<br />([[CompanionDeacon.txt|Deacon's quest dialogue]])</ref>
+
+==Organization==
+The Railroad is constructed like a pyramid, with the base composed of "tourists" (informants and sympathizers), above which stand runners and safehouse owners, then an even smaller group of field agents, and finally, the most secretive and heavily protected, the HQ members that have access to all the information and coordinates Railroad operations. All individuals answer to Desdemona. Field agents are given aliases in place of their real names in order to protect their identities and operate on a "need-to-know" basis to protect the Railroad.
+
+While the Railroad's main concern is helping synths, they are also known to work with groups such as the [[Abolitionists]] to assist runaway [[Slavery|slaves]]. The Railroad's methods for aiding in escape can be extreme, going so far as to find doctors such as [[Horace Pinkerton]] and [[Amari]] to perform full facial reconstruction and mind wipes on escapees. Their current command center is located in the [[Old North Church]] in downtown [[Boston]], after their [[The Switchboard|previous base]] was compromised following a raid by the Institute. Their network of safe houses and clandestine contacts are reminiscent of their namesake, the 19th century Underground Railroad, which also helped slaves escape and reach free areas.
+
+===Ideology===
+As far as the Institute is concerned, androids are mere machines with no free will of their own that exist only to serve their creators.<ref>The [[Lone Wanderer]]: ''"Sounds like slavery to me. You sure they don't "wander off" on purpose?"''<br />[[Zimmer]]: ''"{{Tooltip|Nonsense! This is a machine we're talking about. Can you enslave a generator, or a water purifier? Of course not. The same principle applies. But let's get back to your mission. You are to find this missing android. I've tracked him to somewhere here in the Capital Wasteland. He must have done something drastic, like facial surgery and a mind wipe, or else I would have found him by now. It will be no easy task. He may not even realize he's an android. Don't upset him by talking with him. Just come get me immediately. I'll handle it.|unintentionally but definitely condescending}}"''<br />([[Zimmer.txt|Zimmer's dialogue]])</ref><ref name="Pinkerton">The [[Lone Wanderer]]: ''"What do you know about this android Railroad?"''<br />[[Horace Pinkerton]]: ''"Bunch of bleeding heart morons if you ask me. They're going to get themselves killed one of these days. And for what? Machine liberation? But, they have brought me some really interesting tech over the years, so I guess they're okay. And that android! He was the chance of a lifetime."''<br />([[Pinkerton.txt|Horace Pinkerton's dialogue]])</ref> However, the Railroad stands by the doctrine that, even as machines, self-aware androids look, behave, think and feel as humans do, entitling them to the freedom intrinsically enjoyed by human beings as well as emancipation from their owners.<ref>The [[Lone Wanderer]]: ''"Anything else I should know?"''<br />[[Victoria Watts]]: ''"Just understand that this android is now, for all intents and purposes, a man. He looks human, he acts human. He believes he IS human. But even if he's not... Even if he's a machine... He's capable of rational thought. And emotion. So you see, his soul is as human as yours or mine. This person -- and he is a person -- deserves a chance at freedom. Please, if there's a shred of decency in you, don't take that away from him."''<br />([[VictoriaWatts.txt|Victoria Watts' dialogue]])</ref> However, while the Railroad wishes to help Gen 3 synths, members are divided on Gen 1 and 2 synths, with some not wishing to aid the earlier models because they argue they are more robotic than sentient.<ref>The [[Sole Survivor]]: ''"What can you tell me about the Gen 1s and 2s?"''<br />[[Deacon]]: ''"{{Tooltip|Everyone wants to liberate the Gen 3s. The human looking synths. Some of the synths in the Railroad, like Glory, think we should help earlier models, too.|Disagrees with Glory}} {{Tooltip|But Gen 1s are basically the same as, well, a Protectron. So the line gets muddy. Do we defend AI rights? Terminals? Hell, turrets?|Thinks these points get ridiculous}} {{Tooltip|Any time it gets brought up: fireworks. All the old arguments flare up. The upshot is Glory and some others won't run missions like this.|Amused at the arguing}}"''<br />([[CompanionDeacon.txt#1745|Deacon's dialogue]])</ref>
+
+The Railroad also occasionally assists human slaves when able, although they cite that there are many other abolitionist groups specifically focused on slaves, but no other group can aid with the unique challenges of concealing androids.<ref>The [[Lone Wanderer]]: ''"What about human slaves? Don't you try to help them, too?"''<br />[[Victoria Watts]]: ''"Yes, if we are able. But there are others in the Wasteland who assist in the plight of human slaves. Our android brethren have only us."''<br />([[VictoriaWatts.txt|Victoria Watts' dialogue]])</ref>
+
+To this end, the Railroad employs the skills of computer science experts to alter the memories of the android to provide them with a clean slate, as well as the skills of a plastic surgeon to conceal the android's true identity.<ref>The [[Lone Wanderer]]: ''"I know you're part of the Railroad. What do you know about the android?"''<br />[[Manya Vargas]]: ''"{{Tooltip|A while back they were asking around for a computer genius to give our friend a new set of memories. You know, a clean slate and all that. Pinkerton at Rivet City took care of him a while back. Was a complete success. No one will recognize that robot now. I'm glad. But you hush yourself about all that. The hounds are still out sniffing around.|low and conspiratorial}}"''<br />([[Manya Vargas' dialogue]])</ref> A Railroad branch in the [[Capital Wasteland]] recently aided an android (designation [[Harkness|A3-21]]),<ref>[[The Replicated Man]]</ref> but the operation was so risky that the branch had to temporarily shut down to keep its members safe until Commonwealth investigators abandoned the manhunt.<ref name="Pinkerton"/><ref>The [[Lone Wanderer]]: ''"I know you're part of the Railroad. What do you know about the android?"''<br />[[Tulip]]: ''"{{Tooltip|They were looking for a tech wizard a while back. Someone who could fiddle with the android's memories.|hushed and conspiratorial}} But you better stop poking around. Those Commonwealth hunters are still out there, tracking him down. We shut down the Railroad for safety."''<br />([[Tulip's dialogue]])</ref><ref>The [[Lone Wanderer]]: ''"I'm interested in this android from the Commonwealth."''<br />[[Herbert Dashwood]]: ''"We don't do that anymore. Well, not until the heat dies down. For now, the Railroad is shut down. Used to help them escape from the Commonwealth. Find them places to lay low. The last one was someone real important. They are still looking for him."''<br />([[HerbertDashwood.txt|Herbert Dashwood's dialogue]])</ref>
+
+===Iconography===
+The Railroad primarily uses a lantern as their symbol, with a pair of crossed circles similar to an atomic symbol in the center of the lantern. Their flag incorporates a white lantern on an orange background, but whites and blacks/grays are more commonly used as uniform colors. However, being a covert operation, most Railroad members simply wear civilian clothing to blend in with the general populace, and thus rarely showcase faction symbols. Instead, they use a set of covert chalk markings signified by several lines going outward to communicate information to fellow operatives. Railroad operatives generally use armored coats when armed conflict is expected. 
+
+The Railroad takes its inspiration from the Civil War-era Underground Railroad which smuggled escaped slaves to free states, just as the Railroad hopes to smuggle enslaved synths out of the Commonwealth. Given the name the "Railroad," train motifs are also occasionally used.
+
+===Structure===
+====Heavies====
+Though the Railroad is a clandestine organization that prefers stealth and sabotage, it does maintain a small but well-equipped fighting force. [[Railroad agent]]s that specialize as frontline soldiers are known as "heavies." They are responsible for the defense of Railroad safehouses and escaped synths should they be attacked by enemy forces. They commonly make use of [[Gauss rifle (Fallout 4)|Gauss rifles]] or [[Railway rifle (Fallout 4)|railway rifles]] and wear [[Railroad armored coat|armored coats]].  
+
+====Agents====
+Agents are the Railroad's primary field operatives. Their activities include infiltrating organizations and towns to collect intel and interface with other field assets, such as safehouse owners, runners, and tourists, as well as escorting escaped synths who are being transported elsewhere.<ref>[[Dutchman's instructions]]</ref> They are generally lightly equipped to stay undetected. Agents also serve a support role in establishing safe houses, stashing supplies, marking locations with [[railsign]]s, and sabotaging enemy fortifications.
+
+Deacon indicates that all Railroad agents are believers in the mission to liberate synthkind, though some are less willing to commit their lives to it, and some are more driven by revenge against the Institute than "the cause."<ref>The [[Sole Survivor]]: ''"I haven't made up my mind yet."''<br />[[Deacon]]: ''"{{Tooltip|Well, let me break it down for you.|Eager}} {{Tooltip|Every one of us believes in synths getting a fair chance. But some agents aren't really risking their necks for that.|Changes to earnest, making the heart of his argument / Confident}} {{Tooltip|They put their asses on the line to hurt the Institute. And the Railroad's all right with that.|Conviction creeping in / Confident}}"''<br />The Sole Survivor: ''"If you're fighting the Institute you need all the help you can get."''<br />Deacon: ''"{{Tooltip|Most Railroad agents are fully committed to the cause. But some agents want revenge even more. I get that.|Explaining, respectful}}"''<br />([[CompanionDeacon.txt|Deacon's dialogue]])</ref>
+
+====Tourists====
+Tourists are a network of affiliated informants and sympathizers who assist the Railroad, primarily with information, but also with other "odd jobs" and miscellaneous support activities.<ref name="feb2267" /><ref>[[Deacon]]: ''"{{Tooltip|So Dez wants me to make you a "tourist". That's what we call someone who helps out with the odd job here and there. What a waste.|Explaining, then dour}}"''<br />([[CompanionDeacon.txt|Deacon's dialogue]])</ref> They are considered the bottom rung of the Railroad's organizational structure.
+
+==Technology==
+The Railroad lacks the industrial base and refinement of the Institute, the firepower and armor of the Brotherhood of Steel, or the popular support of the Minutemen, forcing it to rely on what it can salvage or create on its own. For much of its known history, the Railroad was forced to get by with relatively low-tech weapons and gear merely adapted for their purposes. This situation changed completely with the introduction of [[Tinker Tom]] into headquarters. Best described as a suffering genius, Tom has revolutionized the Railroad's technological edge, introducing a slew of purpose-built weapons, armor, and tools. The standardized [[Railroad armored coat]]s issued to heavies finally boasted proper levels of protection, while custom weapons like the [[Deliverer]] ensured they had tools matching their skillset. For non-combat purposes, Tom has introduced the [[MILA]], a complex surveillance device whose precise workings seem to be a mystery even to its inventor, but which ensures a steady stream of intel right into its headquarters.<ref name=":2279" /><ref>[[Tinker Tom]]: ''"So my sensor, I call her MILA, needs to be up high. Real high. Dez forced me to put some cameras and other low tech surveillance crap on it to watch the Freedom Trail. Chuck that stuff if you need to. Like You-Know-Who couldn't spoof a conventional camera, right?"''<br />([[TinkerTom.txt#344|Tinker Tom's dialogue]])</ref>
+
+The other crucial asset, at least in 2287, is [[P.A.M.]], whose predictive capabilities and processing power were crucial to the Railroad's survival. Processing data provided to it by Railroad field operatives, P.A.M. provides the organization with locations of [[Defense Intelligence Agency|DIA]] caches, [[courser]]s to eliminate, and helps in planning operations so that they are as safe and effective as possible.<ref>The [[Sole Survivor]]: ''"Do you work for the Railroad?"''<br />[[Predictive Analytic Machine|PAM]]: ''"Yes. My goals and the Railroad organization have a high degree of correlation. They provide data. I provide first order approximations of the behaviors of all residents of the region designated Commonwealth. Rephrasing. I predict the future."''<br />([[PAM.txt#60|PAM's dialogue]])</ref>
+
+Finally, through its associates, the Railroad has access to expert medical, electronic, and computer services. These allow for the robust modification of body types and faces (exploited by [[Deacon]]), modifying synth memories, and everything else necessary to protect the synths.<ref>[[Desdemona]]: ''"We've hit a snag with Doctor Amari. {{Tooltip|You've dealt with her before. But you may not know of the vital role she plays in our organization.|Grim CO explaining an op}} Synths are supposed to go to the Memory Den, the doctor gives them a new set of memories, then they move out."''<br />([[Desdemona.txt#863|Desdemona's dialogue]])</ref><!-- They have the ability to wipe synth minds and add new memories, create new type of stealth boy and armor clothing -->
+
+==Locations==
+* [[Capital Wasteland]]
+** [[Rivet City]]
+** [[Megaton]]
+** [[Underworld]]
+* [[The Commonwealth]]
+** [[Railroad HQ]]
+** [[Bunker Hill]]
+** [[The Switchboard]] (formerly)
+** [[Diamond City]] (optional)
+** [[Fallout 4 military checkpoints|Military checkpoints]] (optional)
+
+* [[The Island]]
+** [[Acadia (location)|Acadia]] (optional)
+
+===Safehouses===
+{{columns|2|
+* Allen safehouse (formerly)
+* [[Kendall Hospital|Augusta safehouse]] (formerly)
+* [[Dayton safehouse]]
+* [[Griswold safehouse]]
+* Herkimer safehouse (formerly)
+* [[Fallout 4 settlements|Mercer safehouse]] (optional)
+* Randolph safehouse
+* Stanwix safehouse
+* [[Ticonderoga]]
+}}
+
+==Interactions with the player character==
+===''Fallout 3''===
+In ''[[Fallout 3]]'', the Railroad plays an important role in [[The Replicated Man]], in which the [[Lone Wanderer]] becomes involved in their conflict. During the quest, an Institute scientist named [[Zimmer|Dr. Zimmer]] requests aid in capturing [[Harkness|a runaway android]], and Railroad agent [[Victoria Watts]] pleads with the Wanderer to take pity on the android and fake its death.
+
+Dr. Zimmer, Ms. Watts, and the android give very logical and convincing arguments for their point of view, and the player character must make an ethical choice based on the limited information they gain from each of them. There are multiple "good [[Karma (Fallout 3)|Karma]]" solutions.
+
+====Related quests====
+* [[The Replicated Man]]
+
+===''Fallout 4''===
+In ''[[Fallout 4]]'', it is possible for the [[Sole Survivor]] to learn about the Railroad through several sources and even join them after a certain point in the story. They can investigate the area around [[Park Street Station]], speak with [[Amari|Doctor Amari]] at the beginning of [[The Molecular Level]] who indicates that the Railroad would be helpful to their cause, or overhear people in the [[Diamond City market]], the [[Dugout Inn]] or guards in [[Goodneighbor]] discussing the elusive Railroad. All of these will result in the Sole Survivor getting the quest [[Road to Freedom]]. Upon completion of this quest and subsequently [[Tradecraft]], they will be presented with the opportunity to join the faction. [[Piper Wright|Piper]] also makes comments about them when [[The Glowing Sea]] quest starts.
+
+Membership in the Railroad may negatively affect relations with other main factions. The more quests the Sole Survivor does for the Railroad, the more the Institute and the [[Commonwealth Brotherhood of Steel|Brotherhood of Steel]] will disapprove of their actions. If the Sole Survivor sides with the Brotherhood of Steel or the Institute, they are eventually sent to exterminate the Railroad, as the organization's motives oppose both of the former parties' goals in the region.
+
+Relations with the [[Commonwealth Minutemen|Minutemen]] are not affected by joining the Railroad. However, when completing the Minutemen version of [[The Nuclear Option (Minutemen)|The Nuclear Option]], the optional mission must be completed or the Railroad (including [[Deacon]] if he is the current companion) will become hostile when the player character next speaks to [[Desdemona]]. One will still be able to accept [[A Clean Equation]] from [[Predictive Analytic Machine|P.A.M.]], [[Lost Soul]] from [[Stanley Carrington|Doctor Carrington]] and even the [[To the Mattresses]] missions from Desdemona when notified by [[Drummer Boy]]. Any extra attempt to speak with her outside accepting and completing quests will cause the Railroad to become hostile. This appears to be a bug as the Lost Soul missions should not be available if no survivors remain at [[The Institute (location)|the Institute]].
+
+====Related quests====
+'''Main questline'''
+{{columns|3|
+* [[Road to Freedom]]
+* [[Tradecraft]]
+* [[Underground Undercover]]
+* [[Operation Ticonderoga]]
+* [[The Battle of Bunker Hill]]
+* [[Precipice of War]]
+* [[Rockets' Red Glare]]
+* [[The Nuclear Option (Railroad)]]
+}}
+'''Side quests'''
+{{columns|3|
+* [[Burning Cover]]
+* [[Boston After Dark]]
+* [[Memory Interrupted]]
+* [[Butcher's Bill]]
+* [[Butcher's Bill 2]]
+* [[Mercer Safehouse]]
+* [[Randolph Safehouse]]
+* [[To the Mattresses]]
+* {{icon|fo4cc}} [[Dead Drop]]
+* {{icon|fo4cc}} [[Dead on Delivery]]
+}}
+'''Radiant quests'''
+{{columns|3|
+* [[Jackpot (quest)|Jackpot]]
+* [[Concierge]]
+* [[Weathervane (quest)|Weathervane]]
+* [[Variable Removal]]
+* [[Lost Soul]]
+* [[A Clean Equation]]
+* [[High Ground]]
+* ''[[Help defend the checkpoint]]''
+}}
+'''Quests involved'''
+{{columns|3|
+* [[End of the Line]]
+* [[Tactical Thinking]]
+* {{Icon|fo4nw}} [[A Goods Defense]]
+* {{Icon|fo4nw}} [[Cache-ing In]]
+* {{icon|fo4fh}} [[Where You Belong]]
+}}
+
+==Appearances==
+The Railroad appears in ''[[Fallout 3]]'', ''[[Fallout 4]]'' and its add-on ''[[Far Harbor (add-on)|Far Harbor]]'', and ''[[Fallout: Wasteland Warfare]]''.
+
+==Behind the scenes==
+* Quest designer [[Ferret Baudoin]] wrote for content relating to the Railroad.<ref group="Non-game">[https://youtu.be/-vS0lrmXjo4?t=120 Bethesda Fallout 76 Interview ~ QuakeCon At Home 2020]:<br />Ferret Baudoin: ''"I was a designer on Fallout 4, I did the Railroad, I did Deacon, I did Curie, I did all sorts of fun quests there. And I was the lead quest designer at launch for all the content for Fallout 76, and then post-launch, I was lead designer."''</ref>
+* The Railroad is modeled after the "[[wikipedia:Underground Railroad|Underground Railroad]]," an organization in nineteenth-century America dedicated to helping African-American slaves escape to northern free states and Canada through a network of secret routes and safehouses.
+* The Railroad contains a number of similarities to the [[w:c:elderscrolls:Thieves Guild (Skyrim)|Thieves Guild]] from ''[[w:c:elderscrolls:The Elder Scrolls V: Skyrim|The Elder Scrolls V: Skyrim]]''. Both feature an agent named Maven, the name Mercer, brick-walled underground home bases, the use of [[Railsign|symbolic markings]] on walls around [[the Commonwealth]], etc.
+
+==Gallery==
+===''Fallout 4''===
+<gallery widths="200">
+FO4 Railroad loading screen.png|[[Fallout 4 loading screens#Propaganda|Loading screen slide]]
+RRFreedomTrailMarker01 d.png
+Railroad labels.jpg|Railroad signals
+Railroad armored coat female.jpg|[[Railroad armored coat]]
+Fo4 Railroad flag.png|Railroad flag
+FO4 CC - Armor paint job Railroad.png|{{Icon|FO4CC}} Railroad armor paints
+Creation Club - WPJ Railroad.png|{{Icon|FO4CC}} Railroad weapon paints
+Fo4CC RR Clandestine Course banner.png|{{Icon|FO4CC}} [[Railroad's Clandestine Couture]] outfits
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery widths="200">
+FOWW,RailroadCoreBoxOverview.webp
+Fallout wasteland warfare Railroad core box.png
+FOWW,RailroadHeavyA.webp|Railroad heavy in ''[[Fallout: Wasteland Warfare]]''
+FOWW,RailroadHeavyD.webp
+FOWW,RailroadHeavyC.webp
+FOWW,RailroadHeavyB.webp
+FOWW,RailroadHeavyUnitCard.jpg|Unit card
+Fallout wasteland warfare Railroad operatives.png
+</gallery>
+
+===''[[Magic: The Gathering]]''===
+<gallery widths="200">
+Fallout Magic Marshal's Anthem.png|Marshal's Anthem
+Fallout Magic Marshal's Anthem Extended Art.png|Marshal's Anthem (Extended Art)
+</gallery>
+
+==References==
+{{Ref box}}
+'''Non-game'''
+{{References|group=Non-game}}
+
+{{Navbox The Railroad}}
+{{Navbox factions FO3}}
+{{Navbox factions FO4}}
+
+{{DEFAULTSORT:Railroad, the}}
+
+[[Category:The Railroad| ]]
+
+[[de:Railroad]]
+[[es:El Ferrocarril]]
+[[fr:Le Réseau du Rail]]
+[[hu:Vasút]]
+[[it:Railroad]]
+[[pl:Trasa]]
+[[pt:A Ferrovia]]
+[[ru:Железная дорога]]
+[[uk:Підземка (організація)]]
+[[zh:鐵路組織]]

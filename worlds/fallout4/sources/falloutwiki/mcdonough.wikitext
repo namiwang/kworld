@@ -1,0 +1,153 @@
+{{Infobox character
+|games       =FO4, FOSO
+|aliases     =M7-62<br />McDonough
+|image       =Mayor McDonough.png
+|race        =[[Synth]]
+|gender      =Male
+|affiliation =[[The Institute]]<br />[[Diamond City]]
+|role        =Mayor<br />Institute agent
+|location    =Diamond City<br />[[Mayor McDonough's office]]
+|family      =[[John Hancock]] - brother<ref name="brother">The [[Sole Survivor]]: ''"You and McDonough knew each other as kids?"''<br />[[John Hancock]]: ''"{{Tooltip|Oh yeah. Guy's my brother. Grew up together in a little shack on the waterfront. Guy was the standard big brother - entitled, punchy, liked to shove rotten tatoes down my shirt and slap my back. But I never thought he'd be capable of something like what they did to those Ghouls.|Neutral}}"''<br />([[Hancock.txt/COM|John Hancock's dialogue]])</ref><br />[[Martha McDonough]] - mother<ref name="Speech">[["I am not a synth" speech]]</ref> {{Icon|dead}}<br />[[Patrick McDonough]] - father<ref name="Speech"/> {{Icon|dead}}<hr />(These relations only apply to the human McDonough, not M7-62)
+|hair color  ={{Tooltip|Gray|HairColor09Gray}}
+|eye color   ={{Tooltip|Hazel|MaleEyesHumanHazel}}
+|hairstyle   ={{Tooltip|Combover|HairMale18}}
+|facial hair ={{Tooltip|Man's Man|Beard13}}
+|quests      ='''[[Jewel of the Commonwealth]]'''<br />'''[[Getting a Clue]]'''<br />[[In Sheep's Clothing]]<br />[[Political Leanings]]
+|level       =12
+|special     ={{SPECIAL|4,4,4,4,4,4,4}}
+|modspecial  ={{SPECIAL|4,4,4,4,4,4,5}}
+|derived     ={{Derived stats FO4|hp=200|ap=150}}
+|aggression  =Unaggressive
+|confidence  =Foolhardy
+|assistance  =Helps Allies
+|factions    =CrimeDiamondCity<br />SettlementDiamondCity
+|class       =Citizen
+|combat style=Default
+|CK race     =HumanRace
+|actor       =[[Charlie Warren]]
+|voice type  =NPCMMayorMcDonough
+|edid        =MayorMcDonough
+|formid      ={{ID|00002f08}}
+|refid       ={{ID|00002f09}}
+|dialogue    =[[MayorMcDonough.txt]]
+}}
+
+{{Rotating content
+|content1={{Quotation|{{Tooltip|You devious, rabble-rousing slanderer! The.. the level of dishonesty in that paper of yours! I'll have that printer scrapped for parts.|addressing Piper and the slanderous article she recently wrote about you / Irritated}}|McDonough speaking to [[Piper Wright]]|sound=McDonough RabbleRousingSlanderer.ogg}}
+|content2={{Quotation|{{Tooltip|I will NOT speak to members of the press. Piper can wait outside.|Stern}}|McDonough's response to [[Piper Wright]]|sound=Fo4 McDonough WillNotSpeakToPress.ogg}}
+}}
+
+'''McDonough''' is a resident of [[Diamond City]] in [[the Commonwealth]] in [[Timeline (2250-2300)#2287|2287]], serving as its incumbent mayor since being elected in [[Timeline (2250-2300)#2282|2282]].
+
+==Background==
+A larger-than-life figure in both the figurative and the literal sense of the word, McDonough has been running the Green Jewel of the Commonwealth for years, maintaining it as a prosperous center of commerce for [[the Commonwealth]].
+
+===Past===
+McDonough was the brother of [[John Hancock]], the leader of Goodneighbor, when he was still John McDonough and the son of [[Patrick McDonough|Patrick]] and [[Martha McDonough]].<ref name="Speech"/> He was described by Hancock as "the standard big brother - entitled, punchy, liked to shove rotten tatoes down my shirt and slap my back."<ref name="brother"/> After the brothers moved to Diamond City, the elder McDonough's decision to pursue a political career came as a surprise to Hancock, but he did not stand in his brother's way, at least not until McDonough started campaigning for the 2282 mayoral election.<ref>The [[Sole Survivor]]: ''"Thanks. You're not so bad yourself."''<br />[[John Hancock]]: ''"{{Tooltip|I never get many complaints.|Confident}} {{Tooltip|It's just real rare these days, find someone who's not just willing to take things the way they're handed to them.|Friendly}} {{Tooltip|Too many good folks not willing to get their hands dirty and too many assholes taking advantage of it.|Stern}} {{Tooltip|Look at what happened to Diamond City. Before McDonough took over, it was a half-decent place to live. A little stricter than I usually go for, but not terrible. I thought he and I had a pretty happy childhood.|Neutral}} {{Tooltip|But then he decides he's gonna try and get elected with his anti-Ghoul crusade - "Mankind for McDonough."|Irritated}} {{Tooltip|Before ya know it, you got families with kids lining up to drag folks they called "neighbor" out of their homes and throw 'em to the ruins.|Angry}}"''<br />([[Hancock.txt/COM|John Hancock's dialogue]])</ref>
+
+Running on the "Mankind for McDonough" ticket, the mayoral candidate promised to remove all ghouls from Diamond City if elected.<ref name="long-term">McDonough: ''"{{Tooltip|Welcome, welcome. Good to see you again. I trust you've been sent by our mutual friend, Mister Ayo? I hope he's doing well.|Polite, friendly / Friendly}}"''<br/>The [[Sole Survivor]]: ''"He's fine."''<br/>Mayor McDonough: ''"{{Tooltip|I'm glad to hear it.|Polite / Friendly}} {{Tooltip|There's a farm out there run entirely by Ghouls, if you can believe it. They might be a problem in the future.|Amused, almost incredulous}} {{Tooltip|I ran on a campaign of strict "No Ghouls Allowed" politics. When you build up a scapegoat, you need them to remain distant and scary. But Ghoul settlements breed Ghoul sympathizers. Let our mutual friends know we might need to... give them a reason to be less friendly...|Annoyed}} The full details are in my report, along with some other points of interest. {{Tooltip|Here it is. Make sure that nobody sees this. Better you destroy it than let it fall into the wrong hands.|Stern}}"''<br />([[MayorMcDonough.txt|McDonough's dialogue]])</ref> His program was supported by the "elite" Upper Stands residents and eventually earned him the mayoral position. McDonough's [[Anti-ghoul decree of 2282|anti-ghoul decree]] was enacted immediately, with his inaugural speech triggering an exodus of ghoul families. Hancock soon after confronted him and tried to protest, but the mayor simply replied that, while he has no ill will towards ghouls, he could not defy the will of the people and smiled, something so unusual for him that Hancock no longer recognized the brother he grew up with and estranged himself from McDonough since then.<ref name="inaug">The [[Sole Survivor]]: ''"How could they do something like that?"''<br />[[John Hancock]]: ''"{{Tooltip|There'd always been a pretty big gulf between the folks living in the stands and folks down on the field. McDonough ran on it because he thought enough of those Upper Stands assholes would vote for him. Guess he was right.|Neutral}} {{Tooltip|I remember storming into his office above the stands after the inauguration speech. He was just standing there, staring out the window, watching as the city turned on the Ghouls. He didn't even look at me, just said:|Stern}} {{Tooltip|"I did it, John. It's finally mine."|Neutral}} {{Tooltip|Should have killed him right there, but I don't think it would have changed anything. Instead I pleaded with him, begged him to call it off.|Stern}} {{Tooltip|He said he couldn't. He had nothing against the Ghouls. He was just carrying out the will of the people. And he couldn't betray the voters.|Disgust}} {{Tooltip|And then he smiled. That hideous, fucking mile-long smile. He never smiled like that when we were kids. I didn't even recognize him.|Cold rage. You loathe the person you're talking about. / Disgust}}"''<br />([[Hancock.txt/COM|John Hancock's dialogue]])</ref>
+
+No longer wanting anything to do with the newly-minted Mayor McDonough, John left Diamond City and his bigoted brother behind. He tried to help the victims of the ghoul exodus, who had been forced to survive in the desolate city and resettle them elsewhere in [[Goodneighbor]]. However, most of them could not get used to its rough lifestyle and eventually died or disappeared while John lamented how the DC residents "signed [the] death warrants" of ghoul families they once lived beside.<ref>The [[Sole Survivor]]: ''"He murdered those Ghouls."''<br />[[John Hancock]]: ''"{{Tooltip|Him and that whole damned city. I still wasn't a Ghoul at this point, so I didn't have to leave, but I couldn't bring myself to stay in that cesspool after that.|Angry}} {{Tooltip|I'd been sneakin' off to Goodneighbor for years to get decent chems, so I knew the safe routes. I managed to track down a couple of the families, lead 'em there, but most couldn't get used to the Goodneighbor lifestyle.|Neutral}} {{Tooltip|I brought them food for a couple of weeks, but after a while, they just disappeared.|Sad}} {{Tooltip|Folks in Diamond City signed their death warrants and all the good people were willing to just sit by and watch. I felt like I was the only one who saw how screwed up things truly were, who couldn't just pretend things were fine.|Angry}} {{Tooltip|Still feel that way... or I did. Until I met you.|Friendly}} {{Tooltip|I know I run my mouth, but having someone who sees the world for what it is and is willing to do something about it.|Grateful}} {{Tooltip|It's meant a lot to me. I feel damn lucky to have you as a friend.|Happy}}"''<br />([[Hancock.txt/COM|John Hancock's dialogue]])</ref>
+
+===The truth===
+In reality, the Great Green Jewel's newest mayor was its worst enemy: McDonough is actually a [[synth]], [[Synth designation|designated]] '''M7-62''',<ref name="SRBTerminal">[[Institute SRB terminal entries#Infiltrator Unit: McDonough|Institute SRB terminal entries; SRB terminal, Infiltrator Unit: McDonough]]</ref> planted in the highest seat of authority in Diamond City by [[the Institute]] to monitor developments in the Commonwealth and compile reports on matters of possible interest to the organization.<ref>[[Justin Ayo]]: ''"If you're going to be in Diamond City anytime soon, I have a favor to ask of you. {{Tooltip|You might not be aware of it, but the city's mayor is a synth, an Institute plant.|A touch condescending}} He monitors developments in the Commonwealth and compiles reports on matters of possible interest to us. Since you visit the surface more than anyone else down here, I figured you could pick up the latest report."''<br />The [[Sole Survivor]]: ''"How do we do this without raising suspicion?"''<br />Justin Ayo: ''"You'll meet with the mayor privately, away from prying eyes. {{Tooltip|The mayor will be waiting in his office. He'll give you the report, and then you'll bring it back to me.|Direct, giving orders}} Remember, discretion is vital to our operations in Diamond City, so try to keep a low profile."''<br />([[JustinAyo.txt|Justin Ayo's dialogue]])</ref> It is unclear exactly when and how the Institute was able to kidnap the elder McDonough and replace him with a synth duplicate. At the very least, it occurred in a manner that escaped the notice of his younger brother John. If McDonough was replaced before the 2282 mayoral election, his total change in personality could be explained by the Institute creating a populist candidate to seize power. However, it is still possible that he was replaced afterwards, which would mean that McDonough was responsible for his own amoral actions -- John is not willing to rule this out.<ref name="inaug"/><ref>The [[Sole Survivor]]: ''"What do you mean you didn't recognize him?"''<br />[[John Hancock]]: ''"{{Tooltip|I don't know. Just didn't seem like the guy I grew up with. When I'd first heard the rumors he'd been swapped for a Synth, thinking back on that night, I thought it made a lot of sense.|Neutral}} {{Tooltip|But now, I don't know. I don't think I buy it.|Puzzled}} {{Tooltip|I've seen him since then and there's no way they copied him that perfectly. Even got his tightass walk.|Neutral}} {{Tooltip|But at the time, I just needed to get the hell away from him. Him and that whole damned city.|Angry}}"''<br />{{Small|'''Note:''' This is the default answer.}}<br />The Sole Survivor: ''"What do you mean you didn't recognize him?"''<br />John Hancock: ''"{{Tooltip|I don't know. Just didn't seem like the guy I grew up with.|Neutral}} {{Tooltip|Guess that all makes sense now, knowing that he was with the Institute, but honestly I think I'm more angry now.|You're trying to reconcile the fact that your brother was a spy for an organization you loathe. / Neutral}} {{Tooltip|I mean, where do I draw the line?|Upset. You're trying to reconcile the fact that your brother was a spy for an organization you loathe. / Angry}} {{Tooltip|Was the guy I grew up with the amoral piece of trash who gave the Ghouls the boot or was that just some Synth makin' a play for the city?|You're trying to reconcile the fact that your brother was a spy for an organization you loathe. / Irritated}} {{Tooltip|Have I been hatin' the guy all these years for nothin'? Almost makes me wish I didn't know.|You're trying to reconcile the fact that your brother was a spy for an organization you loathe. / Neutral}} {{Tooltip|At the time though, I just couldn't wait to get away from him and his whole damn constituency.|Neutral}}"''<br />([[Hancock.txt/COM|John Hancock's dialogue]]) {{Small|'''Note:''' This is the answer should McDonough have already been outed as a synth and Institute spy.}}</ref>
+
+After the mass exodus of its ghoul residents, the synth has been carrying out a secretive mission to infiltrate Diamond City and surveil and control its inhabitants from the Lower Fields to the Upper Stands in his position as mayor, all while keeping everyone oblivious to his true nature as an Institute agent. His only point of contact was [[Conrad Kellogg]], who [[Kellogg's house|lived nearby]], as the Institute lacked another way to receive his messages without causing an uproar in the city.<ref>The [[Sole Survivor]]: ''"I'm not a mailman. Send one of your robots."''<br/>[[Justin Ayo]]: ''"{{Tooltip|I can't send a Courser into Diamond City without starting a panic, and that's the last thing the mayor needs.|Annoyed}} {{Tooltip|Kellogg usually took care of this, but since he's dead, I have nobody left to ask.|Annoyed / Irritated}} {{Tooltip|The mayor will be waiting in his office. He'll give you the report, and then you'll bring it back to me.|Direct, giving orders}} Remember, discretion is vital to our operations in Diamond City, so try to keep a low profile."''<br />([[JustinAyo.txt|Justin Ayo's dialogue]])</ref> McDonough took efforts to conceal his secret allegiance to the scientific community from the city's residents, even after local journalist [[Piper Wright]] caught a whiff of his plans and published a [[The Synthetic Truth|sensationalist piece]] smearing him as a synth and Institute lackey via her newspaper [[Publick Occurrences]]. Piper has gotten on the bad side of the mayor as a result of her spotlighting the rumors of his false humanity, which has led to her receiving a temporary ban from city limits.<ref>[[Political Leanings]]</ref>
+
+The other issue facing the synth's mission is that his anti-ghoul rhetoric is running out of steam, especially with the foundation of [[the Slog]] by [[Wiseman]] outside of the [[Boston]] area. Evidence of peaceful, prosperous ghoul settlements will inevitably lead to people realizing that not all ghouls are monsters and eventually would allow someone to challenge McDonough's bigoted policies and remove him from power, as far as he sees it. McDonough determines that the Institute should consider engineering a situation where the ghouls are "less friendly."<ref name="long-term" />
+
+McDonough's personal long-term goal is to eventually transfer within the SRB and become a [[courser]]. Not only is he unaware that his synth body would be incompatible with the lifestyle of a courser, but also that his handlers view his level of independence as too much of a liability. Furthermore, the Institute actually considers him expendable: if he is ever outed as a synth, he would be cut loose, with an estimated survival time of two weeks.<ref name="SRBTerminal"/>
+
+===Relationships===
+McDonough has been a popular mayor among merchants and the wealthy Upper Stands residents, due to his emphasis on keeping Diamond City prosperous and safe, but something of a conflicted figure among the Lower Field population due to the circumstances of his election and his refusal to investigate the recent spate of kidnappings allegedly orchestrated by the Institute, which has sparked mass paranoia within the community.
+
+==Interactions with the player character==
+===Interactions overview===
+{{Interactions FO4
+|essential       =yes
+|essential until =The essential flag is removed during [[In Sheep's Clothing]].
+|temp companion  =
+|perm companion  =
+|perk            =
+|wares           =
+|caps            =
+|max condition   =
+|heal            =
+|cure addiction  =
+|cure radiation  =
+|rent            =
+|items modified  =
+|quests started  =
+|quests involved =
+* '''[[Jewel of the Commonwealth]]'''
+* '''[[Getting a Clue]]'''
+* [[Political Leanings]]
+* [[In Sheep's Clothing]]
+|other           =
+* The first time entering Diamond City, Mayor McDonough will give a [["I am not a synth" speech|speech]] to a small group of residents in front of [[the Wall]] where he proclaims "I am NOT a synth" and shortly after, praises the Wall in response to Piper's reporting.
+* If Piper is brought into his office, he will shout at her to get out.
+}}
+
+===Quests===
+* [[Jewel of the Commonwealth]]: The [[Sole Survivor]] can first meet Mayor McDonough after Piper helps them get past the city's front gate. If an orange [[Charisma (Fallout 4)|Charisma]] option succeeds, McDonough will point out where to find the [[Valentine Detective Agency]] to help them find [[Shaun]].
+* [[Getting a Clue]]: One of the options to opening the door to [[Kellogg's house]] involves talking to McDonough in his office and passing an orange Charisma option.
+* [[Political Leanings]]: One must obtain McDonough's intelligence report and deliver it to [[Justin Ayo]].
+* [[In Sheep's Clothing]]: Following [[The Nuclear Option]] and the destruction of the Institute, returning to Diamond City reveals that McDonough was finally outed as a synth but took [[Geneva]] hostage. An orange Charisma option can get him to let his hostage go and then McDonough is either killed or allowed to leave freely.
+
+==Inventory==
+{{Inventory
+|apparel   =[[Patched suit (Fallout 4)|Patched suit]]<br />[[Crumpled fedora]]
+|weapon    =[[Pipe gun (Fallout 4)|Pipe gun]]
+|otheritem =[[Fallout 4 keys#Kellogg's house key|Kellogg's house key]]
+|ondeath   =[[Synth component]]
+}}
+
+==Notes==
+* His true identity as a synth can be learned at any time before or after completing the story with a non-Institute faction by triggering [[Political Leanings]] by talking to Justin Ayo, or by reading a terminal entry within the [[Institute SRB]].
+* If the player character enters his room, they can see two mannequins in a corner. One is dressed in a sweater vest and one is dressed in a red coat.
+
+==Notable quotes==
+{{Notable content
+| {{Inline quote|{{Tooltip|You devious, rabble-rousing slanderer! The.. the level of dishonesty in that paper of yours! I'll have that printer scrapped for parts.|addressing Piper and the slanderous article she recently wrote about you / Irritated}}|McDonough speaking to [[Piper Wright|Piper]]|sound=McDonough RabbleRousingSlanderer.ogg}}
+| {{Inline quote|{{Tooltip|I will NOT speak to members of the press. Piper can wait outside.|Stern}}|McDonough tells Piper|sound=Fo4 McDonough WillNotSpeakToPress.ogg}}
+}}
+
+==Appearances==
+Mayor McDonough appears only {{In|FO4}} and {{In|FOSO|noin}}.
+
+==Behind the scenes==
+* McDonough is voiced by actor [[Charlie Warren]], who previously voiced [[Allistair Tenpenny]] in ''[[Fallout 3]]''.
+** In addition to sharing a voice actor, McDonough and Tenpenny have several similarities, as both are corrupt, elitist leaders of a post-War settlement, with questionable origins and veracity.
+** In localized versions of the game, McDonough's voice is dubbed by Jean-Jacques Nervest (French), among others. 
+* The character of McDonough was inspired by real-life Boston mayor [[wikipedia:James Michael Curley|James Michael Curley]], who served four terms as mayor in the 20th century. He was known as a colorfully corrupt figure in Boston politics, yet still incredibly popular among the working class.<ref group="Non-game">[https://web.archive.org/web/20200922042510/https://twitter.com/Dezinuh/status/677132963474206721 Emil Pagliarulo on Twitter]: ''"Trivia! Mayor McDonough was actually inspired by real Boston mayor James Michael Curley. #Fallout4 #Boston"''</ref>
+* Piper's interactions with Mayor McDonough have parallels to Bob Woodward and Carl Bernstein's reporting of the [[wikipedia:Watergate|Watergate]] scandal which eventually led to the resignation of [[wikipedia:Richard Nixon|President Richard Nixon]], who was known for proclaiming "I am not a crook!" This is further alluded to in Mayor McDonough's "I am not a synth" speech.
+* McDonough was the maiden name of lead designer [[Emil Pagliarulo]]'s mother.<ref group="Non-game">[https://web.archive.org/web/20230117004920/https://twitter.com/Dezinuh/status/1613594240348454920 Emil Pagliarulo on Twitter]: ''"Behold, my new family sword! Custom-made, Irish design. My mother's maiden name was McDonough, and growing up in South Boston, the Irish side of you tends to take over. The inscription reads, "Garg'n Uair Dhuisgear" - the McDonough battlecry, meaning, "Fierce when roused." ♥️☘️🗡"''</ref>
+* A loading screen in ''[[Fallout Shelter Online]]'', set before ''Fallout 4'', claims that there are no other non-humans in the city besides Nick, suggesting the mayor was replaced by a synth instead of always being one. However, ''Fallout Shelter Online'' was developed by an outside studio for non-Western markets and is considered outside of the series' main canonicity, so it should not be considered factual.
+
+==Gallery==
+<gallery widths=220>
+FO4 Mayor McDonough hatless.png|McDonough without his hat
+FO4 In Sheeps Clothing.jpg|McDonough holding [[Geneva]] hostage
+</gallery>
+
+==References==
+{{References}}
+'''Non-game'''
+{{References|group=Non-game}}
+
+{{Navbox characters FO4}}
+{{Navbox Diamond City}}
+
+[[Category:Fallout 4 synth characters]]
+[[Category:Diamond City characters]]
+[[Category:Institute characters]]
+[[Category:Fallout Shelter Online characters]]
+[[Category:Post-War politicians]]
+
+[[de:McDonough]]
+[[es:McDonough]]
+[[fr:McDonough]]
+[[pl:McDonough]]
+[[ru:Мэр Макдонах]]
+[[uk:Мер Макдонах]]
+[[zh:麥多那]]

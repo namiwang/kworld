@@ -1,0 +1,146 @@
+{{Infobox location
+|games            =FO4
+|type             =ruins
+|image            =FO4 Conc ext 3.jpg
+|local map        =FO4 Concord locations.png
+|map marker       ='''Concord'''
+|map marker image =FO4 map Concord.jpg
+|part of          =[[The Commonwealth]]
+|sections         =''[[Concord Civic Access]]''<br />''[[Municipal plutonium well]]s''
+|buildings        =<div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsible-content">''[[Concord Church]]''<br />''[[Concord Savings and Loan]]''<br />''[[Concord Speakeasy]]''<br />''[[Fallon's (Concord)]]''<br />''[[Hardware store]]''<br />[[Museum of Freedom]]<br />''[[Northwest house]]''<br />''[[Pinelli's Bakery (Concord)]]''<br />''[[Walden Drugs (Concord)]]''<br />''[[Workhouse]]''<br />''[[Wright's Inn (Concord)]]''</div></div>
+|factions         =[[Commonwealth Minutemen]]<br />[[Raiders (Fallout 4)#Jared's gang|Jared's gang]]
+|creatures        =[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaw]]<br />[[Brahmin (Fallout 4)|Brahmin]] {{Icon|dead}}
+|quests           =[[Out of Time]]<br />[[When Freedom Calls]]
+|cell name        =ConcordExt<br />ConcordExt02<br />ConcordExt03<br />ConcordExt04<br />ConcordExt05<br />ConcordMuseumExt<br />ConcordMuseumExt02<br />ConcordUndergroundExt
+|refid            ={{ID|0000dddf}}<br />{{ID|0000ddbf}}<br />{{ID|0000ddbe}}<br />{{ID|0000de00}}<br />{{ID|0000ddbd}}<br />{{ID|0000ddde}} (museum)<br />{{ID|0000ddff}} (museum)<br />{{ID|0000dde0}} (underground)
+|leaders=[[Preston Garvey]]<br/>[[Gristle]]
+}}
+
+{{Quotation|What about the city? Concord is nearby, and, well, the people there have only shot at me a few times...|[[Codsworth]]}}
+
+'''Concord''' is a [[Fallout 4 locations|location]] in [[the Commonwealth]] {{In|FO4}}.
+
+==Background==
+===Revolutionary days===
+The town of Concord was founded in 1635; signs noting the year can be seen entering the town from the west and south.<ref>[[:File:FO4 Concord road sign.jpg|Road signs]]</ref> On April 17, 1775, British soldiers in the area were involved in the initiative to "quell the growing tide of revolution" under the command of [[Thomas Gage|General Thomas Gage]].<ref name="year">[[Tour bot|Voice via Tour bot]]: "''Let us go back hundreds of years. It is the year 1775. For seven years, thousands of British soldiers have camped on this very soil in their orderly rows of tents. Led by General Thomas Gage, they seek to quell the growing tide of Revolution. The night of April 17th..."''<br />([[RR101TourBot.txt|Tour bot dialogue]])</ref> Gage had received orders from the [[Earl of Dartmouth]] four days prior to see all artillery, ammunition, provisions, and weaponry held by the colonists of Concord destroyed.<ref name="general">[[Tour bot|Lieutenant Colonel Smith via Tour bot]]: "''The officers are assembled, General Gage."''<br />[[Tour bot|General Gage via Tour bot]]: "''Four days prior I received word from the Earl of Dartmouth. We have our orders. Lieutenant Colonel Smith, gather 21 companies of our best men and carry them with the utmost expedition and secrecy to Concord. Once there you will seize and destroy all artillery, ammunition, provisions, tents, small arms, and all military stores.''"<br />[[Tour bot|Lieutenant Colonel Smith via Tour bot]]: ''"But what of the colonists, General?''"<br />[[Tour bot|General Gage via Tour bot]]: ''"Take care that the soldiers do not plunder the inhabitants, or hurt private property. But we can and must defang them.''"<br />([[RR101TourBot.txt|Tour bot dialogue]])</ref>
+
+The general ordered [[Smith (colonel)|Lieutenant Colonel Smith]] to take 21 companies of their best soldiers in haste and secrecy to Concord in order to disarm the militia.<ref name="general" /> Gage instructed Smith to destroy the weaponry, but to avoid harming the colonists, stealing from them, or destroying their property.<ref name="general" /> Before midnight, Smith set out with 700 soldiers from [[Boston Common]] to carry out his orders.<ref>[[Boston landmark inscriptions#Boston Common|Boston landmark inscriptions; Boston Common]]</ref><ref>[[Tour bot|Voice via Tour bot]]: "''So near midnight, Colonel Smith marched with 700 Redcoats to face brave American patriots in the Battle of Lexington and Concord. And thus the Revolutionary War began. Continue on the trail to walk through more of our great city's history."''<br />([[RR101TourBot.txt|Tour bot dialogue]])</ref>
+
+In response, [[Paul Revere]] instructed [[Robert Newman]] to climb to the top of the [[Old North Church]], lighting two lanterns to alert the colonists that the British forces were approaching via the [[Charles River]].<ref name="old north">[[Boston landmark inscriptions#Old North Church|Boston landmark inscriptions; Old North Church]]</ref> While Newman broadcasted the warning, Revere started towards Lexington and Concord on his famous "midnight ride" to warn fellow patriots that the [[United Kingdom|British]] had mobilized.<ref>[[Boston landmark inscriptions#Paul Revere House|Boston landmark inscriptions; Paul Revere House]]</ref> The two forces met near the [[Old North Bridge]], starting the [[Battles of Lexington and Concord]] and ultimately sparking the [[Revolutionary War]].<ref name="garvey">[[Preston Garvey]]: ''"Well I'll be damned. It's the monument to the original Minutemen. I knew that was somewhere around Concord. That means this right here must be the Old North Bridge. Where the first shots of the American Revolution were fired. I'd call that the best omen I've seen since we left Quincy."''<br />([[PrestonGarvey.txt|Preston Garvey's dialogue]])</ref> A [[Minutemen Monument|monument]] is located near the bridge to commemorate the event.<ref name="garvey" />
+
+===Pre-War===
+The town's centerpiece, the [[Concord Parks and Recreation Department]]'s [[Museum of Freedom]], showcased these historical events and welcomed tourists, while the rest of the city displayed remnants of flags and signs reading, "Celebrate History!"
+
+===Post-War===
+On the day of the [[Great War]] in 2077, a [[Vertibird (Fallout 4)|vertibird]] carrying a squad of US soldiers including Staff Sergeant Michael Daly was struck by a massive [[Electromagnetic pulse|EMP]] that knocked the vehicle out of the sky, causing it to crash into the roof of the Museum of Freedom. Most of the crew survived, Daly included due to wearing his suit of [[T-45 power armor (Fallout 4)|T-45 power armor]]. In the time following the nuclear apocalypse, the squad's numbers dwindled due to deadly encounters with scared survivors and simply fear-induced panic until it was only Daly left who decided himself to abandon and go to find his sister in [[Boston]], leaving the vertibird and the power armor residing on the building's roof for the next two centuries.<ref>[[Log - SSG Michael Daly]]</ref>
+
+By [[Timeline (2250-2300)#2287|2287]], the city was largely abandoned, but known to others in the region as having been occupied by several [[Raider (Fallout 4)|raider]] gangs.<ref>[[Diamond City security officer|Diamond City security]]: ''"Hear the different Raider groups are carving up Concord like Christmas turkey."''<br />([[EncSecurityDiamondCity.txt|Diamond City security's dialogue]])</ref><ref>The [[Sole Survivor]]: ''"Thanks for trying, Codsworth."''<br />[[Codsworth]]: ''"You can't give up, sir. What about the city? Concord is nearby, and, well, the people there have only shot at me a few times..."''<br />([[Codsworth.txt|Codsworth's dialogue]])</ref> As the [[Sole Survivor]] woke up from [[Cryonics|cryo sleep]], a group of [[Commonwealth Minutemen]] from [[Ezra Hollis|Colonel Hollis]]' unit and a group of refugees fleeing from [[Quincy ruins|Quincy]] after the [[Quincy Massacre]] were attempting to find shelter, but ended up trapped in the Museum of Freedom by a detatchment of [[Jared]]'s [[Raiders (Fallout 4)#Jared's gang|raider gang]] led by [[Gristle]], who were seeking to capture a settler named [[Mama Murphy]] and bring her back to the [[Corvega assembly plant]] in [[Lexington]] to learn more about her [[psychic|psychic ability]].<ref>The [[Sole Survivor]]: ''"What was the Quincy Massacre?"''<br />[[Preston Garvey]]: ''"I thought everyone in the Commonwealth knew about that by now. Where the Minutemen betrayed each other, and the people they were supposed to protect. I was with Colonel Hollis's group. A mercenary group called the Gunners was attacking Quincy; the people there called for the Minutemen to help. We were the only ones that came. The other groups... they just turned their backs. On us, and the folks in Quincy. Only a few of us got out alive. Colonel Hollis was dead. So I ended up in charge of the survivors. We never found a safe place to settle. One disaster after another... you saw how it ended, in Concord."''<br />([[PrestonGarvey.txt#1828|Preston Garvey's dialogue]])</ref> This has resulted in a stalemate, as the attack killed every surviving [[minuteman]] except [[Preston Garvey]], leaving him to hold off the attackers alone while the [[Raider (Fallout 4)|raiders]] wait inside and outside the museum for reinforcements to arrive.<ref>[[Raider (Fallout 4)|Raider 1]]: ''"I'm telling you, man. Let's just get the hell out of here. We got no reason to hang around and get shot."''<br />[[Raider (Fallout 4)|Raider 2]]: ''"Stop bein' such a fucking pansy. We hold out for the others. Like we're supposed to."''<br />[[Raider (Fallout 4)|Raider 1]]: ''"What are you, deaf? Somebody's out there, shootin' the place up. I ain't sittin' around, waitin' to die..."''<br />[[Raider (Fallout 4)|Raider 2]]: ''"I swear to God, you make a move for that exit, and I'll gut you myself. Now shut your mouth, or we'll never get the drop on this guy."''<br />[[Raider (Fallout 4)|Raider 1]]: ''"C'mon, man. They ain't goin' nowhere. We got other shit to deal with."''<br />[[Raider (Fallout 4)|Raider 2]]: ''"You hear that? I gotta go take a little walk. But I'll be back, and you'll be dead!"''<br />([[DN092.txt|Conversation between members of Jared's gang]])</ref><ref>[[Preston Garvey]]: ''"Make it quick. They mass for another attack, I won't be able to hold them."''<br/>([[PrestonGarvey.txt|Preston Garvey's dialogue]])</ref>
+
+==Layout==
+Several of the houses and stores of Concord are boarded up. The Museum of Freedom and the church are located in the southeast part of town. The workhouse is situated near the main road to the north, and the Concord Speakeasy is in the center. These buildings are down the street from the museum, near the Concord civic access underground and [[Concord Savings and Loan]]. Across the street is [[Wright's Inn (Concord)|Wright's Inn]]. There is also an accessible [[hardware store]] by the museum, near a [[Walden Drugs (Concord)|Walden Drugs]] and [[Fallon's (Concord)|Fallon's Department Store]]. Three [[municipal plutonium well]]s are affixed to buildings throughout the town.
+
+==Locations==
+{{columns|3|
+* ''[[Concord Church]]''
+* ''[[Concord Civic Access]]''
+* ''[[Concord Savings and Loan]]''
+* ''[[Concord Speakeasy]]''
+* ''[[Fallon's (Concord)]]''
+* ''[[Hardware store]]''
+* ''[[Municipal plutonium well]]s''
+* [[Museum of Freedom]]
+* ''[[Northwest house]]''
+* ''[[Pinelli's Bakery (Concord)]]''
+* ''[[Walden Drugs (Concord)]]''
+* ''[[Workhouse]]''
+* ''[[Wright's Inn (Concord)]]''
+}}
+
+==Inhabitants==
+* [[Mama Murphy]]
+* [[Marcy Long]]
+* [[Jun Long]]
+* [[Preston Garvey]]
+* [[Sturges]]
+* Two [[Minuteman|minutemen]] {{Icon|dead}}
+* [[Gristle]]
+* [[Raider (Fallout 4)|Raiders]]
+
+==Notable loot==
+* [[Laser musket (Fallout 4)|Laser musket]] - Next to a dead [[minuteman]] in front of the Museum of Freedom.
+* [[Perception bobblehead]] - Inside the Museum of Freedom, on a desk next to [[Jun Long]] on the top floor.
+* [[RobCo Fun (Fallout 4)|RobCo Fun]] - In the Museum of Freedom, on the desk next to [[Sturges]] on the top floor.
+* [[T-45 power armor (Fallout 4)|T-45 power armor]] - On the roof of the Museum of Freedom, along with a minigun on the crash-landed vertibird. This is the only full suit of T-45 in the game that is not based on the Sole Survivor's level. 
+* [[Log - SSG Michael Daly]] - On the roof of the Museum of Freedom, on a desk near the abandoned T-45 power armor.
+* [[Minigun (Fallout 4)|Minigun]] - On the crashed vertibird on the roof of the Museum of Freedom, in front of the T-45 power armor.
+* ''[[Taboo Tattoos]]'' issue #10 - In the [[Concord Civic Access]], on the floor next to the green [[Steamer trunk (Fallout 4)|steamer trunk]]. (Civic Access entry is through the wrecked street gate the [[Deathclaw (Fallout 4)|deathclaw]] emerges from during [[When Freedom Calls]].)
+* [[Fusion core (Fallout 4)|Fusion core]] - In the Concord Civic Access, hidden behind a steel beam behind the mirelurk. Another one can be found in the basement of the the Museum of Freedom.
+* [[Nuka-Cola Quantum (Fallout 4)|Nuka-Cola Quantum]] - In the northwestern-most house, in the [[Refrigerator (Fallout 4)|refrigerator]] in the first-floor kitchen.
+* [[Nuka-Cherry (Fallout 4)|Nuka-Cherry]] - East of Concord, in a shopping cart behind the Museum of Freedom.
+
+==Related quests==
+* [[Out of Time]] - Codsworth will recommend visiting Concord to look for other survivors that can tell the player character about [[Shaun]].
+* [[When Freedom Calls]] - The player character can help Preston Garvey and his group survive the raider attack.
+
+==Notes==
+* Concord is the only town in the game with its name on a [[Water tower (Fallout 4)|water tower]] and street clock.
+* After completing When Freedom Calls, raiders will begin respawning around Concord every 3-7 days. However, the deathclaw is a scripted encounter exclusively for When Freedom Calls and will not respawn once killed.
+
+==Appearances==
+Concord appears only in ''[[Fallout 4]]''.
+
+==Behind the scenes==
+* The in-game city is based on the real-world town of [[Wikipedia:Concord, Massachusetts|Concord, Massachusetts]], known for its role in the [[wikipedia:American Revolution|American Revolution]], specifically in the [[Wikipedia:Battles of Lexington and Concord|Battles of Lexington and Concord]] in 1775. 
+* The "Entering Concord" sign exists in the real world and is roughly in the same location as the [[Wikipedia:File:Concord town line sign (Massachusetts).jpg|real sign]] when entering the town.
+
+==Gallery==
+<gallery>
+FO4 Conc ext 13.jpg|Bird's-eye view
+Concord Aerial.jpeg|Aerial view
+FO4 Concord Celebrate history banner.jpg|View down the main drag
+FO4 Concord (3).jpg|Street view
+FO4 Conc ext 10.jpg|Rough weather
+FO4 Lexington Concord street sign.jpg|Directional road sign for Lexington and Concord
+FO4 Concord road sign.jpg|Incorporated 1635
+FO4 Concord sign sunny day.jpg|A sunny day
+concord.png|A foggy morning
+FO4 Conc ext 24.jpg|Clock
+FO4 Conc ext 23.jpg|Clock
+FO4 Conc ext 22.jpg|Banner
+Concord up to church.jpg|Road to the museum
+Fo4 Museum of Freedom.png|[[Museum of Freedom]]
+FO4 Concord (2).jpg|Vertibird on the museum roof 
+FO4 Concord (4).jpg|[[T-45 power armor]] on the museum roof
+FO4 Concord (1).jpg|[[Concord Church]]
+FO4 Concord CSL Bank.jpg|[[Concord Savings and Loan]]
+Fo4 Concord Speakeasy.jpg|[[Concord Speakeasy]]
+FO4 Concord Factory.png|[[Workhouse]]
+FO4 Concord water tower.jpg|City water tower to the north
+FO4 Boston Common plaque.png|Plaque
+FO4 Mural placard.png|Plaque
+FO4 ONC Placard.png|Plaque
+FO4 Paul Revere's House Plaque.png|Plaque
+SignConcord01 d.png|Sign texture file
+FO4 Art Concord.jpg|From ''[[The Art of Fallout 4]]''
+Art of Fo4 Concord buildings.png|From ''The Art of Fallout 4''
+Art of Fo4 Concord panorama.png|From ''The Art of Fallout 4''
+Art of Fo4 Concord Church.png|From ''The Art of Fallout 4''
+</gallery>
+
+==References==
+{{References}}
+
+{{Navbox Concord}}
+{{Navbox locations FO4}}
+
+[[Category:Concord| ]]
+
+[[de:Concord]]
+[[es:Concord]]
+[[fr:Concord]]
+[[it:Concord]]
+[[pl:Concord]]
+[[pt:Concord]]
+[[ru:Конкорд (Fallout 4)]]
+[[uk:Конкорд (Fallout 4)]]
+[[zh:康科德]]

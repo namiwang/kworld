@@ -1,0 +1,614 @@
+{{Infobox faction
+|games        =FO4, FO4NW, FOWW
+|label        =Logo
+|image        =GunnerSymbol.png
+|image desc   =Gunners symbol
+|type         =Mercenary group
+|founded by   =
+|leader       =[[Cypress (Nuka-World)|Col. Cypress]]<ref>[[Sergeant Lanier's report]]</ref> {{Icon|FO4NW}}<br />[[Kaylor|Cdr. Kaylor]] {{Icon|FO4NW}}<br />[[Bridget|Capt. Bridget]]<br />[[Wes|Capt. Wes]]<ref>[[Quincy ruins terminal entries#Col. Hollis|Quincy ruins terminal entries, Col. Hollis]]</ref>
+|headquarters =[[Gunners plaza]]<ref>[[Piper Wright]]: ''"{{Tooltip|Gunners are all based out of the GNN Building downtown. What a waste of a newsroom.|Irritated}}"''<br />([[CompanionPiper.txt|Piper Wright's dialogue]])</ref>
+|divisions    =[[Lanier|Sgt. Lanier's recon team]] {{Icon|FO4NW}}
+|structure    =Strict, hierarchical military organization
+|locations    =[[#Bases|See list]]
+|members      =[[#Members|See list]]
+|actor        =[[Bruce Nozick]], [[Dave B. Mitchell]] (male)<br />[[Sumalee Montano]] (female)
+|dialogue     =[[DialogueGenericGunners.txt]]<br />[[DN102.txt]] ([[HalluciGen, Inc.]])<br />[[DN009_GunnersMale.txt]] ([[Greenetech Genetics]])<br />[[DN052_GNN.txt]] ([[Gunners plaza]])<br />[[REChokepointRJ01 LvlGunnerAggressive.txt]] (RE)<br />[[REMerchant02Guard.txt]] (RE)
+|formid       ={{ID|00058303}}
+}}
+
+{{Quotation|The Gunners are the Commonwealth's most well organized mercenary group. Unscrupulous and highly skilled, they will take any contract... if the price is right.|[[Fallout 4 loading screens#CreatureGunner|''Fallout 4'' loading screens]]}}
+
+The '''Gunners''' are a [[Fallout 4 factions|mercenary organization]] that operates in [[the Commonwealth]] and [[Nuka-World (location)|Nuka-World]] in [[Timeline (2250-2300)#2287|2287]]. They are most known for their "no prisoners" mindset and have been known to act like common [[Raiders (Fallout 4)|raiders]] and even wipe out entire settlements. Their lack of scruples, combined with organizational capability and equipment, makes them one of the largest and most dangerous groups in the region.<ref>[[Fallout 4 loading screens#CreatureGunner|''Fallout 4'' loading screens]]: ''"The Gunners are the Commonwealth's most well organized mercenary group. Unscrupulous and highly skilled, they will take any contract... if the price is right."''</ref><ref>The [[Sole Survivor]]: ''"Never heard of the Gunners. Who are they?"''<br />[[Robert MacCready]]: ''"{{Tooltip|They're one of biggest gangs in the Commonwealth.|Confident}} {{Tooltip|Got a rep for being crazy... you know, so tightly wound, you'd think they were a cult or something.|Irritated}} {{Tooltip|Stuck with them for a while cause the money was good, but I never fit in. That's why I made a clean break and started flying solo.|Confident}} {{Tooltip|Now, what about you? How do I know I won't end up with a bullet in my back?|re-record / Question}}"''<br />([[CompanionMacCready.txt|MacCready's dialogue]])</ref><ref name="PiperIssues">[[Piper Wright]]: ''"{{Tooltip|Gotta have some serious issues to think an organization requiring facial tattoos is the place for you.|Neutral}}"''<br />([[CompanionPiper.txt|Piper Wright's dialogue]])</ref><ref>Robert MacCready: ''"{{Tooltip|Look, {{Tooltip|pal|Male}}/{{Tooltip|lady|Female}}. If you're preaching about the Atom, or looking for a friend, you've got the wrong guy. If you need a hired gun... then maybe we can talk.|Confident}}"''<br />The [[Sole Survivor]]: ''Maybe. Why don't you tell me who those guys were first."''<br />[[Robert MacCready]]: ''"{{Tooltip|A couple of morons looking to climb the ladder of success by stepping on everyone else on the way up.|Irritated}} {{Tooltip|You shouldn't be surprised though, that's how it goes when you run with the Gunners.|Confident}}"''<br />([[CompanionMacCready.txt|MacCready's dialogue]])</ref>
+
+==Background==
+<section begin="Background" />The Gunners are a violent mercenary outfit for whom no job is too brutal,<ref name="Val1">The [[Sole Survivor]]: ''"Who are the Gunners?"''<br />[[Nick Valentine]]: ''"{{Tooltip|High-end mercenaries. No job too brutal. They're in the running as likely suspects, but they wouldn't be the ones pulling the strings.|describing the gunners}}"''<br />([[Nick Valentine's dialogue]])</ref> as long as the pay is adequate. As a result, while Gunners claim to be soldiers for hire, they have earned a reputation throughout the Commonwealth as a highly militarized gang of thugs, with combat training considered equivalent to the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]], according to [[Piper Wright]].<ref name="PiperCombatTraining">[[Piper Wright]]: ''"{{Tooltip|Gunners. All the combat training of the Brotherhood of Steel, all the moral character of your neighborhood bully.|Walking through an area controlled by the Gunners, or recently fought them.}}"''<br />([[CompanionPiper.txt/COM|Piper Wright's dialogue]])</ref> They are widely regarded as no better than common raiders by the common [[Wastelander (Fallout 4)|wastelander]], as they will attack anyone they believe is too weak to defend themselves;<ref>[[Settler (Fallout 4)|Settler]]: ''"Damn Gunners, they're just raiders with fancier weapons. They'll attack anyone they think is too weak to defend themselves."''<br />(Generic settlers' dialogue)</ref> as long as it improves their bottom line, everyone's a potential target.<ref>[[Robert MacCready]]: ''"{{Tooltip|This should send a message to the Gunners to stay off my back.|Friendly}}"''<br />The [[Sole Survivor]]: ''"You aren't afraid the Gunners will retaliate?"''<br />Robert MacCready: ''"{{Tooltip|The way these lunatics act, you'd think they would... but I know better.|Amused}} {{Tooltip|For the Gunners, it's always about the bottom line. They just lost this entire waystation and that cost them big.|SinisterSmile}} {{Tooltip|Besides, they have no way of knowing I was involved. Anyway, I guess I owe you a favor now. After all, you hired me but I'm the one that dragged you out here.|Friendly}}"''<br />([[CompanionMacCready.txt|MacCready's dialogue]])</ref>
+
+The Gunners take a variety of contracts. They are frequently hired as additional firepower during assaults to clear and secure locations.<ref>The [[Sole Survivor]]: ''"Who are these people?"''<br />[[Ness]]: ''"Mercs I hired, same as you. I'll take all the help I can get. Now, let's get started. All right, gather 'round. Looks like we're up against ten Raiders. Five in the plane, five on patrol. Expect the others to come running once the shooting starts. Stick together, keep your heads down, and clear that plane."''<br />([[DN123 Ness.txt#4|Ness' dialogue]])</ref> Traveling merchants such as [[Dreth]], as well as members of [[Stockton's caravan company]] such as [[Jay Mayfield]] and [[Fred O'Connell]], employ Gunner mercenaries to protect their caravans while traveling through the Commonwealth.<ref>[[Caravan details]]</ref> They have also been hired by wealthy residents of [[Diamond City]] for special orders, particularly when they entail dealing with dangerous wildlife.<ref>[[Private Hart's holotape]]</ref> They also deal in bodyguard details,<ref>During [[Pinned]], [[T.S. Wallace]] is defended by Gunners if [[Taking Independence]] has not been completed</ref> reconnaissance missions,<ref name="esplanade brief">[[Esplanade mission brief]]</ref><ref name="recon log">[[Recon log]]</ref> and salvage operations.<ref name="hallucigen brief">[[HalluciGen mission brief]]</ref> Other activities they undertake are as heinous as attacking civilian settlements,<ref>Events of radiant quest [[Defend]]</ref> kidnapping civilians for ransom,<ref>Events of radiant quest [[Kidnapping]]</ref> and even [[slavery|slave trading]].<ref>The [[Sole Survivor]]: ''"What's a ghoul child worth?"''<br />(...)<br />[[Bullet]]: ''"{{Tooltip|Plenty. I'll give you 200 caps.|SinisterSmile}} {{Tooltip|Ghouls are immune to radiation, don't age, and don't need to eat.|Ticking off the reasons ghouls are good workers. / Conspiratorial}} {{Tooltip|You can work 'em real hard.|a bit of malice / SinisterSmile}}"''<br />([[Bullet.txt|Bullet's dialogue]])</ref>
+
+As a whole, [[the Railroad|Railroad]] master spy [[Deacon]] speculates that the Gunners in the Commonwealth may be following the orders of another party, but notes that if they are, nobody has learned who is "pulling [their] strings."<ref>[[Deacon]]: ''"Who's pulling the Gunners' strings? No one knows."''<br />([[Deacon's dialogue]])</ref> Whether or not Deacon's idea of a unified mastermind behind the Gunners is true, [[Nick Valentine]] also notes that their crimes are generally done at the behest of their clients rather than being their own, independent actions.<ref name="Val1" />
+
+===Quincy Massacre===
+The [[Quincy Massacre]] stands out as one of the worst atrocities perpetrated by the Gunners in recent times. In late 2287, the Gunners came to the town of [[Quincy ruins|Quincy]] in force, seeking to conquer it; when the townspeople refused an offer to surrender in peace, the Gunners prepared for a siege. Despite a desperate defense by the townspeople and a unit of [[Commonwealth Minutemen]] reinforcements, the settlement eventually fell to the Gunners when a Minutemen traitor assisted the Gunners, destroying the Minutemen's remaining influence in the Commonwealth alongside it.<ref name=":0">The [[Sole Survivor]]: ''"What was the Quincy Massacre?"''<br />[[Preston Garvey]]: ''"{{Tooltip|I thought everyone in the Commonwealth knew about that by now.|bitterly - this is one of the worst moments of your life you're about to retell / Somber}} {{Tooltip|Where the Minutemen betrayed each other, and the people they were supposed to protect.|bitterly - note that they betrayed BOTH each other and the people they were supposed to protect - a single thought / Angry}} {{Tooltip|I was with Colonel Hollis's group. A mercenary group called the Gunners was attacking Quincy; the people there called for the Minutemen to help.|starting a painful story - all your friends died in this battle / Somber}} {{Tooltip|We were the only ones that came. The other groups... they just turned their backs. On us, and the folks in Quincy.|bitterly - you still can hardly believe the other Minutemen didn't help you / Disgust}} {{Tooltip|Only a few of us got out alive. Colonel Hollis was dead. So I ended up in charge of the survivors.|somberly - remembering one of the worst moments of your life / Somber}} {{Tooltip|We never found a safe place to settle. One disaster after another... you saw how it ended, in Concord.|rerecord - more depressed/hopeless feeling - describing a terrible time just past / Depressed}}"''<br />([[PrestonGarvey.txt|Preston Garvey's dialogue]])</ref> Only a small group of civilians and Minuteman defenders escaped the town,<ref>[[Quincy survivor's note]]</ref><ref>[[Quincy ruins terminal entries#Baker here|Quincy ruins terminal entries; Sturges's terminal, Baker here]]</ref> while the Gunners eliminated all those who remained and established control of the ruined town as a major stronghold alongside their main headquarters at [[Gunners plaza]]. The town's garrison is now led by [[Clint]], the Minutemen traitor, who was promoted to [[Military ranks#Gunners|lieutenant]] for his contribution to the operation's success.<ref>[[Tessa's holotape]]</ref>
+
+===HalluciGen, Inc. contract===
+As of late 2287, the Gunners are carrying out a mission under contract by an unknown client, whose identity is classified even to the mission's commander, to salvage military technology and schematics from the [[HalluciGen, Inc.|Boston headquarters]] of the pre-War defense contractor [[HalluciGen, Inc. (company)|HalluciGen, Inc.]], especially the "InvisiWave" and "Irradicator" weapons.<ref name="hallucigen brief" /> A recon team was sent to establish a forward operating base inside the nearby [[Marlborough house]] for the arriving raid team.<ref name="esplanade brief" /> After the raid team arrived and made contact with the recon team, the unit assaulted the building, planning to quickly withdraw from the area after salvaging enough technology. However, when they accessed the lab, a hallucinogenic chemical was released, causing everyone inside the building to enter an indiscriminate, murderous frenzy.<ref>[[Gunner's note (HalluciGen)|Gunner's note]]</ref> Those who survived were left in a constant state of fear or confusion while trying to flee the building.<ref>Gunner: ''"Here, kitty kitty kitty. *chuckles*"''<br/>([[DN102.txt|Gunner's dialogue]])</ref><ref>Gunner: ''"The gas. It's... it's the gas. It's in my head. I can't get it out. I can't get it out!"''<br/>([[DN102.txt|Gunner's dialogue]])</ref>
+
+===Deathclaw egg contract===
+[[Wellingham]], the [[Mister Handy (Fallout 4)|Mister Handy]] attendant of the upscale [[Colonial Taphouse]] in [[Diamond City]], hired [[Jefferies|Major Jefferies]]' unit of Gunners to deliver a package of a dozen [[Deathclaw egg (Fallout 4)|deathclaw eggs]] in response to orders from customers such as [[Clarence Codman]] for a dish made with the eggs. In exchange, the Gunners would receive a payment of [[Bottlecap (Fallout 4)|caps]] and, at Jefferies' request, a [[Wellingham's recipe|recipe]] for [[Deathclaw Wellingham|Wellingham's dish]]. Jefferies and other Gunner bosses concealed the details of the job from the rest of the unit, leaving them unaware of their package's contents.<ref name=":1">[[Sergeant Lee's holotape]]</ref> The [[Deathclaw (Fallout 4)|mother]] of the eggs began tracking the unit from their starting point in [[Lynn Woods]] and caught up with them near the [[Museum of Witchcraft]] in [[Salem]].<ref>[[Private Hart's holotape]]</ref> The entire unit was eventually killed by the deathclaw, leaving only one egg intact.<ref>The [[Sole Survivor]]: ''"That's the only one that made the trip. There were... complications."''<br />[[Wellingham]]: ''"Well, then. {{Tooltip|I suppose this will have to do.|A bit exasperated. Sigh before beginning.}} {{Tooltip|Here. For a less-than-adequate job, but a job nonetheless.|A bit disappointed.}} {{Tooltip|And the special request your superior made. Major Jefferies, was it? I trust you can get this to its destination. Don't just go waving it around willy-nilly.|Conspiratorially.}} {{Tooltip|Now, don't you have Mole Rat roasting on a stick somewhere you need to attend to?|Dismissive.}}"''<br />([[Wellingham.txt|Wellingham's dialogue]]) {{Small|'''Note:''' This dialogue is spoken with the completion of the [[Fallout 4 quests|quest]] [[The Devil's Due]] by fulfilling the delivery.}}</ref>
+
+===Nuka-World expedition===
+As of 2287, the Gunners have been reconnoitering the western reaches of the Commonwealth to evaluate the area for potential territorial expansion.<ref name="recon log" /> A major effort on this front was the dispatch of an entire scout detachment under [[Lanier|Sergeant Lanier]]. The detachment came across the [[Nuka-World transit center]] and learned of [[Nuka-World (location)|Nuka-World]], but determined (correctly) that the [[Nuka-Express|monorail to Nuka-World]] was a trap and chose to travel over the surrounding mountains instead. They successfully passed, but lost communication with their headquarters in the process, prompting them to establish a base camp at the [[Bradberton overpass]] while conducting reconnaissance of the area.<ref name="terminal2">[[Bradberton overpass terminal entries#Establishing base camp|Bradberton overpass terminal entries; Gunner terminal, Establishing base camp]]</ref>
+
+Scouting reports identified some of Nuka-World's parks as potentially valuable, defensible positions, but also noted that they would face difficulties attempting to secure them on their own: [[Nuka-Town USA]], occupied by the [[Nuka-World raiders]], was too heavily fortified to assault without additional forces or [[Power armor (Fallout 4)|power armor]] support, while [[Kiddie Kingdom]] was covered in radioactive mist. The [[Nuka-Cola bottling plant]] remained viable based on a cursory visit, and Lanier decided to lead a small team to investigate its interior, appointing [[Tornin|Corporal Tornin]] as the ranking officer of the Bradberton overpass camp in the meantime.<ref>[[Bradberton overpass terminal entries#Holding down camp|Bradberton overpass terminal entries; Gunner terminal, Holding down camp]]</ref> However, Lanier's team was eventually overwhelmed by the [[Mirelurk (Fallout 4)#Nukalurk|Nukalurks]] that they discovered to be inhabiting the plant. With Lanier's team failing to return, Corporal Tornin sent a scout to Gunner headquarters to request reinforcements.<ref>[[Bradberton overpass terminal entries#Recon Team is missing|Bradberton overpass terminal entries; Gunner terminal, Recon Team is missing]]</ref>
+
+The scout had not reached the headquarters as of late 2287. By that time, Lanier's detachment was considered missing, and a subsequent team led by [[Kaylor|Commander Kaylor]] had been dispatched by [[Cypress (Nuka-World)|Colonel Cypress]] to investigate the [[Nuka-Cola Family radio]] signal and secure the Nuka-World transit center, as they believed it was linked to Lanier's team.<ref>[[Kaylor's orders]]</ref><section end="Background" />
+
+==Organization==
+Gunners take inspiration from the pre-War [[United States Armed Forces]] in their organization, with certain modifications. Their [[Military ranks|military rank system]] is lifted largely from the pre-War U.S. Army: Gunners rank from the basic recruit all the way to brigadier. They are uniquely distinguished by their green attire and forehead tattoos, the latter of which are used to distinguish their membership and ensure loyalty.<ref name="PiperIssues"/><ref>[[Danse]]: ''"{{Tooltip|The tattoos on their heads make for a nice bullseye.|Disdain}}"''<br />([[Danse's dialogue]])</ref><ref>[[Piper Wright]]: ''"{{Tooltip|Oh, story idea. I get a tattoo on my forehead and cop a bad attitude. "Gunners Undercover." It'd probably actually move some papers.|Neutral}}"''<br />([[CompanionPiper.txt|Piper Wright's dialogue]])</ref> Blood types are also tattooed to expedite medical care.<ref>[[Quincy ruins terminal entries#Tessa and Baker|Quincy ruins terminals; Gunner terminal, Tessa and Baker]]</ref><ref>See the left temple of [[:File:Winlock.png|Winlock]] and [[:File:Barnes.png|Barnes]]</ref>
+
+In terms of discipline, the Gunners are a well-equipped and well-trained military force, on par with the Brotherhood of Steel, but lacking the corresponding moral fiber.<ref name="PiperCombatTraining"/> They operate in a strict military fashion, with a well-defined chain of command and procedures for dealing with unforeseen circumstances, such as delegating a temporary commander in the field or running operations while off the grid.<ref>[[Bradberton overpass terminal entries#Gunner terminal|Bradberton overpass terminal entries; Gunner terminal]]</ref> To project their power, the Gunners operate a variety of strongholds throughout the Commonwealth, located in strategic, easily-defensible spots - highway overpasses being a frequent choice. Even temporary camps, such as those established during long-range reconnaissance missions, are always set up in a way that makes them difficult to attack.<ref>[[Codsworth]]: ''"{{Tooltip|Quite a novel idea, building a ramshackle town on an overpass. Especially if you hate yard work.|Matter of fact - making an observation - at a fortified town gunners made on a highway bridge. / Neutral}}"''<br />([[Codsworth's dialogue]])</ref> Despite all of their training and organization, the Gunners reportedly lack coordination. This lessens their threat at a high level, though it does not make them any less deadly.<ref>[[Piper Wright]]: ''"{{Tooltip|Gunners pack a punch, but they're not coordinated. They're like Super Mutants without the charm.|Neutral}}"''<br />([[CompanionPiper.txt|Piper Wright's dialogue]])</ref>
+
+For average grunts, life as a Gunner is often brutal; disobedience or even talking back to a superior can result in execution, while leaving the organization is rarely a viable option. In some cases, this can lead to disillusionment among recruits who joined the Gunners seeking safety and shelter. As a result, members seeking to escape the Gunners often resort to desertion.<ref>[[Personal log]]</ref><ref>[[Grandchester Mystery Mansion terminal entries#Zachariah, Entry 2|Grandchester Mystery Mansion terminal entries; Grandchester terminal, Zachariah, Entry 2]]</ref><!--Does not specify how they left <ref>[[Brett Dunmore]]: ''"That's right. Don't get any ideas-- Monique and I were Gunners, back in the day. We can handle ourselves better than most."''<br />([[DLC04POISC07 BrettDunmore.txt|Brett Dunmore's dialogue]])</ref>--> Those who are allowed to quit, with [[Robert MacCready]] being the only known case, do so with a warning not to continue operating as an independent mercenary in Gunner territory, so as to remove potential competition; those who do are tracked down and either eliminated outright, or given one last warning if found in the territory of another power the Gunners do not wish to alienate.<ref name="winlock goodneighbor">[[Winlock]]: ''"{{Tooltip|Listen up, MacCready. The only reason we haven't filled your body full of bullets is that we don't want a war with Goodneighbor. See, we respect other people's boundaries... we know how to play the game. It's something you never learned. See, we respect other people's boundaries... we know how to play the game. It's something you never learned.|Angry}}"''<br>[[Robert MacCready]]: ''"{{Tooltip|Glad to have disappointed you.|Sarcastic}}"''<br>Winlock: ''"{{Tooltip|You can play the tough guy all you want. But if we hear you're still operating inside Gunner territory, all bets are off. You got that?|Angry}}"''<br>([[GunnerWinlock.txt|Excerpt from Winlock's conversation with MacCready]])</ref>
+
+==Variants==
+===Gunner===
+[[File:Fo4-Gunner.png|thumb|60px]]
+The lowest of the Gunners, the generic Gunner is generally rather weak, being not much stronger than a typical raider. Armed with low-mid level weapons like 10mm pistols and laser rifles.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner
+|formid     ={{ID|0020f489}} (base)
+|level      =8
+|perception =4
+|hp         =120
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =12
+|aggression =1
+|confidence =1
+|assistance =1
+|attack1    =Melee ( 5 - 10 {{Icon|damage}})
+|attack2    =10mm pistol ( 12 {{Icon|damage}})
+|attack3    =Laser ( 10 - 15 {{Icon|damage}})
+|items      =* {{Icon|dead}} [[10mm pistol (Fallout 4)|10mm pistol]]
+* {{Icon|dead}} [[Military fatigues (Fallout 4)|Military fatigues]]
+* {{Icon|dead}} [[10mm round (Fallout 4)|10mm rounds]]
+* {{Icon|dead}} [[Leather armor (Fallout 4)|Leather armor]]
+* {{Icon|dead}} [[Gunner leathers]]
+* {{Icon|dead}} [[Harness (Fallout 4)|Harness]]
+* {{Icon|dead}} [[Laser gun (Fallout 4)|Laser gun]]
+* {{Icon|dead}} [[Combat rifle (Fallout 4)|Combat rifle]]
+}}{{Stats creature FO4|end}}
+
+===Gunner mercenary===
+[[File:Fo4-Gunner.png|thumb|60px]]
+Similar to a low-tier Gunner, but friendly to the player character when encountered. They only appear in a few specific occasions:
+* Two appear with [[Ness]] when attacking [[Skylanes Flight 1981]] during ''[[Meet Ness at the Crash Site]]''.
+* Two appear with [[Dreth]] in her [[Fallout 4 random encounters#Merchant of Dreth|randomly-encountered caravan]].
+* One appears with [[Fred O'Connell]] in his [[Fallout 4 random encounters#Traveling Vault merchant|randomly-encountered caravan]]. They are only named "mercenary" rather than "Gunner mercenary," but they still use the Gunners stats and equipment lists.
+* One is found dead at [[Old Man Stockton]]'s ambushed caravan near [[Covenant]].
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner mercenary
+|formid     ={{ID|0004b36c}} (Ness 01)<!--DN123_NessMercenary01--><br />{{ID|0004b36d}} (Ness 02)<!--DN123_NessMercenary02--><br />{{ID|0003d646}} (Dreth/Stockton)<!--REMerchant02Guard--><br />{{ID|0004764b}} (Fred)<!--RESceneJSDN077Guard-->
+|level      =8
+|perception =4
+|hp         =120
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =12
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee (5 - 10 {{Icon|damage}})
+|attack2    =10mm pistol (12 {{Icon|damage}})
+|attack3    =Laser (10 - 15 {{Icon|damage}})
+|items      =* {{Icon|dead}}
+}}{{Stats creature FO4|end}}
+
+===Gunner conscript===
+[[File:Fo4-Gunner-conscript.png|thumb|60px]]
+Those who were conscripted into fighting for the Gunners. They are slightly better equipped and stronger than their basic counterparts. Usually found in small groups.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner conscript
+|formid     ={{ID|000ce985}}
+|level      =14
+|perception =4
+|hp         =150
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =21
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =empty
+|items      =* {{Icon|dead}}
+}}{{Stats creature FO4|end}}
+
+===Gunner private===
+[[File:Fo4-Gunner-private.png|thumb|60px]]
+A step up from the Gunner conscripts, some can occasionally be found armed with plasma weapons and combat armor.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner private
+|formid     ={{ID|000fd3a0}}
+|level      =22
+|perception =4
+|hp         =240
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =32
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =empty
+|items      =* {{Icon|dead}} [[Plasma gun (Fallout 4)|Plasma gun]]
+* {{Icon|dead}} [[Patrolman sunglasses (Fallout 4)|Patrolman sunglasses]]
+* {{Icon|dead}} [[Plasma cartridge (Fallout 4)|Plasma cartridge]]
+* {{Icon|dead}} [[Baton (Fallout 4)|Baton]]
+}}{{Stats creature FO4|end}}
+
+===Gunner corporal===
+[[File:Gunner-corporal.png|thumb|60px]]
+Gunner corporals are a stronger variant of the low-ranking Gunners. They are usually seen in groups of other Gunners, mainly with other rank-and-file Gunners. They may be armed with automatic 10mm pistols, laser rifles and plasma rifles.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner corporal
+|formid     ={{ID|000fd3a1}}
+|level      =30
+|perception =5
+|hp         =400
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =43
+|aggression =2
+|confidence =2
+|assistance =1
+|attack1    =Melee ( 12 {{Icon|damage}})
+|attack2    =10mm pistol ( 14 {{Icon|damage}})
+|attack3    =Laser rifle ( 15 {{Icon|damage}})
+|items      =* {{Icon|dead}} [[10mm pistol (Fallout 4)|10mm pistol]]
+* {{Icon|dead}} [[Laser gun (Fallout 4)|laser rifle]]
+}}{{Stats creature FO4|end}}
+
+===Gunner sergeant===
+[[File:Gunner-sergeant.png|thumb|60px]]
+Gunner sergeants will generally be found in the company of privates and conscripts, at moderate levels. They are mostly equipped with energy weapons (plasma and laser), combat armor chest pieces and at least one other combat armor piece. Some can be found with power fists or rippers.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner sergeant
+|formid     ={{ID|000fd3a2}}
+|level      =38
+|perception =5
+|hp         =540
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =54
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =empty
+|items      =* {{Icon|dead}}
+}}{{Stats creature FO4|end}}
+
+===Gunner commander===
+[[File:Gunner-commander.png|thumb|60px]]
+Armored head to toe, these enemies usually act as the final engagement for areas under Gunner control. Not only strong, these opponents rarely go anywhere without at least several strong Gunner sub-types beside them. They can be found inside the [[HalluciGen, Inc.]] building and other Gunner strongholds. They will be at least level 38 and can often be found in T-45 power armor without the helmet.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner commander
+|formid     ={{ID|0004ce40}}
+|level      =38+
+|perception =
+|hp         =
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =35
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =empty
+|items      =* {{Icon|dead}}
+}}{{Stats creature FO4|end}}
+
+===Gunner lieutenant===
+[[File:Gunner-lieutenant.png|thumb|60px]]
+While not in the top echelons of the Gunners, these mercenaries sport heavier armor and attack with melee weapons and plasma weapons. They sometimes work alongside Gunner assaultrons and act as aids for officers above them.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner lieutenant
+|formid     ={{ID|00070506}}
+|level      =46
+|perception =5
+|hp         =660
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =65
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =empty
+|items      =* {{Icon|dead}}
+}}{{Stats creature FO4|end}}
+
+===Gunner captain===
+[[File:Gunner-captain.png|thumb|60px]]
+These Gunners are high ranking and appear to be able to run large operations and/or run the Gunner faction (example Captain Wes). Often adorned in sturdy or heavy armor, they usually carry laser/plasma or heavy ballistic weapons (such as assault rifles).
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner captain
+|formid     ={{ID|00070507}}
+|level      = 58
+|perception =6
+|hp         =780
+|dt         =
+|dr         =31
+|er         =0
+|rr         =0
+|xp         =83
+|aggression =10
+|confidence =8
+|assistance =0
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =
+|items      =* {{Icon|dead}} [[5.56mm round (Fallout 4)|5.56mm rounds]]
+* {{Icon|dead}} [[Microfusion cell (Fallout 4)|Microfusion cells]]
+* {{Icon|dead}} [[Combat armor (Fallout 4)|Combat armor]]
+* {{Icon|dead}} Combat rifle
+* {{Icon|dead}} [[Plasma rifle (Fallout 4)|Plasma rifle]]
+* {{Icon|dead}} [[Laser gun (Fallout 4)|Laser rifle]]
+* {{Icon|dead}} [[Assault rifle (Fallout 4)|Assault rifle]]
+}}{{Stats creature FO4|end}}
+
+===Gunner major===
+[[File:Gunner-major.png|thumb|60px]]
+The Gunner major is a high level Gunner that usually carries an automatic plasma rifle or laser pistol coupled with plasma grenades.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner major
+|formid     ={{ID|00070508}}
+|level      = 70
+|perception =6
+|hp         =890
+|dt         =
+|dr         =31
+|er         =0
+|rr         =0
+|xp         =100
+|aggression =10
+|confidence =5
+|assistance =0
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =
+|items      =* {{Icon|dead}} Combat armor
+}}{{Stats creature FO4|end}}
+
+===Gunner colonel===
+[[File:Gunner-colonel.png|thumb|60px]]
+The second strongest Gunner variant in the game. Gunner colonels utilize Stealth Boys, carry plasma and laser rifles/pistols or modded combat and assault rifles as well as a full set of combat armor (with or without the helmet). The only named colonel is [[Cypress (Nuka-World)|Colonel Cypress]].
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner colonel
+|formid     ={{ID|00070509}}
+|level      = 82
+|perception =6
+|hp         =1,070
+|dt         =
+|dr         =0
+|er         =0
+|rr         =0
+|xp         =118
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =empty
+|items      =* {{Icon|dead}}
+}}{{Stats creature FO4|end}}
+
+===Gunner brigadier===
+[[File:Gunner-brigadier.png|thumb|60px]]
+The strongest of the Gunners, they begin spawning at level 94 and use a Stealth Boy when combat is initiated, making fights harder unless they are attacked before it is activated. They wear highly modified heavy combat armor and wield powerful modifications of laser and plasma weapons.
+
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner brigadier 
+|formid     ={{ID|0007050a}}
+|level      =94
+|perception =7
+|hp         =1300
+|dt         =
+|dr         =40
+|er         =100
+|rr         =0
+|xp         =317
+|aggression =10
+|confidence =10
+|assistance =0
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =
+|items      =* {{Icon|dead}} Microfusion cells
+* {{Icon|dead}} Combat armor
+}}{{Stats creature FO4|end}}
+
+===Non-canonical===
+====Gunner scout====
+[[File:Dead Gunner Scout.jpg|thumb]]
+This Gunner's corpse can be found inside a warehouse east of [[Hyde Park]] if the [[Creation Club]] content "Gunners vs. Minutemen" is installed. His lootable body contains a note related to the [[War Paint]] quest.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Gunner scout {{icon|FO4CC}}
+|formid     ={{CC ID|846}}
+|level      =
+|perception =
+|hp         =
+|dt         =
+|dr         =
+|er         =
+|rr         =
+|xp         =
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =
+|items      =* {{Icon|dead}} [[Gunner scout's note]]
+* {{Icon|dead}} [[Military fatigues (Fallout 4)|Military fatigues and cap]]
+}}{{Stats creature FO4|end}}
+
+====Vault 95 Gunner====
+[[File:Crane Gunner holotape.jpg|thumb]]
+A dead Gunner found near [[Somerville Place]] during the [[Best of Three]] quest from the Creation Club content "Tesla Cannon." The player must retrieve the [[Gunner holotape|holotape]] on the dead body and gain access to its Pip-Boy to obtain the [[Tesla cannon (Creation Club)|Tesla Cannon]]'s coordinates.
+{{Stats creature FO4|start}}
+{{Stats creature FO4|row
+|name       =Vault 95 Gunner {{icon|FO4CC}} {{icon|dial|link=Vault 95 Gunner Pip-Boy entries}}
+|formid     ={{CC ID|837}}<br />{{CC ID|839}}
+|level      =
+|perception =
+|hp         =
+|dt         =
+|dr         =
+|er         =
+|rr         =
+|xp         =
+|aggression =
+|confidence =
+|assistance =
+|attack1    =Melee ( {{Icon|damage}})
+|attack2    =
+|items      =* {{Icon|dead}} [[Gunner holotape]] 
+}}{{Stats creature FO4|end}}
+
+==Equipment and technology==
+While they are functionally raiders, the Gunners have adopted a military aesthetic and focus on acquiring pre-War military gear whenever possible. The lowest-ranking grunts among the Gunners are usually limited to simple clothing, such as a standardized [[Gunner flannel shirt and jeans|flannel shirt and jeans]] or [[Army fatigues (Fallout 4)|Army fatigues]], with some pieces of [[Leather armor (Fallout 4)|leather armor]], worn with bandanas, sunglasses, and military caps. Upon attaining the rank of private, they become allowed to use some pieces of [[Combat armor (Fallout 4)|combat armor]], with additional promotions granting access to higher-quality combat armor pieces. At higher ranks, select members may use [[Power armor (Fallout 4)|power armor]] and [[Stealth Boy (Fallout 4)|Stealth Boys]].<ref name="Fo4VDSG" group="Non-game">[[Fallout 4 Vault Dweller's Survival Guide]] Collector's Edition p.36: ''"'''GUNNERS'''''<br />''Gunners claim to be soldiers for hire, but throughout the Commonwealth, they have a well-earned reputation as being a highly militarized gang of thugs. Aggressive and fiercely territorial, Gunners are guaranteed to attack anyone who wanders into an area they have claimed as their own. They’re well equipped and well organized, and a group of Gunners almost always includes at least one combat-ready robot.''<br />''Gunners can be found in Mass Bay Medical Center, Hub City Auto Wreckers, and many other locations throughout the Commonwealth.''<br />'''''Gunner Humans'''''<br />''Low-ranking Gunners are usually limited to the protection offered by simple clothing, accessories, and the occasional piece of leather armor. Gunners who have reached the rank of Private sport a few pieces of combat armor. Further promotions grant Gunners better-quality pieces of combat armor. Gunners also enjoy a vast arsenal of weapons. Combat rifles and laser rifles are popular choices—and no Gunner would ever be caught relying on a handmade pipe gun—but virtually any projectile weapon weapon has a chance of appearing in a Gunner’s hands. Even valuable plasma weapons can be found on high-level Gunners. Batons and rippers are sometimes used, as are fragmentation grenades, Molotov cocktails, and a variety of heavy guns.''<br />'''''Gunner Robots'''''<br />''With the exception of custom paint jobs, Gunner robots are identical to their standard counterparts. When fighting a Mr. Gutsy, check its arms to estimate its offensive capabilities, then attack its eyes and torso. It’s often best to slow an Assaultron by crippling its leg. Simply using your most powerful weapons against a Sentry Bot is usually your best option."''<br />([[Fallout 4 Vault Dweller's Survival Guide Groups, Gangs, and Factions]])</ref> 
+
+The Gunners have access to a large variety of weaponry: almost any firearms and projectile weapons are available to the Gunners, with [[Combat rifle (Fallout 4)|combat rifles]] and [[Laser gun (Fallout 4)|laser weapons]] being particularly common (as an exception, "no Gunner would ever be caught" using [[Pipe gun (Fallout 4)|pipe guns]]). Meanwhile, higher-ranking Gunners commonly use [[Plasma gun (Fallout 4)|plasma weapons]]. Other weapons in their arsenal include heavy weapons such as the [[Fat Man (Fallout 4)|Fat Man]] and [[Missile launcher (Fallout 4)|missile launchers]], [[Baton (Fallout 4)|batons]] and [[Ripper (Fallout 4)|Rippers]], [[Fragmentation grenade (Fallout 4)|fragmentation grenades]], and [[Molotov cocktail (Fallout 4)|Molotov cocktails]].<ref name="Fo4VDSG" group="Non-game" />
+
+They are also known to use a variety of robots to bolster their ranks, ranging from [[Automated turret (Fallout 4)|automated turrets]] and [[Mister Gutsy (Fallout 4)|Mister Gutsy]] units to [[Assaultron (Fallout 4)|Assaultrons]] and [[Sentry bot (Fallout 4)|sentry bots]]. By some accounts, any group of Gunners almost always includes at least one robot. These robots generally follow their standard configurations and are modified only in having a custom paint job.<ref name="Fo4VDSG" group="Non-game" />
+
+They possess an advanced communications network, which allows high-ranking officers at [[Gunners plaza]] to directly communicate with forces in the field.<ref>Events of the quest [[Hunter Hunted (Fallout 4)|Hunter/Hunted]].</ref>
+
+The Gunners may have some limited access to [[Vertibird (Fallout 4)|vertibirds]], with one Gunners-marked vertibird seen crashed into the upper levels of [[Mass Bay Medical Center]]. They may also make attempts to commandeer vertibirds from the [[Brotherhood of Steel (Fallout 4)|Brotherhood of Steel]] after the latter group's arrival in the Commonwealth.<ref>[[Fallout 4 random encounters#Gunners trying to fly Vertibird|"Gunners trying to fly Vertibird" object-type random encounter]]</ref> 
+
+{{CCC}}
+As of late 2287, certain Gunners units have managed to acquire limited quantities of rare or unique technology:
+* At their headquarters, one member is in possession of a [[prototype Gauss rifle]].
+* A squad deployed near the [[Glowing Sea]] had access to [[Pip-Boy 3000 Mark IV|Pip-Boys]] and a single [[Tesla cannon (Creation Club)|Tesla cannon]], though one member went rogue, took the cannon, and killed his squadmates.
+* A [[Sarge (Solar Cannon)|sergeant]] who led another squad in Boston discovered a prototype [[solar cannon]] in an old [[Poseidon Energy]] facility. He planned to give it to one of his subordinates, but he was killed by the rest of his squad before he could; the subordinate still ended up with the weapon after he double-crossed the rest of the squad.
+* The group at the [[South Boston military checkpoint]] has acquired a suit of [[Chinese stealth armor (Creation Club)|Chinese stealth armor]], which they placed into storage until such time as they figure out how to use it.<ref>{{Icon|FO4CC}} Quest stage descriptions for [[Can You See Me Now?]]</ref>
+{{CCC|end}}
+
+==Iconography==
+The Gunners style themselves after the U.S. military, incorporating army green as a dominant color. Their primary symbol is that of a white head with an X mark on the forehead and a tally score over the mouth, typically over a green background. Most of their motifs include skulls, bullets, and tally scores representing kills. Occasionally, words such as "Boom" or "Headshot" are used as motifs.
+
+While they use a variety of outfits, most Gunner outfits are uniformly army green, often included pre-War [[Military fatigues (Fallout 4)|military fatigues]] or [[Army fatigues (Fallout 4)|Army fatigues]]. Leather armor and combat armor are also typically used. Sunglasses are also favored by various individual Gunners. 
+
+==Outside relations==
+In general, Gunners are aggressive and highly territorial, and will open fire on anyone who intrudes on their territory or interferes with them.<ref name="Fo4VDSG" group="Non-game" /> They do not take prisoners and will kill anyone who gets in their way,<ref>[[Cait]]: ''"Remember, Gunners don't take prisoners so give it everythin' you've got."''<br />([[Cait's dialogue]])</ref> without regard for whether or not their victims are actual bounty targets or just civilians (any such bounty they find out about after a kill would be a welcome boon to them).<ref>Gunner taunts: ''"God, I hope there's a bounty on you!"''<br />([[DialogueGenericGunners.txt|Gunner's dialogue]])</ref> Gunners are also not known to surrender.<ref>[[Danse]]: ''"Remember, Gunners can't be reasoned with, and they don't surrender."''<br />([[Danse's dialogue]])</ref> They are known to kidnap travelers and settlers they encounter in the wasteland for ransom,<ref>Events of the radiant quest [[Kidnapping]].</ref><ref>[[K1-98]]: ''"My... Institute designation is K1-98. But I prefer Jenny. So yes, I'm a synth. If you hadn't already guessed. I knew they'd send a Courser. I just didn't think he'd find me so fast. I think I would have lost him, too. But then I was captured by these... mercenaries. And all this happened."''<br/>([[K1-98.txt|K1-98's dialogue]])</ref> which may sometimes prompt the victim's associates to attempt a rescue from Gunner strongholds. Recently, the Gunners kidnapped an [[K1-98|escaped synth]] who was being pursued by an [[The Institute|Institute]] [[Z2-47|courser]]. The courser follows the synth's trail to the Gunners' operation at [[Greenetech Genetics]],<ref>Gunner sergeant: ''"The Courser's on the second floor. Kill on sight. Send reinforcements to the Lobby in case there are more."''<br/>([[DN009 GunnersMale.txt|Gunner's dialogue]])</ref> where it single-handedly fights its way through their defenses before reaching the upper floors and interrogating the surviving Gunners for the password for the synth's holding cell; the Sole Survivor enters the fray as part of their search for a [[courser chip]].<ref>Events of [[Hunter Hunted (Fallout 4)|Hunter/Hunted]]</ref><ref>Gunner sergeant: ''"I'll help you find a way in, but listen, we took the girl fair and square. All we want is a little compensation in return."''<br />[[Z2-47]]: ''"You are in no position to negotiate."''<br />Gunner sergeant: ''"Okay, okay, let me think..."''<br />[[Z2-47]]: ''"Time's running out."''<br />Gunner sergeant: ''"No please, wait. You can have the girl, just let me go."''<br />([[DN009 GunnersMale.txt|Z2-47's conversation with a Gunner]])</ref><ref>[[Z2-47]]: ''"Tell me."''<br/>Gunner sergeant: ''"Okay okay! Just don't shoot. Let me think."''<br/>[[Z2-47]]: ''"You obviously don't know."''<br/>Gunner: ''"Please, don't hurt me."''<br/>([[DN009 GunnersMale.txt|Z2-47's conversation with a Gunner]])</ref>
+
+Mercenaries in the Gunners are ordered to not provoke fights in major settlements such as Diamond City and [[Goodneighbor]] to maintain good relations for business.<ref>[[Wellingham]]: ''"{{Tooltip|What are you... oh. The eggs. Ah, you must be with those... gunny people. Though your superior had implied there would be more of you but, no matter.|Initially confused, then believing he recognizes the player.}}"''<br>([[Wellingham.txt|Wellingham's dialogue]])</ref><ref name="winlock goodneighbor" /> However, they will still attack [[Fallout 4 settlements|settlements]],  as was the case with [[Quincy ruins|Quincy]], if it suits their purposes.<ref name=":0" /><ref>Events of the radiant quest [[Defend (Minutemen)|Defend]] in ''Fallout 4''</ref> Such attacks on settlements by the Gunners have caused them to enter conflict with the [[Commonwealth Minutemen]], as occurred during the [[Quincy Massacre]]. If reformed, the Minutemen will be openly hostile towards the Gunners whenever they encroach on allied settlements or Minutemen-controlled checkpoints.
+
+The regiment led by [[Clint]] in Quincy has been staging repeated attacks on the [[Atom Cats]] at their [[Atom Cats garage|home base]] in order to obtain their suits of [[Power armor (Fallout 4)|power armor]].<ref>Events of the miscellaneous quest ''[[Atom Cats (quest)|Atom Cats]]''.</ref><ref>[[Zeke (Fallout 4)|Zeke]]: ''"Ugh, Gunners. Those wet rags keep trying to get their mitts on our suits."''<br />([[DN054Zeke.txt|Zeke's dialogue]])</ref> Clint mainly allows this to distract his troops, who are still angry at how [[Preston Garvey]]'s band of refugees managed to escape Quincy.<ref>[[Quincy ruins terminal entries#Atom Cats|Quincy ruins terminal entries; Gunner terminal, Atom Cats]]</ref>
+
+The Gunners have varying relationships with the Commonwealth's [[Raiders (Fallout 4)|raiders]], but they are more often than not opposed to one another.
+* The garrison at Gunners plaza had been planning to clear out the raider gang at [[Hyde Park]]. However, following a plan outlined by [[Ryan (Gunners)|Lt. Ryan]], they embedded spies in the raider gang, who both gave them intel on the gang and also destabilized the gang from within. When the gang discovered that there were spies among them, they devolved into a witch hunt, which has led Captain Wes to put plans for an assault on hold and wait for the gang to destroy itself.<ref>[[Gunners plaza terminal entries#Hyde Park Infiltration|Gunners plaza terminal entries; Captain Wes' terminal, Hyde Park Infiltration]]</ref><ref>[[Signed, your neighbors]]</ref>
+* Clint's regiment at Quincy views the raider gang at [[Quincy Quarries]] as a potential threat but believes the Gunners' position is too strong for the raiders to attempt any sort of attack; he has also had his troops briefly fire rockets at the quarry as a warning for the raiders not to try anything.<ref>[[Quincy ruins terminal entries#Quarry|Quincy ruins terminal entries; Gunner terminal, Quarry]]</ref>
+* The leader of the [[Forged]], [[Slag]], convinced some members of the nearby Gunners from the [[Hub City Auto Wreckers]] to defect and attempt their trials to join the Forged. Because of this, [[Bridget|Captain Bridget]] and other Gunner leaders sent their forces to attack them but ultimately decided to negotiate a ceasefire. This damaged the Gunners' reputation among locals, who viewed them as having been beaten by a gang of raiders.<ref name="forged">[[Saugus Ironworks terminal entries#Progress|Saugus Ironworks terminal entries; Slag's terminal, Progress]]</ref>
+* In an individual-level exception, one member of the Gunners, [[Bullet]], is known to associate with some raiders. These raiders consider him a friend and would be willing to back him up, or even seek revenge if he is killed.<ref>Events of the random encounter ''[[Fallout 4 random encounters#Bullet's Ambush|Bullet's Ambush]]''; see also [[LvlRaider Female.txt|raiders' dialogue for this encounter]]</ref>
+
+[[Deacon]] claims that the Gunners maintain a "most wanted list" for their top bounty targets, and that he has several bounties on the list under different identities he has used.<ref>[[Deacon]]: ''"Gunner's{{sic}} have had bounties on me. Well, me under different names and faces. I want to see how many slots I can fill on their most wanted list."''<br />([[CompanionDeacon.txt/COM|Deacon's companion dialogue]])</ref> However, it is otherwise unknown if the Gunners have had any major conflict with [[the Railroad]].
+
+{{CCC}}
+Recently, a group of mercenaries from the [[Capital Wasteland]] called the [[Good Fighters]] came under attack from [[Talon Company]], a rival group. After sending out a long-range radio distress signal, some members of the Gunners replied, claiming to be offering assistance without any expectation of a reward. The Good Fighters dispatched their pilot [[Sparrow]] to pick up the Gunners with the group's vertibird.<ref>{{Icon|FO4CC}} [[Galaxy News Radio terminal entries#Talon Company|Galaxy News Radio terminal entries; Phil Goodman's terminal, Talon Company]]</ref> However, when she arrived, they betrayed and killed her with the intention of stealing the vertibird.<ref>{{Icon|FO4CC}} [[Sparrow's note]]</ref> After failing to receive word from Sparrow for some time, the [[Phil Goodman|Good Fighters' leader]] began to suspect the Gunners' betrayal, especially when the Gunners refused to let him speak to Sparrow and requested for more vertibirds.<ref>{{Icon|FO4CC}} [[Galaxy News Radio terminal entries#Final Fight|Galaxy News Radio terminal entries; Phil Goodman's terminal, Final Fight]]</ref>
+
+The [[Enclave (Creation Club)|Enclave's Commonwealth expeditionary force]] has evaluated the Gunners to be a potential target for their own technology retrieval operations due to the Gunners' large stock of plasma weapons and [[Plasma cartridge (Fallout 4)|cartridges]]. The Enclave's field units have been ordered to hunt down Gunners squads and wipe out all survivors in order to take their technology, but only when there is a clear tactical advantage for the Enclave.<ref>{{Icon|FO4CC}} [[Enclave field operations terminal entries#Plasma Weaponry|Enclave retrieval operations campsite terminal entries; Enclave field operations terminal, Plasma Weaponry]]</ref><ref>{{Icon|FO4CC}} [[Enclave field operations terminal entries#Plasma Cartridges|Enclave retrieval operations campsite terminal entries; Enclave field operations terminal, Plasma Cartridges]]</ref>
+{{CCC|end}}
+
+==Interactions with the player character==
+The Gunners are usually a hostile faction but behave differently depending on the situation. If encountered at their bases, they will warn the player to leave if they get too close; if these warnings are ignored and the player enters a certain radius, they will quickly turn hostile. Outside of their bases, Gunners can sometimes be found during [[Fallout 4 random encounters|random encounters]]. They may be positioned at chokepoints, such as bridges and narrow roads, where they are initially neutral and may demand a toll in exchange for safe passage, turning hostile if one does not comply or talk them down. In most other cases, when found in the open wasteland, Gunners are typically aggressive on sight and without warning.
+
+Despite their usual hostility, Gunners can sometimes be encountered in neutral situations. When accompanying caravans, such as those of [[Fred O'Connell]] and [[Dreth]], they act as hired guards and will not attack unless they or their employer are provoked.
+
+===Quests===
+* [[Hunter Hunted (Fallout 4)|Hunter/Hunted]]: The quest requires traversing [[Greenetech Genetics]], which is occupied by a Gunner unit. The Gunners will be encountered fighting [[Z2-47]], and any surviving Gunners and their new reinforcements will begin attacking the Sole Survivor. If one makes it to the last floor on time, they will be able to rescue the gunner captives before they are executed by Z2-47, and the captives will remain friendly if saved.
+* [[Pinned]]: To enter the [[Graygarden homestead]], the Sole Survivor must kill a Gunner security detail hired by [[T.S. Wallace]] if [[Taking Independence]] has not been completed (if so, the security detail will consist of [[minuteman|minutemen]] rather than Gunners).
+* [[Kid in a Fridge]]: The [[Sole Survivor]] can engage in slave trading with the Gunners by selling the ghoul child [[Billy Peabody]] to [[Bullet]]. If the player refuses, Bullet later attempts to take Billy by force and must either be killed or bluffed into leaving alongside a group of his allies. This can lead to further random encounters in which Bullet and/or raiders affiliated with him attempt to get revenge on the Sole Survivor.
+* [[The Devil's Due]]: The deceased [[Deathclaw egg (Fallout 4)|deathclaw egg]] retrieval team led by [[Jefferies|Major Jefferies]] can be found in the Museum of Withcraft, and their contract can be completed for caps if the egg is given to their employer [[Wellingham]].
+* [[Long Road Ahead]]: MacCready will ask the Sole Survivor to help him kill two Gunners who have been harassing him, [[Winlock]] and [[Barnes (Fallout 4)|Barnes]], at the [[Mass Pike Interchange]].
+* ''[[Meet Ness at the Crash Site]]'': The Sole Survivor can work alongside a group of Gunner mercenaries hired by [[Ness]] to clear the raiders inside [[Skylanes Flight 1981]] and secure the area. If the Sole Survivor repeatedly demands additional [[caps]] in exchange for keeping Ness' plane stash salvaging operation secret after the area is secured, Ness eventually yells at the Gunners that the player is taking their cut of the loot, turning them hostile.
+* ''[[Hazardous Material]]'': If the Sole Survivor asks for work from [[Fred Allen]], he will ask them to retrieve a [[HalluciGen gas canister (Fallout 4)|HalluciGen gas canister]] from the [[HalluciGen, Inc.]] building occupied by Gunners. While other Gunners are attacking each other and must either be killed or bypassed with stealth, two can be found friendly. One has locked herself inside a room and can be convinced to leave and escape the building or be killed, while another is injured on the lowest floor and will only speak incoherently.
+* {{Icon|FO4NW}} [[All Aboard]]: When arriving at the [[Nuka-World transit center]], the Sole Survivor will encounter [[Kaylor|Commander Kaylor]] and her unit outside the [[Nuka-Express]]. They can either sneak past or fight the Gunners to enter.
+* {{Icon|FO4VW}} [[The Watering Hole]]: [[Valery Barstow|Overseer Barstow]] requires a [[Vault 88 chemical research|package]] for her Vault-Tec experiment that wasn't delivered on time before the bombs dropped and is still inside the HalluciGen, Inc. building, which is occupied by Gunners.
+* {{Icon|fo4cc}} [[War Paint]]: The Sole Survivor can assist [[Mercer|Captain Mercer]]'s minutemen in retaking Quincy from its occupying Gunner garrison. This involves clearing out all of the Gunners in Quincy and then raising the Minutemen flag over the town.
+* {{Icon|fo4cc}} [[The Prototype]]: A gunner at Gunners Plaza must be killed to retrieve the weapon.
+* {{Icon|fo4cc}} [[Best of Three]]: A rogue member, [[Caroni]], has been attacking his squad with a [[Tesla cannon (Creation Club)|Tesla cannon]] which can be taken off him by killing him.
+* {{Icon|fo4cc}} [[Burned on the River]]: The Sole Survivor can solve puzzles left by a Gunner sergeant to retrieve the [[solar cannon]].
+* {{Icon|fo4cc}} [[Early Retirement (quest)|Early Retirement]]: An escaped synth who has become a Gunner captain named [[Carol Janssen]] can either be killed or allowed to escape by deleting the Institute's files on her.
+* {{Icon|fo4cc}} [[The Good Fight]]: The Sole Survivor must kill the Gunners at the landed [[Good Fighters|Good Fighter]] [[Vertibird (Fallout 4)|vertibird]] before using it to fly to the Capital Wasteland.
+* {{Icon|fo4cc}} [[Neon Winter]]: The Gunner garrison at Gunners plaza must be fought through or snuck past to access the [[Gunners plaza terminal entries|GNN signal terminal]] so as to find [[Yuki|S.N.O.W.]]
+
+===Radiant quests===
+* [[Kidnapping]]: A settler kidnapped by a Gunner unit can be freed by paying a ransom or by attacking the Gunner base.
+* [[Cleansing the Commonwealth]]: Knight Rhys will potentially order the Sole Survivor to clear a Gunner base.
+* [[Randolph Safehouse]]: Desdemona can ask for a Gunner camp to be wiped out to ensure safe passage for synth packages.
+* [[Lost Soul]]: Gunners may kidnap a synth that must need saving.
+* [[A Permanent Solution]]: Gunner bases may be targeted as part of the faction and settlement radiant quest.
+* [[Defend|''Help defend (settlement name)'']]: Gunners may attack a player-aligned settlement.
+* [[Defend (Minutemen)|''Defend (Minutemen)'']]: A player-aligned settlement may ask the Sole Survivor to establish defences before a Gunner force attacks.
+* [[Help defend the checkpoint|''Help defend the checkpoint'']]: After the main quest is completed, either through [[Nuclear Family]] or any version of [[The Nuclear Option]], Gunners may be found attacking checkpoints controlled by the victorious faction.
+* {{Icon|fo4nw}} [[A Permanent Solution]]: One of the [[Nuka-World raiders|Nuka-World raider]] leaders may ask for a Gunner mercenary to be assassinated.
+* {{Icon|fo4nw}} [[A Goods Defense]]: One can meet with a squad of raiders to defend from a Gunner attack on their position.
+* {{Icon|fo4nw}} [[Cache-ing In]]: A squad of raiders can be assisted in killing a group of Gunners guarding a cache.
+* {{Icon|fo4nw}} [[Under the Collar]]: A leader of the Nuka-World raiders will ask for a Gunner mercenary to be enslaved. This can be done by planting a [[shock collar]] on their neck or incapacitating them to forcefully apply the collar.
+
+===Random encounters===
+* ''[[Fallout 4 random encounters#Chokepoint encounters|Bullet's Ambush]]'': After refusing to sell Billy Peabody to Bullet (and potentially killing Bullet), raiders and/or Bullet may appear in random encounters to seek revenge on the player character.
+* ''[[Fallout 4 random encounters#Chokepoint encounters|None Shall Pass!]]'': A group of Gunners at a checkpoint will demand a toll of up to 2000 caps for the Sole Survivor to pass through. The price can be paid to be let through or bargained down to a lower price, failure of successful persuasion checks will result in the group becoming hostile. Alternatively, the Gunners can be killed without needing to pay a toll.
+* ''[[Fallout 4 random encounters#Scene encounters|Traveling Vault Merchant]]'': A Gunner mercenary can be found protecting traveling merchant Fred O'Connell on his way to [[Vault 81]].
+* ''[[Fallout 4 random encounters#Object encounters|Gunners and Tank]]'': A group of Gunners will guard a tank in the wasteland. If one approaches the tank, the guards will verbally warn the Sole Survivor to not come closer; failure to do so results in the group becoming hostile.
+* ''[[Fallout 4 random encounters#Object encounters|Gunners trying to fly vertibird]]'': Gunners have killed members of the Brotherhood of Steel and captured their vertibird, flying it for a while before eventually crashing.
+* ''[[Fallout 4 random encounters#Treasure hunt random encounters|A Dead Gunner's Note]]'': A Gunner can be found dead with a [[Gunner's note|note]] revealing that a raider gang has a valuable weapon, and the note reveals the location of the weapon.
+* ''[[Fallout 4 random encounters#Campsite encounters|Merchant of Dreth]]'': Two Gunner mercenaries can be found protecting the traveling merchant Dreth.
+* {{Icon|fo4aut}} [[Fallout 4 random encounters#Automatron random encounters|''Bot raiders vs. Gunners'']]: A group of Gunners can be encountered fighting [[Fallout 4 robots and computers|robots]] from the [[Mechanist's army]].
+* {{Icon|fo4nw}} [[Fallout 4 random encounters#Nuka-World random encounters|''Operators vs Gunners'']]: Gunners occupying an abandoned building in [[Nuka-World (location)|Nuka-World]] will get attacked by [[Operators#Variants|Operator raiders]].
+
+==Bases==
+{{columns|2|
+* [[Bradberton overpass]] {{Icon|FO4NW}}
+* [[Gunners plaza]] - headquarters
+* [[Greenetech Genetics]]
+* [[HalluciGen, Inc.]]
+* [[Hub City Auto Wreckers]]
+* ''[[Marlborough house]]''
+* [[Mass Bay Medical Center]]
+* [[Mass Fusion building]] (before [[Mass Fusion]] or [[Spoils of War]])
+* [[Mass Pike Interchange]]
+* [[Nuka-World transit center]] {{Icon|FO4NW}}
+* [[Postal Square]]
+* [[Quincy ruins]]
+* [[South Boston military checkpoint]]
+* [[Vault 75]]
+* [[Vault 95]]
+* Several unmarked bases atop highways, identified by their use of windmill generators.
+* Just southwest of [[Skylanes Flight 1981]]
+* Just east of [[Parsons Creamery]]
+}}
+
+==Members==
+{{pagelist|hidens=always|Gunners characters|3}}
+
+===Former===
+{{Columns|2|
+* [[Brett Dunmore]] {{Icon|FO4NW}}
+* [[Monique Dunmore]] {{Icon|FO4NW}}
+* [[Robert MacCready|MacCready]]
+* [[Sal]] {{Icon|dead}}
+* [[Tyler (Nuka-World)|Private Tyler]] {{Icon|FO4NW}} {{Icon|dead}}
+* [[Zachariah]] {{Icon|FO4NW}}
+}}
+
+==Known clients==
+* [[Dreth]]
+* [[Fred O'Connell]]
+* [[Jay Mayfield]]
+* [[Ness]] (optional)
+* [[T.S. Wallace]] (optional)
+* [[Wellingham]]
+
+==Notes==
+* A dead Gunner mercenary can be found at Old Man Stockton's sacked caravan outside of [[Covenant]].
+* Two non-hostile Gunner mercenaries can be found protecting the traders [[Dreth]] and [[Fred O'Connell]].
+* Minuteman patrols will fight any Gunners they cross paths with, but only ones that are normally hostile (for example, the caravan guard Gunner mercenaries will be treated as neutral by minutemen).
+* Gunner brigadiers can spawn before level 94 if one uses ''[[Wasteland Workshop]]'' [[Cage (Wasteland Workshop)|cages]] to catch them.
+{{CCC}}
+* {{Icon|FO4CC}} Several [[Creation Club]] content packs add [[Gunner paint|Gunners-themed paint schemes]] for armor, weapons, and/or power armor:
+** The "Armor Paint Job - Gunners" and "Weapon Paint Job - Gunners" packs add Gunners paint for various armors and weapons.
+** Three Gunner-themed power armor paints for [[T-45 power armor (Fallout 4)|T-45 power armor]], [[T-51 power armor (Fallout 4)|T-51 power armor]], [[T-60 power armor (Fallout 4)|T-60 power armor]], and [[X-01 power armor (Fallout 4)|X-01 power armor]] are unlocked in the [[Creation Club]] quest [[War Paint]] as part of the "Gunners vs. Minutemen" content pack.
+{{CCC|end}}
+
+==Appearances==
+The Gunners appear in ''[[Fallout 4]]'', its [[Fallout 4 add-ons|add-on]] ''[[Nuka-World (add-on)|Nuka-World]]'' and some [[Creation Club]] content, and ''[[Fallout: Wasteland Warfare]]''.
+
+==Gallery==
+===''Fallout 4''===
+<gallery widths=200 captionalign=center>
+ChestDecalGunner d.png|Texture file
+ChestDecalStar d.png|Texture file
+Creation Club - WPJ Gunners.png|{{Icon|FO4CC}} Gunners weapon paints
+FO4 CC - Armor paint job Gunners.png|{{Icon|FO4CC}} Gunners armor paints
+FO4CC Gunners vs Minutemen.png|{{Icon|FO4CC}} Gunners power armor paints
+</gallery>
+
+===''Fallout: Wasteland Warfare''===
+<gallery widths=200 captionalign=center>
+FOWW,GunnerCommander.webp|Gunner commander in ''[[Fallout: Wasteland Warfare]]''
+FOWW,GunnerCommanderUnitCard.jpg|Unit card
+FOWW,GunnerSergeant.webp|Gunner sergeant
+FOWW,GunnerSergeantUnitCard.jpg
+FOWW,GunnerPrivateA.webp|Gunner private
+FOWW,GunnerPrivateB.webp
+FOWW,GunnerPrivateUnitCard.jpg
+FOWW,GunnerConscript.webp|Gunner conscript
+FOWW,GunnerConscriptUnitCard.jpg
+Fallout wasteland warfare gunners core box.png
+FOWW,GunnerConscriptVariant.webp|Gunner conscript (''Conquerors of Quincy'' set variant)
+Fallout wasteland warfare gunners conquerors of quincy.png
+</gallery>
+
+===''[[Magic: The Gathering]]''===
+<gallery widths=200 captionalign=center>
+Fallout magic Gunner Conscript.png|Gunner Conscript
+MTG Gunner Conscript art crop.png
+</gallery>
+
+==References==
+{{Ref box}}
+'''Non-game'''
+{{References|group=Non-game}}
+
+{{Navbox factions FO4}}
+
+[[Category:Gunners| ]]
+
+[[de:Gunner]]
+[[es:Artilleros]]
+[[fr:Artilleurs]]
+[[it:Gunner]]
+[[pl:Strzelcy]]
+[[pt:Atiradores]]
+[[ru:Стрелки]]
+[[uk:Стрілки]]
+[[zh:砲手]]

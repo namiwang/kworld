@@ -1,0 +1,82 @@
+kworld: "0.1"
+source:
+  id: falloutwiki/sanctuary-hills
+  kind: wiki
+  title: Sanctuary Hills
+  work: falloutwiki
+  text: sources/falloutwiki/sanctuary-hills.wikitext
+  url: https://fallout.fandom.com/wiki/Sanctuary_Hills
+  license: CC BY-SA 3.0
+  revision: "4760801"
+  wasGeneratedBy: kworld ingest wiki (code extractor)
+  generatedAt: 2026-12-14
+entities:
+  - key: Sanctuary Hills
+    id: sanctuary-hills
+    type: Place
+    names:
+      - Sanctuary
+    summary: Sanctuary Hills, also simply known as Sanctuary, is a location and possible settlement in the Commonwealth.
+    payload:
+      falloutwiki:
+        type: sanctuary hills
+        sections: Minutemen Monument; Misty Lake; Old North Bridge
+        buildings: Root cellar; Sole Survivor's house; Rosa residence
+        crafting: Armor workbench; Chemistry station; Cooking station; Power armor station; Weapons workbench; Workshop
+        creatures: Radroaches; Bloatflies; Brahmin (optional, periodically)
+        robots: Codsworth
+        quests: War Never Changes; Out of Time; When Freedom Calls; The First Step; Sanctuary; The Molecular Level (optional); The Sight; Familiar Faces; Way Back Home
+        categories:
+          - Sanctuary Hills
+        infobox: location
+claims:
+  - subject: Sanctuary Hills
+    prop: containedIn
+    ref: The Commonwealth
+    soft: true
+    quote: "[[The Commonwealth]]"
+  - subject: Sanctuary Hills
+    prop: leader
+    ref: Sole Survivor
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Sole Survivor]] (optional)"
+  - subject: Sanctuary Hills
+    prop: resident
+    ref: Trashcan Carla
+    soft: true
+    qualifiers:
+      note: optional, traveling
+    rank: deprecated
+    quote: "[[Trashcan Carla]] (optional, traveling)"
+  - subject: Sanctuary Hills
+    prop: founder
+    ref: Quincy ruins
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: Sole Survivor (optional)<br />Preston Garvey and [[Quincy ruins|Quincy]] refugees (optional)
+  - subject: Sanctuary Hills
+    prop: faction
+    ref: United States Army
+    soft: true
+    quote: "''Pre-War'':<br/>[[United States Army]]<br />''Post-War'':<br/>[[Commonwealth Minutemen]] (optional)<br />[[Nuka-World r"
+  - subject: Sanctuary Hills
+    prop: faction
+    ref: Commonwealth Minutemen
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "''Pre-War'':<br/>[[United States Army]]<br />''Post-War'':<br/>[[Commonwealth Minutemen]] (optional)<br />[[Nuka-World r"
+  - subject: Sanctuary Hills
+    prop: faction
+    ref: Nuka-World raiders
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "''Pre-War'':<br/>[[United States Army]]<br />''Post-War'':<br/>[[Commonwealth Minutemen]] (optional)<br />[[Nuka-World r"
