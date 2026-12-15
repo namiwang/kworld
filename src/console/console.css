@@ -9,6 +9,8 @@
   --warning: #9a6700;
   --mark: #fff1a8;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Graph nodes: a colour each for people, organisations and places; every other type is grey and told apart by shape. */
+  --k0: #257de0; --k1: #f47230; --k2: #00b894; --k-other: #7d838c;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -21,6 +23,7 @@
     --error: #ff8a80;
     --warning: #e3b341;
     --mark: #5c4d00;
+    --k0: #338ced; --k1: #e76624; --k2: #00a888; --k-other: #8a8f98;
   }
 }
 * { box-sizing: border-box; }
@@ -63,3 +66,53 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .log .meta { color: var(--muted); }
 .stat { display: inline-block; margin-right: 24px; }
 .stat b { font-size: 22px; display: block; }
+
+/* Entity views */
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 4px 4px 0; }
+.seg button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); position: relative; }
+label { display: inline-flex; gap: 4px; align-items: center; }
+
+.wiki { line-height: 1.7; }
+.wiki::after { content: ""; display: block; clear: both; }
+.wiki .lead { font-size: 15px; margin-top: 4px; }
+.wiki sup { font-size: 10px; margin-left: 1px; }
+.wiki ul { padding-left: 20px; margin: 4px 0; }
+.infobox { float: right; width: 300px; margin: 0 0 12px 20px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-size: 13px; line-height: 1.5; }
+.infobox-title { font-weight: 600; font-size: 15px; }
+.infobox table { margin-top: 6px; }
+.infobox th, .narrow th { white-space: nowrap; font-weight: 500; }
+.infobox tr:last-child td, .infobox tr:last-child th { border-bottom: 0; }
+.narrow { width: auto; }
+.history { list-style: none; padding: 0; margin: 4px 0; }
+.history li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.history .when { color: var(--muted); font-size: 12px; padding-top: 2px; }
+.refs { padding-left: 24px; margin: 4px 0; }
+@media (max-width: 1100px) { .infobox { float: none; width: auto; margin-left: 0; } .history li { grid-template-columns: 1fr; gap: 0; } }
+
+.graph { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); overflow: hidden; }
+.graph svg { display: block; width: 100%; height: 66vh; min-height: 360px; cursor: grab; touch-action: none; user-select: none; }
+.graph p { padding: 12px; margin: 0; }
+/* --z is drawing units per screen pixel, set by the page; with it text and lines keep their size at any zoom. */
+svg { --z: 1; }
+.ge line { stroke: var(--muted); stroke-width: calc(1.2px * var(--z)); opacity: 0.75; }
+.ge.soft line { stroke-dasharray: calc(3px * var(--z)) calc(4px * var(--z)); opacity: 0.5; }
+.ge text, .gn text { font-size: calc(12px * var(--z)); text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: calc(3px * var(--z)); stroke-linejoin: round; }
+.ge text { font-size: calc(10px * var(--z)); fill: var(--muted); }
+#arrow path { fill: var(--muted); }
+.gn { cursor: pointer; }
+.gn circle, .gn polygon { stroke: var(--bg); stroke-width: calc(2px * var(--z)); }
+.gn.center circle, .gn.center polygon { stroke: var(--text); stroke-width: calc(2.5px * var(--z)); }
+.gn.center text { font-weight: 600; font-size: calc(14px * var(--z)); }
+.gn circle, .gn polygon { fill: var(--k-other); }
+.k0 circle, .k0 polygon { fill: var(--k0); } .k1 circle, .k1 polygon { fill: var(--k1); } .k2 circle, .k2 polygon { fill: var(--k2); }
+svg.dense .ge text { display: none; }
+svg.focus .gn:not(.hl), svg.focus .ge:not(.hl) { opacity: 0.12; }
+svg.focus .ge.hl text { display: block; }
+svg.focus .ge.hl line { opacity: 1; stroke: var(--text); }
+.chip { border-radius: 10px; padding: 0 8px; font-size: 12px; }
+.chip.off { opacity: 0.45; text-decoration: line-through; }
+.legend { margin: 8px 0 0; gap: 14px; color: var(--muted); }
+.legend span { display: inline-flex; gap: 4px; align-items: center; }

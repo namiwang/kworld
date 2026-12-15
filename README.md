@@ -29,6 +29,9 @@ bun src/cli.ts validate --world worlds/fallout4
 # Let a world run by itself (watch only)
 bun src/cli.ts run --world worlds/sanguo --steps 36 --seed 7
 
+# Who is related to whom, around one entity
+bun src/cli.ts graph 曹操 --world worlds/sanguo --depth 2
+
 # Web console
 bun src/cli.ts serve --world worlds/fallout4      # then open http://127.0.0.1:4173
 
@@ -37,6 +40,8 @@ bun src/cli.ts new my-world --name "My world"
 ```
 
 `bun src/cli.ts help` lists every command. Add `--json` for machine-readable output.
+
+In the console, an entity has three views: **Wiki** (an article with a fact box, history and numbered sources), **Graph** (the entities it is related to, drawn as a network you can zoom, filter and click through) and **Data** (every claim with its source and quote). All three follow the "state as of" date. The page address keeps the tab, the entity and the view, for example `#entities/nick-valentine/graph`.
 
 ## The two example worlds
 

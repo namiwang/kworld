@@ -99,7 +99,7 @@ Looked at and not adopted for v1: RDF, OWL and SHACL; CIDOC-CRM and GOLEM; a JSO
 - A web console, plain in looks, that works as a playground for the whole toolkit:
   - start an ingest and see what was extracted from each source, how names were matched and which conflicts were found;
   - run the checker and read diagnostics;
-  - browse entities, claims and their sources;
+  - browse entities, claims and their sources, with several views of one entity: a wiki-style page, a relation graph and the raw data;
   - start a run and watch its log.
 
 ### Release

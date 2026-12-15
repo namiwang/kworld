@@ -86,6 +86,25 @@ describe("loading and the timeline", () => {
     expect(w.state().value("bo", "alive")).toBe(false);
   });
 
+  test("the relation graph follows the state at a date and stays under its limit", async () => {
+    const edges = (r: any) => r.edges.map((e: any) => `${e.from} ${e.prop} ${e.to}`);
+    expect(edges(await runOp("graph", TINY, { id: "ada" }))).toEqual(["ada location mill"]);
+    expect(edges(await runOp("graph", TINY, { id: "ada", at: "Old 90" }))).toEqual(["ada location harbour"]);
+    // Two steps from the Harbour reach more than three entities; the nearest are kept and the rest counted.
+    const cut = await runOp("graph", TINY, { id: "harbour", depth: 2, limit: 3 });
+    expect(cut.nodes.map((n: any) => [n.id, n.depth])).toContainEqual(["harbour", 0]);
+    expect(cut.nodes.length).toBe(3);
+    expect(cut.omitted).toBe(2);
+    // Without an entity, every connected entity is a candidate.
+    const all = await runOp("graph", TINY, {});
+    expect(all.center).toBeUndefined();
+    expect(all.nodes.length).toBe(5);
+    // Shared events can add links: 刘备 and 关羽 appear together many times in the novel.
+    const sworn = await runOp("graph", join(import.meta.dir, "..", "worlds", "sanguo"), { id: "刘备", together: 2 });
+    const together = sworn.edges.find((e: any) => e.prop === "together" && [e.from, e.to].sort().join() === ["刘备", "关羽"].sort().join());
+    expect(together.count).toBeGreaterThan(2);
+  });
+
   test("a snapshot drops later events and reopens what they ended", async () => {
     const w = await World.load(TINY);
     const t = w.parseTime("Old 90")!.span!.from;

@@ -6,6 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { parse as parseYamlText } from "yaml";
 import { DIAGNOSTIC_DOCS, checkWorld, hasErrors, ruleSetting } from "./core/check.ts";
 import { contextText, entityCard, showValue, viewClaim, viewEvent } from "./core/context.ts";
+import { relationGraph } from "./core/graph.ts";
 import { FORMAT_VERSION, jsonSchemas } from "./core/files.ts";
 import { KworldError, type Diagnostic } from "./core/types.ts";
 import { World } from "./core/world.ts";
@@ -314,6 +315,28 @@ export const ops: Op[] = [
       ]
         .filter(Boolean)
         .join("\n"),
+  },
+  {
+    name: "graph",
+    summary: "Show how entities are related: who points at whom, around one entity or for the whole world.",
+    args: [
+      { name: "id", summary: "Entity id or name to start from. Without it, the best-connected entities are shown.", positional: true },
+      { name: "depth", summary: "Steps to follow from the entity (default 1).", type: "number" },
+      { name: "limit", summary: "Most entities to return (default 60).", type: "number" },
+      { name: "together", summary: "Also link entities that share at least this many events.", type: "number" },
+      { name: "at", summary: "Date, as read by the world's calendars." },
+    ],
+    async run(ctx, { id, depth, limit, together, at }) {
+      const world = await ctx.world();
+      return { at: at ?? null, ...relationGraph(world, { center: id ? need(world, id).id : undefined, depth, limit, together }, stateAt(world, at)) };
+    },
+    text: (r) => {
+      const name = new Map<string, string>(r.nodes.map((n: any) => [n.id, n.name]));
+      return [
+        `${r.nodes.length} entities, ${r.edges.length} relations${r.omitted ? `, ${r.omitted} more entities left out (raise --limit)` : ""}`,
+        ...r.edges.map((e: any) => `  ${name.get(e.from)} ${e.both ? "<" : ""}-${e.prop}${e.count ? ` ×${e.count}` : ""}-> ${name.get(e.to)}`),
+      ].join("\n");
+    },
   },
   {
     name: "events",
