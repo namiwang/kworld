@@ -148,7 +148,7 @@ export default definePack({
 
 kworld calls a model for three things: reading a text into claims (`ingest`), deciding for a character in a run (`agent`), and rules that a model checks (`judge`). Each role has its own model, set under `models:` in `world.yaml` or in the console.
 
-- **Providers.** Claude models go through Anthropic's official SDK. An OpenAI-compatible provider covers other services and local servers: write the model as `openai/<model>` and set the base URL.
+- **Providers.** Claude models use the Anthropic Messages API; an OpenAI-compatible provider covers other services and local servers: write the model as `openai/<model>` and set the base URL. Both go through [xsai](https://xsai.js.org), a small library with one interface over several wire formats and no vendor SDK underneath, so adding a provider is one adapter in `src/llm/index.ts`.
 - **Your key stays yours.** Keys come from the environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) or from `~/.config/kworld/config.json`, which only you can read. They are never written into a world, and no operation returns them.
 - **Limits.** `run.budget.maxModelCalls` (default 200) and `run.budget.maxCost` (US dollars) stop a run or an ingest that spends too much. Costs shown are estimates from list prices.
 - **Text ingest** gives the model the same instructions an agent gets (`skills/ingest-chapter`), the world's vocabulary and the names already known. The reply is checked like any claims file; checker errors go back to the model for a corrected file, twice at most.

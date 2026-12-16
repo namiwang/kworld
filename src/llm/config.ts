@@ -15,7 +15,7 @@ export const PROVIDERS: Record<ProviderId, { name: string; keyEnv: string[]; url
     keyEnv: ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"],
     urlEnv: "ANTHROPIC_BASE_URL",
     defaultUrl: "https://api.anthropic.com",
-    note: "Claude models, through the official SDK.",
+    note: "Claude models, through the Messages API.",
   },
   openai: {
     name: "OpenAI-compatible",
@@ -54,17 +54,21 @@ export interface Credentials {
   baseUrl: string;
   /** Where the key was found. */
   from: "user config" | "environment" | null;
+  /** The key is a token to send as `Authorization: Bearer` (it came from ANTHROPIC_AUTH_TOKEN). */
+  bearer?: boolean;
 }
 
 /** The saved key wins over the environment, so what the lab shows is what is used. */
 export function credentials(provider: ProviderId): Credentials {
   const saved = readUserConfig().providers?.[provider] ?? {};
   const spec = PROVIDERS[provider];
-  const envKey = spec.keyEnv.map((name) => process.env[name]).find(Boolean);
+  const envName = spec.keyEnv.find((name) => process.env[name]);
+  const envKey = envName ? process.env[envName] : undefined;
   return {
     apiKey: saved.apiKey || envKey,
     baseUrl: saved.baseUrl || process.env[spec.urlEnv] || spec.defaultUrl,
     from: saved.apiKey ? "user config" : envKey ? "environment" : null,
+    bearer: !saved.apiKey && envName === "ANTHROPIC_AUTH_TOKEN",
   };
 }
 

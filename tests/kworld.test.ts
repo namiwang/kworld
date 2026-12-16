@@ -531,44 +531,53 @@ describe("model providers", () => {
   };
   const noConfig = join(TMP, "no-such-config.json");
 
+  // A streamed reply, as both wire formats send it.
+  const sse = (events: object[], named = false) =>
+    new Response(events.map((e: any) => `${named ? `event: ${e.type}\n` : ""}data: ${JSON.stringify(e)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
+
   test("an OpenAI-compatible server gets a chat completions request and its usage is read back", async () => {
     const { createLlm } = await import("../src/llm/index.ts");
     let sent: any;
-    const fetcher = (async (url: string, init: RequestInit) => {
-      sent = { url, headers: init.headers, body: JSON.parse(String(init.body)) };
-      return Response.json({ model: "local-7b", choices: [{ message: { content: "ready" }, finish_reason: "stop" }], usage: { prompt_tokens: 12, completion_tokens: 3 } });
-    }) as unknown as typeof fetch;
+    const fetcher = async (request: Request) => {
+      sent = { url: request.url, headers: request.headers, body: await request.json() };
+      return sse([
+        { model: "local-7b", choices: [{ index: 0, delta: { role: "assistant", content: "rea" } }] },
+        { model: "local-7b", choices: [{ index: 0, delta: { content: "dy" }, finish_reason: "stop" }] },
+        { model: "local-7b", choices: [], usage: { prompt_tokens: 12, completion_tokens: 3 } },
+      ]);
+    };
     await withEnv({ KWORLD_CONFIG: noConfig, OPENAI_API_KEY: "sk-local", OPENAI_BASE_URL: "http://localhost:11434/v1/" }, async () => {
       const r = await createLlm(fetcher).complete({ role: "agent", model: "openai/local-7b", system: "be brief", prompt: "say ready" });
       expect(sent.url).toBe("http://localhost:11434/v1/chat/completions");
-      expect(sent.headers.authorization).toBe("Bearer sk-local");
-      expect(sent.body).toEqual({ model: "local-7b", messages: [{ role: "system", content: "be brief" }, { role: "user", content: "say ready" }] });
+      expect(sent.headers.get("authorization")).toBe("Bearer sk-local");
+      // Nothing a plain chat-completions server could reject: no token limit and no effort setting.
+      expect(sent.body).toEqual({ model: "local-7b", stream: true, stream_options: { include_usage: true }, messages: [{ role: "system", content: "be brief" }, { role: "user", content: "say ready" }] });
       // No list price is known for this model, so there is a token count and no cost.
       expect(r).toMatchObject({ text: "ready", provider: "openai", model: "local-7b", usage: { input: 12, output: 3 }, cost: null });
     });
     await withEnv({ KWORLD_CONFIG: noConfig, OPENAI_API_KEY: undefined, OPENAI_BASE_URL: undefined }, async () => {
-      expect(createLlm(fetcher).complete({ role: "agent", model: "openai/gpt-x", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
+      await expect(createLlm(fetcher).complete({ role: "agent", model: "openai/gpt-x", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
     });
   });
 
-  test("a Claude model goes through the Anthropic SDK: streamed, system text cached, refusals reported", async () => {
+  const answer = (model: string, text: string, stop = "end_turn") => [
+    { type: "message_start", message: { id: "msg_1", type: "message", role: "assistant", model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 40, output_tokens: 1, cache_read_input_tokens: 60 } } },
+    { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+    { type: "content_block_delta", index: 0, delta: { type: "text_delta", text } },
+    { type: "content_block_stop", index: 0 },
+    { type: "message_delta", delta: { stop_reason: stop, stop_sequence: null }, usage: { output_tokens: 5 } },
+    { type: "message_stop" },
+  ];
+
+  test("a Claude model gets a Messages request: streamed, system text cached, refusals reported", async () => {
     const { createLlm } = await import("../src/llm/index.ts");
-    const sse = (events: object[]) => new Response(events.map((e: any) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
-    const answer = (model: string, text: string, stop = "end_turn") => [
-      { type: "message_start", message: { id: "msg_1", type: "message", role: "assistant", model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 40, output_tokens: 1, cache_read_input_tokens: 60 } } },
-      { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
-      { type: "content_block_delta", index: 0, delta: { type: "text_delta", text } },
-      { type: "content_block_stop", index: 0 },
-      { type: "message_delta", delta: { stop_reason: stop, stop_sequence: null }, usage: { output_tokens: 5 } },
-      { type: "message_stop" },
-    ];
     const calls: { url: string; headers: Headers; body: any }[] = [];
     let stop = "end_turn";
-    const fetcher = (async (url: string | URL | Request, init?: RequestInit) => {
-      const body = JSON.parse(String(init!.body));
-      calls.push({ url: String(url), headers: new Headers(init!.headers), body });
-      return sse(answer(body.model, "ready", stop));
-    }) as unknown as typeof fetch;
+    const fetcher = async (request: Request) => {
+      const body = (await request.json()) as any;
+      calls.push({ url: request.url, headers: request.headers, body });
+      return sse(answer(body.model, "ready", stop), true);
+    };
     await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_AUTH_TOKEN: undefined, ANTHROPIC_BASE_URL: undefined }, async () => {
       const llm = createLlm(fetcher);
       const r = await llm.complete({ role: "ingest", model: "claude-sonnet-5-5", system: "rules", prompt: "text" });
@@ -576,10 +585,16 @@ describe("model providers", () => {
       expect(r).toMatchObject({ text: "ready", provider: "anthropic", model: "claude-sonnet-5-5", usage: { input: 100, output: 5 } });
       expect(r.cost).toBeCloseTo((100 * 2 + 5 * 10) / 1e6, 10);
       const first = calls[0]!;
-      expect(first.url).toContain("/v1/messages");
-      // The SDK decides how the key is sent; what matters here is that ours is the one used.
-      expect(`${first.headers.get("x-api-key")} ${first.headers.get("authorization")}`).toContain("sk-ant-test");
-      expect(first.body).toMatchObject({ model: "claude-sonnet-5-5", stream: true, max_tokens: 64000, system: [{ type: "text", text: "rules", cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: "text" }] });
+      expect(first.url).toBe("https://api.anthropic.com/v1/messages");
+      expect(first.headers.get("x-api-key")).toBe("sk-ant-test");
+      expect(first.headers.get("authorization")).toBeNull();
+      expect(first.body).toMatchObject({
+        model: "claude-sonnet-5-5",
+        stream: true,
+        max_tokens: 64000,
+        system: [{ type: "text", text: "rules", cache_control: { type: "ephemeral" } }],
+        messages: [{ role: "user", content: [{ type: "text", text: "text" }] }],
+      });
       // This model's safety declines can be retried on another model by the API itself; ingest keeps the default effort.
       expect(first.body.fallbacks).toBe("default");
       expect(first.headers.get("anthropic-beta")).toContain("server-side-fallback-2026-07-01");
@@ -589,9 +604,67 @@ describe("model providers", () => {
       await llm.complete({ role: "agent", model: "anthropic/claude-haiku-5-5", prompt: "decide" });
       expect(calls[1]!.body).toMatchObject({ model: "claude-haiku-5-5", output_config: { effort: "low" } });
       expect(calls[1]!.body.fallbacks).toBeUndefined();
+      expect(calls[1]!.headers.get("anthropic-beta")).toBeNull();
 
       stop = "refusal";
-      expect(llm.complete({ role: "agent", model: "claude-haiku-5-5", prompt: "decide" })).rejects.toMatchObject({ code: "llm.refused" });
+      await expect(llm.complete({ role: "agent", model: "claude-haiku-5-5", prompt: "decide" })).rejects.toMatchObject({ code: "llm.refused" });
+      stop = "max_tokens";
+      await expect(llm.complete({ role: "agent", model: "claude-haiku-5-5", prompt: "decide" })).rejects.toMatchObject({ code: "llm.cut_off" });
+    });
+
+    // A token from ANTHROPIC_AUTH_TOKEN goes in the Authorization header, and a base URL may already end in /v1.
+    await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: undefined, ANTHROPIC_AUTH_TOKEN: "tok-1", ANTHROPIC_BASE_URL: "http://gateway.test/v1/" }, async () => {
+      stop = "end_turn";
+      await createLlm(fetcher).complete({ role: "judge", model: "claude-haiku-5-5", prompt: "check" });
+      const last = calls.at(-1)!;
+      expect(last.url).toBe("http://gateway.test/v1/messages");
+      expect(last.headers.get("authorization")).toBe("Bearer tok-1");
+      expect(last.headers.get("x-api-key")).toBeNull();
+    });
+    await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: undefined, ANTHROPIC_AUTH_TOKEN: undefined }, async () => {
+      await expect(createLlm(fetcher).complete({ role: "agent", model: "claude-haiku-5-5", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
+    });
+  });
+
+  test("provider failures become kworld errors, and passing ones are tried again", async () => {
+    const { createLlm } = await import("../src/llm/index.ts");
+    const replies: (() => Response)[] = [];
+    let asked = 0;
+    const fetcher = async (_request: Request) => {
+      asked++;
+      return replies.shift()!();
+    };
+    const error = (status: number, message: string, headers: Record<string, string> = {}) => () => Response.json({ type: "error", error: { type: "x", message } }, { status, headers });
+    await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_AUTH_TOKEN: undefined, ANTHROPIC_BASE_URL: undefined }, async () => {
+      const llm = createLlm(fetcher);
+      const req = { role: "agent" as const, model: "claude-haiku-5-5", prompt: "decide" };
+
+      // Overloaded once, then fine: the caller never sees the first answer.
+      replies.push(error(529, "overloaded", { "retry-after": "0" }), () => sse(answer("claude-haiku-5-5", "ready"), true));
+      expect((await llm.complete(req)).text).toBe("ready");
+      expect(asked).toBe(2);
+
+      // A wrong key is not tried again, and the server's own words are passed on.
+      replies.push(error(401, "invalid x-api-key"));
+      await expect(llm.complete(req)).rejects.toMatchObject({ code: "llm.bad_key", message: expect.stringContaining("invalid x-api-key") });
+      expect(asked).toBe(3);
+
+      replies.push(error(400, "max_tokens: too large"));
+      await expect(llm.complete(req)).rejects.toMatchObject({ code: "llm.api_error", message: expect.stringContaining("400: max_tokens: too large") });
+
+      // Still rate limited after the last retry.
+      replies.push(error(429, "slow down", { "retry-after": "0" }), error(429, "slow down", { "retry-after": "0" }));
+      await expect(createLlm(fetcher, 1).complete(req)).rejects.toMatchObject({ code: "llm.rate_limited" });
+
+      // An error sent in the middle of a stream.
+      replies.push(() => sse([...answer("claude-haiku-5-5", "re").slice(0, 3), { type: "error", error: { type: "overloaded_error", message: "Overloaded" } }], true));
+      await expect(createLlm(fetcher, 0).complete(req)).rejects.toMatchObject({ code: "llm.api_error", message: expect.stringContaining("Overloaded") });
+
+      await expect(
+        createLlm(async () => {
+          throw new Error("connection refused");
+        }, 0).complete(req),
+      ).rejects.toMatchObject({ code: "llm.unreachable", message: expect.stringContaining("connection refused") });
     });
   });
 });

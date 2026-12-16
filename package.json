@@ -13,7 +13,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.21.0",
+    "@xsai/text": "1.0.0-beta.14",
+    "@xsai/text-chat": "1.0.0-beta.14",
+    "@xsai/text-messages": "1.0.0-beta.14",
     "yaml": "^2.6.0",
     "zod": "^4.0.0"
   },
