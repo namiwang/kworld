@@ -44,7 +44,7 @@ export interface Decision {
   notes: string[];
   proposal: Proposal | null;
   /** The exchange with the model, for model-backed agents. */
-  model?: { ref: string; answeredBy: string; prompt: string; reply: string; input: number; output: number; cached?: number; reasoning?: number; cost: number | null; ms: number; problem?: string };
+  model?: { ref: string; answeredBy: string; prompt: string; reply: string; input: number; output: number; cached?: number; reasoning?: number; ms: number; problem?: string };
   /** The action's precondition: passed, or why it refused. */
   pre?: { ok: boolean; message?: string };
   resolver?: string;
@@ -87,7 +87,7 @@ export interface RunHandle {
   world: World;
   entries(): AsyncGenerator<LogEntry>;
   control: RunControl;
-  /** Model calls, tokens and estimated cost so far. */
+  /** Model calls and the tokens they used so far. */
   spend: Spend;
   /** The state as it was after a step that has already run (0 = the start). */
   stateAfter(step: number): StateView | undefined;
@@ -138,7 +138,6 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
   }
   const llm = withBudget(opts.llm ?? { complete: () => Promise.reject(new KworldError("llm.not_configured", "no model client")) }, {
     maxCalls: cfg.budget?.maxModelCalls ?? 200,
-    maxCost: cfg.budget?.maxCost,
   });
 
   const id = `run-s${seed}-${new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14)}`;
@@ -235,7 +234,7 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
           try {
             const d = await modelDecide(llm, world, state, actor);
             decision.proposal = d.proposal;
-            decision.model = { ref: modelFor(world, "agent"), answeredBy: d.reply.model, prompt: d.prompt, reply: d.reply.text, input: d.reply.usage.input, output: d.reply.usage.output, cached: d.reply.usage.cached, reasoning: d.reply.usage.reasoning, cost: d.reply.cost, ms: d.reply.ms, problem: d.problem };
+            decision.model = { ref: modelFor(world, "agent"), answeredBy: d.reply.model, prompt: d.prompt, reply: d.reply.text, input: d.reply.usage.input, output: d.reply.usage.output, cached: d.reply.usage.cached, reasoning: d.reply.usage.reasoning, ms: d.reply.ms, problem: d.problem };
           } catch (e) {
             // No key, a rejected key or a used-up budget will not get better on the next actor: end the run and say why.
             if (!(e instanceof KworldError)) throw e;

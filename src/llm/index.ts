@@ -1,12 +1,14 @@
 // Language-model access. Code that needs a model takes an `LlmClient`, so tests
 // and other programs can pass their own. `createLlm` returns the real one, which
 // sends each request to the provider named in the model reference:
-//   claude-sonnet-5-5 or anthropic/<model>   the Anthropic Messages API
-//   openai/<model>                           any chat-completions server
-// Both go through xsai, a small library with one interface over several wire
-// formats and no vendor SDK underneath. Adding a provider means adding its
-// adapter in `modelForProvider` below; nothing else in kworld knows the wire.
-// Keys come from the environment or the per-user config file, never from a world.
+//   claude-sonnet-5-5         the provider `anthropic`
+//   <provider>/<model>        any provider the user has set up (see config.ts)
+// A provider speaks one of two wire formats, the Anthropic Messages API or
+// OpenAI chat completions, at whatever address it is given. Both go through
+// xsai, a small library with one interface over several wire formats and no
+// vendor SDK underneath; `modelForProvider` below is the only place that knows
+// the wire. kworld records the tokens each call used and nothing about money:
+// a gateway or tracing service in front of the provider does that better.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,10 +19,14 @@ import { contextText } from "../core/context.ts";
 import type { JudgeDef, Proposal, StateView } from "../core/pack.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import type { World } from "../core/world.ts";
-import { PROVIDERS, costOf, credentials, parseModelRef, type Credentials, type ModelRef, type ProviderId, type Usage } from "./config.ts";
+import { BUILT_IN, parseModelRef, providerReady, resolveProvider, userProviders, type ModelRef, type Provider, type ProviderMap, type Usage } from "./config.ts";
 
 export type Role = "ingest" | "agent" | "judge";
 export const ROLES: Role[] = ["ingest", "agent", "judge"];
+
+/** How much the model thinks before it answers. More thinking reads a text more closely and writes many more tokens. */
+export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
+export const EFFORTS: Effort[] = ["low", "medium", "high", "xhigh", "max"];
 
 export interface LlmRequest {
   role: Role;
@@ -29,16 +35,17 @@ export interface LlmRequest {
   system?: string;
   prompt: string;
   maxTokens?: number;
+  /** Thinking effort. When absent: low for agent and judge calls, the model's own default for ingest. */
+  effort?: Effort;
 }
 
 export interface LlmReply {
   text: string;
-  provider: ProviderId;
+  /** The provider's name. */
+  provider: string;
   /** The model that answered. It can differ from the one asked for when the provider falls back. */
   model: string;
   usage: Usage;
-  /** Estimated cost in US dollars; null when the model's price is not known. */
-  cost: number | null;
   ms: number;
 }
 
@@ -53,38 +60,49 @@ export const DEFAULT_MODELS: Record<Role, string> = {
 };
 
 export const modelFor = (world: World, role: Role): string => world.config.models?.[role] ?? DEFAULT_MODELS[role];
+/** The thinking effort the world sets for a role, if it sets one. */
+export const effortFor = (world: World, role: Role): Effort | undefined => world.config.models?.effort?.[role];
 
 /** Stands in for the network in tests. */
 export type Fetcher = (request: Request) => Promise<Response>;
 
-const noKey = (provider: ProviderId) =>
+const noKey = (p: Provider) =>
   new KworldError(
     "llm.no_key",
-    `no API key for ${PROVIDERS[provider].name}`,
-    `Set one in the console (Models tab), with \`kworld setkey ${provider} --key -\` (reads the key from standard input), or in ${PROVIDERS[provider].keyEnv[0]}.`,
+    `no API key for the provider "${p.id}"`,
+    `Set one in the console (Models tab) or with \`kworld setprovider ${p.id} --key -\` (reads the key from standard input)${p.id === p.protocol ? `, or in ${BUILT_IN[p.protocol].keyEnv[0]}` : ""}.`,
   );
 
-// Claude models that take an effort setting. Character decisions and rule checks are short, frequent calls: low effort.
+// Claude models that take an effort setting.
 const TAKES_EFFORT = /^claude-(fable|mythos|opus-5|opus-4-[5-8]|sonnet-5|sonnet-4-6|haiku-5)/;
-// Claude models whose safety decline the API can retry on another model inside the same call.
+// Claude models whose safety decline Anthropic's own API can retry on another model inside the same call.
 const HAS_FALLBACK = /^claude-(fable-5|opus-5|sonnet-5-5)/;
 const MAX_TOKENS: Record<Role, number> = { ingest: 64000, agent: 8000, judge: 4000 };
 // A whole chapter's claims file can take many minutes to write.
 const TIMEOUT_MS = 30 * 60 * 1000;
 
-/** The xsai model and the call options for one request. All provider-specific wire details live here. */
-function modelForProvider(req: LlmRequest, ref: ModelRef, cred: Credentials, fetcher?: Fetcher): { model: LanguageModel; options: StreamTextOptions } {
+const trimSlash = (url: string) => url.replace(/\/+$/, "");
+
+/** The xsai model and the call options for one request. All wire details live here. */
+function modelForProvider(req: LlmRequest, ref: ModelRef, p: Provider, fetcher?: Fetcher): { model: LanguageModel; options: StreamTextOptions } {
+  if (!providerReady(p)) throw noKey(p);
   const user: Message = { role: "user", content: req.prompt };
-  if (ref.provider === "anthropic") {
-    if (!cred.apiKey) throw noKey("anthropic");
-    const fallback = HAS_FALLBACK.test(ref.model);
+  // The user's own headers go last, so they can add to or replace what kworld sends (a gateway token, a different way to pass the key).
+  const headers = { ...(p.bearer && p.apiKey ? { Authorization: `Bearer ${p.apiKey}` } : {}), ...p.headers };
+  // Character decisions and rule checks are short, frequent calls: little thinking unless the world says otherwise.
+  const brief = req.role !== "ingest";
+
+  if (p.protocol === "anthropic") {
+    // Only Anthropic's own address is known to take this; a gateway or another vendor's server may reject it.
+    const fallback = HAS_FALLBACK.test(ref.model) && trimSlash(p.baseUrl) === BUILT_IN.anthropic.baseUrl;
+    const effort = req.effort ?? (brief && TAKES_EFFORT.test(ref.model) ? "low" : undefined);
     const model = messages({
       model: ref.model,
-      // The configured URL is the server's root, as with Anthropic's own tools; the API lives under /v1.
-      baseURL: `${cred.baseUrl.replace(/\/+$/, "").replace(/\/v1$/, "")}/v1/`,
+      // The base URL is the server's root, as with Anthropic's own tools; the API lives under /v1.
+      baseURL: `${trimSlash(p.baseUrl).replace(/\/v1$/, "")}/v1/`,
       fetch: fetcher,
-      // A key goes in x-api-key; a token (ANTHROPIC_AUTH_TOKEN, as gateways use) goes in Authorization.
-      ...(cred.bearer ? { headers: { Authorization: `Bearer ${cred.apiKey}` } } : { apiKey: cred.apiKey }),
+      // A key goes in x-api-key; a token (ANTHROPIC_AUTH_TOKEN) goes in Authorization, set above.
+      ...(p.bearer ? {} : { apiKey: p.apiKey }),
       ...(fallback ? { extraBody: { fallbacks: "default" } } : {}),
     });
     // The system text is the same for every chapter of an ingest, so it is worth caching; the prompt after it varies.
@@ -93,23 +111,24 @@ function modelForProvider(req: LlmRequest, ref: ModelRef, cred: Credentials, fet
       model,
       options: {
         input: [...system, user],
+        headers,
         maxOutputTokens: req.maxTokens ?? MAX_TOKENS[req.role],
-        ...(req.role !== "ingest" && TAKES_EFFORT.test(ref.model) ? { reasoningEffort: "low" } : {}),
+        ...(effort ? { reasoningEffort: effort } : {}),
         ...(fallback ? { providerOptions: { messages: { betas: ["server-side-fallback-2026-07-01"] } } } : {}),
       },
     };
   }
-  // A local server usually needs no key; the public API does.
-  if (!cred.apiKey && cred.baseUrl === PROVIDERS.openai.defaultUrl) throw noKey("openai");
+
+  const effort = req.effort ?? (brief ? "low" : undefined);
   return {
-    model: chat({ model: ref.model, baseURL: cred.baseUrl, apiKey: cred.apiKey, fetch: fetcher }),
-    // Two optional settings, as for Claude: room for the reply (thinking counts as output on most servers, so a
-    // long reply needs it), and little thinking for the short, frequent calls. A server that rejects the request
-    // is asked once more without them (see `ask`).
+    model: chat({ model: ref.model, baseURL: p.baseUrl, apiKey: p.apiKey, fetch: fetcher }),
+    // Two optional settings: room for the reply (thinking counts as output on most servers, so a long reply
+    // needs it) and the thinking effort. A server that rejects the request is asked once more without them (see `ask`).
     options: {
       input: [...(req.system ? [{ role: "system", content: req.system } as Message] : []), user],
+      headers,
       maxOutputTokens: req.maxTokens ?? MAX_TOKENS[req.role],
-      ...(req.role !== "ingest" ? { reasoningEffort: "low" } : {}),
+      ...(effort ? { reasoningEffort: effort } : {}),
     },
   };
 }
@@ -126,33 +145,31 @@ function serverMessage(body: string): string {
 
 const RETRYABLE = (e: unknown) => (e instanceof HttpError && (e.status === 408 || e.status === 409 || e.status === 429 || e.status >= 500)) || (e instanceof XSAIError && e.code === "network-error");
 
-function asKworldError(e: unknown, provider: ProviderId, cred: Credentials): unknown {
-  const name = PROVIDERS[provider].name;
+function asKworldError(e: unknown, p: Provider): unknown {
+  const name = `the provider "${p.id}"`;
   if (e instanceof HttpError) {
     const said = serverMessage(e.body);
     if (e.status === 401 || e.status === 403) return new KworldError("llm.bad_key", `${name} rejected the API key: ${said}`, "Check the key in the console's Models tab.");
     if (e.status === 429) return new KworldError("llm.rate_limited", `${name} is rate limiting this key: ${said}`, "Wait and try again.");
-    return new KworldError("llm.api_error", `${name} answered ${e.status}: ${said}`);
+    return new KworldError("llm.api_error", `${name} answered ${e.status}: ${said}`, e.status === 404 ? `Check the base URL (${p.baseUrl}) and the model name.` : undefined);
   }
   if (e instanceof XSAIError) {
-    if (e.code === "network-error") return new KworldError("llm.unreachable", `cannot reach ${cred.baseUrl}: ${(e.cause as Error | undefined)?.message ?? e.message}`, "Check the network and the base URL.");
+    if (e.code === "network-error") return new KworldError("llm.unreachable", `cannot reach ${p.baseUrl}: ${(e.cause as Error | undefined)?.message ?? e.message}`, "Check the network and the base URL.");
     return new KworldError("llm.api_error", `${name}: ${e.message}`);
   }
-  if (e instanceof DOMException && e.name === "TimeoutError") return new KworldError("llm.timeout", `${name} did not finish within ${TIMEOUT_MS / 60000} minutes`, "Split the source into smaller parts.");
+  if (e instanceof DOMException && e.name === "TimeoutError") return new KworldError("llm.timeout", `${name} did not finish within ${TIMEOUT_MS / 60000} minutes`, "Send less text at a time.");
   return e;
 }
 
 /** What a call used. It stays on the error when a call fails after the model has already answered. */
 export interface Spent {
-  provider: ProviderId;
+  provider: string;
   model: string;
   usage: Usage;
-  cost: number | null;
 }
 
-async function ask(req: LlmRequest, ref: ModelRef, fetcher: Fetcher | undefined, retries: number): Promise<{ text: string; model: string; usage: Usage }> {
-  const cred = credentials(ref.provider);
-  const { model, options } = modelForProvider(req, ref, cred, fetcher);
+async function ask(req: LlmRequest, ref: ModelRef, p: Provider, fetcher: Fetcher | undefined, retries: number): Promise<{ text: string; model: string; usage: Usage }> {
+  const { model, options } = modelForProvider(req, ref, p, fetcher);
   let failures = 0;
   while (true) {
     try {
@@ -160,27 +177,27 @@ async function ask(req: LlmRequest, ref: ModelRef, fetcher: Fetcher | undefined,
       const answered = out.model ?? ref.model;
       const u = out.usage;
       const usage: Usage = { input: u?.inputTokens ?? 0, output: u?.outputTokens ?? 0, ...(u?.cacheReadInputTokens ? { cached: u.cacheReadInputTokens } : {}), ...(u?.reasoningTokens ? { reasoning: u.reasoningTokens } : {}) };
-      // A declined or cut-off reply was still generated and is still billed: the error carries what it used.
-      const spent: Spent = { provider: ref.provider, model: answered, usage, cost: costOf(answered, usage) };
+      // A declined or cut-off reply was still generated: the error carries what it used.
+      const spent: Spent = { provider: p.id, model: answered, usage };
       if (out.reason === "refusal" || out.reason === "content-filter") {
         throw Object.assign(new KworldError("llm.refused", `${answered} declined this request`, "Try another model for this role, or change the text sent."), { spent });
       }
       if (out.reason === "length") {
         const used = `${usage.output} tokens${usage.reasoning ? `, ${usage.reasoning} of them thinking` : ""}`;
-        throw Object.assign(new KworldError("llm.cut_off", `${answered} ran out of output room (${used})`, "Send less text at a time, or use a model that thinks less."), { spent });
+        throw Object.assign(new KworldError("llm.cut_off", `${answered} ran out of output room (${used})`, "Send less text at a time, or lower the thinking effort for this role."), { spent });
       }
       return { text: out.text, model: answered, usage };
     } catch (e) {
       if (e instanceof KworldError) throw e;
       // Chat-completions servers differ in the optional settings they take (a token limit above their own, an
       // effort setting they do not know). After a "bad request", ask once more with the required fields only.
-      if (ref.provider === "openai" && e instanceof HttpError && e.status === 400 && (options.maxOutputTokens || options.reasoningEffort)) {
+      if (p.protocol === "openai" && e instanceof HttpError && e.status === 400 && (options.maxOutputTokens || options.reasoningEffort)) {
         options.maxOutputTokens = undefined;
         options.reasoningEffort = undefined;
         continue;
       }
       const attempt = failures++;
-      if (attempt >= retries || !RETRYABLE(e)) throw asKworldError(e, ref.provider, cred);
+      if (attempt >= retries || !RETRYABLE(e)) throw asKworldError(e, p);
       // The server's own waiting time when it names one, else 1s, 2s, 4s...
       const wait = e instanceof HttpError ? e.headers.get("retry-after") : null;
       await Bun.sleep(wait !== null && Number.isFinite(Number(wait)) ? Math.min(Number(wait), 60) * 1000 : 1000 * 2 ** attempt);
@@ -188,17 +205,28 @@ async function ask(req: LlmRequest, ref: ModelRef, fetcher: Fetcher | undefined,
   }
 }
 
-/**
- * The real client. `fetcher` replaces the network in tests; leave it out otherwise.
- * A request that fails for a passing reason (rate limit, overload, network) is tried again `retries` times.
- */
-export function createLlm(fetcher?: Fetcher, retries = 2): LlmClient {
+export interface LlmOptions {
+  /**
+   * The providers to use: hosts, keys and headers. A program that embeds kworld passes its own here
+   * (a function is called for every request, so keys can change). Left out, the user's config file is read.
+   */
+  providers?: ProviderMap | (() => ProviderMap);
+  /** Replaces the network in tests. */
+  fetch?: Fetcher;
+  /** How many times a request that failed for a passing reason (rate limit, overload, network) is tried again. Default 2. */
+  retries?: number;
+}
+
+/** The real client. */
+export function createLlm(opts: LlmOptions = {}): LlmClient {
   return {
     async complete(req) {
-      const ref = parseModelRef(req.model);
+      const map = typeof opts.providers === "function" ? opts.providers() : (opts.providers ?? userProviders());
+      const ref = parseModelRef(req.model, map);
+      const provider = resolveProvider(ref.provider, map);
       const started = Date.now();
-      const out = await ask(req, ref, fetcher, retries);
-      return { ...out, provider: ref.provider, cost: costOf(out.model, out.usage), ms: Date.now() - started };
+      const out = await ask(req, ref, provider, opts.fetch, opts.retries ?? 2);
+      return { ...out, provider: provider.id, ms: Date.now() - started };
     },
   };
 }
@@ -206,8 +234,6 @@ export function createLlm(fetcher?: Fetcher, retries = 2): LlmClient {
 export interface Budget {
   /** Most model calls. */
   maxCalls?: number;
-  /** Most estimated spend, in US dollars. */
-  maxCost?: number;
 }
 
 export interface Spend {
@@ -220,52 +246,43 @@ export interface Spend {
   cached: number;
   /** Of `output`, tokens spent on thinking. */
   reasoning: number;
-  /** Estimated US dollars; calls to models with no known price add nothing. */
-  cost: number;
-  /** Calls to models with no known price. When this is not 0, `cost` is short by their share. */
-  unpriced: number;
 }
 
-export const noSpend = (): Spend => ({ calls: 0, input: 0, output: 0, cached: 0, reasoning: 0, cost: 0, unpriced: 0 });
+export const noSpend = (): Spend => ({ calls: 0, input: 0, output: 0, cached: 0, reasoning: 0 });
 
-export function addSpend(total: Spend, usage: Usage, cost: number | null): Spend {
+export function addSpend(total: Spend, usage: Usage): Spend {
   total.calls++;
   total.input += usage.input;
   total.output += usage.output;
   total.cached += usage.cached ?? 0;
   total.reasoning += usage.reasoning ?? 0;
-  total.cost += cost ?? 0;
-  if (cost === null) total.unpriced++;
   return total;
 }
 
-/** "12,345 tokens in (10,000 cached), 678 out (200 thinking), about $0.0123", or "price unknown" when the model has no price. */
-export function spendText(s: { input: number; output: number; cached?: number; reasoning?: number; cost?: number | null; unpriced?: number }): string {
+/** "12,345 tokens in (10,000 cached), 678 out (200 thinking)". */
+export function spendText(s: { input: number; output: number; cached?: number; reasoning?: number }): string {
   const n = (x: number) => x.toLocaleString("en-US");
-  const unknown = s.cost === null || (!!s.unpriced && !s.cost);
-  const cost = unknown ? "price unknown" : `about $${(s.cost ?? 0).toFixed(4)}${s.unpriced ? " plus calls with no known price" : ""}`;
-  return `${n(s.input)} tokens in${s.cached ? ` (${n(s.cached)} cached)` : ""}, ${n(s.output)} out${s.reasoning ? ` (${n(s.reasoning)} thinking)` : ""}, ${cost}`;
+  return `${n(s.input)} tokens in${s.cached ? ` (${n(s.cached)} cached)` : ""}, ${n(s.output)} out${s.reasoning ? ` (${n(s.reasoning)} thinking)` : ""}`;
 }
 
-/** Counts calls, tokens and cost, and refuses the next call once the budget is used up. */
+/** Counts calls and tokens, and refuses the next call once the budget is used up. */
 export function withBudget(client: LlmClient, budget: Budget = {}, onCall?: (req: LlmRequest, reply: LlmReply) => void): LlmClient & { spend: Spend } {
   const spend = noSpend();
   return {
     spend,
     async complete(req) {
       if (budget.maxCalls !== undefined && spend.calls >= budget.maxCalls) throw new KworldError("budget.exhausted", `the limit of ${budget.maxCalls} model calls is used up`, "Raise the limit, or run fewer steps.");
-      if (budget.maxCost !== undefined && spend.cost >= budget.maxCost) throw new KworldError("budget.exhausted", `the spending limit of $${budget.maxCost} is used up`, "Raise the limit.");
       let reply: LlmReply;
       try {
         reply = await client.complete(req);
       } catch (e) {
         // A call that failed after the model answered (declined, cut off) still used tokens.
         const spent = (e as { spent?: Spent }).spent;
-        if (spent) addSpend(spend, spent.usage, spent.cost);
+        if (spent) addSpend(spend, spent.usage);
         else spend.calls++;
         throw e;
       }
-      addSpend(spend, reply.usage, reply.cost);
+      addSpend(spend, reply.usage);
       onCall?.(req, reply);
       return reply;
     },
@@ -297,13 +314,13 @@ export async function modelDecide(llm: LlmClient, world: World, state: StateView
   ].join("\n");
   let reply: LlmReply;
   try {
-    reply = await llm.complete({ role: "agent", model: modelFor(world, "agent"), system: AGENT_SYSTEM, prompt });
+    reply = await llm.complete({ role: "agent", model: modelFor(world, "agent"), effort: effortFor(world, "agent"), system: AGENT_SYSTEM, prompt });
   } catch (e) {
     // A declined or cut-off reply is this one actor's problem: it does nothing this step and the run goes on.
     // Anything else (no key, a used-up budget, an unreachable server) would fail the next actor the same way.
     const spent = (e as { spent?: Spent }).spent;
     if (!(e instanceof KworldError) || !spent || !/^llm\.(cut_off|refused)$/.test(e.code)) throw e;
-    return { proposal: null, prompt, reply: { text: "", provider: spent.provider, model: spent.model, usage: spent.usage, cost: spent.cost, ms: 0 }, problem: e.message };
+    return { proposal: null, prompt, reply: { text: "", provider: spent.provider, model: spent.model, usage: spent.usage, ms: 0 }, problem: e.message };
   }
   const match = reply.text.match(/\{[\s\S]*\}/);
   if (!match) return { proposal: null, prompt, reply, problem: "the reply holds no JSON object" };
@@ -317,7 +334,7 @@ export async function modelDecide(llm: LlmClient, world: World, state: StateView
 
 /**
  * Runs the rules that a model judges. Findings are warnings in v1. Verdicts are
- * cached in judge.lock.json, keyed by rule and input, so a repeat check costs nothing.
+ * cached in judge.lock.json, keyed by rule and input, so a repeat check uses no tokens.
  */
 export async function runJudges(world: World, llm: LlmClient, items: { kind: "event" | "claim"; name: string; id: string; data: unknown }[]): Promise<Diagnostic[]> {
   const lockPath = join(world.dir, "judge.lock.json");
@@ -335,6 +352,7 @@ export async function runJudges(world: World, llm: LlmClient, items: { kind: "ev
         const reply = await llm.complete({
           role: "judge",
           model: modelFor(world, "judge"),
+          effort: effortFor(world, "judge"),
           system: 'You check one change to a world against one rule. Reply "OK" or "VIOLATION: <reason>".',
           prompt: `${judge.prompt}\n\nChange:\n${input}`,
         });

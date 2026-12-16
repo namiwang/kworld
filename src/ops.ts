@@ -481,13 +481,12 @@ export const ops: Op[] = [
         const list: string[] = Array.isArray(targets) ? targets : targets ? String(targets).split(";").map((t) => t.trim()).filter(Boolean) : [];
         if (!list.length) throw new KworldError("ingest.no_targets", "give at least one <work>/<name>", "`kworld steps` lists the texts not ingested yet.");
         const llm = ctx.llm ?? createLlm();
-        const maxCost = (await ctx.world()).config.run?.budget?.maxCost;
         const pages: any[] = [];
         const diagnostics: Diagnostic[] = [];
         for (const target of list) {
           ctx.onEvent?.("source", { target });
           try {
-            const r = await ingestText(ctx.worldDir, target, llm, { repairs: repairs === undefined ? undefined : Number(repairs), maxCost, onStep: (step: JournalStep) => ctx.onEvent?.("step", { target, ...step }) });
+            const r = await ingestText(ctx.worldDir, target, llm, { repairs: repairs === undefined ? undefined : Number(repairs), onStep: (step: JournalStep) => ctx.onEvent?.("step", { target, ...step }) });
             pages.push({ title: r.source, source: r.source, type: "text", claims: r.counts.claims, events: r.counts.events, files: [join("sources", `${r.source}.txt`), r.file], attempts: r.attempts, model: r.model });
             diagnostics.push(...r.diagnostics);
           } catch (e) {

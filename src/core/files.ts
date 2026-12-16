@@ -88,6 +88,7 @@ export const claimsFileSchema = z.strictObject({
   events: z.array(eventDraft).optional(),
 });
 
+const effortLevel = z.enum(["low", "medium", "high", "xhigh", "max"]);
 const ruleSetting = z.union([
   z.boolean(),
   z.strictObject({
@@ -119,7 +120,18 @@ export const worldFileSchema = z.strictObject({
     })
     .optional(),
   rules: z.record(z.string(), ruleSetting).optional(),
-  models: z.record(z.string(), z.string()).optional().describe('Model per role (ingest, agent, judge): a Claude model id, or "<provider>/<model>" with provider anthropic or openai.'),
+  models: z
+    .strictObject({
+      ingest: z.string().optional(),
+      agent: z.string().optional(),
+      judge: z.string().optional(),
+      effort: z
+        .strictObject({ ingest: effortLevel.optional(), agent: effortLevel.optional(), judge: effortLevel.optional() })
+        .optional()
+        .describe("Thinking effort per role. Without it: low for agent and judge, the model's own default for ingest. More effort reads a text more closely and writes many more tokens."),
+    })
+    .optional()
+    .describe('Model per role (ingest, agent, judge): a Claude model id, or "<provider>/<model>" where the provider is anthropic, openai or one the user has set up. Keys and hosts are never written here.'),
   run: z
     .strictObject({
       start: z.string().optional(),
@@ -127,7 +139,7 @@ export const worldFileSchema = z.strictObject({
       policy: z.string().optional(),
       agents: z.strictObject({ provider: z.string().describe("scripted (pack code decides) or model (a language model decides).") }).optional(),
       budget: z
-        .strictObject({ maxSteps: z.number().optional(), maxModelCalls: z.number().optional(), maxCost: z.number().optional().describe("Most estimated model spend per run or ingest, in US dollars.") })
+        .strictObject({ maxSteps: z.number().optional(), maxModelCalls: z.number().optional().describe("Most model calls in one run (default 200).") })
         .optional(),
       view: z
         .strictObject({

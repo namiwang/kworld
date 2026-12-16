@@ -12,14 +12,20 @@ import { appendJournal, buildOrder, readJournal } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import { addSourceText } from "../ingest/text.ts";
-import { PROVIDERS, configPath, credentials, parseModelRef, priceOf, readUserConfig, writeUserConfig, type ProviderId } from "../llm/config.ts";
-import { DEFAULT_MODELS, ROLES, createLlm, noSpend, spendText, type Role, type Spend } from "../llm/index.ts";
+import { BUILT_IN, PROTOCOLS, PROVIDER_ID, configPath, parseModelRef, providerIds, providerReady, readUserConfig, resolveProvider, userProviders, writeUserConfig, type Protocol, type ProviderMap } from "../llm/config.ts";
+import { DEFAULT_MODELS, EFFORTS, ROLES, createLlm, spendText, type Role } from "../llm/index.ts";
 import type { Op } from "../ops.ts";
 
-const providerId = (text: string): ProviderId => {
-  if (text !== "anthropic" && text !== "openai") throw new KworldError("models.unknown_provider", `unknown provider "${text}"`, "Use anthropic or openai.");
-  return text;
-};
+/** A provider as operations show it: where it points and whether it can be used. Never the key or a header's value. */
+function providerView(id: string, map: ProviderMap) {
+  const builtIn = id === "anthropic" || id === "openai";
+  try {
+    const p = resolveProvider(id, map);
+    return { id, builtIn, protocol: p.protocol, baseUrl: p.baseUrl, keySet: !!p.apiKey, keyFrom: p.keyFrom, headers: Object.keys(p.headers), ready: providerReady(p), ...(builtIn ? { env: BUILT_IN[p.protocol].keyEnv[0] } : {}) };
+  } catch (e) {
+    return { id, builtIn, protocol: map[id]?.protocol ?? null, baseUrl: map[id]?.baseUrl ?? "", keySet: !!map[id]?.apiKey, keyFrom: null, headers: Object.keys(map[id]?.headers ?? {}), ready: false, problem: (e as Error).message };
+  }
+}
 
 /** Changes world.yaml in place and keeps its comments. */
 function editWorldFile(worldDir: string, change: (doc: ReturnType<typeof parseDocument>) => void) {
@@ -40,22 +46,26 @@ const keyOf = (d: Diagnostic) => `${d.code}\u0000${d.file ?? ""}\u0000${d.messag
 export const labOps: Op[] = [
   {
     name: "models",
-    summary: "Show which model each role uses and whether a key is set for its provider. Keys are never shown.",
+    summary: "Show the providers that are set up (host, protocol, whether a key is set) and which model each role uses. Keys and header values are never shown.",
     args: [],
     async run(ctx) {
       const world = await ctx.world();
-      const providers = (Object.keys(PROVIDERS) as ProviderId[]).map((id) => {
-        const cred = credentials(id);
-        return { id, name: PROVIDERS[id].name, note: PROVIDERS[id].note, keySet: !!cred.apiKey, keyFrom: cred.from, baseUrl: cred.baseUrl, env: PROVIDERS[id].keyEnv[0] };
-      });
+      const map = userProviders();
       return {
         configFile: configPath(),
-        providers,
+        protocols: PROTOCOLS,
+        efforts: EFFORTS,
+        providers: providerIds(map).map((id) => providerView(id, map)),
         roles: ROLES.map((role) => {
           const ref = world.config.models?.[role] ?? DEFAULT_MODELS[role];
-          const { provider, model } = parseModelRef(ref);
-          const cred = credentials(provider);
-          return { role, ref, provider, model, fromWorld: world.config.models?.[role] !== undefined, price: priceOf(model), ready: !!cred.apiKey || (provider === "openai" && cred.baseUrl !== PROVIDERS.openai.defaultUrl) };
+          const base = { role, ref, fromWorld: world.config.models?.[role] !== undefined, effort: world.config.models?.effort?.[role] ?? null };
+          try {
+            const { provider, model } = parseModelRef(ref, map);
+            return { ...base, provider, model, ready: providerView(provider, map).ready };
+          } catch (e) {
+            // A world made elsewhere can name a provider this user has not set up.
+            return { ...base, provider: ref.split("/")[0], model: ref, ready: false, problem: (e as Error).message };
+          }
         }),
         agents: world.config.run?.agents?.provider ?? "scripted",
         budget: world.config.run?.budget ?? {},
@@ -63,50 +73,96 @@ export const labOps: Op[] = [
     },
     text: (r) =>
       [
-        ...r.roles.map((x: any) => `${x.role.padEnd(7)} ${x.ref}${x.fromWorld ? "" : "  (default)"}  ${x.ready ? "ready" : "no key"}${x.price ? `  $${x.price.input}/$${x.price.output} per million tokens in/out` : ""}`),
+        ...r.roles.map((x: any) => `${x.role.padEnd(7)} ${x.ref}${x.fromWorld ? "" : "  (default)"}${x.effort ? `  effort ${x.effort}` : ""}  ${x.ready ? "ready" : (x.problem ?? "provider has no key")}`),
         `agents  ${r.agents}`,
-        ...r.providers.map((p: any) => `${p.name}: ${p.keySet ? `key from ${p.keyFrom}` : `no key (set ${p.env}, or use setkey)`}, ${p.baseUrl}`),
-        `Keys are kept in ${r.configFile}, never in a world.`,
+        "Providers:",
+        ...r.providers.map(
+          (p: any) =>
+            `  ${p.id.padEnd(10)} ${p.protocol ?? "?"} protocol, ${p.baseUrl || "no base URL"}, ${p.keySet ? `key from ${p.keyFrom}` : p.ready ? "no key (none needed)" : `no key${p.env ? ` (set ${p.env}, or use setprovider)` : ""}`}${p.headers.length ? `, headers: ${p.headers.join(", ")}` : ""}${p.problem ? `  [${p.problem}]` : ""}`,
+        ),
+        `Kept in ${r.configFile}, never in a world.`,
       ].join("\n"),
   },
   {
-    name: "setkey",
-    summary: "Save or remove a provider's API key in your user config (outside any world). `--key -` reads it from standard input.",
+    name: "setprovider",
+    summary:
+      "Add or change a model provider in your user config (outside any world): your own host, key and headers. `anthropic` and `openai` exist already; any other name is a provider of your own, used as <name>/<model>.",
     args: [
-      { name: "provider", summary: "anthropic or openai.", positional: true, required: true },
-      { name: "key", summary: "The key, or - to read it from standard input." },
-      { name: "url", summary: "Base URL, for an OpenAI-compatible server or a proxy." },
-      { name: "remove", summary: "Forget the saved key and URL for this provider.", type: "boolean" },
+      { name: "id", summary: "Provider name: anthropic, openai, or one plain word of your choice.", positional: true, required: true },
+      { name: "protocol", summary: "For your own provider: anthropic (Messages API) or openai (chat completions)." },
+      { name: "url", summary: "Base URL. Anthropic protocol: the server's root, before /v1/messages. OpenAI protocol: the part before /chat/completions." },
+      { name: "key", summary: "The API key, or - to read it from standard input. An empty value forgets the key." },
+      { name: "header", summary: 'One extra header for every request, as "Name: value" (a gateway token, a tracing id). "Name:" removes it.' },
+      { name: "remove", summary: "Forget this provider's saved settings.", type: "boolean" },
     ],
-    async run(_ctx, { provider, key, url, remove }) {
-      const id = providerId(provider);
+    async run(_ctx, { id, protocol, url, key, header, remove }) {
+      const name = String(id).trim();
+      if (!PROVIDER_ID.test(name)) throw new KworldError("models.bad_provider_name", `"${name}" cannot be a provider name`, "Use lower-case letters, digits, - and _, starting with a letter.");
+      const builtIn = name === "anthropic" || name === "openai";
       const config = readUserConfig();
       config.providers ??= {};
-      if (remove) delete config.providers[id];
+      if (remove) delete config.providers[name];
       else {
-        const value = key === "-" ? (await Bun.stdin.text()).trim() : typeof key === "string" ? key.trim() : undefined;
-        if (!value && !url) throw new KworldError("models.nothing_to_set", "give --key or --url");
-        config.providers[id] = { ...config.providers[id], ...(value ? { apiKey: value } : {}), ...(url !== undefined ? { baseUrl: String(url).trim() || undefined } : {}) };
+        const next = { ...config.providers[name] };
+        if (protocol !== undefined) {
+          if (!PROTOCOLS.includes(protocol)) throw new KworldError("models.bad_protocol", `unknown protocol "${protocol}"`, `Use ${PROTOCOLS.join(" or ")}.`);
+          if (builtIn && protocol !== name) throw new KworldError("models.bad_protocol", `the provider "${name}" always speaks the ${name} protocol`, "Give your provider another name to use a different protocol.");
+          if (!builtIn) next.protocol = protocol as Protocol;
+        }
+        if (url !== undefined) next.baseUrl = String(url).trim() || undefined;
+        if (key !== undefined) next.apiKey = (key === "-" ? await Bun.stdin.text() : String(key)).trim() || undefined;
+        if (header !== undefined) {
+          const cut = String(header).indexOf(":");
+          const headerName = (cut < 0 ? String(header) : String(header).slice(0, cut)).trim();
+          const value = cut < 0 ? "" : String(header).slice(cut + 1).trim();
+          if (!headerName || /\s/.test(headerName)) throw new KworldError("models.bad_header", `"${header}" is not a header`, 'Write it as "Name: value".');
+          next.headers = { ...next.headers };
+          if (value) next.headers[headerName] = value;
+          else delete next.headers[headerName];
+          if (!Object.keys(next.headers).length) delete next.headers;
+        }
+        if (!builtIn && (!next.protocol || !next.baseUrl)) {
+          throw new KworldError("models.incomplete_provider", `the provider "${name}" needs a protocol and a base URL`, `For example: kworld setprovider ${name} --protocol openai --url https://example.com/v1 --key -`);
+        }
+        config.providers[name] = next;
       }
       writeUserConfig(config);
-      const cred = credentials(id);
-      return { provider: id, keySet: !!cred.apiKey, keyFrom: cred.from, baseUrl: cred.baseUrl, configFile: configPath() };
+      const map = userProviders();
+      return { removed: !!remove, provider: builtIn || map[name] ? providerView(name, map) : { id: name }, configFile: configPath() };
     },
-    text: (r) => `${r.provider}: ${r.keySet ? `key set (from ${r.keyFrom})` : "no key"}, ${r.baseUrl}\nSaved in ${r.configFile}`,
+    text: (r) =>
+      r.provider.protocol
+        ? `${r.provider.id}: ${r.provider.protocol} protocol, ${r.provider.baseUrl}, ${r.provider.keySet ? `key set (from ${r.provider.keyFrom})` : "no key"}${r.provider.headers.length ? `, headers: ${r.provider.headers.join(", ")}` : ""}\nSaved in ${r.configFile}`
+        : `${r.provider.id}: removed\nSaved in ${r.configFile}`,
   },
   {
     name: "setmodel",
-    summary: "Choose the model for a role (ingest, agent or judge) in this world's world.yaml.",
+    summary: "Choose the model for a role (ingest, agent or judge) in this world's world.yaml, and how much it thinks.",
     args: [
       { name: "role", summary: "ingest, agent or judge.", positional: true, required: true },
-      { name: "model", summary: 'A Claude model id, or "<provider>/<model>" (anthropic or openai). Leave out to go back to the default.', positional: true },
+      { name: "model", summary: 'A Claude model id, or "<provider>/<model>". Leave out to keep the model (with --effort) or to go back to the default.', positional: true },
+      { name: "effort", summary: `Thinking effort: ${EFFORTS.join(", ")}, or default. Without a setting, agent and judge calls use low and ingest uses the model's own default.` },
     ],
-    run(ctx, { role, model }) {
+    run(ctx, { role, model, effort }) {
       if (!ROLES.includes(role)) throw new KworldError("models.unknown_role", `unknown role "${role}"`, `Use ${ROLES.join(", ")}.`);
-      editWorldFile(ctx.worldDir, (doc) => (model ? doc.setIn(["models", role], String(model).trim()) : doc.deleteIn(["models", role])));
-      return { role, model: model ?? DEFAULT_MODELS[role as Role], default: !model };
+      if (effort !== undefined && effort !== "default" && !EFFORTS.includes(effort)) throw new KworldError("models.bad_effort", `unknown effort "${effort}"`, `Use ${EFFORTS.join(", ")}, or default.`);
+      // The model must name a provider this user has; the error says which ones exist.
+      if (model) parseModelRef(String(model).trim(), userProviders());
+      editWorldFile(ctx.worldDir, (doc) => {
+        if (model) doc.setIn(["models", role], String(model).trim());
+        else if (effort === undefined) doc.deleteIn(["models", role]);
+        if (effort === "default") {
+          doc.deleteIn(["models", "effort", role]);
+          const left = doc.getIn(["models", "effort"]) as { items?: unknown[] } | undefined;
+          if (left && !left.items?.length) doc.deleteIn(["models", "effort"]);
+        } else if (effort !== undefined) doc.setIn(["models", "effort", role], effort);
+        const models = doc.get("models") as { items?: unknown[] } | undefined;
+        if (models && !models.items?.length) doc.delete("models");
+      });
+      const after = parseDocument(readFileSync(join(ctx.worldDir, "world.yaml"), "utf8")).toJS()?.models ?? {};
+      return { role, model: after[role] ?? DEFAULT_MODELS[role as Role], default: after[role] === undefined, effort: after.effort?.[role] ?? null };
     },
-    text: (r) => `${r.role}: ${r.model}${r.default ? " (default)" : ""}`,
+    text: (r) => `${r.role}: ${r.model}${r.default ? " (default)" : ""}${r.effort ? `, effort ${r.effort}` : ""}`,
   },
   {
     name: "setagents",
@@ -121,17 +177,19 @@ export const labOps: Op[] = [
   },
   {
     name: "testmodel",
-    summary: "Send one very small request to a role's model, to check the key and the model name. This costs a few tokens.",
-    args: [{ name: "role", summary: "ingest, agent or judge (default agent).", positional: true }],
-    async run(ctx, { role }) {
+    summary: "Send one very small request to a role's model, or to --model, to check the host, the key and the model name. This uses a few tokens.",
+    args: [
+      { name: "role", summary: "ingest, agent or judge (default agent).", positional: true },
+      { name: "model", summary: 'Test this model instead of the role\'s: a Claude model id or "<provider>/<model>".' },
+    ],
+    async run(ctx, { role, model }) {
       const r: Role = role ?? "agent";
       if (!ROLES.includes(r)) throw new KworldError("models.unknown_role", `unknown role "${r}"`, `Use ${ROLES.join(", ")}.`);
-      const world = await ctx.world();
-      const model = world.config.models?.[r] ?? DEFAULT_MODELS[r];
-      const reply = await (ctx.llm ?? createLlm()).complete({ role: r, model, prompt: "Reply with the single word: ready", maxTokens: 2000 });
-      return { role: r, asked: model, answeredBy: reply.model, reply: reply.text.trim().slice(0, 200), usage: reply.usage, cost: reply.cost, ms: reply.ms };
+      const asked = model ? String(model).trim() : ((await ctx.world()).config.models?.[r] ?? DEFAULT_MODELS[r]);
+      const reply = await (ctx.llm ?? createLlm()).complete({ role: r, model: asked, prompt: "Reply with the single word: ready", maxTokens: 2000, effort: "low" });
+      return { role: r, asked, provider: reply.provider, answeredBy: reply.model, reply: reply.text.trim().slice(0, 200), usage: reply.usage, ms: reply.ms };
     },
-    text: (r) => `${r.answeredBy} answered "${r.reply}" in ${r.ms} ms (${spendText({ ...r.usage, cost: r.cost })})`,
+    text: (r) => `${r.answeredBy} (provider ${r.provider}) answered "${r.reply}" in ${r.ms} ms (${spendText(r.usage)})`,
   },
   {
     name: "addsource",
@@ -310,132 +368,5 @@ export const labOps: Op[] = [
       Array.isArray(r)
         ? r.map((x: any) => `${x.id}  seed ${x.seed}, ${x.steps} steps, ${x.provider}${x.events !== undefined ? `, ${x.events} events` : ""}`).join("\n") || "No saved runs."
         : `${r.id}: ${r.log.length} log entries, ${r.frames.length} frames`,
-  },
-  {
-    name: "setprice",
-    summary: "Set a model's price in your user config, in US dollars per million tokens, so its calls show a cost. kworld knows list prices for Claude models only.",
-    args: [
-      { name: "model", summary: "Model id as the provider reports it, e.g. kimi-for-coding.", positional: true, required: true },
-      { name: "input", summary: "Price of a million input tokens.", positional: true },
-      { name: "output", summary: "Price of a million output tokens.", positional: true },
-      { name: "cached", summary: "Price of a million input tokens read from the provider's cache (default: a tenth of the input price)." },
-      { name: "remove", summary: "Forget this model's price.", type: "boolean" },
-    ],
-    run(_ctx, { model, input, output, cached, remove }) {
-      const id = String(model).replace(/^(anthropic|openai)\//, "");
-      const config = readUserConfig();
-      config.prices ??= {};
-      if (remove) delete config.prices[id];
-      else {
-        const num = (value: unknown, what: string) => {
-          const n = Number(value);
-          if (value === undefined || value === "" || !Number.isFinite(n) || n < 0) throw new KworldError("models.bad_price", `the ${what} price must be a number, in US dollars per million tokens`);
-          return n;
-        };
-        config.prices[id] = { input: num(input, "input"), output: num(output, "output"), ...(cached === undefined ? {} : { cached: num(cached, "cached") }) };
-      }
-      writeUserConfig(config);
-      return { model: id, price: priceOf(id), configFile: configPath() };
-    },
-    text: (r) => `${r.model}: ${r.price ? `$${r.price.input} in, $${r.price.output} out${r.price.cached === undefined ? "" : `, $${r.price.cached} cached in`} per million tokens` : "no price"}\nSaved in ${r.configFile}`,
-  },
-  {
-    name: "cost",
-    summary: "Show what model calls have used in this world (ingest and runs), and estimate the texts not ingested yet from what the ingested ones took.",
-    args: [
-      { name: "model", summary: "Price the estimate for this model instead of the world's ingest model." },
-      { name: "chars", summary: "Estimate for this many characters of text, e.g. a whole book not added yet, instead of the texts waiting." },
-    ],
-    async run(ctx, { model, chars }) {
-      const world = await ctx.world();
-      const journal = readJournal(ctx.worldDir);
-      const sum = (into: Spend, m: Partial<Spend> & { calls: number; input: number; output: number; cost: number }) => {
-        into.calls += m.calls;
-        into.input += m.input;
-        into.output += m.output;
-        into.cached += m.cached ?? 0;
-        into.reasoning += m.reasoning ?? 0;
-        into.cost += m.cost;
-        into.unpriced += m.unpriced ?? 0;
-        return into;
-      };
-      const charsOf = (id: string) => {
-        const path = join(ctx.worldDir, "sources", `${id}.txt`);
-        return existsSync(path) ? [...readFileSync(path, "utf8")].length : 0;
-      };
-
-      // Ingest: every model-made entry counts towards what was spent; only the ones that worked say what a text takes.
-      const ingests = journal.filter((e) => e.op === "ingest" && e.model?.calls);
-      const ingest = { entries: ingests.length, failed: ingests.filter((e) => e.note === "failed").length, spend: noSpend() };
-      const measured = { sources: 0, chars: 0, calls: 0, input: 0, output: 0 };
-      const sources = ingests.map((e) => {
-        sum(ingest.spend, e.model!);
-        const chars = e.source ? charsOf(e.source) : 0;
-        if (e.note !== "failed" && chars) {
-          measured.sources++;
-          measured.chars += chars;
-          measured.calls += e.model!.calls;
-          measured.input += e.model!.input;
-          measured.output += e.model!.output;
-        }
-        return { source: e.source, by: e.by, at: e.at, failed: e.note === "failed", chars, ...e.model! };
-      });
-
-      // Runs.
-      const runsDir = join(ctx.worldDir, "runs");
-      const runs = { count: 0, spend: noSpend() };
-      for (const name of existsSync(runsDir) ? readdirSync(runsDir) : []) {
-        const path = join(runsDir, name, "run.json");
-        if (!existsSync(path)) continue;
-        const saved = JSON.parse(readFileSync(path, "utf8"));
-        if (!saved.model?.calls) continue;
-        runs.count++;
-        sum(runs.spend, saved.model);
-      }
-      const perDecision = runs.spend.calls ? { input: Math.round(runs.spend.input / runs.spend.calls), output: Math.round(runs.spend.output / runs.spend.calls) } : null;
-
-      // Texts with no claims file yet, priced from this world's own measurements.
-      const have = new Set(listFiles(join(ctx.worldDir, "claims"), ".yaml").map((f) => relative(ctx.worldDir, f)));
-      const waiting = listFiles(join(ctx.worldDir, "sources"), ".txt")
-        .map((f) => relative(join(ctx.worldDir, "sources"), f).replace(/\.txt$/, ""))
-        .filter((id) => id.split("/").length === 2 && !have.has(join("claims", `${id}.yaml`)));
-      const pendingChars = waiting.reduce((n, id) => n + charsOf(id), 0);
-      const ref = String(model ?? world.config.models?.ingest ?? DEFAULT_MODELS.ingest);
-      const price = priceOf(parseModelRef(ref).model);
-      const asked = chars === undefined ? null : Number(chars);
-      if (asked !== null && (!Number.isFinite(asked) || asked <= 0)) throw new KworldError("cost.bad_chars", `"${chars}" is not a number of characters`);
-      const estimateFor = (count: number) => {
-        if (!measured.chars || !count) return null;
-        const input = Math.round((measured.input / measured.chars) * count);
-        const output = Math.round((measured.output / measured.chars) * count);
-        return { chars: count, input, output, cost: price ? (input * price.input + output * price.output) / 1e6 : null };
-      };
-      return {
-        ingest,
-        sources,
-        runs: { ...runs, perDecision },
-        total: sum(sum(noSpend(), ingest.spend), runs.spend),
-        measured: measured.chars ? { ...measured, inputPerChar: measured.input / measured.chars, outputPerChar: measured.output / measured.chars } : null,
-        pending: { texts: waiting.length, chars: pendingChars, model: ref, price, estimate: estimateFor(pendingChars) },
-        ...(asked === null ? {} : { asked: estimateFor(asked) ?? { chars: asked, input: null, output: null, cost: null } }),
-      };
-    },
-    text: (r) => {
-      const n = (x: number) => Math.round(x).toLocaleString("en-US");
-      const est = r.pending.estimate;
-      const priced = (e: any) => `about ${n(e.input)} tokens in, ${n(e.output)} out${e.cost === null ? ` (no price set for ${r.pending.model}; \`kworld setprice\`)` : `, about $${e.cost.toFixed(2)} with ${r.pending.model}`}`;
-      return [
-        `Ingest: ${r.ingest.entries} model extraction(s)${r.ingest.failed ? `, ${r.ingest.failed} failed` : ""}: ${r.ingest.spend.calls} calls, ${spendText(r.ingest.spend)}`,
-        ...r.sources.map((s: any) => `  ${s.source}  ${s.by}${s.failed ? "  FAILED" : ""}  ${n(s.chars)} characters, ${s.calls} call(s), ${spendText(s)}`),
-        `Runs: ${r.runs.count} with model characters: ${r.runs.spend.calls} calls, ${spendText(r.runs.spend)}${r.runs.perDecision ? `  (per decision about ${n(r.runs.perDecision.input)} in, ${n(r.runs.perDecision.output)} out)` : ""}`,
-        `Total: ${r.total.calls} calls, ${spendText(r.total)}`,
-        r.measured ? `Measured: a text takes about ${r.measured.inputPerChar.toFixed(2)} tokens in and ${r.measured.outputPerChar.toFixed(2)} out per character (from ${r.measured.sources} extraction(s), repairs included).` : "Measured: no model extraction has finished in this world yet, so there is nothing to estimate from.",
-        r.pending.texts ? `Not ingested yet: ${r.pending.texts} text(s), ${n(r.pending.chars)} characters${est ? `: ${priced(est)}` : ""}` : "Not ingested yet: nothing.",
-        r.asked ? `For ${n(r.asked.chars)} characters: ${r.asked.input === null ? "nothing to estimate from yet" : priced(r.asked)}` : "",
-        est || r.asked?.input ? "An estimate from this world's own average. Input grows as the list of known names grows; a model that thinks more writes more output." : "",
-      ]
-        .filter(Boolean)
-        .join("\n");
-    },
   },
 ];

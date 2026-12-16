@@ -157,6 +157,8 @@ export function makeHandler(worldDir: string, opts: HandlerOptions = {}) {
           if (!name || name !== basename(name) || name.startsWith(".")) throw new KworldError("world.bad_name", `"${name}" cannot be used as a world directory`, "Use a plain name without slashes.");
           input.dir = join(root, name);
         }
+        // "-" means "read the key from standard input", which only the command line has.
+        if (input.key === "-") throw new KworldError("models.no_stdin", "a key cannot be read from standard input over HTTP", "Send the key itself.");
         const result = await op.run(makeContext(op.name === "new" ? first : dirOf(url), undefined, { llm: opts.llm }), input);
         return json({ ok: !(op.failed?.(result) ?? false), op: op.name, result });
       }

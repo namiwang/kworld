@@ -121,7 +121,7 @@ test("in an empty world, pasting a text and pressing Save and extract adds step 
   const dir = join(mkdtempSync(join(tmp, "page-")), "blank");
   await runOp("new", dir, { dir, name: "Blank", blank: true });
   const yaml = ["```yaml", 'kworld: "0.1"', "source: { id: tale/001, kind: chapter, title: A short tale }", "entities:", "  - { key: Mira, type: Person }", "claims:", "  - { subject: Mira, prop: occupation, value: ferry keeper, quote: kept the ferry }", "```"].join("\n");
-  const llm: LlmClient = { complete: async (req) => ({ text: yaml, provider: "anthropic", model: req.model, usage: { input: 900, output: 80 }, cost: 0.001, ms: 2 }) };
+  const llm: LlmClient = { complete: async (req) => ({ text: yaml, provider: "anthropic", model: req.model, usage: { input: 900, output: 80 }, ms: 2 }) };
   const { api, element, streams } = stubPage(dir, llm);
   await api.views.build();
   expect(element("main").innerHTML).toContain("Nothing yet");

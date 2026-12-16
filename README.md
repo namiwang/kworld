@@ -38,12 +38,13 @@ bun src/cli.ts serve --world worlds/fallout4      # then open http://127.0.0.1:4
 # Start your own world
 bun src/cli.ts new my-world --name "My world"
 
-# Use a language model (bring your own key)
-bun src/cli.ts setkey anthropic --key -            # reads the key from standard input
+# Use a language model (bring your own host and key)
+bun src/cli.ts setprovider anthropic --key -       # reads the key from standard input
+bun src/cli.ts setprovider mine --protocol openai --url https://example.com/v1 --key -   # or any host of your own
+bun src/cli.ts setmodel ingest mine/some-model --world worlds/sanguo
 bun src/cli.ts testmodel ingest --world worlds/sanguo
 bun src/cli.ts ingest text sanguoyanyi/011 --world worlds/sanguo   # a model extracts sources/sanguoyanyi/011.txt
 bun src/cli.ts run --world worlds/sanguo --agents model --steps 5  # a model decides for each character
-bun src/cli.ts cost --world worlds/sanguo          # tokens and cost so far, and an estimate for texts not ingested yet
 
 # How the world was built, and every decision of a run
 bun src/cli.ts steps --world worlds/sanguo
@@ -57,9 +58,9 @@ bun src/cli.ts run --world worlds/sanguo --steps 3 --trace
 
 `kworld serve` opens a page that does everything the CLI does:
 
-- **Build**: start from an empty world (New world), paste a text or name wiki pages, and watch each source go in. For every step it shows what the source added, how each name was matched, which checks appeared or went away, how the extraction was done (model, attempts, cost) and the source text next to what was extracted from it.
+- **Build**: start from an empty world (New world), paste a text or name wiki pages, and watch each source go in. For every step it shows what the source added, how each name was matched, which checks appeared or went away, how the extraction was done (model, attempts, tokens) and the source text next to what was extracted from it.
 - **Run**: start, pause, single-step and stop a run. A map shows who holds which place, a chart follows each side's strength, and a slider moves through the steps. Every actor's turn can be opened: what it saw, what it weighed, the model's prompt and reply, the dice rolled and what came of it. Saved runs can be opened again.
-- **Models**: enter your own API key, choose the model for each role, test it, and choose whether scripts or a model decide for characters.
+- **Models**: set up your own providers (host, protocol, key, headers), choose the model and the thinking effort for each role, test it, and choose whether scripts or a model decide for characters.
 - **Entities**, **Timeline**, **Check**, **Rules** for looking around.
 
 An entity has three views: **Wiki** (an article with a fact box, history and numbered sources), **Graph** (the entities it is related to, drawn as a network you can zoom, filter and click through) and **Data** (every claim with its source and quote). All three follow the "state as of" date. The page address keeps the tab, the entity and the view, for example `#entities/nick-valentine/graph`.
@@ -149,11 +150,29 @@ export default definePack({
 
 kworld calls a model for three things: reading a text into claims (`ingest`), deciding for a character in a run (`agent`), and rules that a model checks (`judge`). Each role has its own model, set under `models:` in `world.yaml` or in the console.
 
-- **Providers.** Claude models use the Anthropic Messages API; an OpenAI-compatible provider covers other services and local servers: write the model as `openai/<model>` and set the base URL. Both go through [xsai](https://xsai.js.org), a small library with one interface over several wire formats and no vendor SDK underneath, so adding a provider is one adapter in `src/llm/index.ts`.
-- **Your key stays yours.** Keys come from the environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) or from `~/.config/kworld/config.json`, which only you can read. They are never written into a world, and no operation returns them.
-- **Limits.** `run.budget.maxModelCalls` (default 200) and `run.budget.maxCost` (US dollars) stop a run or an ingest that spends too much.
-- **Usage and cost.** Every call records its tokens: input (and how much of it came from the provider's cache) and output (and how much of it was thinking), including calls that failed after the model answered. The journal keeps them per ingest and each saved run keeps its total. `kworld cost` adds them up and estimates the texts not ingested yet, or `--chars <n>` characters of text, from what this world's own extractions took. Costs are estimates from list prices; kworld knows the prices of Claude models, and `kworld setprice <model> <input> <output>` sets one for any other model. Without a price you see tokens only.
-- **Thinking is most of the bill.** With a model that thinks a lot, one chapter of about 5,000 characters took 9,000 tokens in and 30,000 to 50,000 out, nearly all of it thinking; a character's decision takes about 1,000 in and 200 out. Runs ask for little thinking; ingest uses the model's own default.
+You bring the host and the key. kworld has no account system and no default service it sends your text to.
+
+- **Providers.** A provider is a name, a protocol, a base URL, a key and optional extra headers. Two exist without setup: `anthropic` (models written as `claude-sonnet-5-5`) and `openai` (`openai/<model>`), at the vendors' own addresses and with keys from `ANTHROPIC_API_KEY` and `OPENAI_API_KEY`. Add any number of your own, each under its own name, and write its models as `<name>/<model>`:
+
+  ```sh
+  # a vendor that speaks OpenAI chat completions
+  kworld setprovider moonshot --protocol openai --url https://api.moonshot.ai/v1 --key -
+  # a gateway in front of Anthropic, with the gateway's own token in a header
+  kworld setprovider gateway --protocol anthropic --url https://gateway.example/acct/anthropic --key -
+  kworld setprovider gateway --header "cf-aig-authorization: Bearer <token>"
+  # a local server that needs no key
+  kworld setprovider local --protocol openai --url http://127.0.0.1:11434/v1
+
+  kworld setmodel ingest gateway/claude-sonnet-5-5 --world my-world
+  kworld testmodel --model local/qwen3 --world my-world
+  ```
+
+  The two protocols are the Anthropic Messages API (the base URL is what comes before `/v1/messages`) and OpenAI chat completions (what comes before `/chat/completions`). Both go through [xsai](https://xsai.js.org), a small library with no vendor SDK underneath.
+- **Your settings stay yours.** Hosts, keys and headers are saved in `~/.config/kworld/config.json`, which only you can read. A world names providers and models only; keys are never written into a world, and no operation returns a key or a header's value. A world made by someone else that names a provider you lack says so.
+- **As a library.** A program that embeds kworld passes its own providers: `createLlm({ providers: { mine: { protocol: "openai", baseUrl, apiKey, headers } } })`, or a function that returns them for each request. Nothing is read from disk or the environment then. Any object with a `complete` method can stand in for the client.
+- **Thinking effort.** `kworld setmodel <role> --effort low|medium|high|xhigh|max` sets how much a role's model thinks. Without a setting, decisions and rule checks ask for low effort and ingest uses the model's own default. It matters: with a model that thinks a lot, one chapter of about 5,000 characters took 9,000 tokens in and 30,000 to 50,000 out, nearly all of it thinking; at low effort the output fell to about 14,000 and a quarter fewer facts were extracted.
+- **Tokens, not money.** Every call records its tokens: input (and how much came from the provider's cache) and output (and how much was thinking), including calls that failed after the model answered. The journal keeps them per ingest and each saved run keeps its total. kworld knows no prices and estimates no costs. To log, trace, price or cap calls, point a provider at a gateway or proxy that does it (Cloudflare AI Gateway, a LiteLLM proxy that reports to Langfuse, and the like).
+- **Limits.** `run.budget.maxModelCalls` (default 200) stops a run that makes too many calls. An ingest makes one call per text, plus one for each repair round.
 - **Text ingest** gives the model the same instructions an agent gets (`skills/ingest-chapter`), the world's vocabulary and the names already known. The reply is checked like any claims file; checker errors go back to the model for a corrected file, twice at most.
 - Without a key everything else still works: runs use scripted agents, and an agent can do ingest with the skills.
 
@@ -185,7 +204,7 @@ Works:
 
 Not there yet:
 
-- **Real model calls have been tried on one provider only.** Text ingest (two chapters, including one repair round) and model-decided runs (40 decisions) were run by hand against one OpenAI-compatible service. The Anthropic path has only been checked up to the key being rejected; its request settings are tested with a stand-in. The repository's tests never call a real API.
+- **Real model calls have been tried on one provider only.** Text ingest (two chapters, including one repair round) and model-decided runs (40 decisions) were run by hand against one OpenAI-compatible service, before providers became configurable; they have not been repeated since. The Anthropic protocol has only been checked up to the key being rejected; its request settings, custom hosts and extra headers are tested with a stand-in for the network. The repository's tests never call a real API.
 - With model characters most actors choose the same safe action every step. The prompt and the action list need work before such runs are interesting.
 - The example worlds were built before the journal existed, so their steps show no journal entries.
 - The story world covers 10 of 120 chapters.

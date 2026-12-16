@@ -13,15 +13,13 @@ import { FORMAT_VERSION, listFiles } from "../core/files.ts";
 import { appendJournal, type JournalEntry, type JournalStep } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
-import { modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
+import { effortFor, modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
 
 const SKILL = join(import.meta.dir, "..", "..", "skills", "ingest-chapter", "SKILL.md");
 
 export interface TextIngestOptions {
   /** How many times errors may be sent back for a corrected file. */
   repairs?: number;
-  /** Most estimated spend for this one source, in US dollars. */
-  maxCost?: number;
   onStep?: (step: JournalStep) => void;
 }
 
@@ -123,7 +121,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
     steps.push(s);
     opts.onStep?.(s);
   };
-  const llm = withBudget(client, { maxCost: opts.maxCost }, (req, reply) => exchanges.push({ prompt: req.prompt, reply: reply.text, model: reply.model }));
+  const llm = withBudget(client, {}, (req, reply) => exchanges.push({ prompt: req.prompt, reply: reply.text, model: reply.model }));
 
   const text = readFileSync(join(worldDir, at.textPath), "utf8");
   say("read", true, `${at.textPath}: ${text.length} characters`);
@@ -136,9 +134,10 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const broken = before.loadDiagnostics.find((d) => d.severity === "error" && d.code.startsWith("pack."));
   if (broken) throw new KworldError("ingest.packs_failed", broken.message, broken.fix);
   const model = modelFor(before, "ingest");
+  const effort = effortFor(before, "ingest");
   const system = systemPrompt(before);
   const first = userPrompt(before, at, text);
-  say("prepare", true, `${before.entities.size} names already known; model ${model}`);
+  say("prepare", true, `${before.entities.size} names already known; model ${model}${effort ? `, ${effort} effort` : ""}`);
 
   let prompt = first;
   let written = false;
@@ -151,9 +150,9 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
     while (attempts < maxAttempts) {
       attempts++;
       const started = Date.now();
-      const reply = await llm.complete({ role: "ingest", model, system, prompt });
+      const reply = await llm.complete({ role: "ingest", model, effort, system, prompt });
       answeredBy = reply.model;
-      say(attempts === 1 ? "extract" : "repair", true, `${reply.model} answered: ${spendText({ ...reply.usage, cost: reply.cost })}`, Date.now() - started);
+      say(attempts === 1 ? "extract" : "repair", true, `${reply.model} answered: ${spendText(reply.usage)}`, Date.now() - started);
 
       // Write the reply as the claims file, with the header fields kworld is responsible for.
       const yaml = yamlOf(reply.text);

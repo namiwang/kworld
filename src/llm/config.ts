@@ -1,43 +1,64 @@
-// Where model credentials live. Keys are never read from or written to a world:
-// worlds are shared and committed. A key comes from the environment or from a
-// per-user file outside any world (mode 0600).
+// Model providers: which servers kworld can send model requests to, and with
+// what key. Everyone brings their own: a provider is a name, a wire protocol, a
+// base URL, a key and optional extra headers, so any host works: the vendor's
+// API, a company gateway, a logging proxy, a local server.
+//
+// Two providers exist without setup, `anthropic` and `openai`, at the vendors'
+// own addresses and with keys from the usual environment variables. Any number
+// of others can be added under a name of the user's choice.
+//
+// A program that uses kworld as a library passes its providers to `createLlm`.
+// The CLI and the console read them from a per-user file (mode 0600). Keys and
+// header values are never read from or written to a world: worlds are shared and
+// committed.
 
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { KworldError } from "../core/types.ts";
 
-export type ProviderId = "anthropic" | "openai";
+/** The wire format a server speaks: the Anthropic Messages API, or OpenAI chat completions. */
+export type Protocol = "anthropic" | "openai";
+export const PROTOCOLS: Protocol[] = ["anthropic", "openai"];
 
-export const PROVIDERS: Record<ProviderId, { name: string; keyEnv: string[]; urlEnv: string; defaultUrl: string; note: string }> = {
-  anthropic: {
-    name: "Anthropic",
-    keyEnv: ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"],
-    urlEnv: "ANTHROPIC_BASE_URL",
-    defaultUrl: "https://api.anthropic.com",
-    note: "Claude models, through the Messages API.",
-  },
-  openai: {
-    name: "OpenAI-compatible",
-    keyEnv: ["OPENAI_API_KEY"],
-    urlEnv: "OPENAI_BASE_URL",
-    defaultUrl: "https://api.openai.com/v1",
-    note: "Any server that speaks the chat completions API, including local ones. Set the base URL for anything other than OpenAI.",
-  },
-};
-
-/** US dollars per million tokens. */
-export interface Price {
-  input: number;
-  output: number;
-  /** Input tokens read from the provider's cache; a tenth of `input` when not given. */
-  cached?: number;
+/** A provider as the user writes it down. */
+export interface ProviderConfig {
+  /** Needed for a provider of your own; `anthropic` and `openai` have theirs. */
+  protocol?: Protocol;
+  /** Anthropic protocol: the server's root (requests go to <baseUrl>/v1/messages). OpenAI protocol: the address that ends before /chat/completions. */
+  baseUrl?: string;
+  apiKey?: string;
+  /** Sent with every request, after kworld's own: gateway tokens, routing or tracing headers. Values are treated as secrets. */
+  headers?: Record<string, string>;
 }
 
+export type ProviderMap = Record<string, ProviderConfig>;
+
+/** A provider ready to use. */
+export interface Provider {
+  id: string;
+  protocol: Protocol;
+  baseUrl: string;
+  apiKey?: string;
+  headers: Record<string, string>;
+  /** Where the key was found. */
+  keyFrom: "config" | "environment" | null;
+  /** The key is a token to send as `Authorization: Bearer` (it came from ANTHROPIC_AUTH_TOKEN). */
+  bearer?: boolean;
+}
+
+/** The two providers that exist without setup. */
+export const BUILT_IN: Record<Protocol, { baseUrl: string; keyEnv: string[]; urlEnv: string }> = {
+  anthropic: { baseUrl: "https://api.anthropic.com", keyEnv: ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"], urlEnv: "ANTHROPIC_BASE_URL" },
+  openai: { baseUrl: "https://api.openai.com/v1", keyEnv: ["OPENAI_API_KEY"], urlEnv: "OPENAI_BASE_URL" },
+};
+const isBuiltIn = (id: string): id is Protocol => id === "anthropic" || id === "openai";
+
+/** A provider name is part of a model reference ("<provider>/<model>"), so it is one plain word. */
+export const PROVIDER_ID = /^[a-z][a-z0-9_-]*$/;
+
 export interface UserConfig {
-  providers?: Partial<Record<ProviderId, { apiKey?: string; baseUrl?: string }>>;
-  /** Prices for models kworld has no list price for, by model id as the provider reports it. They win over the built-in list. */
-  prices?: Record<string, Price>;
+  providers?: ProviderMap;
 }
 
 export const configPath = () => process.env.KWORLD_CONFIG ?? join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "kworld", "config.json");
@@ -59,83 +80,73 @@ export function writeUserConfig(config: UserConfig) {
   chmodSync(path, 0o600);
 }
 
-export interface Credentials {
-  apiKey?: string;
-  baseUrl: string;
-  /** Where the key was found. */
-  from: "user config" | "environment" | null;
-  /** The key is a token to send as `Authorization: Bearer` (it came from ANTHROPIC_AUTH_TOKEN). */
-  bearer?: boolean;
-}
+/** Where providers come from when a caller does not pass its own: the user's file. */
+export const userProviders = (): ProviderMap => readUserConfig().providers ?? {};
 
-/** The saved key wins over the environment, so what the lab shows is what is used. */
-export function credentials(provider: ProviderId): Credentials {
-  const saved = readUserConfig().providers?.[provider] ?? {};
-  const spec = PROVIDERS[provider];
-  const envName = spec.keyEnv.find((name) => process.env[name]);
+/** The names that can be used in a model reference: the built-in two and the configured ones. */
+export const providerIds = (map: ProviderMap): string[] => [...new Set(["anthropic", "openai", ...Object.keys(map)])];
+
+/**
+ * One provider with its defaults filled in. A configured value wins over the environment, so what the
+ * lab shows is what is used; the environment is only looked at for the two built-in providers.
+ */
+export function resolveProvider(id: string, map: ProviderMap): Provider {
+  const saved = map[id];
+  if (!saved && !isBuiltIn(id)) {
+    throw new KworldError("llm.unknown_provider", `no provider "${id}" is set up`, `Known providers: ${providerIds(map).join(", ")}. Add one in the console (Models tab) or with \`kworld setprovider ${id} --protocol openai --url <base url> --key -\`.`);
+  }
+  const protocol = saved?.protocol ?? (isBuiltIn(id) ? id : undefined);
+  if (protocol !== "anthropic" && protocol !== "openai") throw new KworldError("llm.bad_provider", `provider "${id}" has no protocol`, "Set it to anthropic (Messages API) or openai (chat completions).");
+  const base = isBuiltIn(id) ? BUILT_IN[id] : undefined;
+  const envName = base?.keyEnv.find((name) => process.env[name]);
   const envKey = envName ? process.env[envName] : undefined;
+  const baseUrl = saved?.baseUrl || (base ? process.env[base.urlEnv] || base.baseUrl : "");
+  if (!baseUrl) throw new KworldError("llm.bad_provider", `provider "${id}" has no base URL`, `Set one: \`kworld setprovider ${id} --url <base url>\`.`);
   return {
-    apiKey: saved.apiKey || envKey,
-    baseUrl: saved.baseUrl || process.env[spec.urlEnv] || spec.defaultUrl,
-    from: saved.apiKey ? "user config" : envKey ? "environment" : null,
-    bearer: !saved.apiKey && envName === "ANTHROPIC_AUTH_TOKEN",
+    id,
+    protocol,
+    baseUrl,
+    apiKey: saved?.apiKey || envKey,
+    headers: saved?.headers ?? {},
+    keyFrom: saved?.apiKey ? "config" : envKey ? "environment" : null,
+    bearer: !saved?.apiKey && envName === "ANTHROPIC_AUTH_TOKEN",
   };
 }
 
+/** Can a request be sent at all? The vendors' own addresses need a key; another host may not (a local server, a gateway that holds the key). */
+export function providerReady(p: Provider): boolean {
+  if (p.apiKey) return true;
+  const names = Object.keys(p.headers).map((h) => h.toLowerCase());
+  if (names.includes("authorization") || names.includes("x-api-key")) return true;
+  return p.baseUrl.replace(/\/+$/, "") !== BUILT_IN[p.protocol].baseUrl;
+}
+
 export interface ModelRef {
-  provider: ProviderId;
+  provider: string;
   model: string;
 }
 
-/** "openai/gpt-x" names a provider; a bare name is an Anthropic model. */
-export function parseModelRef(ref: string): ModelRef {
+/**
+ * "<provider>/<model>" names a provider; a name without a slash is an Anthropic model.
+ * A model id may itself hold slashes ("gateway/vendor/model"): only the first part is the provider.
+ */
+export function parseModelRef(ref: string, map: ProviderMap): ModelRef {
   const cut = ref.indexOf("/");
-  const head = cut > 0 ? ref.slice(0, cut) : "";
-  if (head === "anthropic" || head === "openai") return { provider: head, model: ref.slice(cut + 1) };
-  return { provider: "anthropic", model: ref };
+  if (cut < 0) return { provider: "anthropic", model: ref };
+  const head = ref.slice(0, cut);
+  if (!providerIds(map).includes(head)) {
+    throw new KworldError("llm.unknown_provider", `"${ref}" names the provider "${head}", which is not set up`, `Known providers: ${providerIds(map).join(", ")}. Add one in the console (Models tab) or with \`kworld setprovider ${head} --protocol openai --url <base url> --key -\`.`);
+  }
+  return { provider: head, model: ref.slice(cut + 1) };
 }
-
-/** US dollars per million tokens (input, output, cached input), for the cost shown next to a call. Unknown models show tokens only. */
-const PRICES: [RegExp, number, number, number?][] = [
-  [/^claude-fable-5-2|^claude-mythos-5-2/, 8, 40, 0.2],
-  [/^claude-fable-5|^claude-mythos-5/, 10, 50],
-  [/^claude-opus-5-5/, 4, 20, 0.2],
-  [/^claude-opus-(5|4-[5-8])/, 5, 25],
-  [/^claude-sonnet-5-5/, 2, 10, 0.1],
-  [/^claude-sonnet-5/, 2, 10],
-  [/^claude-sonnet-4/, 3, 15],
-  [/^claude-haiku-5-5/, 0.1, 0.5],
-  [/^claude-haiku-4-5/, 1, 5],
-];
-
-/** A model's price: the user's own entry first (with or without the provider prefix), then the built-in list. */
-export const priceOf = (model: string): Price | null => {
-  const own = readUserConfig().prices ?? {};
-  const bare = model.replace(/^(anthropic|openai)\//, "");
-  const mine = own[model] ?? own[bare];
-  if (mine) return mine;
-  const row = PRICES.find(([re]) => re.test(bare));
-  return row ? { input: row[1], output: row[2], ...(row[3] === undefined ? {} : { cached: row[3] }) } : null;
-};
 
 export interface Usage {
   /** All input tokens, including those read from the provider's cache. */
   input: number;
   /** All output tokens, including those spent on thinking. */
   output: number;
-  /** Of `input`, the tokens read from the cache (cheaper). Absent when the provider does not say. */
+  /** Of `input`, the tokens read from the cache. Absent when the provider does not say. */
   cached?: number;
   /** Of `output`, the tokens spent on thinking. Absent when the provider does not say. */
   reasoning?: number;
-}
-
-/**
- * Cost in US dollars, or null when the model's price is not known. An estimate from list prices:
- * cached input counts at its lower price; the surcharge some providers add for writing to the cache does not count.
- */
-export function costOf(model: string, usage: Usage): number | null {
-  const price = priceOf(model);
-  if (!price) return null;
-  const cached = Math.min(usage.cached ?? 0, usage.input);
-  return ((usage.input - cached) * price.input + cached * (price.cached ?? price.input / 10) + usage.output * price.output) / 1e6;
 }

@@ -29,8 +29,8 @@ export interface JournalEntry {
   by?: string;
   steps?: JournalStep[];
   result?: { entities: number; claims: number; events: number; errors: number; warnings: number };
-  /** Model calls, tokens and estimated cost. `cached` is part of `input`, `reasoning` part of `output`; `unpriced` counts calls to models with no known price. */
-  model?: { calls: number; input: number; output: number; cost: number; cached?: number; reasoning?: number; unpriced?: number };
+  /** Model calls and the tokens they used. `cached` is part of `input`, `reasoning` (thinking) part of `output`. */
+  model?: { calls: number; input: number; output: number; cached?: number; reasoning?: number };
   /** Path under journal/raw/ holding the full exchange with the model. */
   raw?: string;
   note?: string;

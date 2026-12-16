@@ -3,13 +3,10 @@
 // and uses its helpers.
 
 const byId = (id) => document.getElementById(id);
-const money = (n) => (n === null || n === undefined ? "" : `$${n < 0.01 ? n.toFixed(4) : n.toFixed(2)}`);
-// Tokens and cost of one call or of many: "9,150 tokens in (1,536 cached), 5,826 out (460 thinking), about $0.08".
-// A model with no known price shows tokens only.
+// Tokens of one call or of many: "9,150 tokens in (1,536 cached), 5,826 out (460 thinking)".
 const spendLine = (s) => {
   const n = (x) => Number(x).toLocaleString("en-US");
-  const unknown = s.cost === null || s.cost === undefined || (s.unpriced && !s.cost);
-  return `${n(s.input)} tokens in${s.cached ? ` (${n(s.cached)} cached)` : ""}, ${n(s.output)} out${s.reasoning ? ` (${n(s.reasoning)} thinking)` : ""}, ${unknown ? "price unknown" : `about ${money(s.cost)}`}`;
+  return `${n(s.input)} tokens in${s.cached ? ` (${n(s.cached)} cached)` : ""}, ${n(s.output)} out${s.reasoning ? ` (${n(s.reasoning)} thinking)` : ""}`;
 };
 
 // ---- Build: the world, one source at a time ----
@@ -391,55 +388,85 @@ views.run = async function runView(savedId) {
   } else drawRun();
 };
 
-// ---- Models: bring your own key ----
+// ---- Models: bring your own host and key ----
 
 views.models = async function modelsView() {
   const m = await op("models");
+  const keyState = (p) =>
+    p.keySet
+      ? `<span class="ok">Key set</span> <span class="muted small">from ${esc(p.keyFrom)}</span>`
+      : p.ready
+        ? '<span class="muted small">No key (this host needs none)</span>'
+        : `<span class="warning">No key</span>${p.env ? ` <span class="muted small">enter one here, or set ${esc(p.env)}</span>` : ""}`;
   main.innerHTML = h`<div class="split">
     <div class="panel"><h2>Model providers</h2>
-      <p class="small muted">Keys are saved on this computer in <span class="mono">${esc(m.configFile)}</span>, readable only by you. They are never written into a world and never shown again here.</p>
+      <p class="small muted">A provider is a host you choose, with your key: the vendor's own API, a gateway, a tracing proxy or a local server. Settings are saved on this computer in <span class="mono">${esc(m.configFile)}</span>, readable only by you. They are never written into a world, and keys and header values are never shown again here.</p>
       ${m.providers.map(
-        (p) => `<h3>${esc(p.name)}</h3><p class="small muted">${esc(p.note)}</p>
-        <div>${p.keySet ? `<span class="ok">Key set</span> <span class="muted small">from ${esc(p.keyFrom)}</span>` : `<span class="warning">No key</span> <span class="muted small">enter one here, or set ${esc(p.env)}</span>`}</div>
-        <div class="row" style="margin-top:6px"><input type="password" id="key-${p.id}" placeholder="${p.keySet ? "Replace the key" : "API key"}" autocomplete="off" style="flex:1" /></div>
-        <div class="row"><input id="url-${p.id}" value="${esc(p.baseUrl)}" style="flex:1" aria-label="Base URL" /><button class="primary" data-savekey="${p.id}">Save</button><button data-dropkey="${p.id}">Forget</button></div>`,
+        (p) => `<div class="provider" data-provider="${esc(p.id)}"><h3>${esc(p.id)} <span class="tag">${esc(p.protocol ?? "?")} protocol</span></h3>
+        <div class="small muted" style="margin-bottom:6px">Write its models as <span class="mono">${p.id === "anthropic" ? "&lt;model&gt;" : `${esc(p.id)}/&lt;model&gt;`}</span></div>
+        ${p.problem ? `<div class="error small">${esc(p.problem)}</div>` : ""}
+        <div class="row"><input id="url-${p.id}" value="${esc(p.baseUrl)}" style="flex:1" aria-label="Base URL" placeholder="Base URL" /></div>
+        <div style="margin-top:6px">${keyState(p)}</div>
+        <div class="row"><input type="password" id="key-${p.id}" placeholder="${p.keySet ? "Replace the key" : "API key"}" autocomplete="off" style="flex:1" /></div>
+        <div class="small" style="margin-top:6px">Extra headers: ${p.headers.length ? p.headers.map((name) => `<span class="tag">${esc(name)} <a href="#" data-dropheader="${esc(p.id)}" data-header="${esc(name)}" title="Remove this header">×</a></span>`).join(" ") : '<span class="muted">none</span>'}</div>
+        <div class="row"><input id="header-${p.id}" placeholder="Add a header, as  Name: value" autocomplete="off" style="flex:1" /></div>
+        <div class="row"><button class="primary" data-saveprovider="${esc(p.id)}">Save</button><button data-dropprovider="${esc(p.id)}">${p.builtIn ? "Forget saved settings" : "Remove"}</button></div></div>`,
       )}
+      <h3>Add a provider</h3>
+      <div class="row"><input id="new-id" placeholder="Name, e.g. gateway" style="width:11em" /><select id="new-protocol" aria-label="Protocol">${m.protocols.map((x) => `<option value="${x}"${x === "openai" ? " selected" : ""}>${x} protocol</option>`)}</select></div>
+      <div class="row"><input id="new-url" placeholder="Base URL, e.g. https://example.com/v1" style="flex:1" /></div>
+      <div class="row"><input type="password" id="new-key" placeholder="API key (leave empty if the host needs none)" autocomplete="off" style="flex:1" /><button class="primary" id="new-add">Add</button></div>
+      <p class="small muted">Base URL: for the openai protocol, the address before <span class="mono">/chat/completions</span>; for the anthropic protocol, the address before <span class="mono">/v1/messages</span>. kworld shows the tokens each call used and nothing about money. To log, trace or price calls, point a provider at a gateway that does it.</p>
       <div id="key-out" class="small"></div></div>
     <div class="panel"><h2>Models of this world</h2>
-      <p class="small muted">Saved in this world's <span class="mono">world.yaml</span>. Write a Claude model id, or <span class="mono">openai/&lt;model&gt;</span> for the OpenAI-compatible provider.</p>
-      <table><tr><th>Used for</th><th>Model</th><th></th><th></th></tr>${m.roles.map(
+      <p class="small muted">Saved in this world's <span class="mono">world.yaml</span>. Write a Claude model id, or <span class="mono">&lt;provider&gt;/&lt;model&gt;</span> with one of the providers on the left.</p>
+      <table><tr><th>Used for</th><th>Model</th><th>Thinking</th><th></th><th></th></tr>${m.roles.map(
         (r) => `<tr><td><b>${esc(r.role)}</b><div class="small muted">${{ ingest: "reading a text into claims", agent: "deciding for a character in a run", judge: "rules a model checks" }[r.role]}</div></td>
-          <td><input id="model-${r.role}" value="${esc(r.ref)}" style="width:100%" /><div class="small muted">${r.price ? `$${r.price.input} in / $${r.price.output} out per million tokens` : "price not known"}${r.fromWorld ? "" : " · default"}</div></td>
-          <td>${r.ready ? '<span class="ok">ready</span>' : '<span class="warning">no key</span>'}</td>
+          <td><input id="model-${r.role}" value="${esc(r.ref)}" style="width:100%" /><div class="small muted">${r.fromWorld ? `provider ${esc(r.provider)}` : "default"}</div></td>
+          <td><select id="effort-${r.role}" aria-label="Thinking effort"><option value="default">${r.role === "ingest" ? "model's default" : "low (default)"}</option>${m.efforts.map((x) => `<option value="${x}"${r.effort === x ? " selected" : ""}>${x}</option>`)}</select></td>
+          <td>${r.ready ? '<span class="ok">ready</span>' : `<span class="warning" title="${esc(r.problem ?? "")}">${r.problem ? "no such provider" : "no key"}</span>`}</td>
           <td><button data-savemodel="${r.role}">Save</button> <button data-test="${r.role}" title="Sends one tiny request">Test</button></td></tr>`,
       )}</table>
+      <p class="small muted">More thinking reads a text more closely and writes many more tokens: with a model that thinks a lot, most of a chapter's output is thinking.</p>
       <div id="model-out" class="small" style="margin-top:8px"></div>
       <h3>Characters in a run</h3>
       <div class="row">Decided by <select id="agents-default"><option value="scripted">scripts from the packs</option><option value="model"${m.agents === "model" ? " selected" : ""}>the agent model</option></select><button id="agents-save">Save as this world's default</button></div>
-      <p class="small muted">Limits per run: ${m.budget.maxModelCalls ?? 200} model calls${m.budget.maxCost ? `, $${m.budget.maxCost}` : ""}. Change them under <span class="mono">run.budget</span> in world.yaml.</p></div></div>`;
+      <p class="small muted">Limit per run: ${m.budget.maxModelCalls ?? 200} model calls. Change it under <span class="mono">run.budget</span> in world.yaml.</p></div></div>`;
   const out = (id, html) => (byId(id).innerHTML = html);
   main.onclick = async (ev) => {
-    const el = ev.target.closest?.("[data-savekey],[data-dropkey],[data-savemodel],[data-test]");
+    const el = ev.target.closest?.("[data-saveprovider],[data-dropprovider],[data-dropheader],[data-savemodel],[data-test],#new-add");
     if (!el) return;
     const d = el.dataset;
+    const onModels = d.test || d.savemodel;
     try {
-      if (d.savekey) {
-        const key = byId(`key-${d.savekey}`).value.trim();
-        await op("setkey", { provider: d.savekey, ...(key ? { key } : {}), url: byId(`url-${d.savekey}`).value });
+      if (d.saveprovider) {
+        const id = d.saveprovider;
+        const key = byId(`key-${id}`).value.trim();
+        const header = byId(`header-${id}`).value.trim();
+        await op("setprovider", { id, url: byId(`url-${id}`).value, ...(key ? { key } : {}), ...(header ? { header } : {}) });
         await views.models();
-      } else if (d.dropkey) {
-        await op("setkey", { provider: d.dropkey, remove: true });
+      } else if (d.dropprovider) {
+        await op("setprovider", { id: d.dropprovider, remove: true });
+        await views.models();
+      } else if (d.dropheader) {
+        ev.preventDefault();
+        await op("setprovider", { id: d.dropheader, header: `${d.header}:` });
+        await views.models();
+      } else if (el.id === "new-add") {
+        const key = byId("new-key").value.trim();
+        await op("setprovider", { id: byId("new-id").value.trim(), protocol: byId("new-protocol").value, url: byId("new-url").value, ...(key ? { key } : {}) });
         await views.models();
       } else if (d.savemodel) {
-        await op("setmodel", { role: d.savemodel, model: byId(`model-${d.savemodel}`).value.trim() });
+        await op("setmodel", { role: d.savemodel, model: byId(`model-${d.savemodel}`).value.trim(), effort: byId(`effort-${d.savemodel}`).value });
         await views.models();
       } else if (d.test) {
         out("model-out", "Asking…");
-        const r = await op("testmodel", { role: d.test });
-        out("model-out", `<span class="ok">${esc(r.answeredBy)} answered</span> “${esc(r.reply)}” in ${(r.ms / 1000).toFixed(1)}s, ${spendLine({ ...r.usage, cost: r.cost })}`);
+        // Tests what is typed in the box, saved or not.
+        const r = await op("testmodel", { role: d.test, model: byId(`model-${d.test}`).value.trim() });
+        out("model-out", `<span class="ok">${esc(r.answeredBy)} answered</span> “${esc(r.reply)}” through ${esc(r.provider)} in ${(r.ms / 1000).toFixed(1)}s, ${spendLine(r.usage)}`);
       }
     } catch (e) {
-      out(d.test || d.savemodel ? "model-out" : "key-out", showError(e));
+      out(onModels ? "model-out" : "key-out", showError(e));
     }
   };
   byId("agents-save").onclick = async () => {

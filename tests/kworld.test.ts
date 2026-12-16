@@ -273,7 +273,7 @@ describe("language models", () => {
       complete: async (req: { prompt: string; model: string }) => {
         client.prompts.push(req.prompt);
         const text = replies[Math.min(client.calls++, replies.length - 1)]!;
-        return { text, provider: "anthropic" as const, model: req.model, usage: { input: 1000, output: 200 }, cost: 0.001, ms: 1 };
+        return { text, provider: "anthropic" as const, model: req.model, usage: { input: 1000, output: 200 }, ms: 1 };
       },
     };
     return client;
@@ -317,10 +317,10 @@ describe("language models", () => {
     const llm: LlmClient = {
       async complete(req) {
         if (++calls === 1) {
-          const spent = { provider: "openai" as const, model: "thinker", usage: { input: 900, output: 8000, reasoning: 7990 }, cost: null };
+          const spent = { provider: "openai" as const, model: "thinker", usage: { input: 900, output: 8000, reasoning: 7990 } };
           throw Object.assign(new KworldError("llm.cut_off", "thinker ran out of output room (8000 tokens, 7990 of them thinking)"), { spent });
         }
-        return { text: '{"action": null}', provider: "openai" as const, model: req.model, usage: { input: 900, output: 60 }, cost: null, ms: 1 };
+        return { text: '{"action": null}', provider: "openai" as const, model: req.model, usage: { input: 900, output: 60 }, ms: 1 };
       },
     };
     const handle = startRun(w, { steps: 2, agents: "model", llm });
@@ -329,10 +329,10 @@ describe("language models", () => {
     const first = out.find((e) => e.kind === "decision")!.decision!;
     expect(first.proposal).toBeNull();
     expect(first.model).toMatchObject({ problem: expect.stringContaining("ran out of output room"), output: 8000, reasoning: 7990 });
-    // The run went on to the end, and the tokens of the failed call are in the total; no price is known for this model.
+    // The run went on to the end, and the tokens of the failed call are in the total.
     expect(out.at(-1)!.message).not.toContain("stopped");
     expect(calls).toBeGreaterThan(1);
-    expect(handle.spend).toMatchObject({ calls, output: 8000 + 60 * (calls - 1), reasoning: 7990, cost: 0, unpriced: calls });
+    expect(handle.spend).toMatchObject({ calls, output: 8000 + 60 * (calls - 1), reasoning: 7990 });
   });
 
   test("a model judge only warns, and its verdicts are cached", async () => {
@@ -384,7 +384,7 @@ describe("operations and HTTP", () => {
 });
 
 describe("the lab: building a world step by step", () => {
-  const reply = (text: string) => ({ text, provider: "anthropic" as const, model: "fake-model", usage: { input: 2000, output: 400 }, cost: 0.002, ms: 1 });
+  const reply = (text: string) => ({ text, provider: "anthropic" as const, model: "fake-model", usage: { input: 2000, output: 400 }, ms: 1 });
   const TALE = "Mira came to Stonebridge in the spring and kept the ferry there.";
   const claims = (place: string) =>
     [
@@ -439,25 +439,13 @@ describe("the lab: building a world step by step", () => {
     // The journal tells the story in order, and the step view shows what this source added.
     const journal = await runOp("journal", dir);
     expect(journal.map((e: any) => e.op)).toEqual(["new", "add", "ingest"]);
-    expect(journal[2]).toMatchObject({ kind: "text", source: "tale/001", by: "fake-model", result: { events: 1, errors: 0 }, model: { calls: 2, cost: 0.004 } });
+    expect(journal[2]).toMatchObject({ kind: "text", source: "tale/001", by: "fake-model", result: { events: 1, errors: 0 }, model: { calls: 2, input: 4000, output: 800 } });
     expect(journal[2].steps.map((s: any) => s.step)).toEqual(["read", "prepare", "extract", "check", "repair", "check"]);
     const step = await runOp("step", dir, { n: 1 });
     expect(step.before).toEqual({ entities: 0, claims: 0, events: 0 });
     expect(step.after.entities).toBe(2);
     expect(step.newEntities.map((e: any) => e.name).sort()).toEqual(["Mira", "Stonebridge"]);
     expect(step.journal.length).toBe(2);
-
-    // What it cost, and what a text not ingested yet would take, from this world's own numbers.
-    const stored = await Bun.file(join(dir, "sources", "tale", "001.txt")).text();
-    await runOp("addsource", dir, { work: "tale", name: "002", text: stored + stored });
-    const cost = await runOp("cost", dir, { model: "claude-haiku-5-5", chars: 1000 });
-    expect(cost.ingest).toMatchObject({ entries: 1, failed: 0, spend: { calls: 2, input: 4000, output: 800, cost: 0.004 } });
-    expect(cost.total).toMatchObject({ calls: 2, input: 4000 });
-    expect(cost.measured).toMatchObject({ sources: 1, input: 4000, output: 800 });
-    // Twice the text: about twice the tokens.
-    expect(cost.pending).toMatchObject({ texts: 1, model: "claude-haiku-5-5", estimate: { input: 8000, output: 1600 } });
-    expect(cost.pending.estimate.cost).toBeCloseTo((8000 * 0.1 + 1600 * 0.5) / 1e6, 10);
-    expect(cost.asked.input).toBe(Math.round((4000 / cost.measured.chars) * 1000));
   });
 
   test("a step compares the world with and without one source", async () => {
@@ -471,37 +459,51 @@ describe("the lab: building a world step by step", () => {
     expect(second.names.some((d: any) => d.how === "matched by name")).toBe(true);
   });
 
-  test("model settings: keys go to the user's config file, models to world.yaml", async () => {
+  test("model settings: hosts, keys and headers go to the user's config file, models to world.yaml", async () => {
     const dir = copyTiny();
     const before = { config: process.env.KWORLD_CONFIG, key: process.env.OPENAI_API_KEY };
     process.env.KWORLD_CONFIG = join(dir, "..", `config-${Date.now()}.json`);
     delete process.env.OPENAI_API_KEY;
     try {
-      expect((await runOp("models", dir)).providers.find((p: any) => p.id === "openai").keySet).toBe(false);
-      await runOp("setkey", dir, { provider: "openai", key: "sk-test-not-real", url: "http://localhost:11434/v1" });
-      const m = await runOp("models", dir);
-      expect(m.providers.find((p: any) => p.id === "openai")).toMatchObject({ keySet: true, keyFrom: "user config", baseUrl: "http://localhost:11434/v1" });
-      // The key is in the user's file only: no operation returns it and the world never holds it.
-      expect(JSON.stringify(m)).not.toContain("sk-test-not-real");
-      expect(await Bun.file(join(dir, "world.yaml")).text()).not.toContain("sk-test-not-real");
-      expect(await Bun.file(process.env.KWORLD_CONFIG).text()).toContain("sk-test-not-real");
+      expect((await runOp("models", dir)).providers.map((p: any) => p.id)).toEqual(["anthropic", "openai"]);
+      await runOp("setprovider", dir, { id: "openai", key: "sk-test-not-real", url: "http://localhost:11434/v1" });
+      let m = await runOp("models", dir);
+      expect(m.providers.find((p: any) => p.id === "openai")).toMatchObject({ builtIn: true, protocol: "openai", keySet: true, keyFrom: "config", baseUrl: "http://localhost:11434/v1", ready: true });
 
+      // A provider of the user's own: any name, either protocol, its own host, key and headers.
+      await expect(runOp("setprovider", dir, { id: "gateway", url: "https://gw.example/anthropic" })).rejects.toMatchObject({ code: "models.incomplete_provider" });
+      await expect(runOp("setprovider", dir, { id: "Bad Name", protocol: "openai", url: "https://x.example/v1" })).rejects.toMatchObject({ code: "models.bad_provider_name" });
+      await runOp("setprovider", dir, { id: "gateway", protocol: "anthropic", url: "https://gw.example/anthropic", key: "sk-gw-not-real", header: "cf-aig-authorization: Bearer gw-token-not-real" });
+      await runOp("setprovider", dir, { id: "gateway", header: "x-team: lab" });
+      m = await runOp("models", dir);
+      expect(m.providers.find((p: any) => p.id === "gateway")).toMatchObject({ builtIn: false, protocol: "anthropic", baseUrl: "https://gw.example/anthropic", keySet: true, headers: ["cf-aig-authorization", "x-team"], ready: true });
+      // Keys and header values are in the user's file only: no operation returns them and the world never holds them.
+      for (const secret of ["sk-test-not-real", "sk-gw-not-real", "gw-token-not-real"]) {
+        expect(JSON.stringify(m)).not.toContain(secret);
+        expect(await Bun.file(join(dir, "world.yaml")).text()).not.toContain(secret);
+        expect(await Bun.file(process.env.KWORLD_CONFIG).text()).toContain(secret);
+      }
+      await runOp("setprovider", dir, { id: "gateway", header: "x-team:" });
+      expect((await runOp("models", dir)).providers.find((p: any) => p.id === "gateway").headers).toEqual(["cf-aig-authorization"]);
+
+      // A role's model names a provider; a slash inside the model id belongs to the model.
       await runOp("setmodel", dir, { role: "agent", model: "openai/local-model" });
+      await runOp("setmodel", dir, { role: "ingest", model: "gateway/vendor/big-model", effort: "low" });
+      await expect(runOp("setmodel", dir, { role: "judge", model: "nowhere/some-model" })).rejects.toMatchObject({ code: "llm.unknown_provider" });
+      await expect(runOp("setmodel", dir, { role: "judge", effort: "huge" })).rejects.toMatchObject({ code: "models.bad_effort" });
       await runOp("setagents", dir, { provider: "model" });
       const after = await runOp("models", dir);
-      expect(after.roles.find((r: any) => r.role === "agent")).toMatchObject({ provider: "openai", model: "local-model", ready: true });
+      expect(after.roles.find((r: any) => r.role === "agent")).toMatchObject({ provider: "openai", model: "local-model", ready: true, effort: null });
+      expect(after.roles.find((r: any) => r.role === "ingest")).toMatchObject({ provider: "gateway", model: "vendor/big-model", ready: true, effort: "low" });
       expect(after.agents).toBe("model");
+      expect((await World.load(dir)).config.models).toEqual({ agent: "openai/local-model", ingest: "gateway/vendor/big-model", effort: { ingest: "low" } });
       expect(checkWorld(await World.load(dir)).filter((d) => d.severity === "error")).toEqual([]);
 
-      // A model kworld has no list price for shows no cost until the user sets one.
-      const { costOf } = await import("../src/llm/config.ts");
-      const usage = { input: 1_000_000, output: 100_000, cached: 500_000 };
-      expect(costOf("local-model", usage)).toBeNull();
-      await runOp("setprice", dir, { model: "openai/local-model", input: "0.6", output: "2.5", cached: "0.15" });
-      expect(costOf("local-model", usage)).toBeCloseTo(0.5 * 0.6 + 0.5 * 0.15 + 0.1 * 2.5, 10);
-      expect((await runOp("models", dir)).roles.find((r: any) => r.role === "agent").price).toEqual({ input: 0.6, output: 2.5, cached: 0.15 });
-      await runOp("setprice", dir, { model: "local-model", remove: true });
-      expect(costOf("local-model", usage)).toBeNull();
+      // Back to the defaults: nothing is left behind in world.yaml. A world that names a provider this user lacks says so.
+      await runOp("setmodel", dir, { role: "ingest", effort: "default" });
+      expect((await World.load(dir)).config.models).toEqual({ agent: "openai/local-model", ingest: "gateway/vendor/big-model" });
+      await runOp("setprovider", dir, { id: "gateway", remove: true });
+      expect((await runOp("models", dir)).roles.find((r: any) => r.role === "ingest")).toMatchObject({ ready: false, problem: expect.stringContaining('"gateway"') });
     } finally {
       if (before.config === undefined) delete process.env.KWORLD_CONFIG;
       else process.env.KWORLD_CONFIG = before.config;
@@ -601,23 +603,33 @@ describe("model providers", () => {
     const messages = [{ role: "system", content: "be brief" }, { role: "user", content: "say ready" }];
     const required = { model: "local-7b", stream: true, stream_options: { include_usage: true }, messages };
     await withEnv({ KWORLD_CONFIG: noConfig, OPENAI_API_KEY: "sk-local", OPENAI_BASE_URL: "http://localhost:11434/v1/" }, async () => {
-      const r = await createLlm(fetcher).complete({ role: "agent", model: "openai/local-7b", system: "be brief", prompt: "say ready" });
+      const r = await createLlm({ fetch: fetcher }).complete({ role: "agent", model: "openai/local-7b", system: "be brief", prompt: "say ready" });
       expect(sent.url).toBe("http://localhost:11434/v1/chat/completions");
       expect(sent.headers.get("authorization")).toBe("Bearer sk-local");
       // A character's decision: room for the reply, and little thinking.
       expect(sent.body).toEqual({ ...required, max_tokens: 8000, reasoning_effort: "low" });
-      // Thinking is not part of the text. No list price is known for this model, so there are token counts and no cost.
-      expect(r).toMatchObject({ text: "ready", provider: "openai", model: "local-7b", usage: { input: 12, output: 9, cached: 8, reasoning: 6 }, cost: null });
+      // Thinking is not part of the text, and is counted apart.
+      expect(r).toMatchObject({ text: "ready", provider: "openai", model: "local-7b", usage: { input: 12, output: 9, cached: 8, reasoning: 6 } });
 
       // A server that rejects the optional settings is asked once more with the required fields only.
       strict = true;
       asked = 0;
-      expect((await createLlm(fetcher).complete({ role: "agent", model: "openai/local-7b", system: "be brief", prompt: "say ready" })).text).toBe("ready");
+      expect((await createLlm({ fetch: fetcher }).complete({ role: "agent", model: "openai/local-7b", system: "be brief", prompt: "say ready" })).text).toBe("ready");
       expect(asked).toBe(2);
       expect(sent.body).toEqual(required);
+
+      // A second chat-completions host next to the first, under its own name, with no key and a header of its own.
+      strict = false;
+      const llm = createLlm({ fetch: fetcher, providers: { local: { protocol: "openai", baseUrl: "http://127.0.0.1:8080/v1", headers: { "x-trace": "kworld" } } } });
+      const r2 = await llm.complete({ role: "ingest", model: "local/qwen/big", prompt: "say ready", effort: "high" });
+      expect(r2.provider).toBe("local");
+      expect(sent.url).toBe("http://127.0.0.1:8080/v1/chat/completions");
+      expect(sent.headers.get("authorization")).toBeNull();
+      expect(sent.headers.get("x-trace")).toBe("kworld");
+      expect(sent.body).toMatchObject({ model: "qwen/big", max_tokens: 64000, reasoning_effort: "high" });
     });
     await withEnv({ KWORLD_CONFIG: noConfig, OPENAI_API_KEY: undefined, OPENAI_BASE_URL: undefined }, async () => {
-      await expect(createLlm(fetcher).complete({ role: "agent", model: "openai/gpt-x", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
+      await expect(createLlm({ fetch: fetcher }).complete({ role: "agent", model: "openai/gpt-x", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
     });
   });
 
@@ -640,11 +652,10 @@ describe("model providers", () => {
       return sse(answer(body.model, "ready", stop), true);
     };
     await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_AUTH_TOKEN: undefined, ANTHROPIC_BASE_URL: undefined }, async () => {
-      const llm = createLlm(fetcher);
+      const llm = createLlm({ fetch: fetcher });
       const r = await llm.complete({ role: "ingest", model: "claude-sonnet-5-5", system: "rules", prompt: "text" });
-      // Tokens served from the cache count as input, at their lower price; the cost is an estimate from list prices.
+      // Tokens served from the cache count as input, and are also counted apart.
       expect(r).toMatchObject({ text: "ready", provider: "anthropic", model: "claude-sonnet-5-5", usage: { input: 100, output: 5, cached: 60 } });
-      expect(r.cost).toBeCloseTo((40 * 2 + 60 * 0.1 + 5 * 10) / 1e6, 10);
       const first = calls[0]!;
       expect(first.url).toBe("https://api.anthropic.com/v1/messages");
       expect(first.headers.get("x-api-key")).toBe("sk-ant-test");
@@ -674,21 +685,56 @@ describe("model providers", () => {
       const { withBudget } = await import("../src/llm/index.ts");
       const counted = withBudget(llm);
       await expect(counted.complete({ role: "agent", model: "claude-haiku-5-5", prompt: "decide" })).rejects.toMatchObject({ code: "llm.cut_off", spent: { model: "claude-haiku-5-5", usage: { input: 100, output: 5 } } });
-      expect(counted.spend).toMatchObject({ calls: 1, input: 100, output: 5, cached: 60, unpriced: 0 });
-      expect(counted.spend.cost).toBeGreaterThan(0);
+      expect(counted.spend).toEqual({ calls: 1, input: 100, output: 5, cached: 60, reasoning: 0 });
+
+      // The world can ask for more or less thinking than the default of a role.
+      stop = "end_turn";
+      await llm.complete({ role: "ingest", model: "claude-sonnet-5-5", prompt: "text", effort: "low" });
+      expect(calls.at(-1)!.body.output_config).toEqual({ effort: "low" });
+    });
+
+    // Your own provider: any name, your host, your key, your headers. Passed in by a program that embeds kworld,
+    // so nothing is read from the user's file or the environment.
+    const mine = {
+      gateway: { protocol: "anthropic" as const, baseUrl: "https://gw.example/acct/anthropic/", apiKey: "sk-gw", headers: { "cf-aig-authorization": "Bearer gw-token", "x-team": "lab" } },
+      proxy: { protocol: "anthropic" as const, baseUrl: "https://proxy.example", headers: { Authorization: "Bearer proxy-token" } },
+    };
+    await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: undefined, ANTHROPIC_AUTH_TOKEN: undefined, ANTHROPIC_BASE_URL: undefined }, async () => {
+      stop = "end_turn";
+      const llm = createLlm({ fetch: fetcher, providers: mine });
+      const r = await llm.complete({ role: "ingest", model: "gateway/claude-sonnet-5-5", system: "rules", prompt: "text" });
+      expect(r).toMatchObject({ text: "ready", provider: "gateway" });
+      const viaGateway = calls.at(-1)!;
+      expect(viaGateway.url).toBe("https://gw.example/acct/anthropic/v1/messages");
+      expect(viaGateway.headers.get("x-api-key")).toBe("sk-gw");
+      expect(viaGateway.headers.get("cf-aig-authorization")).toBe("Bearer gw-token");
+      expect(viaGateway.headers.get("x-team")).toBe("lab");
+      // Settings only Anthropic's own address is known to take are not sent to another host.
+      expect(viaGateway.body.fallbacks).toBeUndefined();
+      expect(viaGateway.headers.get("anthropic-beta")).toBeNull();
+
+      // A host that takes the key in a header of its own needs no key field.
+      await llm.complete({ role: "agent", model: "proxy/some-vendor/model-x", prompt: "decide" });
+      const viaProxy = calls.at(-1)!;
+      expect(viaProxy.url).toBe("https://proxy.example/v1/messages");
+      expect(viaProxy.headers.get("authorization")).toBe("Bearer proxy-token");
+      expect(viaProxy.headers.get("x-api-key")).toBeNull();
+      expect(viaProxy.body.model).toBe("some-vendor/model-x");
+
+      await expect(llm.complete({ role: "agent", model: "nowhere/model-x", prompt: "decide" })).rejects.toMatchObject({ code: "llm.unknown_provider", hint: expect.stringContaining("gateway") });
     });
 
     // A token from ANTHROPIC_AUTH_TOKEN goes in the Authorization header, and a base URL may already end in /v1.
     await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: undefined, ANTHROPIC_AUTH_TOKEN: "tok-1", ANTHROPIC_BASE_URL: "http://gateway.test/v1/" }, async () => {
       stop = "end_turn";
-      await createLlm(fetcher).complete({ role: "judge", model: "claude-haiku-5-5", prompt: "check" });
+      await createLlm({ fetch: fetcher }).complete({ role: "judge", model: "claude-haiku-5-5", prompt: "check" });
       const last = calls.at(-1)!;
       expect(last.url).toBe("http://gateway.test/v1/messages");
       expect(last.headers.get("authorization")).toBe("Bearer tok-1");
       expect(last.headers.get("x-api-key")).toBeNull();
     });
     await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: undefined, ANTHROPIC_AUTH_TOKEN: undefined }, async () => {
-      await expect(createLlm(fetcher).complete({ role: "agent", model: "claude-haiku-5-5", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
+      await expect(createLlm({ fetch: fetcher }).complete({ role: "agent", model: "claude-haiku-5-5", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
     });
   });
 
@@ -702,7 +748,7 @@ describe("model providers", () => {
     };
     const error = (status: number, message: string, headers: Record<string, string> = {}) => () => Response.json({ type: "error", error: { type: "x", message } }, { status, headers });
     await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_AUTH_TOKEN: undefined, ANTHROPIC_BASE_URL: undefined }, async () => {
-      const llm = createLlm(fetcher);
+      const llm = createLlm({ fetch: fetcher });
       const req = { role: "agent" as const, model: "claude-haiku-5-5", prompt: "decide" };
 
       // Overloaded once, then fine: the caller never sees the first answer.
@@ -720,16 +766,19 @@ describe("model providers", () => {
 
       // Still rate limited after the last retry.
       replies.push(error(429, "slow down", { "retry-after": "0" }), error(429, "slow down", { "retry-after": "0" }));
-      await expect(createLlm(fetcher, 1).complete(req)).rejects.toMatchObject({ code: "llm.rate_limited" });
+      await expect(createLlm({ fetch: fetcher, retries: 1 }).complete(req)).rejects.toMatchObject({ code: "llm.rate_limited" });
 
       // An error sent in the middle of a stream.
       replies.push(() => sse([...answer("claude-haiku-5-5", "re").slice(0, 3), { type: "error", error: { type: "overloaded_error", message: "Overloaded" } }], true));
-      await expect(createLlm(fetcher, 0).complete(req)).rejects.toMatchObject({ code: "llm.api_error", message: expect.stringContaining("Overloaded") });
+      await expect(createLlm({ fetch: fetcher, retries: 0 }).complete(req)).rejects.toMatchObject({ code: "llm.api_error", message: expect.stringContaining("Overloaded") });
 
       await expect(
-        createLlm(async () => {
-          throw new Error("connection refused");
-        }, 0).complete(req),
+        createLlm({
+          retries: 0,
+          fetch: async () => {
+            throw new Error("connection refused");
+          },
+        }).complete(req),
       ).rejects.toMatchObject({ code: "llm.unreachable", message: expect.stringContaining("connection refused") });
     });
   });
