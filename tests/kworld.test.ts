@@ -518,3 +518,80 @@ describe("the lab: building a world step by step", () => {
     expect(worlds.result.worlds.map((x: any) => x.dir).sort()).toEqual(["fallout4", "sanguo"]);
   });
 });
+
+describe("model providers", () => {
+  const withEnv = async (vars: Record<string, string | undefined>, f: () => Promise<void>) => {
+    const before = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
+    for (const [k, v] of Object.entries(vars)) v === undefined ? delete process.env[k] : (process.env[k] = v);
+    try {
+      await f();
+    } finally {
+      for (const [k, v] of Object.entries(before)) v === undefined ? delete process.env[k] : (process.env[k] = v);
+    }
+  };
+  const noConfig = join(TMP, "no-such-config.json");
+
+  test("an OpenAI-compatible server gets a chat completions request and its usage is read back", async () => {
+    const { createLlm } = await import("../src/llm/index.ts");
+    let sent: any;
+    const fetcher = (async (url: string, init: RequestInit) => {
+      sent = { url, headers: init.headers, body: JSON.parse(String(init.body)) };
+      return Response.json({ model: "local-7b", choices: [{ message: { content: "ready" }, finish_reason: "stop" }], usage: { prompt_tokens: 12, completion_tokens: 3 } });
+    }) as unknown as typeof fetch;
+    await withEnv({ KWORLD_CONFIG: noConfig, OPENAI_API_KEY: "sk-local", OPENAI_BASE_URL: "http://localhost:11434/v1/" }, async () => {
+      const r = await createLlm(fetcher).complete({ role: "agent", model: "openai/local-7b", system: "be brief", prompt: "say ready" });
+      expect(sent.url).toBe("http://localhost:11434/v1/chat/completions");
+      expect(sent.headers.authorization).toBe("Bearer sk-local");
+      expect(sent.body).toEqual({ model: "local-7b", messages: [{ role: "system", content: "be brief" }, { role: "user", content: "say ready" }] });
+      // No list price is known for this model, so there is a token count and no cost.
+      expect(r).toMatchObject({ text: "ready", provider: "openai", model: "local-7b", usage: { input: 12, output: 3 }, cost: null });
+    });
+    await withEnv({ KWORLD_CONFIG: noConfig, OPENAI_API_KEY: undefined, OPENAI_BASE_URL: undefined }, async () => {
+      expect(createLlm(fetcher).complete({ role: "agent", model: "openai/gpt-x", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
+    });
+  });
+
+  test("a Claude model goes through the Anthropic SDK: streamed, system text cached, refusals reported", async () => {
+    const { createLlm } = await import("../src/llm/index.ts");
+    const sse = (events: object[]) => new Response(events.map((e: any) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
+    const answer = (model: string, text: string, stop = "end_turn") => [
+      { type: "message_start", message: { id: "msg_1", type: "message", role: "assistant", model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 40, output_tokens: 1, cache_read_input_tokens: 60 } } },
+      { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+      { type: "content_block_delta", index: 0, delta: { type: "text_delta", text } },
+      { type: "content_block_stop", index: 0 },
+      { type: "message_delta", delta: { stop_reason: stop, stop_sequence: null }, usage: { output_tokens: 5 } },
+      { type: "message_stop" },
+    ];
+    const calls: { url: string; headers: Headers; body: any }[] = [];
+    let stop = "end_turn";
+    const fetcher = (async (url: string | URL | Request, init?: RequestInit) => {
+      const body = JSON.parse(String(init!.body));
+      calls.push({ url: String(url), headers: new Headers(init!.headers), body });
+      return sse(answer(body.model, "ready", stop));
+    }) as unknown as typeof fetch;
+    await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_AUTH_TOKEN: undefined, ANTHROPIC_BASE_URL: undefined }, async () => {
+      const llm = createLlm(fetcher);
+      const r = await llm.complete({ role: "ingest", model: "claude-sonnet-5-5", system: "rules", prompt: "text" });
+      // Tokens served from the cache still count as input; the cost is an estimate from list prices.
+      expect(r).toMatchObject({ text: "ready", provider: "anthropic", model: "claude-sonnet-5-5", usage: { input: 100, output: 5 } });
+      expect(r.cost).toBeCloseTo((100 * 2 + 5 * 10) / 1e6, 10);
+      const first = calls[0]!;
+      expect(first.url).toContain("/v1/messages");
+      // The SDK decides how the key is sent; what matters here is that ours is the one used.
+      expect(`${first.headers.get("x-api-key")} ${first.headers.get("authorization")}`).toContain("sk-ant-test");
+      expect(first.body).toMatchObject({ model: "claude-sonnet-5-5", stream: true, max_tokens: 64000, system: [{ type: "text", text: "rules", cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: "text" }] });
+      // This model's safety declines can be retried on another model by the API itself; ingest keeps the default effort.
+      expect(first.body.fallbacks).toBe("default");
+      expect(first.headers.get("anthropic-beta")).toContain("server-side-fallback-2026-07-01");
+      expect(first.body.output_config).toBeUndefined();
+
+      // Character decisions are short and frequent: low effort, and no fallback list for the small model.
+      await llm.complete({ role: "agent", model: "anthropic/claude-haiku-5-5", prompt: "decide" });
+      expect(calls[1]!.body).toMatchObject({ model: "claude-haiku-5-5", output_config: { effort: "low" } });
+      expect(calls[1]!.body.fallbacks).toBeUndefined();
+
+      stop = "refusal";
+      expect(llm.complete({ role: "agent", model: "claude-haiku-5-5", prompt: "decide" })).rejects.toMatchObject({ code: "llm.refused" });
+    });
+  });
+});

@@ -572,7 +572,7 @@ export const ops: Op[] = [
       const world = await ctx.world();
       const errors = world.loadDiagnostics.filter((d) => d.severity === "error" && d.code.startsWith("pack."));
       if (errors.length) throw new KworldError("run.packs_failed", errors[0].message, errors[0].fix);
-      const provider = agents ?? world.config.run?.agents?.provider ?? "scripted";
+      const provider = agents || world.config.run?.agents?.provider || "scripted";
       const frames: Frame[] = [];
       let map: ReturnType<typeof runMap> | undefined;
       let out = "";

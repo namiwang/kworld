@@ -62,10 +62,10 @@ const TAKES_EFFORT = /^claude-(fable|mythos|opus-5|opus-4-[5-8]|sonnet-5|sonnet-
 const HAS_FALLBACK = /^claude-(fable-5|opus-5|sonnet-5-5)/;
 const MAX_TOKENS: Record<Role, number> = { ingest: 64000, agent: 8000, judge: 4000 };
 
-async function askAnthropic(req: LlmRequest, model: string): Promise<{ text: string; model: string; usage: Usage }> {
+async function askAnthropic(req: LlmRequest, model: string, fetcher?: typeof fetch): Promise<{ text: string; model: string; usage: Usage }> {
   const cred = credentials("anthropic");
   // Without a key of our own the SDK still looks for its own credentials (for example a profile from `ant auth login`).
-  const client = new Anthropic({ ...(cred.apiKey ? { apiKey: cred.apiKey } : {}), baseURL: cred.baseUrl });
+  const client = new Anthropic({ ...(cred.apiKey ? { apiKey: cred.apiKey } : {}), baseURL: cred.baseUrl, ...(fetcher ? { fetch: fetcher, maxRetries: 0 } : {}) });
   const params = {
     model,
     max_tokens: req.maxTokens ?? MAX_TOKENS[req.role],
@@ -125,13 +125,13 @@ async function askOpenAi(req: LlmRequest, model: string, fetcher: typeof fetch):
   return { text: choice.message?.content ?? "", model: body.model ?? model, usage: { input: body.usage?.prompt_tokens ?? 0, output: body.usage?.completion_tokens ?? 0 } };
 }
 
-/** The real client. `fetcher` is used for the OpenAI-compatible provider and can be replaced in tests. */
-export function createLlm(fetcher: typeof fetch = fetch): LlmClient {
+/** The real client. `fetcher` replaces the network in tests; leave it out otherwise. */
+export function createLlm(fetcher?: typeof fetch): LlmClient {
   return {
     async complete(req) {
       const ref = parseModelRef(req.model);
       const started = Date.now();
-      const out = ref.provider === "anthropic" ? await askAnthropic(req, ref.model) : await askOpenAi(req, ref.model, fetcher);
+      const out = ref.provider === "anthropic" ? await askAnthropic(req, ref.model, fetcher) : await askOpenAi(req, ref.model, fetcher ?? fetch);
       return { ...out, provider: ref.provider, cost: costOf(out.model, out.usage), ms: Date.now() - started };
     },
   };

@@ -8,7 +8,7 @@ import { parseDocument } from "yaml";
 import { checkWorld } from "../core/check.ts";
 import { viewEvent } from "../core/context.ts";
 import { listFiles } from "../core/files.ts";
-import { buildOrder, readJournal } from "../core/journal.ts";
+import { appendJournal, buildOrder, readJournal } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import { addSourceText } from "../ingest/text.ts";
@@ -170,6 +170,34 @@ export const labOps: Op[] = [
             )
             .join("\n")
         : "The journal is empty: nothing was added through kworld yet.",
+  },
+  {
+    name: "record",
+    summary: "Write a journal entry for a claims file made outside kworld (by an agent or by hand), so the build history shows it.",
+    args: [
+      { name: "source", summary: "Source id of the claims file.", positional: true, required: true },
+      { name: "by", summary: "Who made it, e.g. \"Claude (agent), skill ingest-chapter\"." },
+      { name: "note", summary: "Anything worth keeping about how it was done." },
+    ],
+    async run(ctx, { source, by, note }) {
+      const world = await ctx.world();
+      const src = world.sources.get(String(source));
+      if (!src?.file) throw new KworldError("source.not_found", `no source "${source}"`, "`kworld sources` lists them.");
+      const mine = checkWorld(world).filter((d) => d.file === src.file && d.severity !== "info");
+      const errors = mine.filter((d) => d.severity === "error").length;
+      const counts = { entities: world.decisions.filter((d) => d.source === src.id).length, claims: world.claims.filter((c) => c.source === src.id).length, events: world.events.filter((e) => e.source === src.id).length };
+      return appendJournal(ctx.worldDir, {
+        op: "ingest",
+        kind: "manual",
+        source: src.id,
+        file: src.file,
+        by: by ?? src.wasAttributedTo ?? "unknown",
+        steps: [{ step: "check", ok: !errors, note: errors ? `${errors} errors, ${mine.length - errors} warnings` : `no errors, ${mine.length} warnings; ${counts.entities} names, ${counts.claims} claims, ${counts.events} events` }],
+        result: { ...counts, errors, warnings: mine.length - errors },
+        ...(note ? { note: String(note) } : {}),
+      });
+    },
+    text: (r) => `Recorded ${r.source} in the journal (${r.result.entities} names, ${r.result.claims} claims, ${r.result.events} events, ${r.result.errors} errors).`,
   },
   {
     name: "steps",

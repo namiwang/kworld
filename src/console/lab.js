@@ -299,7 +299,13 @@ views.run = async function runView(savedId) {
           <div id="rlog"></div></div>
       </div></div>`;
 
-  const control = (action) => api("/api/run/control", { id: run.id, action }).then((r) => ((run.state = r.state), drawRun())).catch((e) => (byId("rerror").innerHTML = showError(e)));
+  const control = (action) => {
+    // After a single step the run waits again; the next frame is the sign that the step is over.
+    run.stepping = action === "step";
+    return api("/api/run/control", { id: run.id, action })
+      .then((r) => ((run.state = r.state), drawRun()))
+      .catch((e) => (byId("rerror").innerHTML = showError(e)));
+  };
   const start = (paused) => {
     resetRun();
     run.live = true;
@@ -318,6 +324,10 @@ views.run = async function runView(savedId) {
         const following = run.at >= run.frames.length - 1;
         run.frames.push(f);
         if (following) run.at = run.frames.length - 1;
+        if (run.stepping) {
+          run.stepping = false;
+          run.state = "paused";
+        }
         drawRun();
       },
       entry: (e) => {
