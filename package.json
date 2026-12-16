@@ -4,13 +4,16 @@
   "description": "A toolkit for AI agents working with open worlds: a world format, a checker, ingest tools and a run time.",
   "type": "module",
   "license": "MIT",
-  "bin": { "kworld": "./src/cli.ts" },
+  "bin": {
+    "kworld": "./src/cli.ts"
+  },
   "scripts": {
     "kworld": "bun src/cli.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "yaml": "^2.6.0",
     "zod": "^4.0.0"
   },

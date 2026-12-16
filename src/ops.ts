@@ -8,11 +8,15 @@ import { DIAGNOSTIC_DOCS, checkWorld, hasErrors, ruleSetting } from "./core/chec
 import { contextText, entityCard, showValue, viewClaim, viewEvent } from "./core/context.ts";
 import { relationGraph } from "./core/graph.ts";
 import { FORMAT_VERSION, jsonSchemas } from "./core/files.ts";
+import { appendJournal, type JournalStep } from "./core/journal.ts";
 import { KworldError, type Diagnostic } from "./core/types.ts";
 import { World } from "./core/world.ts";
 import { fetchWikiPage, loadWikiConfig, slug, writeWikiPage, type WikiPage } from "./ingest/wiki.ts";
-import { DEFAULT_MODELS } from "./llm/index.ts";
-import { startRun, type LogEntry } from "./run/engine.ts";
+import { ingestText } from "./ingest/text.ts";
+import { DEFAULT_MODELS, createLlm, type LlmClient } from "./llm/index.ts";
+import { labOps } from "./ops/lab.ts";
+import { startRun, type LogEntry, type RunHandle } from "./run/engine.ts";
+import { frameOf, runMap, type Frame } from "./run/view.ts";
 
 export interface OpArg {
   name: string;
@@ -31,6 +35,12 @@ export interface OpContext {
   world(): Promise<World>;
   /** Receives run log entries as they happen. */
   onEntry?: (entry: LogEntry) => void;
+  /** The model client. The real one is used when absent; tests and other programs pass their own. */
+  llm?: LlmClient;
+  /** Receives progress of long operations as it happens: ingest steps, a run's map and frames. */
+  onEvent?: (name: string, data: unknown) => void;
+  /** Receives the handle of a run this operation started, so the caller can pause, step or stop it. */
+  onRun?: (handle: RunHandle) => void;
 }
 
 export interface Op {
@@ -123,16 +133,19 @@ export const ops: Op[] = [
     args: [
       { name: "dir", summary: "Directory to create.", positional: true, required: true },
       { name: "name", summary: "Display name of the world." },
+      { name: "blank", summary: "Create no example claims file: start from an empty world.", type: "boolean" },
     ],
-    run(_ctx, { dir, name }) {
+    run(_ctx, { dir, name, blank }) {
       const root = resolve(dir);
       if (existsSync(join(root, "world.yaml"))) throw new KworldError("world.exists", `${root} already has a world.yaml`);
       mkdirSync(join(root, "claims", "authored"), { recursive: true });
       mkdirSync(join(root, "sources"), { recursive: true });
       const id = slug(root.split("/").pop() ?? "world") || "world";
       writeFileSync(join(root, "world.yaml"), NEW_WORLD(id, name ?? id));
-      writeFileSync(join(root, "claims", "authored", "start.yaml"), NEW_CLAIMS);
-      return { dir: root, files: ["world.yaml", "claims/authored/start.yaml"], next: `kworld validate --world ${dir}` };
+      if (!blank) writeFileSync(join(root, "claims", "authored", "start.yaml"), NEW_CLAIMS);
+      writeFileSync(join(root, ".gitignore"), "runs/\njournal/raw/\njudge.lock.json\n");
+      appendJournal(root, { op: "new", by: "user", note: `world "${name ?? id}" created${blank ? ", empty" : " with an example claims file"}` });
+      return { dir: root, id, files: ["world.yaml", ...(blank ? [] : ["claims/authored/start.yaml"])], next: `kworld validate --world ${dir}` };
     },
     text: (r) => `Created ${r.dir}\n  ${r.files.join("\n  ")}\nNext: ${r.next}`,
   },
@@ -456,21 +469,36 @@ export const ops: Op[] = [
   },
   {
     name: "ingest",
-    summary: "Add sources. `ingest wiki <titles...>` fetches wiki pages and extracts them by code. `ingest chapter` needs a model or an agent.",
+    summary: "Add sources. `ingest wiki <titles...>` fetches wiki pages and extracts them by code. `ingest text <work>/<name>...` has the ingest model extract sources/<work>/<name>.txt.",
     args: [
-      { name: "kind", summary: "wiki or chapter.", positional: true, required: true },
-      { name: "targets", summary: "Page titles (wiki) or a text file (chapter).", positional: true, rest: true },
+      { name: "kind", summary: "wiki or text.", positional: true, required: true },
+      { name: "targets", summary: "Page titles (wiki), or <work>/<name> of saved texts (text).", positional: true, rest: true },
       { name: "offline", summary: "Wiki: re-extract from the raw pages already saved under sources/.", type: "boolean" },
+      { name: "repairs", summary: "Text: how many times checker errors go back to the model for a corrected file (default 2).", type: "number" },
     ],
-    async run(ctx, { kind, targets, offline }) {
-      if (kind === "chapter") {
-        throw new KworldError(
-          "llm.not_configured",
-          "chapter ingest needs a language model, and this version ships no provider",
-          "Have an agent follow skills/ingest-chapter/SKILL.md: it reads the chapter and writes the claims file, then `kworld validate` checks it.",
-        );
+    async run(ctx, { kind, targets, offline, repairs }) {
+      if (kind === "text" || kind === "chapter") {
+        const list: string[] = Array.isArray(targets) ? targets : targets ? String(targets).split(";").map((t) => t.trim()).filter(Boolean) : [];
+        if (!list.length) throw new KworldError("ingest.no_targets", "give at least one <work>/<name>", "`kworld steps` lists the texts not ingested yet.");
+        const llm = ctx.llm ?? createLlm();
+        const maxCost = (await ctx.world()).config.run?.budget?.maxCost;
+        const pages: any[] = [];
+        const diagnostics: Diagnostic[] = [];
+        for (const target of list) {
+          ctx.onEvent?.("source", { target });
+          try {
+            const r = await ingestText(ctx.worldDir, target, llm, { repairs: repairs === undefined ? undefined : Number(repairs), maxCost, onStep: (step: JournalStep) => ctx.onEvent?.("step", { target, ...step }) });
+            pages.push({ title: r.source, source: r.source, type: "text", claims: r.counts.claims, events: r.counts.events, files: [join("sources", `${r.source}.txt`), r.file], attempts: r.attempts, model: r.model });
+            diagnostics.push(...r.diagnostics);
+          } catch (e) {
+            pages.push({ title: target, error: e instanceof KworldError ? `${e.message}${e.hint ? ` ${e.hint}` : ""}` : String(e) });
+            // A missing or rejected key fails every remaining text the same way.
+            if (e instanceof KworldError && /^llm\.(no_key|bad_key)|^budget\./.test(e.code)) break;
+          }
+        }
+        return { ok: !pages.some((p) => p.error) && !hasErrors(diagnostics), pages, diagnostics, notIngested: [] };
       }
-      if (kind !== "wiki") throw new KworldError("ingest.unknown_kind", `unknown ingest kind "${kind}"`, "Use wiki or chapter.");
+      if (kind !== "wiki") throw new KworldError("ingest.unknown_kind", `unknown ingest kind "${kind}"`, "Use wiki or text.");
       const cfg = loadWikiConfig(ctx.worldDir);
       const dir = join(ctx.worldDir, "sources", cfg.site.id);
       let titles: string[] = Array.isArray(targets) ? targets : targets ? [targets] : [];
@@ -497,12 +525,31 @@ export const ops: Op[] = [
       const ids = new Set(pages.map((p) => p.source));
       const files = new Set([...world.sources.values()].filter((s) => ids.has(s.id)).map((s) => s.file));
       const diagnostics = checkWorld(world).filter((d) => files.has(d.file) && d.severity !== "info");
+      for (const p of pages) {
+        if (p.error) continue;
+        const file = world.sources.get(p.source)?.file;
+        const mine = diagnostics.filter((d) => d.file === file);
+        const errors = mine.filter((d) => d.severity === "error").length;
+        appendJournal(ctx.worldDir, {
+          op: "ingest",
+          kind: "wiki",
+          source: p.source,
+          file,
+          by: "code",
+          steps: [
+            { step: offline ? "read" : "fetch", ok: true, note: offline ? `saved page ${p.files[0]}` : `page "${p.title}" from ${cfg.site.id}` },
+            { step: "extract", ok: true, note: `infobox and links by the mapping in ingest.yaml: ${p.type}, ${p.claims} claims, ${p.events} events` },
+            { step: "check", ok: !errors, note: errors ? `${errors} errors, ${mine.length - errors} warnings` : `no errors, ${mine.length} warnings` },
+          ],
+          result: { entities: world.decisions.filter((d) => d.source === p.source).length, claims: p.claims, events: p.events, errors, warnings: mine.length - errors },
+        });
+      }
       return { ok: !pages.some((p) => p.error) && !hasErrors(diagnostics), pages, diagnostics, notIngested: [...new Set(world.dangling.filter((d) => ids.has(d.source)).map((d) => d.target))] };
     },
     failed: (r) => !r.ok,
     text: (r) =>
       [
-        ...r.pages.map((p: any) => (p.error ? `FAILED ${p.title}: ${p.error}` : `${p.title} -> ${p.type}, ${p.claims} claims, ${p.events} events  (${p.files[1]})`)),
+        ...r.pages.map((p: any) => (p.error ? `FAILED ${p.title}: ${p.error}` : `${p.title} -> ${p.type}, ${p.claims} claims, ${p.events} events  (${p.files[1]})${p.model ? `  ${p.attempts} attempt(s), about $${p.model.cost.toFixed(4)}` : ""}`)),
         ...r.diagnostics.map(showDiagnostic),
         r.notIngested.length ? `Linked but not in the world yet: ${r.notIngested.slice(0, 30).join(", ")}${r.notIngested.length > 30 ? ", ..." : ""}` : "",
       ]
@@ -517,25 +564,59 @@ export const ops: Op[] = [
       { name: "seed", summary: "Random seed (default 1). The same seed gives the same run.", type: "number" },
       { name: "start", summary: "Start date; defaults to run.start in world.yaml." },
       { name: "policy", summary: "Agent policy id; defaults to run.policy in world.yaml." },
+      { name: "agents", summary: "scripted or model; defaults to run.agents.provider in world.yaml." },
+      { name: "paused", summary: "Start paused (for callers that steer the run step by step).", type: "boolean" },
+      { name: "trace", summary: "Print every decision: what each actor saw, weighed and chose.", type: "boolean" },
     ],
-    async run(ctx, { steps, seed, start, policy }) {
+    async run(ctx, { steps, seed, start, policy, agents, paused }) {
       const world = await ctx.world();
       const errors = world.loadDiagnostics.filter((d) => d.severity === "error" && d.code.startsWith("pack."));
       if (errors.length) throw new KworldError("run.packs_failed", errors[0].message, errors[0].fix);
-      const handle = startRun(world, { steps: steps ? Number(steps) : undefined, seed: seed !== undefined ? Number(seed) : undefined, start, policy });
-      const dir = join(ctx.worldDir, "runs", handle.id);
-      mkdirSync(dir, { recursive: true });
+      const provider = agents ?? world.config.run?.agents?.provider ?? "scripted";
+      const frames: Frame[] = [];
+      let map: ReturnType<typeof runMap> | undefined;
+      let out = "";
+      const handle = startRun(world, {
+        steps: steps ? Number(steps) : undefined,
+        seed: seed !== undefined && seed !== "" ? Number(seed) : undefined,
+        start: start || undefined,
+        policy: policy || undefined,
+        agents: provider,
+        llm: provider === "model" ? (ctx.llm ?? createLlm()) : undefined,
+        paused: paused === true || paused === "true",
+        onStep(step, state, now) {
+          if (!map) {
+            map = runMap(handle.world, state);
+            writeFileSync(join(out, "map.json"), JSON.stringify(map));
+            ctx.onEvent?.("map", map);
+          }
+          const frame = frameOf(handle.world, map, state, step, now);
+          frames.push(frame);
+          appendFileSync(join(out, "frames.jsonl"), `${JSON.stringify(frame)}\n`);
+          ctx.onEvent?.("frame", frame);
+        },
+      });
+      out = join(ctx.worldDir, "runs", handle.id);
+      mkdirSync(out, { recursive: true });
+      ctx.onRun?.(handle);
+      const startedAt = new Date().toISOString();
       const log: LogEntry[] = [];
       for await (const entry of handle.entries()) {
         log.push(entry);
-        appendFileSync(join(dir, "log.jsonl"), `${JSON.stringify(entry)}\n`);
+        appendFileSync(join(out, "log.jsonl"), `${JSON.stringify(entry)}\n`);
         ctx.onEntry?.(entry);
       }
       const models = { ...DEFAULT_MODELS, ...world.config.models };
-      writeFileSync(join(dir, "run.json"), JSON.stringify({ id: handle.id, world: world.config.id, seed: seed ?? 1, steps: steps ?? 12, start: start ?? world.config.run?.start, provider: world.config.run?.agents?.provider ?? "scripted", models, modelCalls: 0 }, null, 2));
-      return { id: handle.id, dir: join("runs", handle.id), entries: log.length, events: log.filter((e) => e.kind === "event").length, rejected: log.filter((e) => e.kind === "rejected").length, log };
+      const events = log.filter((e) => e.kind === "event").length;
+      const rejected = log.filter((e) => e.kind === "rejected").length;
+      const stepsRun = frames.length ? frames[frames.length - 1]!.step : 0;
+      writeFileSync(
+        join(out, "run.json"),
+        JSON.stringify({ id: handle.id, world: world.config.id, startedAt, seed: seed ?? 1, steps: stepsRun, start: start || world.config.run?.start, provider, models, model: handle.spend, events, rejected }, null, 2),
+      );
+      return { id: handle.id, dir: join("runs", handle.id), entries: log.length, events, rejected, model: handle.spend, log, frames: frames.length };
     },
-    text: (r) => `${r.log.map(showEntry).join("\n")}\nLog saved to ${r.dir}/log.jsonl`,
+    text: (r) => `${r.log.map((e: LogEntry) => showEntry(e)).filter(Boolean).join("\n")}\nLog saved to ${r.dir}/log.jsonl`,
   },
   {
     name: "skills",
@@ -555,25 +636,41 @@ export const ops: Op[] = [
   },
 ];
 
-export function showEntry(e: LogEntry): string {
+/** One log entry as a line of text. Decision entries are shown only when `trace` is set; otherwise they give "". */
+export function showEntry(e: LogEntry, trace = false): string {
   const head = `[${String(e.step).padStart(3)}] ${e.date}`;
   if (e.kind === "start" || e.kind === "stop") return `${head}  ${e.kind.toUpperCase()}: ${e.message}`;
   if (e.kind === "event") return `${head}  ${e.title}${e.reason ? `  (${e.reason})` : ""}`;
+  if (e.kind === "decision") {
+    if (!trace || !e.decision) return "";
+    const d = e.decision;
+    return [
+      `${head}  ${e.actorName} decides (${d.by}): ${d.proposal ? `${d.proposal.action} ${JSON.stringify(d.proposal.params ?? {})}` : "nothing"}${d.proposal?.reason ? `  "${d.proposal.reason}"` : ""}`,
+      ...d.notes.map((n) => `        weighed: ${n}`),
+      d.model ? `        model ${d.model.answeredBy}: ${d.model.input} tokens in, ${d.model.output} out${d.model.problem ? `; ${d.model.problem}` : ""}` : "",
+      d.pre && !d.pre.ok ? `        refused: ${d.pre.message}` : "",
+      d.rolls.length ? `        rolls: ${d.rolls.map((r) => `${r.fn}(${r.args}) = ${typeof r.result === "number" ? Number(r.result.toFixed(3)) : r.result}`).join(", ")}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
   return `${head}  REJECTED ${e.actorName ?? e.action}: ${e.action}  ${e.diagnostics?.map((d) => d.message).join("; ")}`;
 }
 
 export const findOp = (name: string) => ops.find((o) => o.name === name);
 
-export function makeContext(worldDir: string, onEntry?: (e: LogEntry) => void): OpContext {
+export function makeContext(worldDir: string, onEntry?: (e: LogEntry) => void, extra: Partial<OpContext> = {}): OpContext {
   const dir = resolve(worldDir);
-  return { worldDir: dir, world: () => World.load(dir), onEntry };
+  return { worldDir: dir, world: () => World.load(dir), onEntry, ...extra };
 }
 
 /** Library entry point: run an operation by name. */
-export async function runOp(name: string, worldDir: string, input: Record<string, unknown> = {}) {
+export async function runOp(name: string, worldDir: string, input: Record<string, unknown> = {}, extra: Partial<OpContext> = {}) {
   const op = findOp(name);
   if (!op) throw new KworldError("op.unknown", `no operation "${name}"`);
-  return op.run(makeContext(worldDir), input);
+  return op.run(makeContext(worldDir, undefined, extra), input);
 }
+
+ops.push(...labOps);
 
 export { showValue };

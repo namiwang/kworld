@@ -29,9 +29,10 @@ export default definePack({
       id: "tiny.restless",
       summary: "Everyone alive walks to a random neighbouring place.",
       actors: ({ state }) => state.entities("Person").filter((p) => state.value(p.id, "alive") !== false).map((p) => p.id),
-      decide({ state, actor, rng }) {
+      decide({ state, actor, rng, note }) {
         const here = refOf(state.value(actor, "location"));
         const next = here ? rng.pick(neighbours(state, here)) : undefined;
+        note(`at ${here ?? "no place"}, could walk to ${here ? neighbours(state, here).join(", ") : "nowhere"}`);
         return next ? { action: "move", params: { to: { ref: next } }, reason: "restless" } : null;
       },
     }),

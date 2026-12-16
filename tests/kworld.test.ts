@@ -265,26 +265,50 @@ More text.
 });
 
 describe("language models", () => {
-  const fake = (reply: string): LlmClient & { calls: number } => {
-    const client = { calls: 0, complete: async () => (client.calls++, reply) };
+  /** A stand-in model: answers with the next reply of the list (the last one repeats) and counts calls. */
+  const fake = (...replies: string[]): LlmClient & { calls: number; prompts: string[] } => {
+    const client = {
+      calls: 0,
+      prompts: [] as string[],
+      complete: async (req: { prompt: string; model: string }) => {
+        client.prompts.push(req.prompt);
+        const text = replies[Math.min(client.calls++, replies.length - 1)]!;
+        return { text, provider: "anthropic" as const, model: req.model, usage: { input: 1000, output: 200 }, cost: 0.001, ms: 1 };
+      },
+    };
     return client;
   };
 
-  test("no provider ships, so a model-backed run refuses with a clear error", async () => {
+  test("model-backed agents need a model client", async () => {
     const w = await World.load(TINY);
-    w.config = { ...w.config, run: { ...w.config.run, agents: { provider: "model" } } };
-    expect(() => startRun(w, { steps: 1 })).toThrow("needs a language model");
+    expect(() => startRun(w, { steps: 1, agents: "model" })).toThrow("need a model client");
   });
 
   test("an agent backed by a (fake) model proposes an action that still goes through the checker", async () => {
     const w = await World.load(TINY);
     const llm = fake('I think: {"action": "move", "params": {"to": {"ref": "the-peak"}}, "reason": "curious"}');
     const out: LogEntry[] = [];
-    const handle = startRun(w, { steps: 1, seed: 1, decide: ({ world, state, actor }) => modelDecide(llm, world, state, actor) });
+    const handle = startRun(w, { steps: 1, seed: 1, agents: "model", llm });
     for await (const e of handle.entries()) out.push(e);
     expect(llm.calls).toBe(1);
     const rejected = out.find((e) => e.kind === "rejected")!;
     expect(rejected.diagnostics![0].code).toBe("tiny.no_visits_to_the_peak");
+    // The decision record keeps the whole exchange and what came of it.
+    const d = out.find((e) => e.kind === "decision")!.decision!;
+    expect(d.by).toBe("model");
+    expect(d.model!.prompt).toContain("Actions you can take");
+    expect(d.model!.reply).toContain("curious");
+    expect(d.outcomes[0]).toMatchObject({ ok: false });
+    expect(handle.spend).toMatchObject({ calls: 1, input: 1000, output: 200 });
+  });
+
+  test("a run stops, and says why, when the model budget is used up", async () => {
+    const dir = copyTiny();
+    const w = await World.load(dir);
+    w.config = { ...w.config, run: { ...w.config.run, budget: { maxModelCalls: 1 } } };
+    const out: LogEntry[] = [];
+    for await (const e of startRun(w, { steps: 5, agents: "model", llm: fake('{"action": null}') }).entries()) out.push(e);
+    expect(out.at(-1)!.message).toContain("limit of 1 model calls");
   });
 
   test("a model judge only warns, and its verdicts are cached", async () => {
@@ -329,7 +353,7 @@ describe("operations and HTTP", () => {
     expect(missing.error.code).toBe("entity.not_found");
     const page = await handle(new Request("http://x/"));
     expect(await page.text()).toContain("kworld console");
-    const stream = await (await handle(new Request("http://x/api/run/stream?steps=2&seed=1"))).text();
+    const stream = await (await handle(new Request("http://x/api/stream/run?steps=2&seed=1"))).text();
     expect(stream).toContain("event: entry");
     expect(stream).toContain("event: done");
   });

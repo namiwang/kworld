@@ -204,7 +204,7 @@ const warlord = definePolicy({
   id: "sanguo.warlord",
   summary: "Each lord attacks weaker neighbours (enemies first), occupies empty land, or recruits.",
   actors: ({ state }) => lords(state),
-  decide({ state, actor, rng }): Proposal | null {
+  decide({ state, actor, rng, note }): Proposal | null {
     const mine = numberOf(state.value(actor, "strength"));
     const held = placesHeldBy(state, actor);
     const reach = reachable(state, actor);
@@ -216,6 +216,12 @@ const warlord = definePolicy({
       .map((t) => ({ ...t, theirs: numberOf(state.value(t.holder, "strength"), 1), hostile: isHostile(state, actor, t.holder) }))
       .filter((t) => mine > t.theirs * (t.hostile ? 1.1 : 1.5))
       .sort((x, y) => Number(y.hostile) - Number(x.hostile) || x.theirs - y.theirs);
+
+    // What the lord weighed, for the run's decision log. These lines change nothing about the choice.
+    const names = (ids: string[]) => ids.map((id) => nameOf(state, id)).join("、") || "无";
+    note(`兵力 ${mine}，上限 ${strengthCap(state, actor)}；据有：${names(held)}`);
+    note(`可达之地：${names(reach)}；其中无主：${names(empty)}`);
+    note(targets.length ? `可攻：${targets.map((t) => `${nameOf(state, t.place)}（${nameOf(state, t.holder)} 兵力 ${t.theirs}${t.hostile ? "，有仇" : ""}）`).join("、")}` : "可达之地中没有打得过的对手（需兵力超过对方 1.5 倍，有仇者 1.1 倍）");
 
     if (!held.length) {
       // A landless lord takes empty land, or a weak neighbour's, and otherwise wanders now and then.

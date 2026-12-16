@@ -119,14 +119,23 @@ export const worldFileSchema = z.strictObject({
     })
     .optional(),
   rules: z.record(z.string(), ruleSetting).optional(),
-  models: z.record(z.string(), z.string()).optional().describe("Model per role, e.g. ingest, agent, judge."),
+  models: z.record(z.string(), z.string()).optional().describe('Model per role (ingest, agent, judge): a Claude model id, or "<provider>/<model>" with provider anthropic or openai.'),
   run: z
     .strictObject({
       start: z.string().optional(),
       step: z.number().optional(),
       policy: z.string().optional(),
-      agents: z.strictObject({ provider: z.string() }).optional(),
-      budget: z.strictObject({ maxSteps: z.number().optional(), maxModelCalls: z.number().optional() }).optional(),
+      agents: z.strictObject({ provider: z.string().describe("scripted (pack code decides) or model (a language model decides).") }).optional(),
+      budget: z
+        .strictObject({ maxSteps: z.number().optional(), maxModelCalls: z.number().optional(), maxCost: z.number().optional().describe("Most estimated model spend per run or ingest, in US dollars.") })
+        .optional(),
+      view: z
+        .strictObject({
+          map: z.string().optional().describe("Property that links neighbouring places (default adjacentTo)."),
+          owner: z.string().optional().describe("Property that says who holds a place (default holder)."),
+          measure: z.string().optional().describe("Numeric property charted over a run (default strength)."),
+        })
+        .optional(),
     })
     .optional(),
 });

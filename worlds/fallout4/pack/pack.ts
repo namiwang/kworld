@@ -113,7 +113,7 @@ const faction = definePolicy({
     }
     return [...out];
   },
-  decide({ state, actor, rng }): Proposal | null {
+  decide({ state, actor, rng, note }): Proposal | null {
     const side = sideOf(state, actor);
     const mine = numberOf(state.value(side, "strength"));
     const reach = reachable(state, actor);
@@ -124,6 +124,12 @@ const faction = definePolicy({
       .map((t) => ({ ...t, theirs: numberOf(state.value(t.holder, "strength"), 1) }))
       .filter((t) => mine > t.theirs * 1.15)
       .sort((x, y) => x.theirs - y.theirs);
+
+    // What the leader weighed, for the run's decision log. These lines change nothing about the choice.
+    const names = (ids: string[]) => ids.map((id) => nameOf(state, id)).join(", ") || "none";
+    note(`Acts for ${nameOf(state, side)}: strength ${mine} of at most ${STRENGTH_CAP}, holds ${names(placesHeldBy(state, side))}`);
+    note(`In reach: ${names(reach)}; held by nobody: ${names(empty)}`);
+    note(targets.length ? `Enemies it outmatches: ${targets.map((t) => `${nameOf(state, t.holder)} at ${nameOf(state, t.place)} (strength ${t.theirs})`).join(", ")}` : "No enemy in reach that it outmatches (needs 1.15 times their strength)");
 
     if (targets.length && rng.chance(0.35)) {
       return { action: "attack", params: { place: { ref: targets[0].place } }, reason: `${nameOf(state, targets[0].holder)} is an enemy and looks weak` };

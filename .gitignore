@@ -4,3 +4,4 @@ node_modules/
 runs/
 judge.lock.json
 tests/.tmp/
+journal/raw/

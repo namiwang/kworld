@@ -72,7 +72,8 @@ export class World {
 
   // ---------------------------------------------------------------- loading
 
-  static async load(dir: string): Promise<World> {
+  /** `files` loads only these claims files, in this order: the world as it stood when only they had been added. */
+  static async load(dir: string, opts: { files?: string[] } = {}): Promise<World> {
     const world = new World(resolve(dir));
     const path = join(world.dir, "world.yaml");
     if (!existsSync(path)) {
@@ -86,7 +87,7 @@ export class World {
     world.buildCalendars();
 
     const sets: Changeset[] = [];
-    for (const file of listFiles(join(world.dir, "claims"), ".yaml")) {
+    for (const file of opts.files ?? listFiles(join(world.dir, "claims"), ".yaml")) {
       const r = readClaimsFile(world.dir, file);
       world.loadDiagnostics.push(...r.diagnostics);
       if (r.changeset) sets.push(r.changeset);

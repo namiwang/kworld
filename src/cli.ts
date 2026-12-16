@@ -104,7 +104,10 @@ async function main(argv: string[]): Promise<number> {
       return EXIT.ok;
     }
     const live = !json && op.name === "run";
-    const ctx = makeContext(world, live ? (e) => console.log(showEntry(e)) : undefined);
+    const print = (line: string) => line && console.log(line);
+    const ctx = makeContext(world, live ? (e) => print(showEntry(e, input.trace === true)) : undefined, {
+      onEvent: !json && op.name === "ingest" ? (name, data: any) => name === "step" && console.error(`  ${data.ok ? "ok  " : "FAIL"} ${data.step}: ${data.note}`) : undefined,
+    });
     const result = await op.run(ctx, input);
     const failed = op.failed?.(result) ?? false;
     if (json) console.log(JSON.stringify({ ok: !failed, op: op.name, result }));

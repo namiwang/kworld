@@ -1,0 +1,238 @@
+// Ingest of plain text (a chapter, a story, any prose) by a language model.
+// The model gets the same instructions an agent gets (skills/ingest-chapter), plus
+// what the agent would look up with kworld commands: the vocabulary, the world's
+// naming notes and the names already known. Its reply is a claims file. The file is
+// checked like any other; if the checker finds errors, they go back to the model
+// for a corrected file, a limited number of times. Every step is journalled.
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { parseDocument } from "yaml";
+import { checkWorld } from "../core/check.ts";
+import { FORMAT_VERSION, listFiles } from "../core/files.ts";
+import { appendJournal, type JournalEntry, type JournalStep } from "../core/journal.ts";
+import { KworldError, type Diagnostic } from "../core/types.ts";
+import { World } from "../core/world.ts";
+import { modelFor, withBudget, type LlmClient } from "../llm/index.ts";
+
+const SKILL = join(import.meta.dir, "..", "..", "skills", "ingest-chapter", "SKILL.md");
+
+export interface TextIngestOptions {
+  /** How many times errors may be sent back for a corrected file. */
+  repairs?: number;
+  /** Most estimated spend for this one source, in US dollars. */
+  maxCost?: number;
+  onStep?: (step: JournalStep) => void;
+}
+
+export interface TextIngestResult {
+  ok: boolean;
+  source: string;
+  file: string;
+  attempts: number;
+  steps: JournalStep[];
+  diagnostics: Diagnostic[];
+  counts: { entities: number; claims: number; events: number };
+  model: { calls: number; input: number; output: number; cost: number };
+  journal: JournalEntry;
+}
+
+/** "sanguoyanyi/011", "sources/sanguoyanyi/011.txt" or an absolute path all name the same source. */
+export function locateText(worldDir: string, target: string): { id: string; work: string; name: string; textPath: string; claimsPath: string } {
+  const inside = target.startsWith(worldDir) ? target.slice(worldDir.length + 1) : target;
+  const parts = inside.replace(/^sources\//, "").replace(/\.txt$/, "").split("/");
+  if (parts.length !== 2 || parts.some((p) => !p || p.startsWith("."))) {
+    throw new KworldError("ingest.bad_target", `"${target}" does not name a source text`, "Give <work>/<name>, for the file sources/<work>/<name>.txt.");
+  }
+  const [work, name] = parts as [string, string];
+  const textPath = join("sources", work, `${name}.txt`);
+  if (!existsSync(join(worldDir, textPath))) throw new KworldError("ingest.no_text", `no file ${textPath} in this world`, "Add the text first: `kworld addsource`, or the Build tab of the console.");
+  return { id: `${work}/${name}`, work, name, textPath, claimsPath: join("claims", work, `${name}.yaml`) };
+}
+
+function systemPrompt(world: World): string {
+  const skill = readFileSync(SKILL, "utf8");
+  // The agent version of the skill starts with steps that run commands. A single model call has no tools,
+  // so those steps are replaced by the data they would fetch; the format and the rules are used as written.
+  const body = skill.slice(skill.indexOf("## File format"));
+  const reg = world.registry;
+  const line = (name: string, summary?: string) => `- ${name}${summary ? `: ${summary}` : ""}`;
+  return [
+    "You turn one piece of prose into one kworld claims file: the people, places and things it mentions, the facts it states and the events it tells, in a fixed YAML format.",
+    "The file goes into a world that is built from many such sources, so names must match what the world already uses and every recorded fact must be something this text says.",
+    "",
+    body,
+    "",
+    "## Vocabulary of this world",
+    "Use only these. `kworld schema` and `kworld list`, which the text above mentions, are not available to you: their output is given here and in the message.",
+    "",
+    "Entity types:",
+    ...[...reg.types].map(([k, v]) => line(k, v.summary)),
+    "",
+    "Event types:",
+    ...[...reg.eventTypes].map(([k, v]) => line(k, v.summary)),
+    "",
+    "Properties (on which types; what value; `many` when several values can hold at once):",
+    ...[...reg.props].map(([k, v]) => `- ${k} (${v.on === "*" ? "any type" : v.on.join(", ")}; ${v.value}${v.many ? "; many" : ""})${v.summary ? `: ${v.summary}` : ""}`),
+    "",
+    "## Your reply",
+    "Reply with the complete claims file in one ```yaml block and nothing else. You cannot run the validator; it is run on your reply, and you will be shown its findings if it has any.",
+  ].join("\n");
+}
+
+function userPrompt(world: World, at: ReturnType<typeof locateText>, text: string): string {
+  const notesPath = join(world.dir, "ingest-notes.md");
+  const names = [...world.entities.values()].map((e) => `${e.id === e.names[0] ? "" : `${e.id} | `}${e.type} | ${e.names.join(", ")}`);
+  const position = Number.parseInt(at.name, 10);
+  return [
+    `# World: ${world.config.name}`,
+    world.config.summary ?? "",
+    "",
+    existsSync(notesPath) ? `## Naming notes for this world\n${readFileSync(notesPath, "utf8").trim()}\n` : "",
+    `## Names already in the world (${names.length})`,
+    "Each line is: id (only when it differs from the first name) | type | names. Reuse these names for the same people, places and things.",
+    names.length ? names.join("\n") : "(none yet: this is the first source)",
+    "",
+    "## The source header to use",
+    "```yaml",
+    `kworld: "${FORMAT_VERSION}"`,
+    "source:",
+    `  id: ${at.id}`,
+    "  kind: chapter",
+    "  title: <the text's own title, or a short one you give it>",
+    `  work: ${at.work}`,
+    ...(Number.isFinite(position) ? [`  position: ${position}`] : []),
+    `  text: ${at.textPath}`,
+    "```",
+    "",
+    "## The text",
+    text,
+  ]
+    .filter((l, i, all) => l !== "" || all[i - 1] !== "")
+    .join("\n");
+}
+
+const yamlOf = (reply: string) => (reply.match(/```ya?ml\s*\n([\s\S]*?)\n```/)?.[1] ?? reply).trim();
+
+export async function ingestText(worldDir: string, target: string, client: LlmClient, opts: TextIngestOptions = {}): Promise<TextIngestResult> {
+  const at = locateText(worldDir, target);
+  const steps: JournalStep[] = [];
+  const exchanges: { prompt: string; reply: string; model: string }[] = [];
+  const say = (step: string, ok: boolean, note: string, ms?: number) => {
+    const s: JournalStep = { step, ok, note, ...(ms === undefined ? {} : { ms }) };
+    steps.push(s);
+    opts.onStep?.(s);
+  };
+  const llm = withBudget(client, { maxCost: opts.maxCost }, (req, reply) => exchanges.push({ prompt: req.prompt, reply: reply.text, model: reply.model }));
+
+  const text = readFileSync(join(worldDir, at.textPath), "utf8");
+  say("read", true, `${at.textPath}: ${text.length} characters`);
+
+  const claimsAbs = join(worldDir, at.claimsPath);
+  const previous = existsSync(claimsAbs) ? readFileSync(claimsAbs, "utf8") : null;
+  // The names the model is told about are those of the rest of the world, without an older extraction of this same text.
+  const before = await World.load(worldDir, { files: listFiles(join(worldDir, "claims"), ".yaml").filter((f) => f !== claimsAbs) });
+  const model = modelFor(before, "ingest");
+  const system = systemPrompt(before);
+  const first = userPrompt(before, at, text);
+  say("prepare", true, `${before.entities.size} names already known; model ${model}`);
+
+  let prompt = first;
+  let written = false;
+  let found: Diagnostic[] = [];
+  let attempts = 0;
+  let counts = { entities: 0, claims: 0, events: 0 };
+  let answeredBy = model;
+  const maxAttempts = 1 + (opts.repairs ?? 2);
+  try {
+    while (attempts < maxAttempts) {
+      attempts++;
+      const started = Date.now();
+      const reply = await llm.complete({ role: "ingest", model, system, prompt });
+      answeredBy = reply.model;
+      say(attempts === 1 ? "extract" : "repair", true, `${reply.model} answered with ${reply.usage.output} tokens${reply.cost === null ? "" : `, about $${reply.cost.toFixed(4)}`}`, Date.now() - started);
+
+      // Write the reply as the claims file, with the header fields kworld is responsible for.
+      const yaml = yamlOf(reply.text);
+      const doc = parseDocument(yaml);
+      if (!doc.errors.length && doc.contents) {
+        doc.set("kworld", FORMAT_VERSION);
+        for (const [key, value] of Object.entries({ id: at.id, kind: "chapter", work: at.work, text: at.textPath, wasAttributedTo: `${reply.model} (model), skill ingest-chapter`, wasGeneratedBy: "kworld ingest text", generatedAt: new Date().toISOString().slice(0, 10) })) {
+          doc.setIn(["source", key], value);
+        }
+      }
+      mkdirSync(dirname(claimsAbs), { recursive: true });
+      writeFileSync(claimsAbs, doc.errors.length ? `${yaml}\n` : doc.toString({ lineWidth: 0 }));
+      written = true;
+
+      const world = await World.load(worldDir);
+      found = checkWorld(world).filter((d) => d.file === at.claimsPath && d.severity !== "info");
+      const errors = found.filter((d) => d.severity === "error");
+      counts = {
+        entities: world.decisions.filter((d) => d.source === at.id).length,
+        claims: world.claims.filter((c) => c.source === at.id).length,
+        events: world.events.filter((e) => e.source === at.id).length,
+      };
+      say("check", !errors.length, errors.length ? `${errors.length} errors, ${found.length - errors.length} warnings` : `no errors, ${found.length} warnings; ${counts.entities} names, ${counts.claims} claims, ${counts.events} events`);
+      if (!errors.length) break;
+      if (attempts < maxAttempts) {
+        prompt = [
+          first,
+          "",
+          "## Your previous reply",
+          "```yaml",
+          yaml,
+          "```",
+          "",
+          "## What the validator found in it",
+          ...found.map((d) => `- ${d.severity} ${d.code}${d.line ? ` (line ${d.line})` : ""}: ${d.message}${d.fix ? ` Fix: ${d.fix}` : ""}`),
+          "",
+          "Reply with the complete corrected file in one ```yaml block.",
+        ].join("\n");
+      }
+    }
+  } catch (e) {
+    say("failed", false, e instanceof KworldError ? `${e.code}: ${e.message}` : String(e));
+    // A call that failed leaves the world as it was.
+    if (!written && previous !== null) writeFileSync(claimsAbs, previous);
+    const journal = appendJournal(worldDir, { op: "ingest", kind: "text", source: at.id, file: at.claimsPath, by: answeredBy, steps, model: { ...llm.spend }, note: "failed" }, { system, exchanges });
+    if (e instanceof KworldError) throw Object.assign(e, { journal: journal.id });
+    throw e;
+  }
+
+  const errors = found.filter((d) => d.severity === "error").length;
+  const journal = appendJournal(
+    worldDir,
+    {
+      op: "ingest",
+      kind: "text",
+      source: at.id,
+      file: at.claimsPath,
+      by: answeredBy,
+      steps,
+      result: { ...counts, errors, warnings: found.length - errors },
+      model: { ...llm.spend },
+      ...(previous !== null ? { note: "replaced an earlier extraction of this source" } : {}),
+    },
+    { system, exchanges },
+  );
+  return { ok: !errors, source: at.id, file: at.claimsPath, attempts, steps, diagnostics: found, counts, model: { ...llm.spend }, journal };
+}
+
+/** Saves raw text as a source, ready to be ingested. */
+export function addSourceText(worldDir: string, work: string, name: string, text: string): { id: string; path: string } {
+  const clean = (part: string, what: string) => {
+    const out = part.trim().replace(/\.txt$/, "");
+    if (!out || /[\\/]|^\./.test(out)) throw new KworldError("source.bad_name", `"${part}" cannot be used as a ${what}`, "Use a plain name without slashes.");
+    return out;
+  };
+  const w = clean(work, "work name");
+  const n = clean(basename(name), "source name");
+  if (!text.trim()) throw new KworldError("source.empty", "the text is empty");
+  const path = join("sources", w, `${n}.txt`);
+  mkdirSync(join(worldDir, "sources", w), { recursive: true });
+  const existed = existsSync(join(worldDir, path));
+  writeFileSync(join(worldDir, path), text.endsWith("\n") ? text : `${text}\n`);
+  appendJournal(worldDir, { op: "add", source: `${w}/${n}`, by: "user", note: `${existed ? "replaced" : "added"} ${path}, ${text.length} characters` });
+  return { id: `${w}/${n}`, path };
+}

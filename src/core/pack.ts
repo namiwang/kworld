@@ -147,7 +147,8 @@ export interface PolicyDef {
   summary: string;
   /** Who acts this step. */
   actors(ctx: { world: World; state: StateView }): string[];
-  decide(ctx: { world: World; state: StateView; actor: string; rng: Rng; now: number }): Proposal | null;
+  /** `note` records, for the run's decision log, what the policy weighed: call it with a short sentence. */
+  decide(ctx: { world: World; state: StateView; actor: string; rng: Rng; now: number; note(text: string): void }): Proposal | null;
 }
 
 export interface Pack {
