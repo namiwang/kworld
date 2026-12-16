@@ -4,6 +4,13 @@
 
 const byId = (id) => document.getElementById(id);
 const money = (n) => (n === null || n === undefined ? "" : `$${n < 0.01 ? n.toFixed(4) : n.toFixed(2)}`);
+// Tokens and cost of one call or of many: "9,150 tokens in (1,536 cached), 5,826 out (460 thinking), about $0.08".
+// A model with no known price shows tokens only.
+const spendLine = (s) => {
+  const n = (x) => Number(x).toLocaleString("en-US");
+  const unknown = s.cost === null || s.cost === undefined || (s.unpriced && !s.cost);
+  return `${n(s.input)} tokens in${s.cached ? ` (${n(s.cached)} cached)` : ""}, ${n(s.output)} out${s.reasoning ? ` (${n(s.reasoning)} thinking)` : ""}, ${unknown ? "price unknown" : `about ${money(s.cost)}`}`;
+};
 
 // ---- Build: the world, one source at a time ----
 
@@ -38,7 +45,7 @@ views.build = async function build(selected) {
     progress.innerHTML += `<div>${html}</div>`;
   };
   const finish = (r) => {
-    progress.innerHTML += r.pages.map((p) => (p.error ? `<div class="error">${esc(p.title)}: ${esc(p.error)}</div>` : `<div><b>${esc(p.title)}</b>: ${p.claims} claims, ${p.events} events${p.model ? `, ${p.attempts} attempt(s), ${money(p.model.cost)}` : ""}</div>`)).join("") + r.diagnostics.map(diag).join("");
+    progress.innerHTML += r.pages.map((p) => (p.error ? `<div class="error">${esc(p.title)}: ${esc(p.error)}${p.model ? ` Used: ${spendLine(p.model)}.` : ""}</div>` : `<div><b>${esc(p.title)}</b>: ${p.claims} claims, ${p.events} events${p.model ? `, ${p.attempts} attempt(s), ${spendLine(p.model)}` : ""}</div>`)).join("") + r.diagnostics.map(diag).join("");
     // Show the new step, and keep what was reported here on screen.
     const done = r.pages.find((p) => p.source);
     const report = progress.innerHTML;
@@ -116,7 +123,7 @@ async function stepDetail(n) {
               .map(
                 (j) => `<div class="journal"><div><b>${esc(j.op)}${j.kind ? ` · ${esc(j.kind)}` : ""}</b> <span class="muted">${esc(j.at)}${j.by ? ` · by ${esc(j.by)}` : ""}${j.note ? ` · ${esc(j.note)}` : ""}</span></div>
             ${(j.steps ?? []).map((st) => `<div class="small"><span class="${st.ok ? "ok" : "error"}">${st.ok ? "ok" : "failed"}</span> <b>${esc(st.step)}</b> ${esc(st.note)}${st.ms ? ` <span class="muted">${(st.ms / 1000).toFixed(1)}s</span>` : ""}</div>`).join("")}
-            ${j.model?.calls ? `<div class="small muted">${j.model.calls} model call(s), ${j.model.input} tokens in, ${j.model.output} out, about ${money(j.model.cost)}${j.raw ? ` · full exchange in ${esc(j.raw)}` : ""}</div>` : ""}</div>`,
+            ${j.model?.calls ? `<div class="small muted">${j.model.calls} model call(s), ${spendLine(j.model)}${j.raw ? ` · full exchange in ${esc(j.raw)}` : ""}</div>` : ""}</div>`,
               )
               .join("")
           : `<div class="muted">No journal entry: this file was written before the journal existed, or by hand${s.source?.wasAttributedTo ? ` (${esc(s.source.wasAttributedTo)})` : ""}.</div>`
@@ -229,7 +236,7 @@ function decisionHtml(e) {
       <div><b>Decided by</b> ${d.by === "model" ? `model ${esc(d.model?.answeredBy ?? "")}` : `script ${esc(d.policy)}`}</div>
       ${d.saw.length ? `<div><b>Own state</b> ${esc(d.saw.join(" · "))}</div>` : ""}
       ${d.notes.length ? `<div><b>Weighed</b><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}
-      ${d.model ? `<div><b>Model</b> ${d.model.input} tokens in, ${d.model.output} out, ${money(d.model.cost)}, ${(d.model.ms / 1000).toFixed(1)}s${d.model.problem ? ` <span class="error">${esc(d.model.problem)}</span>` : ""}
+      ${d.model ? `<div><b>Model</b> ${spendLine(d.model)}, ${(d.model.ms / 1000).toFixed(1)}s${d.model.problem ? ` <span class="error">${esc(d.model.problem)}</span>` : ""}
         <details><summary>What it was told</summary><pre>${esc(d.model.prompt)}</pre></details><details open><summary>What it answered</summary><pre>${esc(d.model.reply)}</pre></details></div>` : ""}
       ${d.pre ? `<div><b>Allowed?</b> ${d.pre.ok ? "yes" : `<span class="error">no: ${esc(d.pre.message)}</span>`}</div>` : ""}
       ${d.rolls.length ? `<div><b>Dice</b> ${d.rolls.map((r) => `<span class="mono">${esc(r.fn)}(${esc(r.args)}) = ${esc(typeof r.result === "number" ? Number(r.result.toFixed(3)) : r.result)}</span>`).join(", ")}</div>` : ""}
@@ -271,7 +278,7 @@ function drawRun() {
   const head = byId("rwhen");
   if (head) head.textContent = f ? `step ${f.step} of ${run.frames.at(-1).step} · ${f.date}` : "";
   const st = byId("status");
-  if (st) st.textContent = `${run.state}${run.id ? ` · ${run.id}` : ""}${run.spend?.calls ? ` · ${run.spend.calls} model calls, ${money(run.spend.cost)}` : ""}`;
+  if (st) st.textContent = `${run.state}${run.id ? ` · ${run.id}` : ""}${run.spend?.calls ? ` · ${run.spend.calls} model calls, ${spendLine(run.spend)}` : ""}`;
   for (const [id, on] of [["r-pause", run.live && run.state === "running"], ["r-resume", run.live && run.state === "paused"], ["r-stop", run.live]]) if (byId(id)) byId(id).disabled = !on;
   drawRunMap();
   drawRunChart();
@@ -429,7 +436,7 @@ views.models = async function modelsView() {
       } else if (d.test) {
         out("model-out", "Asking…");
         const r = await op("testmodel", { role: d.test });
-        out("model-out", `<span class="ok">${esc(r.answeredBy)} answered</span> “${esc(r.reply)}” in ${(r.ms / 1000).toFixed(1)}s, ${r.usage.input} tokens in, ${r.usage.output} out${r.cost === null ? "" : `, ${money(r.cost)}`}`);
+        out("model-out", `<span class="ok">${esc(r.answeredBy)} answered</span> “${esc(r.reply)}” in ${(r.ms / 1000).toFixed(1)}s, ${spendLine({ ...r.usage, cost: r.cost })}`);
       }
     } catch (e) {
       out(d.test || d.savemodel ? "model-out" : "key-out", showError(e));

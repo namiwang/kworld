@@ -13,7 +13,7 @@ import { KworldError, type Diagnostic } from "./core/types.ts";
 import { World } from "./core/world.ts";
 import { fetchWikiPage, loadWikiConfig, slug, writeWikiPage, type WikiPage } from "./ingest/wiki.ts";
 import { ingestText } from "./ingest/text.ts";
-import { DEFAULT_MODELS, createLlm, type LlmClient } from "./llm/index.ts";
+import { DEFAULT_MODELS, createLlm, spendText, type LlmClient, type Spend } from "./llm/index.ts";
 import { labOps } from "./ops/lab.ts";
 import { startRun, type LogEntry, type RunHandle } from "./run/engine.ts";
 import { frameOf, runMap, type Frame } from "./run/view.ts";
@@ -491,7 +491,9 @@ export const ops: Op[] = [
             pages.push({ title: r.source, source: r.source, type: "text", claims: r.counts.claims, events: r.counts.events, files: [join("sources", `${r.source}.txt`), r.file], attempts: r.attempts, model: r.model });
             diagnostics.push(...r.diagnostics);
           } catch (e) {
-            pages.push({ title: target, error: e instanceof KworldError ? `${e.message}${e.hint ? ` ${e.hint}` : ""}` : String(e) });
+            // What the failed attempt used is still reported: a cut-off reply was paid for.
+            const used = (e as { model?: Spend }).model;
+            pages.push({ title: target, error: e instanceof KworldError ? `${e.message}.${e.hint ? ` ${e.hint}` : ""}` : String(e), ...(used?.calls ? { model: used } : {}) });
             // A missing or rejected key fails every remaining text the same way.
             if (e instanceof KworldError && /^llm\.(no_key|bad_key)|^budget\./.test(e.code)) break;
           }
@@ -549,7 +551,7 @@ export const ops: Op[] = [
     failed: (r) => !r.ok,
     text: (r) =>
       [
-        ...r.pages.map((p: any) => (p.error ? `FAILED ${p.title}: ${p.error}` : `${p.title} -> ${p.type}, ${p.claims} claims, ${p.events} events  (${p.files[1]})${p.model ? `  ${p.attempts} attempt(s), about $${p.model.cost.toFixed(4)}` : ""}`)),
+        ...r.pages.map((p: any) => (p.error ? `FAILED ${p.title}: ${p.error}${p.model ? `  Used: ${spendText(p.model)}` : ""}` : `${p.title} -> ${p.type}, ${p.claims} claims, ${p.events} events  (${p.files[1]})${p.model ? `  ${p.attempts} attempt(s), ${spendText(p.model)}` : ""}`)),
         ...r.diagnostics.map(showDiagnostic),
         r.notIngested.length ? `Linked but not in the world yet: ${r.notIngested.slice(0, 30).join(", ")}${r.notIngested.length > 30 ? ", ..." : ""}` : "",
       ]

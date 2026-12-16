@@ -6,7 +6,7 @@
 import { applyChangeset } from "../core/check.ts";
 import { entityCard } from "../core/context.ts";
 import type { Outcome, Proposal, StateView } from "../core/pack.ts";
-import { modelDecide, modelFor, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
+import { modelDecide, modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
 import { makeRng, type Rng } from "../core/time.ts";
 import { KworldError, type Changeset, type Diagnostic, type Source, type Value } from "../core/types.ts";
 import type { World } from "../core/world.ts";
@@ -44,7 +44,7 @@ export interface Decision {
   notes: string[];
   proposal: Proposal | null;
   /** The exchange with the model, for model-backed agents. */
-  model?: { ref: string; answeredBy: string; prompt: string; reply: string; input: number; output: number; cost: number | null; ms: number; problem?: string };
+  model?: { ref: string; answeredBy: string; prompt: string; reply: string; input: number; output: number; cached?: number; reasoning?: number; cost: number | null; ms: number; problem?: string };
   /** The action's precondition: passed, or why it refused. */
   pre?: { ok: boolean; message?: string };
   resolver?: string;
@@ -235,11 +235,11 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
           try {
             const d = await modelDecide(llm, world, state, actor);
             decision.proposal = d.proposal;
-            decision.model = { ref: modelFor(world, "agent"), answeredBy: d.reply.model, prompt: d.prompt, reply: d.reply.text, input: d.reply.usage.input, output: d.reply.usage.output, cost: d.reply.cost, ms: d.reply.ms, problem: d.problem };
+            decision.model = { ref: modelFor(world, "agent"), answeredBy: d.reply.model, prompt: d.prompt, reply: d.reply.text, input: d.reply.usage.input, output: d.reply.usage.output, cached: d.reply.usage.cached, reasoning: d.reply.usage.reasoning, cost: d.reply.cost, ms: d.reply.ms, problem: d.problem };
           } catch (e) {
             // No key, a rejected key or a used-up budget will not get better on the next actor: end the run and say why.
             if (!(e instanceof KworldError)) throw e;
-            ended = `stopped: ${e.message}${e.hint ? ` ${e.hint}` : ""}`;
+            ended = `stopped: ${e.message}${e.hint ? `. ${e.hint}` : ""}`;
             break steps;
           }
         } else {
@@ -288,7 +288,7 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
       opts.onStep?.(step, world.state(Number.POSITIVE_INFINITY, now), now);
     }
     done = true;
-    const calls = llm.spend.calls ? `, ${llm.spend.calls} model calls (about $${llm.spend.cost.toFixed(4)})` : "";
+    const calls = llm.spend.calls ? `, ${llm.spend.calls} model calls (${spendText(llm.spend)})` : "";
     yield entry(lastStep, { kind: "stop", message: `${ended ? `${ended}; ` : ""}${committed} events committed, ${rejected} proposals rejected${calls}, ended at ${date()}` });
   }
 

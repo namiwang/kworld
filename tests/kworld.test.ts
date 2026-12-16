@@ -5,7 +5,7 @@ import { declared } from "../src/calendars/declared.ts";
 import { dayNumber, formatEdtf, parseEdtf } from "../src/calendars/gregorian.ts";
 import { regnal } from "../src/calendars/regnal.ts";
 import { applyChangeset, checkWorld } from "../src/core/check.ts";
-import type { Changeset } from "../src/core/types.ts";
+import { KworldError, type Changeset } from "../src/core/types.ts";
 import { World } from "../src/core/world.ts";
 import { cleanWikitext, extractWikiPage, fieldItems, parseInfobox, toEdtf, type WikiConfig } from "../src/ingest/wiki.ts";
 import { modelDecide, runJudges, type LlmClient } from "../src/llm/index.ts";
@@ -311,6 +311,30 @@ describe("language models", () => {
     expect(out.at(-1)!.message).toContain("limit of 1 model calls");
   });
 
+  test("a reply that was cut off costs one actor its turn, not the whole run", async () => {
+    const w = await World.load(copyTiny());
+    let calls = 0;
+    const llm: LlmClient = {
+      async complete(req) {
+        if (++calls === 1) {
+          const spent = { provider: "openai" as const, model: "thinker", usage: { input: 900, output: 8000, reasoning: 7990 }, cost: null };
+          throw Object.assign(new KworldError("llm.cut_off", "thinker ran out of output room (8000 tokens, 7990 of them thinking)"), { spent });
+        }
+        return { text: '{"action": null}', provider: "openai" as const, model: req.model, usage: { input: 900, output: 60 }, cost: null, ms: 1 };
+      },
+    };
+    const handle = startRun(w, { steps: 2, agents: "model", llm });
+    const out: LogEntry[] = [];
+    for await (const e of handle.entries()) out.push(e);
+    const first = out.find((e) => e.kind === "decision")!.decision!;
+    expect(first.proposal).toBeNull();
+    expect(first.model).toMatchObject({ problem: expect.stringContaining("ran out of output room"), output: 8000, reasoning: 7990 });
+    // The run went on to the end, and the tokens of the failed call are in the total; no price is known for this model.
+    expect(out.at(-1)!.message).not.toContain("stopped");
+    expect(calls).toBeGreaterThan(1);
+    expect(handle.spend).toMatchObject({ calls, output: 8000 + 60 * (calls - 1), reasoning: 7990, cost: 0, unpriced: calls });
+  });
+
   test("a model judge only warns, and its verdicts are cached", async () => {
     const dir = copyTiny();
     const w = await World.load(dir);
@@ -422,6 +446,18 @@ describe("the lab: building a world step by step", () => {
     expect(step.after.entities).toBe(2);
     expect(step.newEntities.map((e: any) => e.name).sort()).toEqual(["Mira", "Stonebridge"]);
     expect(step.journal.length).toBe(2);
+
+    // What it cost, and what a text not ingested yet would take, from this world's own numbers.
+    const stored = await Bun.file(join(dir, "sources", "tale", "001.txt")).text();
+    await runOp("addsource", dir, { work: "tale", name: "002", text: stored + stored });
+    const cost = await runOp("cost", dir, { model: "claude-haiku-5-5", chars: 1000 });
+    expect(cost.ingest).toMatchObject({ entries: 1, failed: 0, spend: { calls: 2, input: 4000, output: 800, cost: 0.004 } });
+    expect(cost.total).toMatchObject({ calls: 2, input: 4000 });
+    expect(cost.measured).toMatchObject({ sources: 1, input: 4000, output: 800 });
+    // Twice the text: about twice the tokens.
+    expect(cost.pending).toMatchObject({ texts: 1, model: "claude-haiku-5-5", estimate: { input: 8000, output: 1600 } });
+    expect(cost.pending.estimate.cost).toBeCloseTo((8000 * 0.1 + 1600 * 0.5) / 1e6, 10);
+    expect(cost.asked.input).toBe(Math.round((4000 / cost.measured.chars) * 1000));
   });
 
   test("a step compares the world with and without one source", async () => {
@@ -456,6 +492,16 @@ describe("the lab: building a world step by step", () => {
       expect(after.roles.find((r: any) => r.role === "agent")).toMatchObject({ provider: "openai", model: "local-model", ready: true });
       expect(after.agents).toBe("model");
       expect(checkWorld(await World.load(dir)).filter((d) => d.severity === "error")).toEqual([]);
+
+      // A model kworld has no list price for shows no cost until the user sets one.
+      const { costOf } = await import("../src/llm/config.ts");
+      const usage = { input: 1_000_000, output: 100_000, cached: 500_000 };
+      expect(costOf("local-model", usage)).toBeNull();
+      await runOp("setprice", dir, { model: "openai/local-model", input: "0.6", output: "2.5", cached: "0.15" });
+      expect(costOf("local-model", usage)).toBeCloseTo(0.5 * 0.6 + 0.5 * 0.15 + 0.1 * 2.5, 10);
+      expect((await runOp("models", dir)).roles.find((r: any) => r.role === "agent").price).toEqual({ input: 0.6, output: 2.5, cached: 0.15 });
+      await runOp("setprice", dir, { model: "local-model", remove: true });
+      expect(costOf("local-model", usage)).toBeNull();
     } finally {
       if (before.config === undefined) delete process.env.KWORLD_CONFIG;
       else process.env.KWORLD_CONFIG = before.config;
@@ -538,22 +584,37 @@ describe("model providers", () => {
   test("an OpenAI-compatible server gets a chat completions request and its usage is read back", async () => {
     const { createLlm } = await import("../src/llm/index.ts");
     let sent: any;
+    let strict = false;
+    let asked = 0;
     const fetcher = async (request: Request) => {
+      asked++;
       sent = { url: request.url, headers: request.headers, body: await request.json() };
+      // A server that knows only the required fields.
+      if (strict && (sent.body.max_tokens || sent.body.reasoning_effort)) return Response.json({ error: { message: "Unrecognized request argument supplied: reasoning_effort" } }, { status: 400 });
       return sse([
-        { model: "local-7b", choices: [{ index: 0, delta: { role: "assistant", content: "rea" } }] },
+        { model: "local-7b", choices: [{ index: 0, delta: { role: "assistant", reasoning_content: "hm" } }] },
+        { model: "local-7b", choices: [{ index: 0, delta: { content: "rea" } }] },
         { model: "local-7b", choices: [{ index: 0, delta: { content: "dy" }, finish_reason: "stop" }] },
-        { model: "local-7b", choices: [], usage: { prompt_tokens: 12, completion_tokens: 3 } },
+        { model: "local-7b", choices: [], usage: { prompt_tokens: 12, completion_tokens: 9, prompt_tokens_details: { cached_tokens: 8 }, completion_tokens_details: { reasoning_tokens: 6 } } },
       ]);
     };
+    const messages = [{ role: "system", content: "be brief" }, { role: "user", content: "say ready" }];
+    const required = { model: "local-7b", stream: true, stream_options: { include_usage: true }, messages };
     await withEnv({ KWORLD_CONFIG: noConfig, OPENAI_API_KEY: "sk-local", OPENAI_BASE_URL: "http://localhost:11434/v1/" }, async () => {
       const r = await createLlm(fetcher).complete({ role: "agent", model: "openai/local-7b", system: "be brief", prompt: "say ready" });
       expect(sent.url).toBe("http://localhost:11434/v1/chat/completions");
       expect(sent.headers.get("authorization")).toBe("Bearer sk-local");
-      // Nothing a plain chat-completions server could reject: no token limit and no effort setting.
-      expect(sent.body).toEqual({ model: "local-7b", stream: true, stream_options: { include_usage: true }, messages: [{ role: "system", content: "be brief" }, { role: "user", content: "say ready" }] });
-      // No list price is known for this model, so there is a token count and no cost.
-      expect(r).toMatchObject({ text: "ready", provider: "openai", model: "local-7b", usage: { input: 12, output: 3 }, cost: null });
+      // A character's decision: room for the reply, and little thinking.
+      expect(sent.body).toEqual({ ...required, max_tokens: 8000, reasoning_effort: "low" });
+      // Thinking is not part of the text. No list price is known for this model, so there are token counts and no cost.
+      expect(r).toMatchObject({ text: "ready", provider: "openai", model: "local-7b", usage: { input: 12, output: 9, cached: 8, reasoning: 6 }, cost: null });
+
+      // A server that rejects the optional settings is asked once more with the required fields only.
+      strict = true;
+      asked = 0;
+      expect((await createLlm(fetcher).complete({ role: "agent", model: "openai/local-7b", system: "be brief", prompt: "say ready" })).text).toBe("ready");
+      expect(asked).toBe(2);
+      expect(sent.body).toEqual(required);
     });
     await withEnv({ KWORLD_CONFIG: noConfig, OPENAI_API_KEY: undefined, OPENAI_BASE_URL: undefined }, async () => {
       await expect(createLlm(fetcher).complete({ role: "agent", model: "openai/gpt-x", prompt: "hi" })).rejects.toMatchObject({ code: "llm.no_key" });
@@ -581,9 +642,9 @@ describe("model providers", () => {
     await withEnv({ KWORLD_CONFIG: noConfig, ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_AUTH_TOKEN: undefined, ANTHROPIC_BASE_URL: undefined }, async () => {
       const llm = createLlm(fetcher);
       const r = await llm.complete({ role: "ingest", model: "claude-sonnet-5-5", system: "rules", prompt: "text" });
-      // Tokens served from the cache still count as input; the cost is an estimate from list prices.
-      expect(r).toMatchObject({ text: "ready", provider: "anthropic", model: "claude-sonnet-5-5", usage: { input: 100, output: 5 } });
-      expect(r.cost).toBeCloseTo((100 * 2 + 5 * 10) / 1e6, 10);
+      // Tokens served from the cache count as input, at their lower price; the cost is an estimate from list prices.
+      expect(r).toMatchObject({ text: "ready", provider: "anthropic", model: "claude-sonnet-5-5", usage: { input: 100, output: 5, cached: 60 } });
+      expect(r.cost).toBeCloseTo((40 * 2 + 60 * 0.1 + 5 * 10) / 1e6, 10);
       const first = calls[0]!;
       expect(first.url).toBe("https://api.anthropic.com/v1/messages");
       expect(first.headers.get("x-api-key")).toBe("sk-ant-test");
@@ -608,8 +669,13 @@ describe("model providers", () => {
 
       stop = "refusal";
       await expect(llm.complete({ role: "agent", model: "claude-haiku-5-5", prompt: "decide" })).rejects.toMatchObject({ code: "llm.refused" });
+      // A reply that ran out of room was still generated and paid for: the error says what it used, and a budget counts it.
       stop = "max_tokens";
-      await expect(llm.complete({ role: "agent", model: "claude-haiku-5-5", prompt: "decide" })).rejects.toMatchObject({ code: "llm.cut_off" });
+      const { withBudget } = await import("../src/llm/index.ts");
+      const counted = withBudget(llm);
+      await expect(counted.complete({ role: "agent", model: "claude-haiku-5-5", prompt: "decide" })).rejects.toMatchObject({ code: "llm.cut_off", spent: { model: "claude-haiku-5-5", usage: { input: 100, output: 5 } } });
+      expect(counted.spend).toMatchObject({ calls: 1, input: 100, output: 5, cached: 60, unpriced: 0 });
+      expect(counted.spend.cost).toBeGreaterThan(0);
     });
 
     // A token from ANTHROPIC_AUTH_TOKEN goes in the Authorization header, and a base URL may already end in /v1.

@@ -43,6 +43,7 @@ bun src/cli.ts setkey anthropic --key -            # reads the key from standard
 bun src/cli.ts testmodel ingest --world worlds/sanguo
 bun src/cli.ts ingest text sanguoyanyi/011 --world worlds/sanguo   # a model extracts sources/sanguoyanyi/011.txt
 bun src/cli.ts run --world worlds/sanguo --agents model --steps 5  # a model decides for each character
+bun src/cli.ts cost --world worlds/sanguo          # tokens and cost so far, and an estimate for texts not ingested yet
 
 # How the world was built, and every decision of a run
 bun src/cli.ts steps --world worlds/sanguo
@@ -150,7 +151,9 @@ kworld calls a model for three things: reading a text into claims (`ingest`), de
 
 - **Providers.** Claude models use the Anthropic Messages API; an OpenAI-compatible provider covers other services and local servers: write the model as `openai/<model>` and set the base URL. Both go through [xsai](https://xsai.js.org), a small library with one interface over several wire formats and no vendor SDK underneath, so adding a provider is one adapter in `src/llm/index.ts`.
 - **Your key stays yours.** Keys come from the environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) or from `~/.config/kworld/config.json`, which only you can read. They are never written into a world, and no operation returns them.
-- **Limits.** `run.budget.maxModelCalls` (default 200) and `run.budget.maxCost` (US dollars) stop a run or an ingest that spends too much. Costs shown are estimates from list prices.
+- **Limits.** `run.budget.maxModelCalls` (default 200) and `run.budget.maxCost` (US dollars) stop a run or an ingest that spends too much.
+- **Usage and cost.** Every call records its tokens: input (and how much of it came from the provider's cache) and output (and how much of it was thinking), including calls that failed after the model answered. The journal keeps them per ingest and each saved run keeps its total. `kworld cost` adds them up and estimates the texts not ingested yet, or `--chars <n>` characters of text, from what this world's own extractions took. Costs are estimates from list prices; kworld knows the prices of Claude models, and `kworld setprice <model> <input> <output>` sets one for any other model. Without a price you see tokens only.
+- **Thinking is most of the bill.** With a model that thinks a lot, one chapter of about 5,000 characters took 9,000 tokens in and 30,000 to 50,000 out, nearly all of it thinking; a character's decision takes about 1,000 in and 200 out. Runs ask for little thinking; ingest uses the model's own default.
 - **Text ingest** gives the model the same instructions an agent gets (`skills/ingest-chapter`), the world's vocabulary and the names already known. The reply is checked like any claims file; checker errors go back to the model for a corrected file, twice at most.
 - Without a key everything else still works: runs use scripted agents, and an agent can do ingest with the skills.
 
@@ -182,7 +185,8 @@ Works:
 
 Not there yet:
 
-- **Model calls are tested with a stand-in model only.** The providers, text ingest and model-backed agents have not been run against a real API in this repository's tests. Expect rough edges on the first real use.
+- **Real model calls have been tried on one provider only.** Text ingest (two chapters, including one repair round) and model-decided runs (40 decisions) were run by hand against one OpenAI-compatible service. The Anthropic path has only been checked up to the key being rejected; its request settings are tested with a stand-in. The repository's tests never call a real API.
+- With model characters most actors choose the same safe action every step. The prompt and the action list need work before such runs are interesting.
 - The example worlds were built before the journal existed, so their steps show no journal entries.
 - The story world covers 10 of 120 chapters.
 - The novel gives almost no dates after chapter 4, so later events are placed by story order only.

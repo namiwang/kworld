@@ -103,7 +103,14 @@ function modelForProvider(req: LlmRequest, ref: ModelRef, cred: Credentials, fet
   if (!cred.apiKey && cred.baseUrl === PROVIDERS.openai.defaultUrl) throw noKey("openai");
   return {
     model: chat({ model: ref.model, baseURL: cred.baseUrl, apiKey: cred.apiKey, fetch: fetcher }),
-    options: { input: [...(req.system ? [{ role: "system", content: req.system } as Message] : []), user], ...(req.maxTokens ? { maxOutputTokens: req.maxTokens } : {}) },
+    // Two optional settings, as for Claude: room for the reply (thinking counts as output on most servers, so a
+    // long reply needs it), and little thinking for the short, frequent calls. A server that rejects the request
+    // is asked once more without them (see `ask`).
+    options: {
+      input: [...(req.system ? [{ role: "system", content: req.system } as Message] : []), user],
+      maxOutputTokens: req.maxTokens ?? MAX_TOKENS[req.role],
+      ...(req.role !== "ingest" ? { reasoningEffort: "low" } : {}),
+    },
   };
 }
 
@@ -135,18 +142,44 @@ function asKworldError(e: unknown, provider: ProviderId, cred: Credentials): unk
   return e;
 }
 
+/** What a call used. It stays on the error when a call fails after the model has already answered. */
+export interface Spent {
+  provider: ProviderId;
+  model: string;
+  usage: Usage;
+  cost: number | null;
+}
+
 async function ask(req: LlmRequest, ref: ModelRef, fetcher: Fetcher | undefined, retries: number): Promise<{ text: string; model: string; usage: Usage }> {
   const cred = credentials(ref.provider);
   const { model, options } = modelForProvider(req, ref, cred, fetcher);
-  for (let attempt = 0; ; attempt++) {
+  let failures = 0;
+  while (true) {
     try {
       const out = await generateText(model, { ...options, signal: AbortSignal.timeout(TIMEOUT_MS) });
       const answered = out.model ?? ref.model;
-      if (out.reason === "refusal" || out.reason === "content-filter") throw new KworldError("llm.refused", `${answered} declined this request`, "Try another model for this role, or change the text sent.");
-      if (out.reason === "length") throw new KworldError("llm.cut_off", `${answered} ran out of output room before finishing`, "Split the source into smaller parts.");
-      return { text: out.text, model: answered, usage: { input: out.usage?.inputTokens ?? 0, output: out.usage?.outputTokens ?? 0 } };
+      const u = out.usage;
+      const usage: Usage = { input: u?.inputTokens ?? 0, output: u?.outputTokens ?? 0, ...(u?.cacheReadInputTokens ? { cached: u.cacheReadInputTokens } : {}), ...(u?.reasoningTokens ? { reasoning: u.reasoningTokens } : {}) };
+      // A declined or cut-off reply was still generated and is still billed: the error carries what it used.
+      const spent: Spent = { provider: ref.provider, model: answered, usage, cost: costOf(answered, usage) };
+      if (out.reason === "refusal" || out.reason === "content-filter") {
+        throw Object.assign(new KworldError("llm.refused", `${answered} declined this request`, "Try another model for this role, or change the text sent."), { spent });
+      }
+      if (out.reason === "length") {
+        const used = `${usage.output} tokens${usage.reasoning ? `, ${usage.reasoning} of them thinking` : ""}`;
+        throw Object.assign(new KworldError("llm.cut_off", `${answered} ran out of output room (${used})`, "Send less text at a time, or use a model that thinks less."), { spent });
+      }
+      return { text: out.text, model: answered, usage };
     } catch (e) {
       if (e instanceof KworldError) throw e;
+      // Chat-completions servers differ in the optional settings they take (a token limit above their own, an
+      // effort setting they do not know). After a "bad request", ask once more with the required fields only.
+      if (ref.provider === "openai" && e instanceof HttpError && e.status === 400 && (options.maxOutputTokens || options.reasoningEffort)) {
+        options.maxOutputTokens = undefined;
+        options.reasoningEffort = undefined;
+        continue;
+      }
+      const attempt = failures++;
       if (attempt >= retries || !RETRYABLE(e)) throw asKworldError(e, ref.provider, cred);
       // The server's own waiting time when it names one, else 1s, 2s, 4s...
       const wait = e instanceof HttpError ? e.headers.get("retry-after") : null;
@@ -179,25 +212,60 @@ export interface Budget {
 
 export interface Spend {
   calls: number;
+  /** All input tokens, cached ones included. */
   input: number;
+  /** All output tokens, thinking included. */
   output: number;
+  /** Of `input`, tokens the provider read from its cache. */
+  cached: number;
+  /** Of `output`, tokens spent on thinking. */
+  reasoning: number;
   /** Estimated US dollars; calls to models with no known price add nothing. */
   cost: number;
+  /** Calls to models with no known price. When this is not 0, `cost` is short by their share. */
+  unpriced: number;
+}
+
+export const noSpend = (): Spend => ({ calls: 0, input: 0, output: 0, cached: 0, reasoning: 0, cost: 0, unpriced: 0 });
+
+export function addSpend(total: Spend, usage: Usage, cost: number | null): Spend {
+  total.calls++;
+  total.input += usage.input;
+  total.output += usage.output;
+  total.cached += usage.cached ?? 0;
+  total.reasoning += usage.reasoning ?? 0;
+  total.cost += cost ?? 0;
+  if (cost === null) total.unpriced++;
+  return total;
+}
+
+/** "12,345 tokens in (10,000 cached), 678 out (200 thinking), about $0.0123", or "price unknown" when the model has no price. */
+export function spendText(s: { input: number; output: number; cached?: number; reasoning?: number; cost?: number | null; unpriced?: number }): string {
+  const n = (x: number) => x.toLocaleString("en-US");
+  const unknown = s.cost === null || (!!s.unpriced && !s.cost);
+  const cost = unknown ? "price unknown" : `about $${(s.cost ?? 0).toFixed(4)}${s.unpriced ? " plus calls with no known price" : ""}`;
+  return `${n(s.input)} tokens in${s.cached ? ` (${n(s.cached)} cached)` : ""}, ${n(s.output)} out${s.reasoning ? ` (${n(s.reasoning)} thinking)` : ""}, ${cost}`;
 }
 
 /** Counts calls, tokens and cost, and refuses the next call once the budget is used up. */
 export function withBudget(client: LlmClient, budget: Budget = {}, onCall?: (req: LlmRequest, reply: LlmReply) => void): LlmClient & { spend: Spend } {
-  const spend: Spend = { calls: 0, input: 0, output: 0, cost: 0 };
+  const spend = noSpend();
   return {
     spend,
     async complete(req) {
       if (budget.maxCalls !== undefined && spend.calls >= budget.maxCalls) throw new KworldError("budget.exhausted", `the limit of ${budget.maxCalls} model calls is used up`, "Raise the limit, or run fewer steps.");
       if (budget.maxCost !== undefined && spend.cost >= budget.maxCost) throw new KworldError("budget.exhausted", `the spending limit of $${budget.maxCost} is used up`, "Raise the limit.");
-      spend.calls++;
-      const reply = await client.complete(req);
-      spend.input += reply.usage.input;
-      spend.output += reply.usage.output;
-      spend.cost += reply.cost ?? 0;
+      let reply: LlmReply;
+      try {
+        reply = await client.complete(req);
+      } catch (e) {
+        // A call that failed after the model answered (declined, cut off) still used tokens.
+        const spent = (e as { spent?: Spent }).spent;
+        if (spent) addSpend(spend, spent.usage, spent.cost);
+        else spend.calls++;
+        throw e;
+      }
+      addSpend(spend, reply.usage, reply.cost);
       onCall?.(req, reply);
       return reply;
     },
@@ -227,7 +295,16 @@ export async function modelDecide(llm: LlmClient, world: World, state: StateView
     'Reply with one JSON object: {"action": "<id>", "params": {...}, "reason": "<one sentence>"}.',
     'Reference parameters take an entity id as {"ref": "<id>"}. Reply {"action": null, "reason": "..."} to do nothing.',
   ].join("\n");
-  const reply = await llm.complete({ role: "agent", model: modelFor(world, "agent"), system: AGENT_SYSTEM, prompt });
+  let reply: LlmReply;
+  try {
+    reply = await llm.complete({ role: "agent", model: modelFor(world, "agent"), system: AGENT_SYSTEM, prompt });
+  } catch (e) {
+    // A declined or cut-off reply is this one actor's problem: it does nothing this step and the run goes on.
+    // Anything else (no key, a used-up budget, an unreachable server) would fail the next actor the same way.
+    const spent = (e as { spent?: Spent }).spent;
+    if (!(e instanceof KworldError) || !spent || !/^llm\.(cut_off|refused)$/.test(e.code)) throw e;
+    return { proposal: null, prompt, reply: { text: "", provider: spent.provider, model: spent.model, usage: spent.usage, cost: spent.cost, ms: 0 }, problem: e.message };
+  }
   const match = reply.text.match(/\{[\s\S]*\}/);
   if (!match) return { proposal: null, prompt, reply, problem: "the reply holds no JSON object" };
   try {

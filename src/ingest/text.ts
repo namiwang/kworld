@@ -13,7 +13,7 @@ import { FORMAT_VERSION, listFiles } from "../core/files.ts";
 import { appendJournal, type JournalEntry, type JournalStep } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
-import { modelFor, withBudget, type LlmClient } from "../llm/index.ts";
+import { modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
 
 const SKILL = join(import.meta.dir, "..", "..", "skills", "ingest-chapter", "SKILL.md");
 
@@ -33,7 +33,7 @@ export interface TextIngestResult {
   steps: JournalStep[];
   diagnostics: Diagnostic[];
   counts: { entities: number; claims: number; events: number };
-  model: { calls: number; input: number; output: number; cost: number };
+  model: Spend;
   journal: JournalEntry;
 }
 
@@ -132,6 +132,9 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const previous = existsSync(claimsAbs) ? readFileSync(claimsAbs, "utf8") : null;
   // The names the model is told about are those of the rest of the world, without an older extraction of this same text.
   const before = await World.load(worldDir, { files: listFiles(join(worldDir, "claims"), ".yaml").filter((f) => f !== claimsAbs) });
+  // Without its packs the world has no vocabulary to give the model: stop before spending anything.
+  const broken = before.loadDiagnostics.find((d) => d.severity === "error" && d.code.startsWith("pack."));
+  if (broken) throw new KworldError("ingest.packs_failed", broken.message, broken.fix);
   const model = modelFor(before, "ingest");
   const system = systemPrompt(before);
   const first = userPrompt(before, at, text);
@@ -150,7 +153,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
       const started = Date.now();
       const reply = await llm.complete({ role: "ingest", model, system, prompt });
       answeredBy = reply.model;
-      say(attempts === 1 ? "extract" : "repair", true, `${reply.model} answered with ${reply.usage.output} tokens${reply.cost === null ? "" : `, about $${reply.cost.toFixed(4)}`}`, Date.now() - started);
+      say(attempts === 1 ? "extract" : "repair", true, `${reply.model} answered: ${spendText({ ...reply.usage, cost: reply.cost })}`, Date.now() - started);
 
       // Write the reply as the claims file, with the header fields kworld is responsible for.
       const yaml = yamlOf(reply.text);
@@ -196,7 +199,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
     // A call that failed leaves the world as it was.
     if (!written && previous !== null) writeFileSync(claimsAbs, previous);
     const journal = appendJournal(worldDir, { op: "ingest", kind: "text", source: at.id, file: at.claimsPath, by: answeredBy, steps, model: { ...llm.spend }, note: "failed" }, { system, exchanges });
-    if (e instanceof KworldError) throw Object.assign(e, { journal: journal.id });
+    if (e instanceof KworldError) throw Object.assign(e, { journal: journal.id, model: { ...llm.spend } });
     throw e;
   }
 

@@ -26,8 +26,18 @@ export const PROVIDERS: Record<ProviderId, { name: string; keyEnv: string[]; url
   },
 };
 
+/** US dollars per million tokens. */
+export interface Price {
+  input: number;
+  output: number;
+  /** Input tokens read from the provider's cache; a tenth of `input` when not given. */
+  cached?: number;
+}
+
 export interface UserConfig {
   providers?: Partial<Record<ProviderId, { apiKey?: string; baseUrl?: string }>>;
+  /** Prices for models kworld has no list price for, by model id as the provider reports it. They win over the built-in list. */
+  prices?: Record<string, Price>;
 }
 
 export const configPath = () => process.env.KWORLD_CONFIG ?? join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "kworld", "config.json");
@@ -85,30 +95,47 @@ export function parseModelRef(ref: string): ModelRef {
   return { provider: "anthropic", model: ref };
 }
 
-/** US dollars per million tokens, for the cost shown next to a call. Unknown models show tokens only. */
-const PRICES: [RegExp, number, number][] = [
-  [/^claude-fable-5-2|^claude-mythos-5-2/, 8, 40],
+/** US dollars per million tokens (input, output, cached input), for the cost shown next to a call. Unknown models show tokens only. */
+const PRICES: [RegExp, number, number, number?][] = [
+  [/^claude-fable-5-2|^claude-mythos-5-2/, 8, 40, 0.2],
   [/^claude-fable-5|^claude-mythos-5/, 10, 50],
-  [/^claude-opus-5-5/, 4, 20],
+  [/^claude-opus-5-5/, 4, 20, 0.2],
   [/^claude-opus-(5|4-[5-8])/, 5, 25],
+  [/^claude-sonnet-5-5/, 2, 10, 0.1],
   [/^claude-sonnet-5/, 2, 10],
   [/^claude-sonnet-4/, 3, 15],
   [/^claude-haiku-5-5/, 0.1, 0.5],
   [/^claude-haiku-4-5/, 1, 5],
 ];
 
-export const priceOf = (model: string): { input: number; output: number } | null => {
-  const row = PRICES.find(([re]) => re.test(model));
-  return row ? { input: row[1], output: row[2] } : null;
+/** A model's price: the user's own entry first (with or without the provider prefix), then the built-in list. */
+export const priceOf = (model: string): Price | null => {
+  const own = readUserConfig().prices ?? {};
+  const bare = model.replace(/^(anthropic|openai)\//, "");
+  const mine = own[model] ?? own[bare];
+  if (mine) return mine;
+  const row = PRICES.find(([re]) => re.test(bare));
+  return row ? { input: row[1], output: row[2], ...(row[3] === undefined ? {} : { cached: row[3] }) } : null;
 };
 
 export interface Usage {
+  /** All input tokens, including those read from the provider's cache. */
   input: number;
+  /** All output tokens, including those spent on thinking. */
   output: number;
+  /** Of `input`, the tokens read from the cache (cheaper). Absent when the provider does not say. */
+  cached?: number;
+  /** Of `output`, the tokens spent on thinking. Absent when the provider does not say. */
+  reasoning?: number;
 }
 
-/** Cost in US dollars, or null when the model's price is not known. An estimate: cache discounts are ignored. */
+/**
+ * Cost in US dollars, or null when the model's price is not known. An estimate from list prices:
+ * cached input counts at its lower price; the surcharge some providers add for writing to the cache does not count.
+ */
 export function costOf(model: string, usage: Usage): number | null {
   const price = priceOf(model);
-  return price ? (usage.input * price.input + usage.output * price.output) / 1e6 : null;
+  if (!price) return null;
+  const cached = Math.min(usage.cached ?? 0, usage.input);
+  return ((usage.input - cached) * price.input + cached * (price.cached ?? price.input / 10) + usage.output * price.output) / 1e6;
 }
