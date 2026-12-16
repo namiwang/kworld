@@ -186,7 +186,8 @@ export const labOps: Op[] = [
       const r: Role = role ?? "agent";
       if (!ROLES.includes(r)) throw new KworldError("models.unknown_role", `unknown role "${r}"`, `Use ${ROLES.join(", ")}.`);
       const asked = model ? String(model).trim() : ((await ctx.world()).config.models?.[r] ?? DEFAULT_MODELS[r]);
-      const reply = await (ctx.llm ?? createLlm()).complete({ role: r, model: asked, prompt: "Reply with the single word: ready", maxTokens: 2000, effort: "low" });
+      // A test should say at once what is wrong, so nothing is tried again.
+      const reply = await (ctx.llm ?? createLlm({ retries: 0 })).complete({ role: r, model: asked, prompt: "Reply with the single word: ready", maxTokens: 2000, effort: "low" });
       return { role: r, asked, provider: reply.provider, answeredBy: reply.model, reply: reply.text.trim().slice(0, 200), usage: reply.usage, ms: reply.ms };
     },
     text: (r) => `${r.answeredBy} (provider ${r.provider}) answered "${r.reply}" in ${r.ms} ms (${spendText(r.usage)})`,

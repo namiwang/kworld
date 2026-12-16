@@ -5,7 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>kworld console</title>
     <meta name="kworld-token" content="__KWORLD_TOKEN__" />
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/console.css" />
+    <script>
+      // A script that fails to load or to start must not leave the page on "Loading…" with no word of why.
+      window.addEventListener(
+        "error",
+        (e) => {
+          const main = document.getElementById("main");
+          if (!main || main.textContent.trim() !== "Loading…") return;
+          const what = e.message || `${e.target?.src ?? "a file"} did not load`;
+          main.textContent = `The console could not start: ${what}. Stop "kworld serve", start it again and reload this page.`;
+        },
+        true,
+      );
+    </script>
   </head>
   <body>
     <header>

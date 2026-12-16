@@ -4,6 +4,8 @@
 const main = document.getElementById("main");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const h = (strings, ...values) => strings.reduce((out, s, i) => out + s + (i < values.length ? (Array.isArray(values[i]) ? values[i].join("") : (values[i] ?? "")) : ""), "");
+// "2 errors, 0 warnings, 5 notes": a count is coloured only when there is something to look at.
+const tally = (c) => `<span class="${c.error ? "error" : "ok"}">${c.error} errors</span>, <span class="${c.warning ? "warning" : "muted"}">${c.warning} warnings</span>, ${c.info} notes`;
 
 // The page is served with a token; every API call sends it back. The world is picked in the page address (?world=name).
 const here = typeof location === "undefined" ? null : location;
@@ -55,7 +57,7 @@ const views = {
       <table>
         <tr><th>Entities</th><td>${esc(Object.entries(o.entitiesByType).map(([k, v]) => `${v} ${k}`).join(", "))}</td></tr>
         <tr><th>Timeline</th><td>${o.timeline ? `${esc(o.timeline.from)} to ${esc(o.timeline.to)}` : "empty"}</td></tr>
-        <tr><th>Checks</th><td><span class="error">${o.counts.error} errors</span>, <span class="warning">${o.counts.warning} warnings</span>, ${o.counts.info} notes</td></tr>
+        <tr><th>Checks</th><td>${tally(o.counts)}</td></tr>
         <tr><th>Packs</th><td>${esc(o.packs.join(", "))}</td></tr>
         <tr><th>Calendars</th><td>${esc(o.calendars.join(", "))}</td></tr>
         <tr><th>Run</th><td class="mono">${esc(JSON.stringify(o.run))}</td></tr>
@@ -114,7 +116,7 @@ const views = {
     const notes = v.diagnostics.filter((d) => d.severity === "info");
     const rest = v.diagnostics.filter((d) => d.severity !== "info");
     main.innerHTML = h`<div class="split">
-      <div class="panel"><h2>Check: <span class="error">${v.counts.error} errors</span>, <span class="warning">${v.counts.warning} warnings</span>, ${v.counts.info} notes</h2>
+      <div class="panel"><h2>Check: ${tally(v.counts)}</h2>
         ${rest.map(diag)}${rest.length ? "" : '<p class="muted">No errors or warnings.</p>'}
         <details><summary class="muted">${notes.length} notes</summary>${notes.slice(0, 300).map(diag)}</details></div>
       <div class="panel"><h2>Review queue</h2>

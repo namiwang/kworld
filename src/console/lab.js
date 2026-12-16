@@ -306,8 +306,16 @@ views.run = async function runView(savedId) {
   const control = (action) => {
     // After a single step the run waits again; the next frame is the sign that the step is over.
     run.stepping = action === "step";
+    // The stream is what says a step or the whole run is over, and it can say so before this call's answer
+    // comes back. So "going again" is shown at once, and the answer is only used for pause and stop;
+    // a late answer must not overwrite "paused" or "done".
+    if (action === "resume" || action === "step") run.state = "running";
+    drawRun();
     return api("/api/run/control", { id: run.id, action })
-      .then((r) => ((run.state = r.state), drawRun()))
+      .then((r) => {
+        if (run.live && (action === "pause" || action === "stop")) run.state = r.state;
+        drawRun();
+      })
       .catch((e) => (byId("rerror").innerHTML = showError(e)));
   };
   const start = (paused) => {

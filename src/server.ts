@@ -39,6 +39,9 @@ export interface HandlerOptions {
 
 export function makeHandler(worldDir: string, opts: HandlerOptions = {}) {
   const first = resolve(worldDir);
+  // The page's files are read once, when the server starts. A server that keeps running while the code on disk
+  // changes then still serves the page that matches its own operations, not a newer page it cannot answer.
+  const pages = new Map(Object.entries(STATIC).map(([route, [name, type]]) => [route, { name, type, body: readFileSync(join(import.meta.dir, "console", name), "utf8") }]));
   // Worlds that can be picked: the directories next to the served one that hold a world.yaml.
   const root = dirname(first);
   const runs = new Map<string, RunHandle>();
@@ -65,11 +68,11 @@ export function makeHandler(worldDir: string, opts: HandlerOptions = {}) {
 
   return async function handle(req: Request): Promise<Response> {
     const url = new URL(req.url);
-    const file = STATIC[url.pathname];
+    const file = pages.get(url.pathname);
     if (file) {
-      const path = join(import.meta.dir, "console", file[0]);
-      if (file[0] !== "index.html") return new Response(Bun.file(path), { headers: { "content-type": file[1] } });
-      return new Response(readFileSync(path, "utf8").replace("__KWORLD_TOKEN__", opts.token ?? ""), { headers: { "content-type": file[1], "cache-control": "no-store" } });
+      // Never cached by the browser either: after a restart the page and its scripts are fetched again together.
+      const headers = { "content-type": file.type, "cache-control": "no-store" };
+      return new Response(file.name === "index.html" ? file.body.replace("__KWORLD_TOKEN__", opts.token ?? "") : file.body, { headers });
     }
     if (!url.pathname.startsWith("/api/")) return json({ ok: false, error: { code: "not_found", message: url.pathname } }, 404);
 
