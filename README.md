@@ -37,11 +37,31 @@ bun src/cli.ts serve --world worlds/fallout4      # then open http://127.0.0.1:4
 
 # Start your own world
 bun src/cli.ts new my-world --name "My world"
+
+# Use a language model (bring your own key)
+bun src/cli.ts setkey anthropic --key -            # reads the key from standard input
+bun src/cli.ts testmodel ingest --world worlds/sanguo
+bun src/cli.ts ingest text sanguoyanyi/011 --world worlds/sanguo   # a model extracts sources/sanguoyanyi/011.txt
+bun src/cli.ts run --world worlds/sanguo --agents model --steps 5  # a model decides for each character
+
+# How the world was built, and every decision of a run
+bun src/cli.ts steps --world worlds/sanguo
+bun src/cli.ts step 3 --world worlds/sanguo
+bun src/cli.ts run --world worlds/sanguo --steps 3 --trace
 ```
 
 `bun src/cli.ts help` lists every command. Add `--json` for machine-readable output.
 
-In the console, an entity has three views: **Wiki** (an article with a fact box, history and numbered sources), **Graph** (the entities it is related to, drawn as a network you can zoom, filter and click through) and **Data** (every claim with its source and quote). All three follow the "state as of" date. The page address keeps the tab, the entity and the view, for example `#entities/nick-valentine/graph`.
+### The console is a lab
+
+`kworld serve` opens a page that does everything the CLI does:
+
+- **Build**: start from an empty world (New world), paste a text or name wiki pages, and watch each source go in. For every step it shows what the source added, how each name was matched, which checks appeared or went away, how the extraction was done (model, attempts, cost) and the source text next to what was extracted from it.
+- **Run**: start, pause, single-step and stop a run. A map shows who holds which place, a chart follows each side's strength, and a slider moves through the steps. Every actor's turn can be opened: what it saw, what it weighed, the model's prompt and reply, the dice rolled and what came of it. Saved runs can be opened again.
+- **Models**: enter your own API key, choose the model for each role, test it, and choose whether scripts or a model decide for characters.
+- **Entities**, **Timeline**, **Check**, **Rules** for looking around.
+
+An entity has three views: **Wiki** (an article with a fact box, history and numbered sources), **Graph** (the entities it is related to, drawn as a network you can zoom, filter and click through) and **Data** (every claim with its source and quote). All three follow the "state as of" date. The page address keeps the tab, the entity and the view, for example `#entities/nick-valentine/graph`.
 
 ## The two example worlds
 
@@ -61,7 +81,9 @@ sources/<work>/     raw text, one file per source
 claims/<work>/      one claims file per source
 claims/authored/    files written by hand
 pack/pack.ts        this world's own pack (optional)
-runs/               run logs (not in git)
+journal.jsonl       what was added and ingested, in order, by whom and with what result
+journal/raw/        full model input and output of each ingest (not in git)
+runs/               run logs, decision records and map frames (not in git)
 ```
 
 A claims file holds what one source says:
@@ -119,7 +141,18 @@ export default definePack({
 
 - `kworld validate --json` returns diagnostics with a code, file and line, the ids of the claims involved and a suggested fix. `kworld explain <code>` says more.
 - `kworld schema`, `kworld rules`, `kworld review` and `kworld context <id> --budget N` give an agent what it needs without reading the files.
+- `kworld steps`, `kworld step <n>` and `kworld journal` show how the world was built; `kworld runs <id>` gives a saved run with its decisions.
 - `skills/` holds six skills in Agent Skills format: `new-world`, `ingest-chapter`, `ingest-wiki`, `fix-diagnostics`, `resolve-conflicts`, `author-pack`.
+
+## Language models
+
+kworld calls a model for three things: reading a text into claims (`ingest`), deciding for a character in a run (`agent`), and rules that a model checks (`judge`). Each role has its own model, set under `models:` in `world.yaml` or in the console.
+
+- **Providers.** Claude models go through Anthropic's official SDK. An OpenAI-compatible provider covers other services and local servers: write the model as `openai/<model>` and set the base URL.
+- **Your key stays yours.** Keys come from the environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) or from `~/.config/kworld/config.json`, which only you can read. They are never written into a world, and no operation returns them.
+- **Limits.** `run.budget.maxModelCalls` (default 200) and `run.budget.maxCost` (US dollars) stop a run or an ingest that spends too much. Costs shown are estimates from list prices.
+- **Text ingest** gives the model the same instructions an agent gets (`skills/ingest-chapter`), the world's vocabulary and the names already known. The reply is checked like any claims file; checker errors go back to the model for a corrected file, twice at most.
+- Without a key everything else still works: runs use scripted agents, and an agent can do ingest with the skills.
 
 ## HTTP API
 
@@ -127,9 +160,13 @@ export default definePack({
 
 ```
 GET  /api/ops                 the operations and their arguments
+GET  /api/worlds              the worlds next to the served one
 POST /api/op/<name>           run one; arguments as a JSON body
-GET  /api/run/stream?steps=N  run the world and stream the log (server-sent events)
+GET  /api/stream/<name>       run one and stream its progress (server-sent events); for run and ingest
+POST /api/run/control         {id, action}: pause, resume, step or stop a streamed run
 ```
+
+Add `?world=<name>` to pick a world. The server listens on this machine only, and since it can write files and spend money on model calls, every API call must carry the token printed at start-up (header `x-kworld-token`). The console page gets the token by itself.
 
 ## Status of this version
 
@@ -138,16 +175,19 @@ Works:
 - world format, name matching, timeline, state at a date, snapshots;
 - three calendar kinds;
 - checker with schema checks, code rules, hooks, per-world rule settings, pack trust;
-- wiki ingest by code; chapter ingest by an agent with the skill;
-- runs with scripted agents, seeded and repeatable, for both example worlds;
+- wiki ingest by code; text ingest by a model, or by an agent with the skill;
+- a journal of how each world was built, and a step-by-step view of it;
+- runs with scripted or model-backed agents, seeded, with pause and single step, a record of every decision, and a map and chart;
 - CLI, HTTP API, web console, skills, tests.
 
 Not there yet:
 
-- **No language-model provider.** Nothing in kworld calls a model. The interface exists (`src/llm`), including a model-backed agent and model-judged rules, and is tested with a fake client. Until a provider is added, `kworld ingest chapter` refuses, runs use scripted agents, and model-judged rules are skipped.
+- **Model calls are tested with a stand-in model only.** The providers, text ingest and model-backed agents have not been run against a real API in this repository's tests. Expect rough edges on the first real use.
+- The example worlds were built before the journal existed, so their steps show no journal entries.
 - The story world covers 10 of 120 chapters.
 - The novel gives almost no dates after chapter 4, so later events are placed by story order only.
 - No quality measures for ingest, and ingesting in a different order is not tested.
+- A run's map and decisions are kept with the run's log; a run cannot be continued after the server stops.
 - Everything in the "Later" part of the roadmap.
 
 ## Licence

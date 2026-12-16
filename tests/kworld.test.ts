@@ -358,3 +358,163 @@ describe("operations and HTTP", () => {
     expect(stream).toContain("event: done");
   });
 });
+
+describe("the lab: building a world step by step", () => {
+  const reply = (text: string) => ({ text, provider: "anthropic" as const, model: "fake-model", usage: { input: 2000, output: 400 }, cost: 0.002, ms: 1 });
+  const TALE = "Mira came to Stonebridge in the spring and kept the ferry there.";
+  const claims = (place: string) =>
+    [
+      "Here is the file.",
+      "```yaml",
+      'kworld: "0.1"',
+      "source: { id: wrong/id, kind: chapter, title: A short tale }",
+      "entities:",
+      "  - { key: Mira, type: Person, summary: A ferry keeper. }",
+      "  - { key: Stonebridge, type: Place }",
+      "events:",
+      "  - id: e1",
+      "    type: move",
+      "    title: Mira settles at Stonebridge",
+      "    participants: [Mira]",
+      `    place: ${place}`,
+      `    effects: [{ subject: Mira, prop: location, ref: ${place} }]`,
+      "    quote: Mira came to Stonebridge",
+      "```",
+    ].join("\n");
+
+  test("from an empty world: add a text, have a model extract it, and read back what happened", async () => {
+    mkdirSync(TMP, { recursive: true });
+    const dir = join(mkdtempSync(join(TMP, "lab-")), "blank");
+    await runOp("new", dir, { dir, name: "Blank", blank: true });
+    expect((await runOp("steps", dir)).steps).toEqual([]);
+
+    await runOp("addsource", dir, { work: "tale", name: "001", text: TALE });
+    expect((await runOp("steps", dir)).pending.map((p: any) => p.id)).toEqual(["tale/001"]);
+
+    // The first reply points at a place it never declared; the checker's finding goes back and the second reply is right.
+    const prompts: string[] = [];
+    const replies = [claims("Stonebrige"), claims("Stonebridge")];
+    const llm: LlmClient = { complete: async (req) => (prompts.push(`${req.system}\n${req.prompt}`), reply(replies[prompts.length - 1]!)) };
+    const seen: string[] = [];
+    const r = await runOp("ingest", dir, { kind: "text", targets: ["tale/001"] }, { llm, onEvent: (name, d: any) => name === "step" && seen.push(`${d.step}:${d.ok}`) });
+    expect(r.ok).toBe(true);
+    expect(r.pages[0]).toMatchObject({ source: "tale/001", events: 1, attempts: 2 });
+    expect(seen).toEqual(["read:true", "prepare:true", "extract:true", "check:false", "repair:true", "check:true"]);
+    // The model was given the skill's rules, the vocabulary and the text; the repair was given the checker's finding.
+    expect(prompts[0]).toContain("### Entities");
+    expect(prompts[0]).toContain("- location (");
+    expect(prompts[0]).toContain(TALE);
+    expect(prompts[1]).toContain("What the validator found");
+    expect(prompts[1]).toContain("Stonebrige");
+
+    // The header fields kworld owns are set by kworld, whatever the model wrote.
+    const w = await World.load(dir);
+    expect(w.sources.get("tale/001")).toMatchObject({ kind: "chapter", work: "tale", text: "sources/tale/001.txt", wasAttributedTo: "fake-model (model), skill ingest-chapter" });
+    expect(w.state().value("mira", "location")).toEqual({ ref: "stonebridge" });
+
+    // The journal tells the story in order, and the step view shows what this source added.
+    const journal = await runOp("journal", dir);
+    expect(journal.map((e: any) => e.op)).toEqual(["new", "add", "ingest"]);
+    expect(journal[2]).toMatchObject({ kind: "text", source: "tale/001", by: "fake-model", result: { events: 1, errors: 0 }, model: { calls: 2, cost: 0.004 } });
+    expect(journal[2].steps.map((s: any) => s.step)).toEqual(["read", "prepare", "extract", "check", "repair", "check"]);
+    const step = await runOp("step", dir, { n: 1 });
+    expect(step.before).toEqual({ entities: 0, claims: 0, events: 0 });
+    expect(step.after.entities).toBe(2);
+    expect(step.newEntities.map((e: any) => e.name).sort()).toEqual(["Mira", "Stonebridge"]);
+    expect(step.journal.length).toBe(2);
+  });
+
+  test("a step compares the world with and without one source", async () => {
+    const steps = (await runOp("steps", SANGUO)).steps;
+    // Sources come in the order they were added; hand-written files that build on them come after.
+    expect(steps.map((s: any) => s.file).slice(0, 2)).toEqual(["claims/sanguoyanyi/001.yaml", "claims/sanguoyanyi/002.yaml"]);
+    expect(steps.at(-1).file).toBe("claims/authored/setup.yaml");
+    const second = await runOp("step", SANGUO, { n: 2 });
+    expect(second.before.entities).toBe(steps[0].newEntities);
+    expect(second.after.entities).toBe(steps[0].newEntities + steps[1].newEntities);
+    expect(second.names.some((d: any) => d.how === "matched by name")).toBe(true);
+  });
+
+  test("model settings: keys go to the user's config file, models to world.yaml", async () => {
+    const dir = copyTiny();
+    const before = { config: process.env.KWORLD_CONFIG, key: process.env.OPENAI_API_KEY };
+    process.env.KWORLD_CONFIG = join(dir, "..", `config-${Date.now()}.json`);
+    delete process.env.OPENAI_API_KEY;
+    try {
+      expect((await runOp("models", dir)).providers.find((p: any) => p.id === "openai").keySet).toBe(false);
+      await runOp("setkey", dir, { provider: "openai", key: "sk-test-not-real", url: "http://localhost:11434/v1" });
+      const m = await runOp("models", dir);
+      expect(m.providers.find((p: any) => p.id === "openai")).toMatchObject({ keySet: true, keyFrom: "user config", baseUrl: "http://localhost:11434/v1" });
+      // The key is in the user's file only: no operation returns it and the world never holds it.
+      expect(JSON.stringify(m)).not.toContain("sk-test-not-real");
+      expect(await Bun.file(join(dir, "world.yaml")).text()).not.toContain("sk-test-not-real");
+      expect(await Bun.file(process.env.KWORLD_CONFIG).text()).toContain("sk-test-not-real");
+
+      await runOp("setmodel", dir, { role: "agent", model: "openai/local-model" });
+      await runOp("setagents", dir, { provider: "model" });
+      const after = await runOp("models", dir);
+      expect(after.roles.find((r: any) => r.role === "agent")).toMatchObject({ provider: "openai", model: "local-model", ready: true });
+      expect(after.agents).toBe("model");
+      expect(checkWorld(await World.load(dir)).filter((d) => d.severity === "error")).toEqual([]);
+    } finally {
+      if (before.config === undefined) delete process.env.KWORLD_CONFIG;
+      else process.env.KWORLD_CONFIG = before.config;
+      if (before.key !== undefined) process.env.OPENAI_API_KEY = before.key;
+    }
+  });
+
+  test("a run can be stepped by hand, records each decision, and saves frames for the map", async () => {
+    const w = await World.load(TINY);
+    const frames: number[] = [];
+    const handle = startRun(w, { steps: 3, seed: 1, paused: true, onStep: (step) => frames.push(step) });
+    const out: LogEntry[] = [];
+    const reading = (async () => {
+      for await (const e of handle.entries()) out.push(e);
+    })();
+    const settle = () => new Promise((r) => setTimeout(r, 5));
+    await settle();
+    expect(handle.control.state).toBe("paused");
+    expect(frames).toEqual([0]);
+    handle.control.step();
+    await settle();
+    expect(frames).toEqual([0, 1]);
+    expect(handle.control.state).toBe("paused");
+    handle.control.resume();
+    await reading;
+    expect(frames).toEqual([0, 1, 2, 3]);
+    expect(handle.control.state).toBe("done");
+    // A scripted decision carries what the policy weighed and the dice it rolled.
+    const d = out.find((e) => e.kind === "decision" && e.decision!.proposal)!.decision!;
+    expect(d.by).toBe("scripted");
+    expect(d.notes[0]).toContain("could walk to");
+    expect(d.rolls[0]!.fn).toBe("pick");
+    expect(d.saw.some((line) => line.startsWith("location:"))).toBe(true);
+    // The state after an earlier step can still be read once the run has moved on.
+    expect(handle.stateAfter(0)!.value("ada", "location")).toEqual(w.state().value("ada", "location"));
+
+    const saved = await runOp("run", SANGUO, { steps: 3, seed: 5 });
+    const back = await runOp("runs", SANGUO, { id: saved.id });
+    expect(back.frames.length).toBe(4);
+    expect(back.map.places.length).toBeGreaterThan(10);
+    expect(Object.keys(back.frames[0].owners).length).toBeGreaterThan(5);
+    rmSync(join(SANGUO, "runs", saved.id), { recursive: true });
+  });
+
+  test("the HTTP API refuses calls without the page's token, and picks worlds by name only", async () => {
+    const handle = makeHandler(SANGUO, { token: "secret" });
+    const call = (path: string, headers: Record<string, string> = {}) => handle(new Request(`http://127.0.0.1:4173${path}`, { headers }));
+    expect((await call("/api/op/overview")).status).toBe(403);
+    expect((await call("/api/op/overview", { "x-kworld-token": "wrong" })).status).toBe(403);
+    // A page on another site that points a name at this machine sends that name as Host.
+    expect((await handle(new Request("http://evil.example/api/op/overview", { headers: { "x-kworld-token": "secret", host: "evil.example" } }))).status).toBe(403);
+    const ok = await (await call("/api/op/overview", { "x-kworld-token": "secret" })).json();
+    expect(ok.result.id).toBe("sanguo");
+    // The console page itself is served without a token and carries it.
+    expect(await (await call("/")).text()).toContain('content="secret"');
+    const other = await (await call("/api/op/overview?world=fallout4", { "x-kworld-token": "secret" })).json();
+    expect(other.result.id).toBe("fallout4");
+    expect((await call("/api/op/overview?world=../private", { "x-kworld-token": "secret" })).status).toBe(400);
+    const worlds = await (await call("/api/worlds", { "x-kworld-token": "secret" })).json();
+    expect(worlds.result.worlds.map((x: any) => x.dir).sort()).toEqual(["fallout4", "sanguo"]);
+  });
+});

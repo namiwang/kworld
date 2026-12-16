@@ -11,6 +11,9 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* Graph nodes: a colour each for people, organisations and places; every other type is grey and told apart by shape. */
   --k0: #257de0; --k1: #f47230; --k2: #00b894; --k-other: #7d838c;
+  /* Sides in a run: eight colours in a fixed order. Each place and line also carries its owner's name. */
+  --s0: #257de0; --s1: #f47230; --s2: #00b894; --s3: #f2a600; --s4: #ee7fac; --s5: #008a17; --s6: #6a4ce2; --s7: #ec4647;
+  --ok: #1a7f37;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -24,6 +27,8 @@
     --warning: #e3b341;
     --mark: #5c4d00;
     --k0: #338ced; --k1: #e76624; --k2: #00a888; --k-other: #8a8f98;
+    --s0: #338ced; --s1: #e76624; --s2: #00a888; --s3: #d28e05; --s4: #e24d8b; --s5: #0aac23; --s6: #9887ef; --s7: #eb6263;
+    --ok: #56d364;
   }
 }
 * { box-sizing: border-box; }
@@ -116,3 +121,39 @@ svg.focus .ge.hl line { opacity: 1; stroke: var(--text); }
 .chip.off { opacity: 0.45; text-decoration: line-through; }
 .legend { margin: 8px 0 0; gap: 14px; color: var(--muted); }
 .legend span { display: inline-flex; gap: 4px; align-items: center; }
+
+/* Lab: build, run, models */
+.ok { color: var(--ok); }
+textarea { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; width: 100%; margin-bottom: 8px; resize: vertical; }
+button:disabled { opacity: 0.4; cursor: default; }
+header select { max-width: 220px; }
+pre { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; max-height: 40vh; overflow: auto; }
+.steps { max-height: 44vh; }
+.journal { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.dec { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.dec summary { cursor: pointer; overflow-wrap: anywhere; }
+.dec.idle summary { color: var(--muted); }
+.dec > div { padding: 6px 0 6px 16px; line-height: 1.7; }
+.dec ul { margin: 2px 0; padding-left: 20px; }
+.log .now { background: var(--bg); }
+#rlog { max-height: 82vh; overflow: auto; }
+.graph svg.runmap { height: 52vh; min-height: 320px; cursor: default; }
+.runmap .rl line { stroke: var(--muted); opacity: 0.5; stroke-width: calc(1.2px * var(--z)); }
+.runmap text { font-size: calc(12px * var(--z)); text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: calc(3px * var(--z)); stroke-linejoin: round; }
+.runmap text.owner { font-size: calc(10.5px * var(--z)); fill: var(--muted); }
+.rp circle { stroke: var(--bg); stroke-width: calc(2px * var(--z)); fill: var(--k-other); }
+.rp.free circle { fill: var(--bg); stroke: var(--muted); stroke-dasharray: calc(3px * var(--z)); }
+.rp.changed circle { stroke: var(--text); stroke-width: calc(3px * var(--z)); }
+.rp[data-entity] { cursor: pointer; }
+.runchart { display: block; width: 100%; height: auto; }
+.runchart polyline { fill: none; stroke: var(--k-other); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.runchart .grid { stroke: var(--line); stroke-width: 1; }
+.runchart .cursor { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.runchart .axis { font-size: 10px; fill: var(--muted); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--k-other); }
+.s0 circle { fill: var(--s0); } .s1 circle { fill: var(--s1); } .s2 circle { fill: var(--s2); } .s3 circle { fill: var(--s3); }
+.s4 circle { fill: var(--s4); } .s5 circle { fill: var(--s5); } .s6 circle { fill: var(--s6); } .s7 circle { fill: var(--s7); }
+polyline.s0 { stroke: var(--s0); } polyline.s1 { stroke: var(--s1); } polyline.s2 { stroke: var(--s2); } polyline.s3 { stroke: var(--s3); }
+polyline.s4 { stroke: var(--s4); } polyline.s5 { stroke: var(--s5); } polyline.s6 { stroke: var(--s6); } polyline.s7 { stroke: var(--s7); }
+.swatch.s0 { background: var(--s0); } .swatch.s1 { background: var(--s1); } .swatch.s2 { background: var(--s2); } .swatch.s3 { background: var(--s3); }
+.swatch.s4 { background: var(--s4); } .swatch.s5 { background: var(--s5); } .swatch.s6 { background: var(--s6); } .swatch.s7 { background: var(--s7); }

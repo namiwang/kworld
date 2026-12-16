@@ -4,22 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>kworld console</title>
+    <meta name="kworld-token" content="__KWORLD_TOKEN__" />
     <link rel="stylesheet" href="/console.css" />
   </head>
   <body>
     <header>
       <strong id="world-name">kworld</strong>
+      <select id="world" title="World"></select>
+      <button id="new-world" title="Create an empty world next to this one">New world</button>
       <nav id="tabs">
         <button data-tab="overview">Overview</button>
-        <button data-tab="sources">Sources</button>
+        <button data-tab="build">Build</button>
         <button data-tab="entities">Entities</button>
         <button data-tab="timeline">Timeline</button>
         <button data-tab="check">Check</button>
         <button data-tab="rules">Rules</button>
         <button data-tab="run">Run</button>
+        <button data-tab="models">Models</button>
       </nav>
     </header>
     <main id="main">Loading…</main>
     <script src="/console.js"></script>
+    <script src="/lab.js"></script>
   </body>
 </html>

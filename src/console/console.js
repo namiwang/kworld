@@ -5,11 +5,33 @@ const main = document.getElementById("main");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const h = (strings, ...values) => strings.reduce((out, s, i) => out + s + (i < values.length ? (Array.isArray(values[i]) ? values[i].join("") : (values[i] ?? "")) : ""), "");
 
-async function op(name, input = {}) {
-  const res = await fetch(`/api/op/${name}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) });
-  const body = await res.json();
-  if (body.error) throw Object.assign(new Error(body.error.message), body.error);
-  return body.result;
+// The page is served with a token; every API call sends it back. The world is picked in the page address (?world=name).
+const here = typeof location === "undefined" ? null : location;
+const TOKEN = document.querySelector?.('meta[name="kworld-token"]')?.content ?? "";
+const WORLD = here ? new URLSearchParams(here.search).get("world") : null;
+const apiUrl = (path, params = {}) => {
+  const q = new URLSearchParams(params);
+  if (WORLD) q.set("world", WORLD);
+  return `${path}${[...q].length ? `?${q}` : ""}`;
+};
+
+async function api(path, body) {
+  const res = await fetch(apiUrl(path), { method: body === undefined ? "GET" : "POST", headers: { "content-type": "application/json", "x-kworld-token": TOKEN }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+  const out = await res.json();
+  if (out.error) throw Object.assign(new Error(out.error.message), out.error);
+  return out.result;
+}
+const op = (name, input = {}) => api(`/api/op/${name}`, input);
+
+/** Runs an operation that reports progress as it goes. `on` maps event names to handlers; returns the event source. */
+function stream(name, params, on) {
+  const source = new EventSource(apiUrl(`/api/stream/${name}`, { ...params, token: TOKEN }));
+  for (const [event, handler] of Object.entries(on)) source.addEventListener(event, (ev) => handler(JSON.parse(ev.data)));
+  const end = () => source.close();
+  source.addEventListener("done", end);
+  source.addEventListener("failed", end);
+  source.onerror = end;
+  return source;
 }
 
 const showError = (e) => h`<div class="panel error"><b>${esc(e.code ?? "error")}</b>: ${esc(e.message)}${e.hint ? `<div class="muted">${esc(e.hint)}</div>` : ""}</div>`;
@@ -40,35 +62,6 @@ const views = {
         <tr><th>Models</th><td class="mono">${esc(JSON.stringify(o.models))} <span class="muted">(not called in this version)</span></td></tr>
         <tr><th>Licence</th><td>${esc(o.license)}</td></tr>
       </table></div>`;
-  },
-
-  async sources(selected) {
-    const list = await op("sources");
-    main.innerHTML = h`<div class="cols">
-      <div class="panel">
-        <h2>Sources</h2>
-        <div class="row"><input id="titles" placeholder="Wiki page titles, separated by ;" style="flex:1" /><button class="primary" id="ingest">Ingest</button></div>
-        <div class="row"><button id="reextract">Re-extract saved wiki pages</button></div>
-        <div id="ingest-out" class="small"></div>
-        <div class="list">${list.map((s) => `<div data-source="${esc(s.id)}" class="${s.id === selected ? "on" : ""}">${esc(s.title ?? s.id)}
-          <span class="small muted">${s.entities}e ${s.claims}c ${s.events}ev${s.counts.error ? ` <span class="error">${s.counts.error}E</span>` : ""}${s.counts.warning ? ` <span class="warning">${s.counts.warning}W</span>` : ""}</span></div>`)}</div>
-      </div>
-      <div id="detail" class="muted">Pick a source to see its text next to what was extracted from it.</div></div>`;
-    const ingest = async (input) => {
-      const out = document.getElementById("ingest-out");
-      out.textContent = "Working…";
-      try {
-        const r = await op("ingest", input);
-        out.innerHTML = r.pages.map((p) => (p.error ? `<div class="error">${esc(p.title)}: ${esc(p.error)}</div>` : `<div>${esc(p.title)}: ${esc(p.type)}, ${p.claims} claims, ${p.events} events</div>`)).join("") + r.diagnostics.map(diag).join("") + (r.notIngested.length ? `<div class="muted">Linked but not in the world yet: ${esc(r.notIngested.slice(0, 25).join(", "))}</div>` : "");
-        const first = r.pages.find((p) => p.source);
-        if (first && r.pages.length === 1) views.sources(first.source);
-      } catch (e) {
-        out.innerHTML = showError(e);
-      }
-    };
-    document.getElementById("ingest").onclick = () => ingest({ kind: "wiki", targets: document.getElementById("titles").value.split(";").map((t) => t.trim()).filter(Boolean) });
-    document.getElementById("reextract").onclick = () => ingest({ kind: "wiki", offline: true });
-    if (selected) await sourceDetail(selected);
   },
 
   async entities(selected) {
@@ -146,54 +139,9 @@ const views = {
         <h3>Calendars</h3><div>${s.calendars.map((c) => `<span class="tag">${esc(c.id)}: ${esc(c.kind)}</span>`)}</div></div></div>`;
   },
 
-  async run() {
-    const o = await op("overview");
-    main.innerHTML = h`<div class="panel"><h2>Run the world <span class="muted small">watch only</span></h2>
-      <div class="row">Steps <input id="steps" type="number" value="36" style="width:80px" />
-        Seed <input id="seed" type="number" value="1" style="width:80px" />
-        Start <input id="start" value="${esc(o.run.start ?? "")}" style="width:160px" />
-        <button class="primary" id="go">Run</button><span id="status" class="muted"></span></div>
-      <p class="small muted">Policy ${esc(o.run.policy ?? "(first available)")}, agents: ${esc(o.run.agents?.provider ?? "scripted")}. The loaded world is not changed; what a run produces is saved as a log under runs/.</p>
-      <div class="log" id="log"></div></div>`;
-    document.getElementById("go").onclick = () => {
-      const log = document.getElementById("log");
-      const status = document.getElementById("status");
-      log.innerHTML = "";
-      status.textContent = "running…";
-      const params = new URLSearchParams({ steps: document.getElementById("steps").value, seed: document.getElementById("seed").value });
-      if (document.getElementById("start").value) params.set("start", document.getElementById("start").value);
-      const stream = new EventSource(`/api/run/stream?${params}`);
-      stream.addEventListener("entry", (ev) => {
-        const e = JSON.parse(ev.data);
-        const line = document.createElement("div");
-        const head = `[${String(e.step).padStart(3)}] ${e.date}  `;
-        if (e.kind === "event") line.innerHTML = `${esc(head)}${esc(e.title)}${e.reason ? ` <span class="meta">(${esc(e.reason)})</span>` : ""}${e.effects?.length ? `<span class="meta">  → ${esc(e.effects.join("; "))}</span>` : ""}`;
-        else if (e.kind === "rejected") {
-          line.className = "rejected";
-          line.textContent = `${head}REJECTED ${e.actorName ?? ""} ${e.action}: ${(e.diagnostics ?? []).map((d) => d.message).join("; ")}`;
-        } else {
-          line.className = "meta";
-          line.textContent = `${head}${e.kind.toUpperCase()}: ${e.message}`;
-        }
-        log.appendChild(line);
-        log.scrollTop = log.scrollHeight;
-      });
-      stream.addEventListener("done", (ev) => {
-        const d = JSON.parse(ev.data);
-        status.textContent = `done: ${d.events} events, ${d.rejected} rejected, saved to ${d.dir}`;
-        stream.close();
-      });
-      stream.addEventListener("failed", (ev) => {
-        status.innerHTML = showError(JSON.parse(ev.data));
-        stream.close();
-      });
-      stream.onerror = () => stream.close();
-    };
-  },
 };
 
-async function sourceDetail(id) {
-  const detail = document.getElementById("detail");
+async function sourceDetail(id, detail = document.getElementById("detail")) {
   const s = await op("source", { id });
   // Mark every quote that occurs in the text, longest first so short ones do not split long ones.
   const quotes = [...new Set([...s.events, ...s.claims].map((x) => x.quote).filter(Boolean))].sort((a, b) => b.length - a.length);
@@ -569,10 +517,10 @@ async function entityDetail(id, at) {
 }
 
 // The address keeps the tab, the picked entity or source, and the entity view, so a page can be linked to and reloaded.
-const here = typeof location === "undefined" ? null : location;
 const setAddress = (...parts) => here && history.replaceState(null, "", `#${parts.filter(Boolean).map(encodeURIComponent).join("/")}`);
 
 async function show(tab, arg) {
+  if (tab === "sources") tab = "build";
   setAddress(tab, arg);
   for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.tab === tab);
   main.innerHTML = '<span class="muted">Loading…</span>';
@@ -591,15 +539,5 @@ document.addEventListener("click", (ev) => {
   else if (el.dataset.entity) {
     if (document.getElementById("elist")) entityDetail(el.dataset.entity);
     else show("entities", el.dataset.entity);
-  } else if (el.dataset.source) {
-    if (document.getElementById("titles")) {
-      for (const d of document.querySelectorAll(".list [data-source]")) d.classList.toggle("on", d.dataset.source === el.dataset.source);
-      setAddress("sources", el.dataset.source);
-      sourceDetail(el.dataset.source);
-    } else show("sources", el.dataset.source);
-  }
+  } else if (el.dataset.source) show("build", el.dataset.source);
 });
-
-const [tab, arg, view] = (here?.hash.slice(1) ?? "").split("/").map(decodeURIComponent);
-if (["wiki", "graph", "data"].includes(view)) ui.view = view;
-show(views[tab] ? tab : "overview", arg || undefined);

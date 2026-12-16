@@ -89,18 +89,21 @@ Looked at and not adopted for v1: RDF, OWL and SHACL; CIDOC-CRM and GOLEM; a JSO
 - Processes are code, pure, with seeded randomness.
 - Character agents propose actions; each role can use a different model. Agents see the whole world state in v1.
 - A cost budget per run.
-- Watch only: no user intervention during a run.
+- Every actor's turn is recorded: what it saw, what it weighed, the exchange with the model, the dice and the outcome.
+- A run can be paused and stepped by hand. Watch only: the user does not change the world during a run.
 - The 三国演义 run starts at one fixed point, just before 赤壁 (建安十三年). The Fallout 4 run starts at the world's present, 2287.
 - A run is free to diverge from its source. Events it produces are stored as generated, separate from source claims.
 
 ### Surface
 
 - HTTP API for queries, operations and an event stream.
-- A web console, plain in looks, that works as a playground for the whole toolkit:
-  - start an ingest and see what was extracted from each source, how names were matched and which conflicts were found;
+- A web console, plain in looks, that is a lab for the whole toolkit and not only a viewer. Everything it does is an operation that the CLI and the API also have:
+  - start from an empty world and add sources one at a time; for each step see what was extracted, how names were matched, which checks appeared, and how the extraction was done;
+  - a journal in the world records these steps; full model input and output stay out of git;
+  - bring your own model key: keys live outside worlds, models are chosen per role;
   - run the checker and read diagnostics;
   - browse entities, claims and their sources, with several views of one entity: a wiki-style page, a relation graph and the raw data;
-  - start a run and watch its log.
+  - start, pause and step a run; watch a map of who holds what and a chart over time; open any decision.
 
 ### Release
 

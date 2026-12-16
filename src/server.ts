@@ -23,6 +23,7 @@ import type { RunHandle } from "./run/engine.ts";
 const STATIC: Record<string, [string, string]> = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/console.js": ["console.js", "text/javascript; charset=utf-8"],
+  "/lab.js": ["lab.js", "text/javascript; charset=utf-8"],
   "/console.css": ["console.css", "text/css; charset=utf-8"],
 };
 
