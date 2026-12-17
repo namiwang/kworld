@@ -446,6 +446,17 @@ describe("the lab: building a world step by step", () => {
     expect(step.after.entities).toBe(2);
     expect(step.newEntities.map((e: any) => e.name).sort()).toEqual(["Mira", "Stonebridge"]);
     expect(step.journal.length).toBe(2);
+    // What the source did to the world: its facts are about entities it introduced, and nothing is wrong in its file.
+    expect(step.update.claims.map((c: any) => [c.subjectName, c.prop, c.text, c.effect])).toEqual([["Mira", "location", "Stonebridge", "event"]]);
+    expect(step.update.claims[0].byEvent).toBe("Mira settles at Stonebridge");
+    expect(step.diagnostics.own.filter((d: any) => d.severity === "error")).toEqual([]);
+    // One journal entry with its full exchange: each call with what it was sent, what it answered and what the checker found.
+    const entry = await runOp("journal", dir, { id: journal[2].id });
+    expect(entry.exchange.exchanges.map((x: any) => [x.step, x.check.errors > 0])).toEqual([["extract", true], ["repair", false]]);
+    expect(entry.exchange.exchanges[0].check.findings[0].message).toContain("Stonebrige");
+    expect(entry.exchange.exchanges[1].prompt).toContain("What the validator found");
+    expect(entry.exchange.system).toContain("### Entities");
+    await expect(runOp("journal", dir, { id: "nope" })).rejects.toMatchObject({ code: "journal.not_found" });
   });
 
   test("a step compares the world with and without one source", async () => {
@@ -457,6 +468,13 @@ describe("the lab: building a world step by step", () => {
     expect(second.before.entities).toBe(steps[0].newEntities);
     expect(second.after.entities).toBe(steps[0].newEntities + steps[1].newEntities);
     expect(second.names.some((d: any) => d.how === "matched by name")).toBe(true);
+    // Every fact of the step is sorted by what it did to the world as it stood before.
+    const effects = new Set(second.update.claims.map((c: any) => c.effect));
+    expect([...effects].every((e) => ["event", "new entity", "new fact", "confirms", "adds", "differs"].includes(e as string))).toBe(true);
+    expect(effects.has("new entity")).toBe(true);
+    expect(second.update.claims.length).toBe(second.claims);
+    const known = second.update.claims.find((c: any) => !["new entity", "event"].includes(c.effect));
+    expect(second.newEntities.some((e: any) => e.id === known.subject)).toBe(false);
   });
 
   test("model settings: hosts, keys and headers go to the user's config file, models to world.yaml", async () => {

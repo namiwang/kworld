@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "
 import { join, relative } from "node:path";
 import { parseDocument } from "yaml";
 import { checkWorld } from "../core/check.ts";
-import { viewEvent } from "../core/context.ts";
+import { showValue, viewEvent } from "../core/context.ts";
 import { listFiles } from "../core/files.ts";
 import { appendJournal, buildOrder, readJournal } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
@@ -210,13 +210,32 @@ export const labOps: Op[] = [
   {
     name: "journal",
     summary: "Show the world's journal: what was added and ingested, in order, by whom and with what result.",
-    args: [{ name: "limit", summary: "Show only the last N entries.", type: "number" }],
-    run(ctx, { limit }) {
+    args: [
+      { name: "limit", summary: "Show only the last N entries.", type: "number" },
+      { name: "id", summary: "Show one entry with the full exchange kept for it: what the model was sent and what it answered, call by call." },
+    ],
+    run(ctx, { limit, id }) {
       const all = readJournal(ctx.worldDir);
+      if (id) {
+        const entry = all.find((e) => e.id === id);
+        if (!entry) throw new KworldError("journal.not_found", `no journal entry "${id}"`, "`kworld journal` lists them.");
+        // The raw exchange is not committed with the world, so it can be missing on another computer.
+        const rawPath = entry.raw ? join(ctx.worldDir, entry.raw) : null;
+        return { ...entry, exchange: rawPath && existsSync(rawPath) ? JSON.parse(readFileSync(rawPath, "utf8")) : null };
+      }
       return limit ? all.slice(-Number(limit)) : all;
     },
     text: (r) =>
-      r.length
+      !Array.isArray(r)
+        ? [
+            `${r.at}  ${r.op}${r.kind ? ` ${r.kind}` : ""}  ${r.source ?? ""}${r.by ? `  by ${r.by}` : ""}${r.note ? `  (${r.note})` : ""}`,
+            ...(r.steps ?? []).map((s: any) => `    ${s.ok ? "ok  " : "FAIL"} ${s.step}: ${s.note}`),
+            ...(r.exchange?.exchanges ?? []).flatMap((x: any, i: number) => [`--- call ${i + 1}${x.step ? ` (${x.step})` : ""}: sent ---`, x.prompt, `--- call ${i + 1}: answered ---`, x.reply ?? `(no answer: ${x.error ?? "unknown"})`]),
+            r.exchange ? "" : "No full exchange is kept for this entry.",
+          ]
+            .filter(Boolean)
+            .join("\n")
+        : r.length
         ? r
             .map((e: any) =>
               [
@@ -270,8 +289,11 @@ export const labOps: Op[] = [
         const source = [...world.sources.values()].find((s) => s.file === file);
         const decisions = source ? world.decisions.filter((d) => d.source === source.id) : [];
         const mine = all.filter((d) => d.file === file);
-        const last = journal.filter((e) => e.op === "ingest" && e.file === file).pop();
+        const tries = journal.filter((e) => e.op === "ingest" && e.file === file);
+        const last = tries.at(-1);
         return {
+          attempts: tries.length,
+          failedAttempts: tries.filter((e) => e.note === "failed").length,
           n: i + 1,
           file,
           source: source?.id ?? null,
@@ -293,7 +315,7 @@ export const labOps: Op[] = [
       const pending = listFiles(join(ctx.worldDir, "sources"), ".txt")
         .map((f) => relative(join(ctx.worldDir, "sources"), f).replace(/\.txt$/, ""))
         .filter((id) => id.split("/").length === 2 && !have.has(join("claims", `${id}.yaml`)))
-        .map((id) => ({ id, path: join("sources", `${id}.txt`), chars: statSync(join(ctx.worldDir, "sources", `${id}.txt`)).size }));
+        .map((id) => ({ id, path: join("sources", `${id}.txt`), chars: statSync(join(ctx.worldDir, "sources", `${id}.txt`)).size, failed: journal.filter((e) => e.op === "ingest" && e.source === id && e.note === "failed").map((e) => e.id) }));
       return { steps, pending, totals: { entities: world.entities.size, claims: world.claims.length, events: world.events.length } };
     },
     text: (r) =>
@@ -320,6 +342,34 @@ export const labOps: Op[] = [
       const now = new Map(checkWorld(after).map((d) => [keyOf(d), d]));
       const serious = (d: Diagnostic) => d.severity !== "info";
       const totals = (w: World) => ({ entities: w.entities.size, claims: w.claims.length, events: w.events.length });
+      // What each claim of this source did to the world as it stood before the step.
+      const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+      const eventTitle = (id?: string) => (id ? after.events.find((e) => e.id === id)?.title : undefined);
+      const mine = source ? after.claims.filter((c) => c.source === source.id) : [];
+      const claims = mine.map((c) => {
+        // A fact that an event of this source started is a change of state: it may have ended what held before.
+        // Any other fact is a statement, compared with what the other sources state about the same thing.
+        const prior = before.entities.has(c.subject) ? before.claims.filter((p) => p.subject === c.subject && p.prop === c.prop && !p.startedBy) : null;
+        const effect = c.startedBy ? "event" : !prior ? "new entity" : !prior.length ? "new fact" : prior.some((p) => same(p.value, c.value)) ? "confirms" : after.registry.props.get(c.prop)?.many ? "adds" : "differs";
+        const replaced = c.startedBy ? after.claims.filter((p) => p.subject === c.subject && p.prop === c.prop && p.endedBy === c.startedBy) : [];
+        return {
+          subject: c.subject,
+          subjectName: after.entities.get(c.subject)?.names[0] ?? c.subject,
+          prop: c.prop,
+          value: c.value,
+          text: showValue(after, c.value),
+          effect,
+          ...(effect === "differs" || effect === "adds" ? { was: [...new Set(prior!.map((p) => showValue(after, p.value)))] } : {}),
+          ...(replaced.length ? { was: [...new Set(replaced.map((p) => showValue(after, p.value)))] } : {}),
+          ...(c.startedBy ? { byEvent: eventTitle(c.startedBy) } : {}),
+          quote: c.quote?.exact,
+        };
+      });
+      const myEvents = new Set(source ? after.events.filter((e) => e.source === source.id).map((e) => e.id) : []);
+      // Facts an event ended without putting another value in their place; the replaced ones are listed with what replaced them.
+      const ended = after.claims
+        .filter((c) => c.endedBy && myEvents.has(c.endedBy) && !mine.some((m) => m.startedBy === c.endedBy && m.subject === c.subject && m.prop === c.prop))
+        .map((c) => ({ subject: c.subject, subjectName: after.entities.get(c.subject)?.names[0] ?? c.subject, prop: c.prop, text: showValue(after, c.value), source: c.source, byEvent: eventTitle(c.endedBy) }));
       return {
         n: at,
         of: files.length,
@@ -331,8 +381,13 @@ export const labOps: Op[] = [
         names: source ? after.decisions.filter((d) => d.source === source.id) : [],
         newEntities: [...after.entities.values()].filter((e) => !before.entities.has(e.id)).map((e) => ({ id: e.id, name: e.names[0] ?? e.id, type: e.type })),
         events: source ? after.events.filter((e) => e.source === source.id).map((e) => viewEvent(after, e)) : [],
-        claims: source ? after.claims.filter((c) => c.source === source.id).length : 0,
+        claims: mine.length,
+        update: { claims, ended },
+        // Rules a model judges are part of the world's rules, but no step of the build runs them.
+        judges: [...after.registry.judges.values()].map((j) => ({ id: j.id, summary: j.summary })),
         diagnostics: {
+          // Everything the checker says about this step's own file.
+          own: [...now.values()].filter((d) => d.file === file && serious(d)),
           added: [...now].filter(([k, d]) => !was.has(k) && serious(d)).map(([, d]) => d),
           gone: [...was].filter(([k, d]) => !now.has(k) && serious(d)).map(([, d]) => d),
         },

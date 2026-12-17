@@ -9,52 +9,231 @@ const spendLine = (s) => {
   return `${n(s.input)} tokens in${s.cached ? ` (${n(s.cached)} cached)` : ""}, ${n(s.output)} out${s.reasoning ? ` (${n(s.reasoning)} thinking)` : ""}`;
 };
 
-// ---- Build: the world, one source at a time ----
+// ---- Build: how the world was made, one source at a time ----
+//
+// Every source goes through the same four stages, and the page shows them in that order:
+//   1 Source   the text or page that was read
+//   2 Extract  a model (or code, or a person) turns it into a claims file; errors may go back for a repair
+//   3 Check    the checker's verdict on that file
+//   4 Update   what the file changed in the world: names matched or created, facts added, confirmed or changed
+// A source can be tried several times. Each try is one journal entry; the last one that worked is the one in the world.
 
-views.build = async function build(selected) {
+const secs = (ms) => (ms ? `${(ms / 1000).toFixed(1)}s` : "");
+const clock = (at) => String(at ?? "").replace("T", " ").slice(0, 16);
+const failedTry = (j) => j.note === "failed" || (j.steps ?? []).some((s) => s.step === "failed");
+const more = (summary, body, open) => `<details${open ? " open" : ""}><summary>${summary}</summary>${body}</details>`;
+
+/** One stage of the pipeline. `state` is ok, bad, warn, wait or none (nothing known). */
+const stage = (n, name, state, head, body) =>
+  `<li class="stage is-${state}"><div class="stage-head"><span class="stage-n">${n}</span><b>${name}</b> <span class="stage-sum">${head}</span></div>${body ? `<div class="stage-body">${body}</div>` : ""}</li>`;
+
+/** Groups a journal entry's steps into model calls, each with the check that followed it. */
+function callsOf(steps) {
+  const calls = [];
+  const other = [];
+  for (const s of steps ?? []) {
+    if (s.step === "extract" || s.step === "repair") calls.push({ ...s, check: null, error: null });
+    else if (s.step === "check" && calls.length && !calls.at(-1).check) calls.at(-1).check = s;
+    else if (s.step === "failed") calls.push({ step: calls.length ? "repair" : "extract", ok: false, note: s.note, failed: true, check: null });
+    else other.push(s);
+  }
+  return { calls, other };
+}
+
+/** What a repair call was sent on top of the first message: the checker's findings on the previous reply. */
+const sentBack = (prompt) => {
+  const at = prompt.indexOf("## What the validator found in it");
+  return at < 0 ? null : prompt.slice(at).replace(/^## .*\n/, "").replace(/\n+Reply with the complete corrected file[\s\S]*$/, "").trim();
+};
+
+/**
+ * The four stages for one try of one source.
+ *   j     the journal entry of the try, or null when the file has none
+ *   s     the result of the `step` operation, or null when the source has no file in the world
+ *   kept  true when this try is the one the world's file comes from
+ *   x     the full exchange of the try (from `journal --id`), once it was asked for
+ *   live  true while the try is still going
+ */
+function pipelineHtml({ j, s, kept, x, live }) {
+  const steps = j?.steps ?? [];
+  const { calls, other } = callsOf(steps);
+  const note = (name) => other.find((o) => o.step === name)?.note;
+  const failed = j ? failedTry(j) : false;
+  const out = [];
+
+  // 1 Source
+  const src = s?.source;
+  const read = note("read") ?? note("fetch");
+  const added = s?.journal?.find((e) => e.op === "add");
+  out.push(
+    stage(
+      1,
+      "Source",
+      read || src ? "ok" : live ? "wait" : "none",
+      esc(read ?? (src ? `${src.kind ?? "source"} ${src.id}` : "waiting")),
+      src
+        ? `<div class="small muted">${esc(src.kind ?? "")}${src.title ? ` · ${esc(src.title)}` : ""}${src.text ? ` · <span class="mono">${esc(src.text)}</span>` : ""}${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.url)}</a>` : ""}${src.license ? ` · ${esc(src.license)}` : ""}${added ? ` · saved ${esc(clock(added.at))} by ${esc(added.by ?? "?")}` : ""}${kept ? ' · <a data-jump="stext">read the text below</a>' : ""}</div>`
+        : "",
+    ),
+  );
+
+  // 2 Extract
+  const told = (c, i) => {
+    const call = x?.exchanges?.[i];
+    if (!call) return "";
+    const back = c.step === "repair" ? sentBack(call.prompt) : null;
+    return `${back ? `<div class="small muted">Sent back to the model:</div><pre>${esc(back)}</pre>` : ""}
+      ${more(`What it was sent <span class="muted">${call.prompt.length.toLocaleString("en-US")} characters${i === 0 ? ", after the instructions" : ""}</span>`, `<pre>${esc(call.prompt)}</pre>`)}
+      ${call.reply === undefined ? `<div class="error small">No answer: ${esc(call.error ?? "the call failed")}</div>` : more(`What it answered <span class="muted">${call.reply.length.toLocaleString("en-US")} characters</span>`, `<pre>${esc(call.reply)}</pre>`)}
+      ${call.check?.findings?.length ? more(`What the checker found in this answer <span class="muted">${call.check.findings.length}</span>`, call.check.findings.map(diag).join("")) : ""}`;
+  };
+  const callRows = calls.map(
+    (c, i) => `<div class="call"><div><span class="${c.ok ? "ok" : "error"}">${c.ok ? "✓" : "✗"}</span> <b>Call ${i + 1}: ${c.step === "repair" ? "repair" : "extract"}</b> ${esc(c.note)} <span class="muted">${secs(c.ms)}</span></div>
+      ${c.check ? `<div class="small"><span class="${c.check.ok ? "ok" : "error"}">${c.check.ok ? "✓" : "✗"}</span> checked: ${esc(c.check.note)}${!c.check.ok && calls[i + 1] ? " → sent back for a repair" : ""}</div>` : ""}
+      ${told(c, i)}</div>`,
+  );
+  const who = j?.kind === "wiki" ? "by code, from the page's infobox and links" : j?.kind === "manual" ? `outside kworld, by ${esc(j.by ?? "someone")}` : j?.by ? `by ${esc(j.by)}` : "";
+  const usage = j?.model?.calls ? [`${j.model.calls} model call${j.model.calls > 1 ? "s" : ""}`, spendLine(j.model), secs(calls.reduce((t, c) => t + (c.ms ?? 0), 0))].filter(Boolean).join(", ") : "";
+  const extracted = steps.find((st) => st.step === "extract");
+  out.push(
+    stage(
+      2,
+      "Extract",
+      !j ? "none" : failed ? "bad" : calls.length || extracted ? "ok" : live ? "wait" : "none",
+      j ? [who, usage].filter(Boolean).join(" · ") || (live ? "waiting for the model…" : "") : `no record${src?.wasAttributedTo ? `; the file says it was made by ${esc(src.wasAttributedTo)}` : ""}`,
+      j
+        ? `${note("prepare") ? `<div class="small muted">Given to the model: the extraction instructions, this world's vocabulary, and ${esc(note("prepare"))}.</div>` : ""}
+          ${callRows.join("")}${live && !failed && (!calls.length || (calls.at(-1).check && !calls.at(-1).check.ok)) ? '<div class="call muted">Waiting for the model… a chapter can take minutes.</div>' : ""}
+          ${j.raw && !x ? `<div class="row" style="margin:6px 0 0"><button data-exchange="${esc(j.id)}">Show what was sent and answered</button><span class="small muted">kept in ${esc(j.raw)}</span></div>` : ""}
+          ${x?.system ? more(`The instructions every call starts with <span class="muted">${x.system.length.toLocaleString("en-US")} characters</span>`, `<pre>${esc(x.system)}</pre>`) : ""}
+          ${x === null ? '<div class="small muted">The full exchange of this try is not on this computer (journal/raw/ is not committed with the world).</div>' : ""}`
+        : '<div class="small muted">This file was written before the journal existed, or by hand. <span class="mono">kworld record</span> adds an entry for it.</div>',
+    ),
+  );
+
+  // 3 Check
+  const lastCheck = [...steps].reverse().find((st) => st.step === "check");
+  const judges = s?.judges?.length ? `<div class="small muted">Not run: ${s.judges.length} rule(s) judged by a model (${esc(s.judges.map((r) => r.id).join(", "))}). No step of the build runs them yet.</div>` : "";
+  if (kept && s) {
+    const own = s.diagnostics.own;
+    const errors = own.filter((d) => d.severity === "error").length;
+    const elsewhere = s.diagnostics.added.filter((d) => d.file !== s.file);
+    out.push(
+      stage(
+        3,
+        "Check",
+        errors ? "bad" : own.length ? "warn" : "ok",
+        `${errors ? `<span class="error">${errors} errors</span>` : "no errors"}, ${own.length - errors} warnings in this file${elsewhere.length ? `; ${elsewhere.length} new finding(s) elsewhere in the world` : ""}${s.diagnostics.gone.length ? `; ${s.diagnostics.gone.length} resolved` : ""}`,
+        `${own.map(diag).join("")}
+         ${elsewhere.length ? `<div class="small muted" style="margin-top:6px">New elsewhere, because of this step:</div>${elsewhere.map(diag).join("")}` : ""}
+         ${s.diagnostics.gone.length ? `<div class="small muted" style="margin-top:6px">Resolved by this step:</div>${s.diagnostics.gone.map(diag).join("")}` : ""}${judges}`,
+      ),
+    );
+  } else {
+    out.push(stage(3, "Check", lastCheck ? (lastCheck.ok ? "ok" : "bad") : live ? "wait" : "none", lastCheck ? esc(lastCheck.note) : failed ? "not reached" : live ? "waiting" : "no record", ""));
+  }
+
+  // 4 Update
+  if (kept && s) {
+    const count = (how) => s.names.filter((d) => d.how === how).length;
+    const delta = (name) => `${s.after[name] - s.before[name] >= 0 ? "+" : ""}${s.after[name] - s.before[name]} ${name} <span class="muted">(${s.before[name]} → ${s.after[name]})</span>`;
+    const by = (effect) => s.update.claims.filter((c) => c.effect === effect);
+    const claimRow = (c) => `<tr><td>${entityLink(c.subject, c.subjectName)}</td><td class="mono small">${esc(c.prop)}</td>
+      <td>${c.effect === "event" && c.was ? `<span class="muted">${esc(c.was.join(", "))} →</span> ` : ""}${valueCell(c)}${c.was && c.effect !== "event" ? ` <span class="small muted">${c.effect === "adds" ? "besides" : "others say"}: ${esc(c.was.join(", "))}</span>` : ""}</td>
+      <td class="small muted">${c.byEvent ? `by event: ${esc(c.byEvent)}` : esc(c.quote ?? "")}</td></tr>`;
+    const group = (effect, title, open) => (by(effect).length ? more(`${by(effect).length} ${title}`, `<table>${by(effect).map(claimRow).join("")}</table>`, open) : "");
+    const nameRow = (d) => `<tr><td>${esc(d.key)}</td><td>${entityLink(d.entity)}</td><td class="small ${d.how === "ambiguous name" ? "warning" : "muted"}">${esc(d.how)}${d.detail ? `: ${esc(d.detail)}` : ""}</td></tr>`;
+    out.push(
+      stage(
+        4,
+        "Update",
+        "ok",
+        `${delta("entities")}, ${delta("claims")}, ${delta("events")}`,
+        `<h3>Names (${s.names.length})</h3>
+         <div>${count("new entity")} became new entities, ${count("matched by name")} matched an entity already in the world by name, ${count("explicit id")} by explicit id${count("ambiguous name") ? `, <span class="warning">${count("ambiguous name")} unclear</span>` : ""}</div>
+         ${s.newEntities.length ? more(`${s.newEntities.length} new entities`, `<div class="small">${s.newEntities.map((e) => `${entityLink(e.id, e.name)} <span class="muted">${esc(e.type)}</span>`).join(" · ")}</div>`) : ""}
+         ${s.names.length ? more("How each name was matched", `<table>${[...s.names].sort((a, b) => Number(b.how === "ambiguous name") - Number(a.how === "ambiguous name")).map(nameRow).join("")}</table>`, count("ambiguous name") > 0) : ""}
+         <h3>Facts (${s.update.claims.length})</h3>
+         ${s.update.claims.length ? "" : '<div class="muted">This source states no facts.</div>'}
+         ${group("differs", "differ from what another source states", true)}
+         ${group("event", "changes of state made by this source's events", true)}
+         ${s.update.ended.length ? more(`${s.update.ended.length} earlier facts ended by this source's events, with nothing in their place`, `<table>${s.update.ended.map((c) => `<tr><td>${entityLink(c.subject, c.subjectName)}</td><td class="mono small">${esc(c.prop)}</td><td>${esc(c.text)}</td><td class="small muted">ended by: ${esc(c.byEvent ?? "")}</td></tr>`).join("")}</table>`, true) : ""}
+         ${group("adds", "add a value to what other sources state")}
+         ${group("confirms", "repeat what another source already states")}
+         ${group("new fact", "new statements about entities already in the world")}
+         ${group("new entity", "statements about entities this source introduced")}
+         <h3>Events (${s.events.length})</h3>
+         ${s.events.length ? more("In timeline order", `<table>${s.events.map((e) => `<tr><td class="small">${esc(e.date)}${e.inferred ? ' <span class="muted">about</span>' : ""}</td><td>${esc(e.title)}${e.effects.length ? `<div class="small muted">→ ${esc(e.effects.join("; "))}</div>` : ""}</td></tr>`).join("")}</table>`) : '<div class="muted">This source tells no events.</div>'}`,
+      ),
+    );
+  } else {
+    out.push(stage(4, "Update", live ? "wait" : "none", live ? "waiting" : failed ? "nothing was written: the world stayed as it was" : "this try's file was replaced by a later one, so nothing of it is in the world", ""));
+  }
+  return `<ol class="pipe">${out.join("")}</ol>`;
+}
+
+/** The buttons that pick one try of a source, newest first. */
+const triesHtml = (tries, picked, keptId) =>
+  tries.length > 1
+    ? `<div class="row small">Tries <span class="seg">${[...tries].reverse().map((j) => `<button data-try="${esc(j.id)}" class="${j.id === picked ? "on" : ""}" title="${esc(j.by ?? "")}">${esc(clock(j.at).slice(5))} ${failedTry(j) ? "failed" : j.id === keptId ? "in the world" : "replaced"}</button>`).join("")}</span></div>`
+    : "";
+
+views.build = async function build(selected, tryId) {
   const b = await op("steps");
   const pick = typeof selected === "number" ? b.steps.find((s) => s.n === selected) : b.steps.find((s) => s.source === selected || String(s.n) === selected);
   main.innerHTML = h`<div class="cols">
     <div class="panel">
-      <h2>Build <span class="muted small">${b.totals.entities} entities, ${b.totals.claims} claims, ${b.totals.events} events</span></h2>
-      <p class="small muted">The sources of this world, in the order they were added. Pick one to see what it changed.</p>
+      <h2>Sources <span class="muted small">in the order they were added</span></h2>
       <div class="list steps" id="steps">${b.steps.map(
         (s) => `<div data-step="${s.n}" class="${pick?.n === s.n ? "on" : ""}"><span class="muted">${s.n}.</span> ${esc(s.title)}
-          <div class="small muted">+${s.newEntities} entities, ${s.claims} claims, ${s.events} events${s.errors ? ` <span class="error">${s.errors}E</span>` : ""}${s.warnings ? ` <span class="warning">${s.warnings}W</span>` : ""}${s.journalled ? "" : ' <span class="tag" title="Written before the journal existed, or by hand">no journal</span>'}</div></div>`,
+          <div class="small muted">+${s.newEntities} entities, ${s.claims} claims, ${s.events} events${s.errors ? ` <span class="error">${s.errors}E</span>` : ""}${s.warnings ? ` <span class="warning">${s.warnings}W</span>` : ""}${s.attempts > 1 ? ` · ${s.attempts} tries${s.failedAttempts ? `, <span class="error">${s.failedAttempts} failed</span>` : ""}` : ""}${s.journalled ? "" : ' <span class="tag" title="Written before the journal existed, or by hand">no record</span>'}</div></div>`,
       )}${b.steps.length ? "" : '<div class="muted">Nothing yet. Add a first source below.</div>'}</div>
+      ${b.pending.length ? `<h3>Saved, not in the world yet</h3>${b.pending.map((p) => `<div class="row small" style="margin:4px 0"><span class="mono">${esc(p.id)}</span> <span class="muted">${p.chars} bytes</span> <button data-extract="${esc(p.id)}">Extract</button>${p.failed.length ? `<a class="error" data-failed="${esc(p.failed.at(-1))}">${p.failed.length} failed ${p.failed.length > 1 ? "tries" : "try"}</a>` : ""}</div>`).join("")}` : ""}
 
-      <h3>Add a text</h3>
-      <div class="row"><input id="t-work" placeholder="work, e.g. mynovel" style="flex:1" /><input id="t-name" placeholder="part, e.g. 001" style="width:90px" /></div>
-      <textarea id="t-text" rows="5" placeholder="Paste a chapter, a story, any prose."></textarea>
-      <div class="row"><button class="primary" id="t-extract">Save and extract</button><button id="t-save">Save only</button></div>
-      ${b.pending.length ? `<div class="small">Saved, not extracted yet:${b.pending.map((p) => `<div class="row" style="margin:4px 0"><span class="mono">${esc(p.id)}</span> <span class="muted">${p.chars} bytes</span> <button data-extract="${esc(p.id)}">Extract</button></div>`).join("")}</div>` : ""}
-      <p class="small muted">Extraction is done by the ingest model (see Models) and costs tokens.</p>
-
-      <h3>Add wiki pages</h3>
-      <div class="row"><input id="titles" placeholder="Page titles, separated by ;" style="flex:1" /><button id="ingest">Ingest</button></div>
-      <div class="row"><button id="reextract">Re-extract saved pages</button></div>
+      <details${b.steps.length ? "" : " open"}><summary><b>Add a text</b></summary>
+        <div class="row" style="margin-top:8px"><input id="t-work" placeholder="work, e.g. mynovel" style="flex:1" /><input id="t-name" placeholder="part, e.g. 001" style="width:90px" /></div>
+        <textarea id="t-text" rows="5" placeholder="Paste a chapter, a story, any prose."></textarea>
+        <div class="row"><button class="primary" id="t-extract">Save and extract</button><button id="t-save">Save only</button></div>
+        <p class="small muted">Extraction is done by the ingest model (Settings) and uses tokens.</p></details>
+      <details><summary><b>Add wiki pages</b></summary>
+        <div class="row" style="margin-top:8px"><input id="titles" placeholder="Page titles, separated by ;" style="flex:1" /><button id="ingest">Ingest</button></div>
+        <div class="row"><button id="reextract">Re-extract saved pages</button></div></details>
       <div id="progress" class="small"></div>
     </div>
-    <div id="detail" class="muted">${b.steps.length ? "Pick a step." : "This world is empty."}</div></div>`;
+    <div id="detail" class="muted">${b.steps.length ? "Pick a source to see how it was read, extracted, checked and merged into the world." : "This world is empty."}</div></div>`;
 
   const progress = byId("progress");
-  const line = (html) => {
-    progress.innerHTML += `<div>${html}</div>`;
-  };
+  const report = (r) =>
+    r.pages.map((p) => (p.error ? `<div class="error">${esc(p.title)}: ${esc(p.error)}${p.model ? ` Used: ${spendLine(p.model)}.` : ""}</div>` : `<div><b>${esc(p.title)}</b>: ${p.claims} claims, ${p.events} events${p.model ? `, ${p.attempts} model call(s), ${spendLine(p.model)}` : ""}</div>`)).join("") + r.diagnostics.map(diag).join("");
+  // After an ingest: draw the page again on the new step, and keep what was reported.
   const finish = (r) => {
-    progress.innerHTML += r.pages.map((p) => (p.error ? `<div class="error">${esc(p.title)}: ${esc(p.error)}${p.model ? ` Used: ${spendLine(p.model)}.` : ""}</div>` : `<div><b>${esc(p.title)}</b>: ${p.claims} claims, ${p.events} events${p.model ? `, ${p.attempts} attempt(s), ${spendLine(p.model)}` : ""}</div>`)).join("") + r.diagnostics.map(diag).join("");
-    // Show the new step, and keep what was reported here on screen.
+    const html = report(r);
     const done = r.pages.find((p) => p.source);
-    const report = progress.innerHTML;
-    if (done) views.build(done.source).then(() => (byId("progress").innerHTML = report));
+    if (done) views.build(done.source).then(() => (byId("progress").innerHTML = html));
+    else views.build().then(() => (byId("progress").innerHTML = html));
+    drawStats();
   };
+  // A text ingest is watched live: the same four stages, filled in as the steps come.
   const extract = (targets) => {
     progress.innerHTML = "";
+    const live = { target: targets[0], steps: [] };
+    const draw = () => {
+      const detail = byId("detail");
+      detail.className = "";
+      detail.innerHTML = `<div class="panel"><h2>Extracting ${esc(live.target)} <span class="muted small">live</span></h2>${pipelineHtml({ j: { kind: "text", steps: live.steps }, s: null, kept: false, live: true })}</div>`;
+    };
+    draw();
     stream("ingest", { kind: "text", targets: targets.join(";") }, {
-      source: (d) => line(`<b>${esc(d.target)}</b>`),
-      step: (d) => line(`<span class="${d.ok ? "ok" : "error"}">${d.ok ? "ok" : "failed"}</span> ${esc(d.step)}: ${esc(d.note)}${d.ms ? ` <span class="muted">${(d.ms / 1000).toFixed(1)}s</span>` : ""}`),
+      source: (d) => {
+        Object.assign(live, { target: d.target, steps: [] });
+        draw();
+      },
+      step: (d) => {
+        live.steps.push(d);
+        draw();
+      },
       done: finish,
-      failed: (e) => line(showError(e)),
+      failed: (e) => (progress.innerHTML = showError(e)),
     });
   };
   const save = async () => {
@@ -73,25 +252,28 @@ views.build = async function build(selected) {
   const wiki = (input) =>
     guard(async () => {
       progress.innerHTML = "Working…";
-      const r = await op("ingest", input);
-      progress.innerHTML = "";
-      finish(r);
+      finish(await op("ingest", input));
     })();
   byId("ingest").onclick = () => wiki({ kind: "wiki", targets: byId("titles").value.split(";").map((t) => t.trim()).filter(Boolean) });
   byId("reextract").onclick = () => wiki({ kind: "wiki", offline: true });
   main.onclick = (ev) => {
-    const el = ev.target.closest?.("[data-step],[data-extract]");
+    const el = ev.target.closest?.("[data-step],[data-extract],[data-failed],[data-jump]");
     if (!el) return;
-    if (el.dataset.extract) extract([el.dataset.extract]);
+    if (el.dataset.jump) byId(el.dataset.jump)?.scrollIntoView({ block: "start", behavior: "smooth" });
+    else if (el.dataset.extract) extract([el.dataset.extract]);
+    else if (el.dataset.failed) tryDetail(el.dataset.failed);
     else {
       for (const d of document.querySelectorAll("#steps [data-step]")) d.classList.toggle("on", d === el);
       stepDetail(Number(el.dataset.step));
     }
   };
-  if (pick) await stepDetail(pick.n);
+  for (const d of document.querySelectorAll("#steps .on")) d.scrollIntoView({ block: "nearest" });
+  if (pick) await stepDetail(pick.n, tryId);
+  else if (tryId) await tryDetail(tryId);
 };
 
-async function stepDetail(n) {
+/** One source in the world: its tries, the four stages of the picked one, then the text next to what was extracted. */
+async function stepDetail(n, tryId) {
   const detail = byId("detail");
   let s;
   try {
@@ -100,34 +282,80 @@ async function stepDetail(n) {
     detail.innerHTML = showError(e);
     return;
   }
-  setAddress("build", s.source?.id ?? String(n));
-  const count = (how) => s.names.filter((d) => d.how === how).length;
-  const delta = (name) => `<span class="stat"><b>${s.after[name] - s.before[name] >= 0 ? "+" : ""}${s.after[name] - s.before[name]}</b>${name} <span class="muted small">${s.before[name]} → ${s.after[name]}</span></span>`;
+  const tries = s.journal.filter((j) => j.op === "ingest");
+  // The world's file comes from the last try that was not a failure.
+  const keptId = [...tries].reverse().find((j) => !failedTry(j))?.id ?? null;
+  const state = { picked: tries.some((j) => j.id === tryId) ? tryId : keptId, exchanges: new Map() };
   detail.className = "";
   detail.innerHTML = h`<div class="panel" style="margin-bottom:16px">
-      <h2>Step ${s.n} of ${s.of}: ${esc(s.source?.title ?? s.file)} <span class="mono muted small">${esc(s.file)}</span></h2>
-      <p>${delta("entities")}${delta("claims")}${delta("events")}</p>
-      <h3>Names in this source (${s.names.length})</h3>
-      <div>${count("new entity")} new, ${count("matched by name")} matched an entity already in the world by name, ${count("explicit id")} by explicit id${count("ambiguous name") ? `, <span class="warning">${count("ambiguous name")} unclear</span>` : ""}</div>
-      ${s.newEntities.length ? `<div class="small" style="margin-top:4px">New: ${s.newEntities.slice(0, 80).map((e) => `${entityLink(e.id, e.name)} <span class="muted">${esc(e.type)}</span>`).join(" · ")}${s.newEntities.length > 80 ? ` and ${s.newEntities.length - 80} more` : ""}</div>` : ""}
-      <h3>Checks after this step</h3>
-      ${s.diagnostics.added.length ? `<div class="small muted">New with this step:</div>${s.diagnostics.added.map(diag).join("")}` : '<div class="muted">Nothing new was reported.</div>'}
-      ${s.diagnostics.gone.length ? `<div class="small muted" style="margin-top:6px">Resolved by this step:</div>${s.diagnostics.gone.map(diag).join("")}` : ""}
-      <h3>How it was done</h3>
-      ${
-        s.journal.length
-          ? s.journal
-              .map(
-                (j) => `<div class="journal"><div><b>${esc(j.op)}${j.kind ? ` · ${esc(j.kind)}` : ""}</b> <span class="muted">${esc(j.at)}${j.by ? ` · by ${esc(j.by)}` : ""}${j.note ? ` · ${esc(j.note)}` : ""}</span></div>
-            ${(j.steps ?? []).map((st) => `<div class="small"><span class="${st.ok ? "ok" : "error"}">${st.ok ? "ok" : "failed"}</span> <b>${esc(st.step)}</b> ${esc(st.note)}${st.ms ? ` <span class="muted">${(st.ms / 1000).toFixed(1)}s</span>` : ""}</div>`).join("")}
-            ${j.model?.calls ? `<div class="small muted">${j.model.calls} model call(s), ${spendLine(j.model)}${j.raw ? ` · full exchange in ${esc(j.raw)}` : ""}</div>` : ""}</div>`,
-              )
-              .join("")
-          : `<div class="muted">No journal entry: this file was written before the journal existed, or by hand${s.source?.wasAttributedTo ? ` (${esc(s.source.wasAttributedTo)})` : ""}.</div>`
-      }
-    </div><div id="srcdetail"></div>`;
+      <h2>Source ${s.n} of ${s.of}: ${esc(s.source?.title ?? s.file)} <span class="mono muted small">${esc(s.file)}</span></h2>
+      <div id="tries"></div><div id="trace"></div></div><div id="srcdetail"></div>`;
+  const draw = () => {
+    const j = tries.find((t) => t.id === state.picked) ?? null;
+    setAddress("build", s.source?.id ?? String(n), j && j.id !== keptId ? j.id : undefined);
+    byId("tries").innerHTML = triesHtml(tries, state.picked, keptId);
+    byId("trace").innerHTML = pipelineHtml({ j, s, kept: !j || j.id === keptId, x: j ? state.exchanges.get(j.id) : undefined });
+  };
+  const pickTry = (ev) => {
+    const el = ev.target.closest?.("[data-try],[data-exchange]");
+    if (!el) return;
+    if (el.dataset.try) {
+      state.picked = el.dataset.try;
+      draw();
+    } else {
+      op("journal", { id: el.dataset.exchange }).then(
+        (r) => (state.exchanges.set(r.id, r.exchange), draw()),
+        (e) => (byId("trace").innerHTML += showError(e)),
+      );
+    }
+  };
+  byId("tries").onclick = pickTry;
+  byId("trace").onclick = pickTry;
+  draw();
   if (s.source) await sourceDetail(s.source.id, byId("srcdetail"));
 }
+
+/** A try whose source has no file in the world (every try of it failed): the stages as far as they got. */
+async function tryDetail(id) {
+  const detail = byId("detail");
+  try {
+    const j = await op("journal", { id });
+    setAddress("build", j.source, j.id);
+    detail.className = "";
+    detail.innerHTML = `<div class="panel"><h2>${esc(j.source ?? j.id)} <span class="muted small">${esc(clock(j.at))} · not in the world</span></h2>${pipelineHtml({ j, s: null, kept: false, x: j.exchange })}</div>`;
+  } catch (e) {
+    detail.innerHTML = showError(e);
+  }
+}
+
+// ---- Activity: everything that was done to this world, newest first ----
+
+views.activity = async function activity() {
+  const all = await op("journal");
+  const what = { new: "world created", add: "text saved", ingest: "ingest", remove: "removed" };
+  const total = all.reduce((t, j) => (j.model ? { calls: t.calls + j.model.calls, input: t.input + j.model.input, output: t.output + j.model.output, cached: t.cached + (j.model.cached ?? 0), reasoning: t.reasoning + (j.model.reasoning ?? 0) } : t), { calls: 0, input: 0, output: 0, cached: 0, reasoning: 0 });
+  const took = (j) => secs((j.steps ?? []).reduce((t, s) => t + (s.ms ?? 0), 0));
+  main.innerHTML = h`<div class="panel"><h2>Activity <span class="muted small">${all.length} journal entries${total.calls ? ` · ${total.calls} model calls, ${spendLine(total)}` : ""}</span></h2>
+    <p class="small muted">Every source saved and every try at ingesting one, with the tries that failed. Open one to see its stages. Files made outside kworld appear here only after <span class="mono">kworld record</span>.</p>
+    ${
+      all.length
+        ? `<table><tr><th>When</th><th>What</th><th>Source</th><th>By</th><th>Outcome</th><th>Model use</th><th>Took</th></tr>${[...all]
+            .reverse()
+            .map(
+              (j) => `<tr><td class="small mono">${esc(clock(j.at))}</td><td>${esc(what[j.op] ?? j.op)}${j.kind ? ` <span class="tag">${esc(j.kind)}</span>` : ""}</td>
+              <td>${j.source ? (j.op === "ingest" ? `<a data-open="${esc(j.source)}" data-id="${esc(j.id)}" class="mono small">${esc(j.source)}</a>` : `<span class="mono small">${esc(j.source)}</span>`) : ""}</td>
+              <td class="small">${esc(j.by ?? "")}</td>
+              <td class="small">${j.op !== "ingest" ? `<span class="muted">${esc(j.note ?? "")}</span>` : failedTry(j) ? `<span class="error">failed</span> <span class="muted">${esc((j.steps ?? []).find((s) => s.step === "failed")?.note ?? "")}</span>` : j.result ? `${j.result.entities} names, ${j.result.claims} claims, ${j.result.events} events${j.result.errors ? `, <span class="error">${j.result.errors} errors</span>` : ""}${j.result.warnings ? `, <span class="warning">${j.result.warnings} warnings</span>` : ""}${j.note ? ` <span class="muted">${esc(j.note)}</span>` : ""}` : ""}</td>
+              <td class="small muted">${j.model?.calls ? `${j.model.calls} call${j.model.calls > 1 ? "s" : ""}, ${spendLine(j.model)}` : ""}</td><td class="small muted">${took(j)}</td></tr>`,
+            )
+            .join("")}</table>`
+        : '<p class="muted">The journal is empty: nothing was added through kworld yet.</p>'
+    }</div>`;
+  main.onclick = (ev) => {
+    const el = ev.target.closest?.("[data-open]");
+    if (el) show("build", el.dataset.open, el.dataset.id);
+  };
+};
 
 // ---- Run: map, chart, and every decision ----
 
@@ -512,6 +740,6 @@ async function initWorlds() {
 
 // ---- boot ----
 initWorlds();
-const [tab, arg, view] = (here?.hash.slice(1) ?? "").split("/").map(decodeURIComponent);
-if (["wiki", "graph", "data"].includes(view)) ui.view = view;
-show(views[tab] ? tab : "overview", arg || undefined);
+const [tab, arg, third] = (here?.hash.slice(1) ?? "").split("/").map(decodeURIComponent);
+if (["wiki", "graph", "data"].includes(third)) ui.view = third;
+show(tab, arg || undefined, third || undefined);

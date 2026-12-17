@@ -128,7 +128,7 @@ textarea { font: inherit; color: var(--text); background: var(--panel); border: 
 button:disabled { opacity: 0.4; cursor: default; }
 header select { max-width: 220px; }
 pre { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; max-height: 40vh; overflow: auto; }
-.steps { max-height: 44vh; }
+.steps { max-height: 62vh; }
 .journal { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .dec { border-bottom: 1px solid var(--line); padding: 4px 0; }
 .dec summary { cursor: pointer; overflow-wrap: anywhere; }
@@ -157,3 +157,34 @@ polyline.s0 { stroke: var(--s0); } polyline.s1 { stroke: var(--s1); } polyline.s
 polyline.s4 { stroke: var(--s4); } polyline.s5 { stroke: var(--s5); } polyline.s6 { stroke: var(--s6); } polyline.s7 { stroke: var(--s7); }
 .swatch.s0 { background: var(--s0); } .swatch.s1 { background: var(--s1); } .swatch.s2 { background: var(--s2); } .swatch.s3 { background: var(--s3); }
 .swatch.s4 { background: var(--s4); } .swatch.s5 { background: var(--s5); } .swatch.s6 { background: var(--s6); } .swatch.s7 { background: var(--s7); }
+
+/* Pages in groups: the groups sit in the header, the pages of the open group in a row below it. */
+#groups button { font-weight: 600; padding: 3px 14px; }
+#world-stats { margin-left: auto; white-space: nowrap; }
+#world-stats a { color: inherit; }
+.subnav { padding: 6px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.subnav:empty { display: none; }
+.subnav button { border-radius: 0; border-width: 0 0 2px; padding: 2px 4px; margin-right: 14px; color: var(--muted); }
+.subnav button.on { color: var(--text); border-color: var(--accent); }
+.about { margin-bottom: 12px; }
+
+/* Build: the four stages of one try, top to bottom, joined by a line. */
+.pipe { list-style: none; margin: 8px 0 0; padding: 0; }
+.stage { position: relative; padding: 0 0 14px 34px; }
+.stage::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: var(--line); }
+.stage:last-child::before { display: none; }
+.stage-n { position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.stage.is-ok .stage-n { border-color: var(--ok); color: var(--ok); }
+.stage.is-bad .stage-n { border-color: var(--error); color: var(--error); }
+.stage.is-warn .stage-n { border-color: var(--warning); color: var(--warning); }
+.stage.is-wait .stage-n { border-style: dashed; }
+.stage.is-none { color: var(--muted); }
+.stage-head { line-height: 24px; overflow-wrap: anywhere; }
+.stage-sum { color: var(--muted); margin-left: 6px; }
+.stage-body { margin-top: 4px; }
+.stage-body h3 { margin-top: 12px; }
+.stage-body details { margin: 4px 0; }
+.stage-body summary { cursor: pointer; }
+.stage-body details > table, .stage-body details > div { margin: 4px 0 8px 14px; width: calc(100% - 14px); }
+.call { border-left: 2px solid var(--line); padding: 2px 0 2px 10px; margin: 6px 0; overflow-wrap: anywhere; }
+details > summary { cursor: pointer; }

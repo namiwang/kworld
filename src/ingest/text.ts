@@ -13,6 +13,7 @@ import { FORMAT_VERSION, listFiles } from "../core/files.ts";
 import { appendJournal, type JournalEntry, type JournalStep } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
+import type { Usage } from "../llm/config.ts";
 import { effortFor, modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
 
 const SKILL = join(import.meta.dir, "..", "..", "skills", "ingest-chapter", "SKILL.md");
@@ -21,6 +22,19 @@ export interface TextIngestOptions {
   /** How many times errors may be sent back for a corrected file. */
   repairs?: number;
   onStep?: (step: JournalStep) => void;
+}
+
+/** One model call of an ingest, as kept in journal/raw/. */
+export interface CallRecord {
+  step: "extract" | "repair";
+  model: string;
+  prompt: string;
+  reply?: string;
+  usage?: Usage;
+  ms?: number;
+  error?: string;
+  /** What the checker found in the file written from this reply. */
+  check?: { errors: number; warnings: number; counts: { entities: number; claims: number; events: number }; findings: Diagnostic[] };
 }
 
 export interface TextIngestResult {
@@ -115,13 +129,15 @@ const yamlOf = (reply: string) => (reply.match(/```ya?ml\s*\n([\s\S]*?)\n```/)?.
 export async function ingestText(worldDir: string, target: string, client: LlmClient, opts: TextIngestOptions = {}): Promise<TextIngestResult> {
   const at = locateText(worldDir, target);
   const steps: JournalStep[] = [];
-  const exchanges: { prompt: string; reply: string; model: string }[] = [];
+  // One record per model call, kept in the journal's raw file: what was sent, what came back, and what the checker
+  // made of it. A call that failed has an `error` and no reply.
+  const exchanges: CallRecord[] = [];
   const say = (step: string, ok: boolean, note: string, ms?: number) => {
     const s: JournalStep = { step, ok, note, ...(ms === undefined ? {} : { ms }) };
     steps.push(s);
     opts.onStep?.(s);
   };
-  const llm = withBudget(client, {}, (req, reply) => exchanges.push({ prompt: req.prompt, reply: reply.text, model: reply.model }));
+  const llm = withBudget(client, {});
 
   const text = readFileSync(join(worldDir, at.textPath), "utf8");
   say("read", true, `${at.textPath}: ${text.length} characters`);
@@ -150,8 +166,11 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
     while (attempts < maxAttempts) {
       attempts++;
       const started = Date.now();
+      const call: CallRecord = { step: attempts === 1 ? "extract" : "repair", model, prompt };
+      exchanges.push(call);
       const reply = await llm.complete({ role: "ingest", model, effort, system, prompt });
       answeredBy = reply.model;
+      Object.assign(call, { model: reply.model, reply: reply.text, usage: reply.usage, ms: Date.now() - started });
       say(attempts === 1 ? "extract" : "repair", true, `${reply.model} answered: ${spendText(reply.usage)}`, Date.now() - started);
 
       // Write the reply as the claims file, with the header fields kworld is responsible for.
@@ -176,6 +195,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
         events: world.events.filter((e) => e.source === at.id).length,
       };
       say("check", !errors.length, errors.length ? `${errors.length} errors, ${found.length - errors.length} warnings` : `no errors, ${found.length} warnings; ${counts.entities} names, ${counts.claims} claims, ${counts.events} events`);
+      call.check = { errors: errors.length, warnings: found.length - errors.length, counts, findings: found };
       if (!errors.length) break;
       if (attempts < maxAttempts) {
         prompt = [
@@ -195,9 +215,11 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
     }
   } catch (e) {
     say("failed", false, e instanceof KworldError ? `${e.code}: ${e.message}` : String(e));
+    const open = exchanges.at(-1);
+    if (open && open.reply === undefined) open.error = e instanceof KworldError ? `${e.code}: ${e.message}` : String(e);
     // A call that failed leaves the world as it was.
     if (!written && previous !== null) writeFileSync(claimsAbs, previous);
-    const journal = appendJournal(worldDir, { op: "ingest", kind: "text", source: at.id, file: at.claimsPath, by: answeredBy, steps, model: { ...llm.spend }, note: "failed" }, { system, exchanges });
+    const journal = appendJournal(worldDir, { op: "ingest", kind: "text", source: at.id, file: at.claimsPath, by: answeredBy, steps, model: { ...llm.spend }, note: "failed" }, { system, effort: effort ?? null, exchanges });
     if (e instanceof KworldError) throw Object.assign(e, { journal: journal.id, model: { ...llm.spend } });
     throw e;
   }
@@ -216,7 +238,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
       model: { ...llm.spend },
       ...(previous !== null ? { note: "replaced an earlier extraction of this source" } : {}),
     },
-    { system, exchanges },
+    { system, effort: effort ?? null, exchanges },
   );
   return { ok: !errors, source: at.id, file: at.claimsPath, attempts, steps, diagnostics: found, counts, model: { ...llm.spend }, journal };
 }

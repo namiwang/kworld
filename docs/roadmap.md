@@ -98,7 +98,8 @@ Looked at and not adopted for v1: RDF, OWL and SHACL; CIDOC-CRM and GOLEM; a JSO
 
 - HTTP API for queries, operations and an event stream.
 - A web console, plain in looks, that is a lab for the whole toolkit and not only a viewer. Everything it does is an operation that the CLI and the API also have:
-  - start from an empty world and add sources one at a time; for each step see what was extracted, how names were matched, which checks appeared, and how the extraction was done;
+  - the first page is the world itself, drawn as a graph; the pages are grouped as World, Build, Run and Settings;
+  - start from an empty world and add sources one at a time; each source is shown as four stages (source, extract, check, update) with every model call, every try, and what the source changed in the world;
   - a journal in the world records these steps; full model input and output stay out of git;
   - bring your own model host and key: any number of providers (name, protocol, base URL, key, headers) live outside worlds; models and thinking effort are chosen per role;
   - run the checker and read diagnostics;

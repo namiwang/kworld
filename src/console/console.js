@@ -47,31 +47,18 @@ const sourceLink = (id) => `<a data-source="${esc(id)}" class="mono small">${esc
 const valueCell = (c) => (c.value && typeof c.value === "object" ? entityLink(c.value.ref, c.text) : esc(c.text));
 
 const views = {
-  async overview() {
-    const o = await op("overview");
-    document.getElementById("world-name").textContent = o.name;
-    main.innerHTML = h`<div class="panel"><h2>${esc(o.name)} <span class="muted mono">${esc(o.id)}</span></h2>
-      <p>${esc(o.summary)}</p>
-      <p><span class="stat"><b>${o.totals.sources}</b>sources</span><span class="stat"><b>${o.totals.entities}</b>entities</span>
-         <span class="stat"><b>${o.totals.claims}</b>claims</span><span class="stat"><b>${o.totals.events}</b>events</span></p>
-      <table>
-        <tr><th>Entities</th><td>${esc(Object.entries(o.entitiesByType).map(([k, v]) => `${v} ${k}`).join(", "))}</td></tr>
-        <tr><th>Timeline</th><td>${o.timeline ? `${esc(o.timeline.from)} to ${esc(o.timeline.to)}` : "empty"}</td></tr>
-        <tr><th>Checks</th><td>${tally(o.counts)}</td></tr>
-        <tr><th>Packs</th><td>${esc(o.packs.join(", "))}</td></tr>
-        <tr><th>Calendars</th><td>${esc(o.calendars.join(", "))}</td></tr>
-        <tr><th>Run</th><td class="mono">${esc(JSON.stringify(o.run))}</td></tr>
-        <tr><th>Models</th><td class="mono">${esc(JSON.stringify(o.models))} <span class="muted">(not called in this version)</span></td></tr>
-        <tr><th>Licence</th><td>${esc(o.license)}</td></tr>
-      </table></div>`;
-  },
-
-  async entities(selected) {
-    const list = await op("list");
-    const types = [...new Set(list.map((e) => e.type))].sort();
-    main.innerHTML = h`<div class="cols">
-      <div class="panel"><h2>Entities</h2>
-        <div class="row"><input id="q" placeholder="Search names" style="flex:1" /><select id="type"><option value="">All</option>${types.map((t) => `<option>${esc(t)}</option>`)}</select></div>
+  // The first page: the world drawn as a graph, with its entities to pick from. What the old overview page
+  // listed sits in one line above it, and the counts are in the page header on every page.
+  async world(selected) {
+    const [list, o] = await Promise.all([op("list"), op("overview")]);
+    const types = Object.entries(o.entitiesByType).sort((a, b) => b[1] - a[1]);
+    main.innerHTML = h`<div class="about">
+        <div>${o.summary ? esc(o.summary) : '<span class="muted">This world has no summary.</span>'}</div>
+        <div class="small muted">${o.timeline ? `Events from ${esc(o.timeline.from)} to ${esc(o.timeline.to)}` : "No events yet"}
+          · packs ${esc(o.packs.join(", ") || "none")} · calendars ${esc(o.calendars.join(", ") || "none")}${o.license ? ` · ${esc(o.license)}` : ""} · <span class="mono">${esc(o.id)}</span></div></div>
+      <div class="cols">
+      <div class="panel"><h2>Entities <span class="muted small">${list.length}</span></h2>
+        <div class="row"><input id="q" placeholder="Search names" style="flex:1" /><select id="type"><option value="">All</option>${types.map(([t, n]) => `<option value="${esc(t)}">${esc(t)} (${n})</option>`)}</select></div>
         <div class="list" id="elist"></div></div>
       <div id="detail"></div></div>`;
     ui.linkify = makeLinker(list);
@@ -126,19 +113,29 @@ const views = {
         <div class="small">${review.notIngested.slice(0, 80).map((n) => `<span class="tag">${n.links}× ${esc(n.target)}</span>`)}</div></div></div>`;
   },
 
+  // What a run plays by: the rules that reject an outcome, what characters can do, what happens by itself.
   async rules() {
-    const [r, s] = await Promise.all([op("rules"), op("schema")]);
+    const r = await op("rules");
+    const none = '<p class="muted small">None in this world\'s packs.</p>';
     main.innerHTML = h`<div class="split">
-      <div class="panel"><h2>Rules and mechanics</h2>
-        <h3>Rules</h3><table>${[...r.constraints, ...r.judges].map((c) => `<tr><td class="mono">${esc(c.id)}</td><td>${c.enabled ? esc(c.severity) : '<span class="muted">off</span>'}</td><td>${esc(c.kind)}</td><td>${esc(c.summary)}</td></tr>`)}</table>
-        <h3>Actions</h3><table>${r.actions.map((a) => `<tr><td class="mono">${esc(a.id)}(${esc(Object.keys(a.params).join(", "))})</td><td>${esc(a.summary)}</td><td class="mono small">${esc(a.resolver)}</td></tr>`)}</table>
-        <h3>Processes</h3><table>${r.processes.map((p) => `<tr><td class="mono">${esc(p.id)}</td><td>every ${p.every}</td><td>${esc(p.summary)}</td></tr>`)}</table>
-        <h3>Agent policies</h3><table>${r.policies.map((p) => `<tr><td class="mono">${esc(p.id)}</td><td>${esc(p.summary)}</td></tr>`)}</table></div>
-      <div class="panel"><h2>Vocabulary</h2>
-        <h3>Entity types</h3><div>${Object.entries(s.types).map(([k, v]) => `<span class="tag" title="${esc(v.summary)}">${esc(k)}</span>`)}</div>
-        <h3>Event types</h3><div>${Object.keys(s.eventTypes).map((k) => `<span class="tag">${esc(k)}</span>`)}</div>
-        <h3>Properties</h3><table>${Object.entries(s.props).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="small">${esc(v.value)}${v.many ? ", many" : ""}</td><td class="small">${esc(v.on === "*" ? "any" : v.on.join(", "))}</td><td class="small muted">${esc(v.summary)} <span class="tag">${esc(v.pack)}</span></td></tr>`)}</table>
-        <h3>Calendars</h3><div>${s.calendars.map((c) => `<span class="tag">${esc(c.id)}: ${esc(c.kind)}</span>`)}</div></div></div>`;
+      <div class="panel"><h2>Rules <span class="muted small">checked on the world and on every outcome of a run</span></h2>
+        ${r.constraints.length + r.judges.length ? `<table>${[...r.constraints, ...r.judges].map((c) => `<tr><td class="mono">${esc(c.id)}</td><td>${c.enabled ? esc(c.severity) : '<span class="muted">off</span>'}</td><td>${esc(c.kind)}</td><td>${esc(c.summary)}</td></tr>`).join("")}</table>` : none}
+        <h3>Processes <span class="small">happen by themselves as time passes</span></h3>${r.processes.length ? `<table>${r.processes.map((p) => `<tr><td class="mono">${esc(p.id)}</td><td>every ${p.every}</td><td>${esc(p.summary)}</td></tr>`).join("")}</table>` : none}</div>
+      <div class="panel"><h2>Actions <span class="muted small">what a character can choose in a run</span></h2>
+        ${r.actions.length ? `<table>${r.actions.map((a) => `<tr><td class="mono">${esc(a.id)}(${esc(Object.keys(a.params).join(", "))})</td><td>${esc(a.summary)}</td><td class="mono small">${esc(a.resolver)}</td></tr>`).join("")}</table>` : none}
+        <h3>Agent policies <span class="small">scripts that choose for a character</span></h3>${r.policies.length ? `<table>${r.policies.map((p) => `<tr><td class="mono">${esc(p.id)}</td><td>${esc(p.summary)}</td></tr>`).join("")}</table>` : none}</div></div>`;
+  },
+
+  // The words a source may be written in. This is what the ingest model is given, and what the checker accepts.
+  async vocabulary() {
+    const s = await op("schema");
+    main.innerHTML = h`<div class="split">
+      <div class="panel"><h2>Vocabulary <span class="muted small">given to the ingest model; anything else is an error in Check</span></h2>
+        <h3>Entity types</h3><table>${Object.entries(s.types).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="small muted">${esc(v.summary)}</td></tr>`)}</table>
+        <h3>Event types</h3><table>${Object.entries(s.eventTypes).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="small muted">${esc(v?.summary)}</td></tr>`)}</table>
+        <h3>Calendars</h3><div>${s.calendars.map((c) => `<span class="tag">${esc(c.id)}: ${esc(c.kind)}</span>`)}</div></div>
+      <div class="panel"><h2>Properties</h2>
+        <table><tr><th>Name</th><th>Value</th><th>On</th><th></th></tr>${Object.entries(s.props).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="small">${esc(v.value)}${v.many ? ", many" : ""}</td><td class="small">${esc(v.on === "*" ? "any" : v.on.join(", "))}</td><td class="small muted">${esc(v.summary)} <span class="tag">${esc(v.pack)}</span></td></tr>`)}</table></div></div>`;
   },
 
 };
@@ -479,7 +476,9 @@ async function graphPanel(target, id, at) {
 async function worldGraph() {
   const detail = document.getElementById("detail");
   detail.className = "";
-  detail.innerHTML = '<div class="panel"><h2>Relations in this world <span class="muted small">the best-connected entities; pick one on the left for its own page</span></h2><div id="eview"></div></div>';
+  setAddress("world");
+  for (const d of document.querySelectorAll("#elist [data-entity]")) d.classList.remove("on");
+  detail.innerHTML = '<div class="panel"><h2>Relations in this world <span class="muted small">the best-connected entities; click one, or pick from the list, for its own page</span></h2><div id="eview"></div></div>';
   await graphPanel(document.getElementById("eview"), undefined, undefined);
 }
 
@@ -494,14 +493,16 @@ async function entityDetail(id, at) {
   }
   for (const d of document.querySelectorAll("#elist [data-entity]")) d.classList.toggle("on", d.dataset.entity === c.entity.id);
   detail.className = "";
-  detail.innerHTML = h`<div class="panel"><h2>${esc(c.entity.names[0])} <span class="tag">${esc(c.entity.type)}</span> <span class="mono muted small">${esc(c.entity.id)}</span></h2>
+  detail.innerHTML = h`<div class="panel"><div class="small"><a id="to-world">← The whole world</a></div>
+      <h2>${esc(c.entity.names[0])} <span class="tag">${esc(c.entity.type)}</span> <span class="mono muted small">${esc(c.entity.id)}</span></h2>
       ${c.entity.names.length > 1 ? `<div class="muted">Also called: ${esc(c.entity.names.slice(1).join(", "))}</div>` : ""}
       <div class="row" style="margin-top:8px"><span class="seg" id="eviews">${[["wiki", "Wiki"], ["graph", "Graph"], ["data", "Data"]].map(([v, name]) => `<button data-view="${v}" class="${v === ui.view ? "on" : ""}">${name}</button>`)}</span>
         State as of <input id="at" placeholder="a date, e.g. ${esc(c.events[0]?.dateText ?? c.events[0]?.date ?? "2287")}" value="${esc(at ?? "")}" /><button id="at-go">Show</button><span class="muted small">empty = latest</span></div>
       <div id="eview"></div></div>`;
   const body = document.getElementById("eview");
+  document.getElementById("to-world").onclick = () => worldGraph();
   const draw = async () => {
-    setAddress("entities", c.entity.id, ui.view);
+    setAddress("world", c.entity.id, ui.view);
     if (ui.view === "graph") await graphPanel(body, c.entity.id, at);
     else body.innerHTML = ui.view === "data" ? dataView(c) : wikiView(c);
   };
@@ -521,13 +522,44 @@ async function entityDetail(id, at) {
 // The address keeps the tab, the picked entity or source, and the entity view, so a page can be linked to and reloaded.
 const setAddress = (...parts) => here && history.replaceState(null, "", `#${parts.filter(Boolean).map(encodeURIComponent).join("/")}`);
 
-async function show(tab, arg) {
-  if (tab === "sources") tab = "build";
-  setAddress(tab, arg);
-  for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.tab === tab);
+// The pages, in four groups by what they are for. A page is the view function of the same name.
+const GROUPS = [
+  { name: "World", hint: "Look at the world as it stands", pages: [["world", "Relations"], ["timeline", "Timeline"]] },
+  { name: "Build", hint: "How the world was made from its sources, step by step", pages: [["build", "Sources"], ["activity", "Activity"], ["check", "Check"], ["vocabulary", "Vocabulary"]] },
+  { name: "Run", hint: "Let the world run and watch every decision", pages: [["run", "Simulate"], ["rules", "Rules"]] },
+  { name: "Settings", hint: "Model providers and the models this world uses", pages: [["models", "Models"]] },
+];
+// Addresses from before the pages were grouped still work.
+const MOVED = { overview: "world", entities: "world", sources: "build", settings: "models" };
+const pageOf = (tab) => (views[MOVED[tab] ?? tab] ? (MOVED[tab] ?? tab) : "world");
+
+function drawNav(tab) {
+  const group = GROUPS.find((g) => g.pages.some(([id]) => id === tab)) ?? GROUPS[0];
+  document.getElementById("groups").innerHTML = GROUPS.map((g) => `<button data-tab="${g.pages[0][0]}" title="${esc(g.hint)}" class="${g === group ? "on" : ""}">${g.name}</button>`).join("");
+  document.getElementById("tabs").innerHTML = group.pages.length > 1 ? group.pages.map(([id, name]) => `<button data-tab="${id}" class="${id === tab ? "on" : ""}">${name}</button>`).join("") : "";
+}
+
+/** The world's counts, in the header of every page. Each one leads to the page that lists it. */
+async function drawStats() {
+  try {
+    const o = await op("overview");
+    const n = (x) => Number(x).toLocaleString("en-US");
+    document.getElementById("world-name").textContent = o.name;
+    document.getElementById("world-stats").innerHTML = `<a data-tab="build">${n(o.totals.sources)} sources</a> · <a data-tab="world">${n(o.totals.entities)} entities</a> · ${n(o.totals.claims)} claims · <a data-tab="timeline">${n(o.totals.events)} events</a> · <a data-tab="check">${tally(o.counts)}</a>`;
+  } catch {
+    document.getElementById("world-stats").innerHTML = "";
+  }
+}
+
+async function show(tab, arg, more) {
+  tab = pageOf(tab);
+  setAddress(tab, arg, more);
+  drawNav(tab);
+  drawStats();
+  main.onclick = null;
   main.innerHTML = '<span class="muted">Loading…</span>';
   try {
-    await views[tab](arg);
+    await views[tab](arg, more);
   } catch (e) {
     main.innerHTML = showError(e);
   }
@@ -540,6 +572,6 @@ document.addEventListener("click", (ev) => {
   else if (el.dataset.quote) document.getElementById(`q${el.dataset.quote}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
   else if (el.dataset.entity) {
     if (document.getElementById("elist")) entityDetail(el.dataset.entity);
-    else show("entities", el.dataset.entity);
+    else show("world", el.dataset.entity);
   } else if (el.dataset.source) show("build", el.dataset.source);
 });
