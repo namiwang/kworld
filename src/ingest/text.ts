@@ -13,7 +13,8 @@ import { parseDocument } from "yaml";
 import { checkWorld } from "../core/check.ts";
 import { FORMAT_VERSION, listFiles } from "../core/files.ts";
 import { appendJournal, type Decision, type JournalEntry, type JournalStep, type ModelCall } from "../core/journal.ts";
-import { KworldError, type Diagnostic } from "../core/types.ts";
+import { showValue } from "../core/context.ts";
+import { KworldError, isRef, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import type { Usage } from "../llm/config.ts";
 import { effortFor, modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
@@ -87,10 +88,52 @@ function systemPrompt(world: World): string {
   ].join("\n");
 }
 
+/**
+ * The state of the entities this text names, as the sources added so far leave it: the values of properties
+ * that hold one value at a time and that events of this world change, and what points at the entity through
+ * such a property (the places someone holds, the groups someone leads). An agent would look these up; a single
+ * model call is given them, so it can tell a change from a repetition and close what a death or a defeat
+ * leaves behind. Facts that never change (a native place, a courtesy name) are left out; while the world has
+ * no events yet, nothing tells the two apart and every single-valued property is listed.
+ */
+export function knownState(world: World, text: string, room = 6000): string[] {
+  const state = world.state();
+  const changing = new Set(world.events.flatMap((e) => e.effects.map((fx) => fx.prop)));
+  const single = (prop: string) => {
+    const def = world.registry.props.get(prop);
+    return !!def && !def.many && (!changing.size || changing.has(prop));
+  };
+  // For each entity, what points at it: property -> names of the entities whose value it is.
+  const pointing = new Map<string, Map<string, string[]>>();
+  for (const e of world.entities.values()) {
+    for (const c of state.claims(e.id)) {
+      if (!isRef(c.value) || !single(c.prop)) continue;
+      if (!pointing.has(c.value.ref)) pointing.set(c.value.ref, new Map());
+      const byProp = pointing.get(c.value.ref)!;
+      byProp.set(c.prop, [...(byProp.get(c.prop) ?? []), e.names[0] ?? e.id]);
+    }
+  }
+  const some = (names: string[], most = 8) => `${[...new Set(names)].slice(0, most).join(", ")}${new Set(names).size > most ? ` and ${new Set(names).size - most} more` : ""}`;
+  const lines: string[] = [];
+  let used = 0;
+  for (const e of world.entities.values()) {
+    if (!e.names.some((n) => n.length >= 2 && text.includes(n))) continue;
+    const own = state.claims(e.id).filter((c) => single(c.prop)).map((c) => `${c.prop}: ${showValue(world, c.value)}`);
+    const parts = [...new Set(own), ...[...(pointing.get(e.id) ?? [])].map(([prop, names]) => `${prop} of ${some(names)}`)];
+    if (!parts.length) continue;
+    const line = `- ${e.names[0]}: ${parts.join("; ")}`;
+    if (used + line.length > room) break;
+    used += line.length;
+    lines.push(line);
+  }
+  return lines;
+}
+
 function userPrompt(world: World, at: ReturnType<typeof locateText>, text: string): string {
   const notesPath = join(world.dir, "ingest-notes.md");
   const names = [...world.entities.values()].map((e) => `${e.id === e.names[0] ? "" : `${e.id} | `}${e.type} | ${e.names.join(", ")}`);
   const position = Number.parseInt(at.name, 10);
+  const known = knownState(world, text);
   return [
     `# World: ${world.config.name}`,
     world.config.summary ?? "",
@@ -100,6 +143,14 @@ function userPrompt(world: World, at: ReturnType<typeof locateText>, text: strin
     "Each line is: id (only when it differs from the first name) | type | names. Reuse these names for the same people, places and things.",
     names.length ? names.join("\n") : "(none yet: this is the first source)",
     "",
+    ...(known.length
+      ? [
+          `## What the world says now about names that occur in this text (${known.length})`,
+          "This is the state the sources added so far leave. Do not copy it into your file. When the text shows that one of these has changed or ended, record the event that changed it, with the effect.",
+          ...known,
+          "",
+        ]
+      : []),
     "## The source header to use",
     "```yaml",
     `kworld: "${FORMAT_VERSION}"`,
@@ -148,7 +199,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const effort = effortFor(before, "ingest");
   const system = systemPrompt(before);
   const first = userPrompt(before, at, text);
-  say("prepare", true, `${before.entities.size} names already known; model ${model}${effort ? `, ${effort} effort` : ""}`);
+  say("prepare", true, `${before.entities.size} names already known, with the current state of those the text names; model ${model}${effort ? `, ${effort} effort` : ""}`);
 
   let prompt = first;
   let written = false;

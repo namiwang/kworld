@@ -83,7 +83,7 @@ function closeNames(a: string, b: string): boolean {
 }
 
 /** The text around the first use of a phrase, on one line. */
-function around(text: string | null, phrase: string, reach = 70): string | undefined {
+function around(text: string | null, phrase: string, reach = 120): string | undefined {
   if (!text || !phrase) return undefined;
   const at = text.indexOf(phrase);
   if (at < 0) return undefined;
@@ -98,8 +98,13 @@ const factsOf = (world: World, id: string, most = 5) =>
     .slice(0, most)
     .map((c) => `${c.prop}: ${showValue(world, c.value)}`);
 
-/** Entities a source introduced that may already be in the world under a close name. */
-export function findNameCases(world: World, sourceId: string): NameCase[] {
+/**
+ * Entities a source introduced that may already be in the world under a close name.
+ * With `fresh` the source was just added and is compared with everything else. Otherwise the whole world is
+ * being gone through, and an entity is compared only with those that were in the world before it, so the same
+ * pair is asked about once and the later name is the one that gets pointed at the earlier.
+ */
+export function findNameCases(world: World, sourceId: string, fresh = false): NameCase[] {
   const src = world.sources.get(sourceId);
   const drafts = world.drafts.get(sourceId)?.entities ?? [];
   // One decision per entity of the file, in the file's order.
@@ -108,6 +113,8 @@ export function findNameCases(world: World, sourceId: string): NameCase[] {
   const text = world.sourceText(sourceId);
   const out: NameCase[] = [];
   const declaredAt = new Map(decisions.map((d, i) => [d.entity, i] as const));
+  const loaded = [...world.sources.keys()];
+  const here = loaded.indexOf(sourceId);
   drafts.forEach((d, i) => {
     const how = decisions[i]!.how;
     if (d.id || (how !== "new entity" && how !== "ambiguous name")) return;
@@ -118,9 +125,8 @@ export function findNameCases(world: World, sourceId: string): NameCase[] {
     else {
       ids = [...world.entities.values()]
         .filter((e) => e.id !== own && e.type === d.type)
-        // Known from another source, or declared earlier in this same file: of two close names in one file,
-        // only the later one is asked about, so the two cannot be pointed at each other.
-        .filter((e) => e.sources.some((s) => s !== sourceId) || (declaredAt.get(e.id) ?? i) < i)
+        // Of two close names in one file, only the later one is asked about, so the two cannot be pointed at each other.
+        .filter((e) => (e.sources[0] === sourceId ? (declaredAt.get(e.id) ?? i) < i : fresh || loaded.indexOf(e.sources[0] ?? "") < here))
         .filter((e) => e.names.some((n) => names.some((m) => closeNames(n, m))))
         .map((e) => e.id);
     }
@@ -411,7 +417,7 @@ export async function resolveSources(worldDir: string, sources: string[] | null,
   const batches = <T,>(list: T[]) => Array.from({ length: Math.ceil(list.length / PER_CALL) }, (_, i) => list.slice(i * PER_CALL, (i + 1) * PER_CALL));
   let world = await World.load(worldDir);
   const ids = sources ?? [...world.sources.keys()];
-  const names = ids.flatMap((id) => findNameCases(world, id)).map((q, i) => ({ ...q, id: `n${i + 1}` }));
+  const names = ids.flatMap((id) => findNameCases(world, id, opts.fresh)).map((q, i) => ({ ...q, id: `n${i + 1}` }));
   let reached = true;
   for (const batch of batches(names)) reached = reached && (await ask(world, batch));
   if (out.changed.length) world = await World.load(worldDir);

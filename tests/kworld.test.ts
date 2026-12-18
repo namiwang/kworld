@@ -845,6 +845,9 @@ describe("settling what a source leaves open", () => {
     expect(second.ok).toBe(true);
     expect(seen).toEqual(["read", "prepare", "extract", "check", "resolve", "resolve", "settle"]);
     expect(asked.map((a) => a.role)).toEqual(["ingest", "ingest", "judge", "judge"]);
+    // The extraction was told what the world already says about the people the text names.
+    expect(asked[1]!.prompt).toContain("What the world says now about names that occur in this text (1)");
+    expect(asked[1]!.prompt).toContain("- Mira: office: ferry keeper");
     // The name question carries the introduced name, where the text uses it, and the entity it may be.
     expect(asked[2]!.prompt).toContain("introduced: Mira of Stonebridge (Person)");
     expect(asked[2]!.prompt).toContain("- mira: Mira (Person). A ferry keeper.");

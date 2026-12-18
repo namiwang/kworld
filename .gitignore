@@ -5,3 +5,4 @@ runs/
 judge.lock.json
 tests/.tmp/
 journal/raw/
+.scratch/

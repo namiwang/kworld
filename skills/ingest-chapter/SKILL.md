@@ -19,6 +19,7 @@ Run kworld as `bun <repo>/src/cli.ts <command> --world <world dir>` (shortened t
 6. Run `kworld validate --severity warning`. Fix every error and warning whose `file` is your file. Ignore diagnostics in other files. Repeat until your file is clean.
 7. Run `kworld source <source id>` and read the name matches. If a name matched the wrong entity, fix it with `id:`.
 8. Run `kworld record <source id> --by "<who you are>, skill ingest-chapter"`. This writes the world's journal entry for your file, so the build history shows when and how it was added.
+9. Run `kworld resolve <source id>`. It has the judge model settle what your file leaves open (a new name close to an existing one, a property that now has several values), rewrites the files and notes each decision in the journal. `kworld ingest text` does steps 5 to 9 by itself.
 
 ## File format
 
@@ -98,7 +99,7 @@ State that can change (`office`, `holder`, `location`, `allegiance`, `leader`, `
 ## Rules
 
 - Record what the text says, not what you know from elsewhere. If the chapter does not say it, leave it out.
-- When the text contradicts itself or an earlier chapter (two different offices for one person), record it as written. The world keeps both.
+- When the text contradicts itself or an earlier chapter (two different offices for one person), record it as written. Do not try to settle it in your file: kworld settles it when the file is added, by keeping the later state as the current one and removing a statement the quoted text does not support.
 - A native place given at two levels (常山真定) is the smaller unit (真定).
 - Do not set `strength` or other numbers that a pack uses for simulation. They are written by hand in `claims/authored/`.
 - A diagnostic with no `file` is about the whole world. Fix it only when your chapter contains the cause.
