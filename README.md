@@ -60,15 +60,26 @@ bun src/cli.ts run --world worlds/sanguo --steps 3 --trace
 
 - **World** is the first page: the world drawn as a graph of its best-connected entities, with the list of all entities next to it. Click a node or a name for that entity's page. **Timeline** lists every event in order.
 - **Build** is for seeing how the world was made and finding out why it came out as it did.
-  - **Sources** lists the sources in the order they were added. Each one is shown as four stages: **Source** (the text that was read), **Extract** (every model call with its tokens and time, the check that followed it, and whether it was sent back for a repair; one click shows what each call was sent and what it answered), **Check** (what the checker says about the file, and what the step raised or resolved elsewhere in the world) and **Update** (which names became new entities and which matched existing ones, which facts are changes of state made by events and what they replaced, which facts differ from, add to or repeat other sources). A source that was ingested several times shows each try, including the ones that failed or were replaced. Below the stages, the source text stands next to what was extracted from it. A text being extracted is shown the same way, live.
+  - **Sources** lists the sources in the order they were added. Each one is shown as five stages: **Source** (the text that was read), **Extract** (every model call with its tokens and time, the check that followed it, and whether it was sent back for a repair; one click shows what each call was sent and what it answered), **Check** (what the checker says about the file, and what the step raised or resolved elsewhere in the world), **Resolve** (the questions the source raised and how the judge model settled each: the answer, every value with its verdict and quote, the reason, and statements that were removed) and **Update** (which names became new entities and which matched existing ones, which facts are changes of state made by events and what they replaced, which facts differ from, add to or repeat other sources). A source that was ingested several times shows each try, including the ones that failed or were replaced. Below the stages, the source text stands next to what was extracted from it. A text being extracted is shown the same way, live.
   - **Activity** is the journal: everything saved and every try at ingesting, with outcome, tokens and time.
-  - **Check** has the checker's findings and the review queue. **Vocabulary** lists the types and properties a source may use, which is what the ingest model is given.
+  - **Check** has the checker's findings and whatever is still open. **Vocabulary** lists the types and properties a source may use, which is what the ingest model is given.
 - **Run**: start, pause, single-step and stop a run. A map shows who holds which place, a chart follows each side's strength, and a slider moves through the steps. Every actor's turn can be opened: what it saw, what it weighed, the model's prompt and reply, the dice rolled and what came of it. Saved runs can be opened again. **Rules** lists the rules, actions, processes and agent policies a run plays by.
 - **Settings**: set up your own providers (host, protocol, key, headers), choose the model and the thinking effort for each role, test it, and choose whether scripts or a model decide for characters.
 
 An entity has three views: **Wiki** (an article with a fact box, history and numbered sources), **Graph** (the entities it is related to, drawn as a network you can zoom, filter and click through) and **Data** (every claim with its source and quote). All three follow the "state as of" date. The page address keeps the page, the entity and the view, for example `#world/nick-valentine/graph`, or the source and the try, for example `#build/sanguoyanyi%2F012`.
 
-Rules that a model judges are not run by any step of the build yet; the Check stage says so when a world has such rules.
+Rules that a pack has a model judge are not run by any step of the build yet; the Check stage says so when a world has such rules.
+
+### Sources that disagree
+
+Adding a source can leave two kinds of question open, and ingest settles both at once, without waiting for a person:
+
+- **Is a new name an entity the world already has?** Asked when a source introduces an entity whose name contains, or is contained in, a name of an existing entity of the same type (玄德 and 刘玄德, Hancock and John Hancock). "The same" writes the existing id into the source's file.
+- **Which of several stated values holds?** Asked when a property that holds one value at a time has more than one. Each value gets a verdict: *current*; *former* (kept as `rank: deprecated`, so it shows as an earlier value and is no longer read); *also* (kept beside the current one, which is marked `rank: preferred`); or *wrong* (the quoted text does not say it: removed from the file).
+
+Code finds the questions, so a source that raises none costs no model call. The judge model (`models.judge`) answers them from the quotes and the text around them. The world keeps only the result; the journal entry of that ingest keeps every question, verdict, reason and removed statement, and `kworld review` lists them. `kworld resolve` does the same for sources already in the world, and `kworld resolve --dry` only lists the open questions.
+
+A decision is made once. The result depends on the order in which sources are added, and a wrong decision stays until someone changes the file. A later source that states a value nobody stated before raises the question for that property again. What this does not catch yet: two records of one event in different sources, a contradiction across different properties (someone dead who acts later), and a name that matched an entity it should not have.
 
 ## The two example worlds
 
@@ -110,11 +121,11 @@ events:
     quote: 不求同年同月同日生，只愿同年同月同日死
 ```
 
-On load, kworld matches names across files, puts all events on one timeline and applies their effects in order. From that it can answer "what was true at this date", list conflicts between sources, and show how each name was matched. Nothing is compiled or cached: the files are the world.
+On load, kworld matches names across files, puts all events on one timeline and applies their effects in order. From that it can answer "what was true at this date", find where sources disagree, and show how each name was matched. Nothing is compiled or cached: the files are the world.
 
 Main ideas:
 
-- **Claims, not fields.** Every fact has a source, an optional quote from that source, and the time during which it holds. Sources that disagree are both kept; `sources.ranking` decides which one is read.
+- **Claims, not fields.** Every fact has a source, an optional quote from that source, and the time during which it holds. Where sources disagree, ingest settles it when a source is added (see "Sources that disagree"); `sources.ranking` puts one work above another for good.
 - **Events change state.** An event's `effects` start and end claims, so the state at any date follows from the events before it.
 - **Time is a line of numbers.** The core knows no calendar. Calendars are plugins that turn a date as written into a span on the line. Shipped: Gregorian (with EDTF syntax), regnal years such as 年号, and calendars declared as data for made-up worlds. An event with no date is placed by its neighbours in the story.
 - **One write path.** Ingest, runs and hand edits all become a changeset that is checked and then committed or rejected.
@@ -147,13 +158,13 @@ export default definePack({
 ## For agents
 
 - `kworld validate --json` returns diagnostics with a code, file and line, the ids of the claims involved and a suggested fix. `kworld explain <code>` says more.
-- `kworld schema`, `kworld rules`, `kworld review` and `kworld context <id> --budget N` give an agent what it needs without reading the files.
+- `kworld schema`, `kworld rules`, `kworld review` and `kworld context <id> --budget N` give an agent what it needs without reading the files. `kworld resolve` settles open questions of sources already in the world.
 - `kworld steps`, `kworld step <n>` and `kworld journal` show how the world was built, and `kworld journal --id <entry>` prints one ingest with everything the model was sent and answered; `kworld runs <id>` gives a saved run with its decisions.
 - `skills/` holds six skills in Agent Skills format: `new-world`, `ingest-chapter`, `ingest-wiki`, `fix-diagnostics`, `resolve-conflicts`, `author-pack`.
 
 ## Language models
 
-kworld calls a model for three things: reading a text into claims (`ingest`), deciding for a character in a run (`agent`), and rules that a model checks (`judge`). Each role has its own model, set under `models:` in `world.yaml` or in the console.
+kworld calls a model for three things: reading a text into claims (`ingest`), deciding for a character in a run (`agent`), and judging (`judge`): settling the questions a new source raises, and rules that a pack has a model check. Each role has its own model, set under `models:` in `world.yaml` or in the console.
 
 You bring the host and the key. kworld has no account system and no default service it sends your text to.
 
@@ -209,9 +220,10 @@ Works:
 
 Not there yet:
 
-- **Real model calls have been tried on one provider only.** Text ingest (two chapters, including one repair round) and model-decided runs (40 decisions) were run by hand against one OpenAI-compatible service, before providers became configurable; they have not been repeated since. The Anthropic protocol has only been checked up to the key being rejected; its request settings, custom hosts and extra headers are tested with a stand-in for the network. The repository's tests never call a real API.
+- **Real model calls have been tried on one provider only**, by hand, against one OpenAI-compatible service: text ingest (two chapters, including one repair round) and model-decided runs (40 decisions) before providers became configurable, and later the settling of open questions (eleven questions: the eight conflicts of the Fallout example in a copy, and a three-question case made up for the purpose) and one short text ingested end to end. The Anthropic protocol has only been checked up to the key being rejected; its request settings, custom hosts and extra headers are tested with a stand-in for the network. The repository's tests never call a real API.
 - With model characters most actors choose the same safe action every step. The prompt and the action list need work before such runs are interesting.
-- The example worlds were built before the journal existed, so their sources show the Check and Update stages but no record of the extraction.
+- The example worlds were built before the journal existed, so their sources show the Check and Update stages but no record of the extraction. The Fallout example still has its eight open conflicts; `kworld resolve --world worlds/fallout4` settles them with your own judge model.
+- Settling has been measured on eleven questions only. How often the judge model is wrong over a long novel, and how much wrong merges of names add up, is not known.
 - The story world covers 10 of 120 chapters.
 - The novel gives almost no dates after chapter 4, so later events are placed by story order only.
 - No quality measures for ingest, and ingesting in a different order is not tested.

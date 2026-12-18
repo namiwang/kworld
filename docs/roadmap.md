@@ -26,7 +26,7 @@ About 1k entities per world is a guide, not a limit. 三国演义 is already pas
 - Facts are claims. Each claim has a source, a trust status, a record time, and a start and end in world time.
 - Events are append-only, with stable ids and parent pointers.
 - Places are entities with containment, adjacency and travel time. Adjacency for key places may be hand-written or imported.
-- Conflicting claims are both kept. Each world ranks its sources, and unresolved conflicts go to a review queue.
+- Conflicting claims are settled when a source is added, by a model, with no review queue: the current value is kept, a former one is kept as former, a statement the text does not support is removed. The journal records each decision. Each world can also rank its sources.
 
 ### Existing standards reused (proposed)
 
@@ -71,9 +71,9 @@ Looked at and not adopted for v1: RDF, OWL and SHACL; CIDOC-CRM and GOLEM; a JSO
 
 - Ingest is a skill run by an agent. `kworld ingest <file>` runs it without a person.
 - Each source is extracted alone into its own claims file.
-- A merge step in code matches names, builds the timeline and ranks conflicts.
+- A merge step in code matches names and builds the timeline. Code also finds what a new source leaves open (a new name close to a known one, a single-valued property with several values); the judge model settles it at once.
 - Wiki ingest: code extractors for links and infoboxes; page types are characters, factions, locations, and history and lore.
-- Novel ingest: per-chapter extraction of people, places, events and changes of state; name matching without links, with a review queue.
+- Novel ingest: per-chapter extraction of people, places, events and changes of state; name matching without links; close names are settled by the judge model. Extraction is given the current state of the entities a text names.
 - v1 sets no quality requirement for ingest: no pass threshold and no order-independence test.
 
 ### Agent tools
@@ -99,7 +99,7 @@ Looked at and not adopted for v1: RDF, OWL and SHACL; CIDOC-CRM and GOLEM; a JSO
 - HTTP API for queries, operations and an event stream.
 - A web console, plain in looks, that is a lab for the whole toolkit and not only a viewer. Everything it does is an operation that the CLI and the API also have:
   - the first page is the world itself, drawn as a graph; the pages are grouped as World, Build, Run and Settings;
-  - start from an empty world and add sources one at a time; each source is shown as four stages (source, extract, check, update) with every model call, every try, and what the source changed in the world;
+  - start from an empty world and add sources one at a time; each source is shown as five stages (source, extract, check, resolve, update) with every model call, every try, every question that was settled, and what the source changed in the world;
   - a journal in the world records these steps; full model input and output stay out of git;
   - bring your own model host and key: any number of providers (name, protocol, base URL, key, headers) live outside worlds; models and thinking effort are chosen per role;
   - run the checker and read diagnostics;
@@ -120,6 +120,7 @@ Looked at and not adopted for v1: RDF, OWL and SHACL; CIDOC-CRM and GOLEM; a JSO
 ## Later
 
 - Ingest quality: thresholds, skill evals scored by code, and order independence (sources fed in any order give a similar world).
+- Settling more kinds of open question: two records of one event, contradictions across properties (found by pack rules), names that matched the wrong entity; reopening a decision when later sources speak against it; a measure of how often the judge model is right.
 - A compiled store (SQLite) and search indexes.
 - LLM judge rules that can block.
 - Character agents limited to what their character knows.
@@ -138,7 +139,7 @@ Looked at and not adopted for v1: RDF, OWL and SHACL; CIDOC-CRM and GOLEM; a JSO
 ## Known risks
 
 - **v1 is large.** Two ingest paths and two running worlds, each needing its own pack of rules, actions and processes.
-- **Novel ingest is unproven.** Name matching and state changes across 120 回 may need many review rounds. Prove the pipeline on about 10 回 before running the rest.
+- **Novel ingest is unproven.** Name matching and state changes across 120 回 are settled by a model with nobody checking; wrong decisions stay and add up. Prove the pipeline on about 10 回 before running the rest.
 - **No answer key for the novel, and no quality threshold in v1.** Errors in the ingested world will show up as odd behaviour in the run, with no measure of how many there are.
 - **Pack code is arbitrary code.** The trust list is a policy, not a sandbox, and source text may carry prompt injection.
 - **"Valid" covers structured claims only**, not prose.

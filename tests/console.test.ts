@@ -61,8 +61,8 @@ for (const [name, entity, source] of [
     // Build: the list of steps, then one step with what it changed and the source text next to what was extracted.
     await api.views.build(source);
     expect(main.innerHTML).toContain("Add a text");
-    // The four stages of the source, with what it changed in the world under the last one.
-    for (const stage of ["Source", "Extract", "Check", "Update"]) expect(element("trace").innerHTML).toContain(`<b>${stage}</b>`);
+    // The five stages of the source, with what it changed in the world under the last one.
+    for (const stage of ["Source", "Extract", "Check", "Resolve", "Update"]) expect(element("trace").innerHTML).toContain(`<b>${stage}</b>`);
     expect(element("trace").innerHTML).toContain("How each name was matched");
     expect(element("trace").innerHTML).not.toContain("undefined");
     expect(element("trace").innerHTML).not.toContain("NaN");
@@ -169,5 +169,35 @@ test("in an empty world, pasting a text and pressing Save and extract adds step 
   await api.views.activity();
   expect(element("main").innerHTML).toContain("tale/001");
   expect(element("main").innerHTML).toContain("2 calls");
+
+  // A second text raises two questions. The Resolve stage shows each with its answer, the values with their
+  // verdicts and quotes, and on request what the judge was sent.
+  await runOp("addsource", dir, { work: "tale", name: "002", text: "Later Mira of Stonebridge kept the inn. Some say she kept bees." });
+  const second = ["```yaml", 'kworld: "0.1"', "source: { id: tale/002, kind: chapter }", "entities:", "  - { key: Mira of Stonebridge, type: Person }", "claims:", "  - { subject: Mira of Stonebridge, prop: office, value: innkeeper, quote: kept the inn }", "  - { subject: Mira of Stonebridge, prop: office, value: beekeeper, quote: kept bees }", "```"].join("\n");
+  const judge: LlmClient = {
+    complete: async (req) => ({
+      text: req.role === "ingest" ? second : req.prompt.includes("(name)") ? '{"answers": [{"id": "n1", "same": "mira", "reason": "the same Mira"}]}' : '{"answers": [{"id": "v1", "verdicts": {"a": "current", "b": "wrong"}, "reason": "bees are hearsay"}]}',
+      provider: "anthropic",
+      model: "fake-judge",
+      usage: { input: 700, output: 60 },
+      ms: 2,
+    }),
+  };
+  expect((await runOp("ingest", dir, { kind: "text", targets: ["tale/002"] }, { llm: judge })).ok).toBe(true);
+  await api.views.build("tale/002");
+  expect(trace()).toContain("<b>Resolve</b>");
+  expect(trace()).toContain("2 questions: 2 settled, 1 statement removed");
+  expect(trace()).toContain("the same as Mira (mira)");
+  expect(trace()).toContain("<s>beekeeper</s>");
+  expect(trace()).toContain("kept bees");
+  expect(trace()).toContain("bees are hearsay");
+  expect(trace()).not.toContain("undefined");
+  const settled = (await runOp("journal", dir)).at(-1).id;
+  element("trace").onclick({ target: { closest: () => ({ dataset: { exchange: settled } }) } });
+  await new Promise((r) => setTimeout(r, 50));
+  expect(trace()).toContain("What the judge was sent, call 2");
+  expect(trace()).toContain("The judge's instructions");
+  await api.views.activity();
+  expect(element("main").innerHTML).toContain("2 questions decided");
   rmSync(join(dir, ".."), { recursive: true, force: true });
 });

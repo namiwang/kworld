@@ -17,7 +17,7 @@ Run kworld as `bun <repo>/src/cli.ts <command> --world <world dir>` (shortened t
    - `FAILED`: the title does not exist. Search the wiki for the right title.
    - diagnostics: fix them (see the fix-diagnostics skill).
    - "Linked but not in the world yet": pages this one points at. They are candidates for the next round.
-4. Run `kworld review` to see conflicts and the most-linked missing pages.
+4. Run `kworld review` to see what ingest decided where a page gave several values, anything still open, and the most-linked missing pages.
 5. Run `kworld validate`.
 
 ## Improving extraction

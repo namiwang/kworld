@@ -19,7 +19,7 @@ Run kworld as `bun <repo>/src/cli.ts <command> --world <world dir>` (shortened t
 | `schema.unknown_prop`, `schema.unknown_type` | Use a declared one (`kworld schema`). Add to a pack only if the world owner asks. |
 | `schema.value_type` | Use `ref:` for an entity and `value:` for text, numbers, true/false. |
 | `common.no_action_after_death` | Check who is meant. If the person is only talked about, give the participant `role: mentioned`. |
-| `conflict.values` | See the resolve-conflicts skill. |
+| `conflict.values` | Run `kworld resolve`. See the resolve-conflicts skill. |
 
 Rules:
 
