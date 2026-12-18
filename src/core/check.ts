@@ -27,7 +27,7 @@ export const DIAGNOSTIC_DOCS: Record<string, string> = {
   "schema.ref_type": "The property expects a reference to another type of entity.",
   "quote.not_found": "The quoted words do not occur in the source text. Copy them exactly from the source.",
   "time.unparsed": "No calendar of the world could read the date text, so the event was placed by its neighbours. Give a date only when the source states one.",
-  "conflict.values": "Sources give different values for a property that holds one value at a time. Both are kept; the higher-ranked source wins when the value is read.",
+  "conflict.values": "Sources give different values for a property that holds one value at a time, and nothing has settled which one holds. Ingest settles this when it adds a source; `kworld resolve` does it for sources already in the world.",
   "rule.failed": "A pack rule threw an error while running.",
   "judge.skipped": "Rules judged by a language model did not run because no model is configured.",
 };
@@ -182,7 +182,7 @@ function findConflicts(world: World, out: Diagnostic[]) {
       file: c.file,
       line: c.line,
       evidence: timeless.map((x) => x.id),
-      fix: "Rank the sources under `sources.ranking` in world.yaml, mark one claim `rank: deprecated`, or give the claims dates if both were true at different times.",
+      fix: "Run `kworld resolve` to have the judge model settle it. By hand: mark the current value `rank: preferred` or a former one `rank: deprecated`, give the claims dates, or rank the sources under `sources.ranking` in world.yaml.",
     });
   }
 }

@@ -370,12 +370,20 @@ export const labOps: Op[] = [
       const ended = after.claims
         .filter((c) => c.endedBy && myEvents.has(c.endedBy) && !mine.some((m) => m.startedBy === c.endedBy && m.subject === c.subject && m.prop === c.prop))
         .map((c) => ({ subject: c.subject, subjectName: after.entities.get(c.subject)?.names[0] ?? c.subject, prop: c.prop, text: showValue(after, c.value), source: c.source, byEvent: eventTitle(c.endedBy) }));
+      const journal = readJournal(ctx.worldDir);
+      const about = journal.filter((e) => e.file === file || (source && e.source === source.id));
+      // Decisions made when this source was added (by the try that is in the world) and by a later `resolve`,
+      // and decisions other sources' steps made about statements of this one.
+      const keptAt = about.findLastIndex((e) => e.op === "ingest" && e.note !== "failed");
+      const stamped = (entries: typeof journal) => entries.flatMap((e) => (e.resolved ?? []).map((d) => ({ ...d, at: e.at, entry: e.id, step: e.source })));
+      const touches = (d: { values?: { claims: { source: string }[] }[] }) => !!source && !!d.values?.some((v) => v.claims.some((c) => c.source === source.id));
       return {
         n: at,
         of: files.length,
         file,
         source: source ?? null,
-        journal: readJournal(ctx.worldDir).filter((e) => e.file === file || (source && e.source === source.id)),
+        journal: about,
+        resolve: { own: stamped(about.slice(Math.max(keptAt, 0))), later: stamped(journal.filter((e) => !about.includes(e))).filter(touches) },
         before: totals(before),
         after: totals(after),
         names: source ? after.decisions.filter((d) => d.source === source.id) : [],

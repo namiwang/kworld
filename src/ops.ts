@@ -8,12 +8,13 @@ import { DIAGNOSTIC_DOCS, checkWorld, hasErrors, ruleSetting } from "./core/chec
 import { contextText, entityCard, showValue, viewClaim, viewEvent } from "./core/context.ts";
 import { relationGraph } from "./core/graph.ts";
 import { FORMAT_VERSION, jsonSchemas } from "./core/files.ts";
-import { appendJournal, type JournalStep } from "./core/journal.ts";
+import { appendJournal, buildOrder, readJournal, type Decision, type JournalStep } from "./core/journal.ts";
 import { KworldError, type Diagnostic } from "./core/types.ts";
 import { World } from "./core/world.ts";
 import { fetchWikiPage, loadWikiConfig, slug, writeWikiPage, type WikiPage } from "./ingest/wiki.ts";
+import { findNameCases, findValueCases, resolveSources } from "./ingest/resolve.ts";
 import { ingestText } from "./ingest/text.ts";
-import { DEFAULT_MODELS, createLlm, spendText, type LlmClient, type Spend } from "./llm/index.ts";
+import { DEFAULT_MODELS, createLlm, spendText, withBudget, type LlmClient, type Spend } from "./llm/index.ts";
 import { labOps } from "./ops/lab.ts";
 import { startRun, type LogEntry, type RunHandle } from "./run/engine.ts";
 import { frameOf, runMap, type Frame } from "./run/view.ts";
@@ -59,6 +60,8 @@ const count = (ds: Diagnostic[]) => ({
   warning: ds.filter((d) => d.severity === "warning").length,
   info: ds.filter((d) => d.severity === "info").length,
 });
+
+const showDecision = (d: Decision) => `  ${d.settled ? "" : "OPEN "}${d.kind} ${d.name}${d.prop ? `.${d.prop}` : ""}: ${d.outcome}${d.reason ? `  (${d.reason})` : ""}  [${d.source}, ${d.by}]`;
 
 const showDiagnostic = (d: Diagnostic) =>
   [
@@ -415,7 +418,7 @@ export const ops: Op[] = [
   },
   {
     name: "review",
-    summary: "List what needs a person's or an agent's decision: conflicts, unclear names, and links to things not in the world yet.",
+    summary: "Show what the build decided where sources were unclear or disagreed, and what is still open: conflicts, unclear names, and links to things not in the world yet. `kworld resolve` settles open conflicts and names.",
     args: [],
     async run(ctx) {
       const world = await ctx.world();
@@ -423,6 +426,7 @@ export const ops: Op[] = [
       const wanted = new Map<string, number>();
       for (const d of world.dangling) wanted.set(d.target, (wanted.get(d.target) ?? 0) + 1);
       return {
+        decided: readJournal(ctx.worldDir).flatMap((e) => (e.resolved ?? []).map((d) => ({ ...d, at: e.at, entry: e.id }))),
         conflicts: diags.filter((d) => d.code === "conflict.values"),
         names: diags.filter((d) => d.code.startsWith("merge.") || d.code === "ref.ambiguous"),
         notIngested: [...wanted].sort((a, b) => b[1] - a[1]).map(([target, links]) => ({ target, links })),
@@ -430,7 +434,9 @@ export const ops: Op[] = [
     },
     text: (r) =>
       [
-        `Conflicts: ${r.conflicts.length}`,
+        `Decided while building: ${r.decided.length}`,
+        ...r.decided.map(showDecision),
+        `Open conflicts: ${r.conflicts.length}`,
         ...r.conflicts.map(showDiagnostic),
         `Unclear names: ${r.names.length}`,
         ...r.names.map(showDiagnostic),
@@ -487,7 +493,7 @@ export const ops: Op[] = [
           ctx.onEvent?.("source", { target });
           try {
             const r = await ingestText(ctx.worldDir, target, llm, { repairs: repairs === undefined ? undefined : Number(repairs), onStep: (step: JournalStep) => ctx.onEvent?.("step", { target, ...step }) });
-            pages.push({ title: r.source, source: r.source, type: "text", claims: r.counts.claims, events: r.counts.events, files: [join("sources", `${r.source}.txt`), r.file], attempts: r.attempts, model: r.model });
+            pages.push({ title: r.source, source: r.source, type: "text", claims: r.counts.claims, events: r.counts.events, files: [join("sources", `${r.source}.txt`), r.file], attempts: r.attempts, model: r.model, ...(r.resolved.length ? { resolved: r.resolved } : {}) });
             diagnostics.push(...r.diagnostics);
           } catch (e) {
             // What the failed attempt used is still reported: a cut-off reply was paid for.
@@ -522,7 +528,16 @@ export const ops: Op[] = [
           pages.push({ title, error: e instanceof KworldError ? e.message : String(e) });
         }
       }
+      // Each page's open questions are settled before it is journalled. A page without any asks no model.
+      const settled = new Map<string, { result: Awaited<ReturnType<typeof resolveSources>>; spend: Spend }>();
+      for (const p of pages) {
+        if (p.error) continue;
+        const llm = withBudget(ctx.llm ?? createLlm());
+        const result = await resolveSources(ctx.worldDir, [p.source], llm, { fresh: true, onStep: (step: JournalStep) => ctx.onEvent?.("step", { target: p.title, ...step }) });
+        settled.set(p.source, { result, spend: { ...llm.spend } });
+      }
       const world = await ctx.world();
+      for (const p of pages) if (!p.error) p.claims = world.drafts.get(p.source)?.claims.length ?? p.claims;
       const ids = new Set(pages.map((p) => p.source));
       const files = new Set([...world.sources.values()].filter((s) => ids.has(s.id)).map((s) => s.file));
       const diagnostics = checkWorld(world).filter((d) => files.has(d.file) && d.severity !== "info");
@@ -531,7 +546,11 @@ export const ops: Op[] = [
         const file = world.sources.get(p.source)?.file;
         const mine = diagnostics.filter((d) => d.file === file);
         const errors = mine.filter((d) => d.severity === "error").length;
-        appendJournal(ctx.worldDir, {
+        const after = settled.get(p.source);
+        if (after?.result.decisions.length) p.resolved = after.result.decisions;
+        appendJournal(
+          ctx.worldDir,
+          {
           op: "ingest",
           kind: "wiki",
           source: p.source,
@@ -541,21 +560,88 @@ export const ops: Op[] = [
             { step: offline ? "read" : "fetch", ok: true, note: offline ? `saved page ${p.files[0]}` : `page "${p.title}" from ${cfg.site.id}` },
             { step: "extract", ok: true, note: `infobox and links by the mapping in ingest.yaml: ${p.type}, ${p.claims} claims, ${p.events} events` },
             { step: "check", ok: !errors, note: errors ? `${errors} errors, ${mine.length - errors} warnings` : `no errors, ${mine.length} warnings` },
+            ...(after?.result.steps ?? []),
           ],
           result: { entities: world.decisions.filter((d) => d.source === p.source).length, claims: p.claims, events: p.events, errors, warnings: mine.length - errors },
-        });
+          ...(after?.spend.calls ? { model: after.spend } : {}),
+          ...(after?.result.decisions.length ? { resolved: after.result.decisions } : {}),
+          },
+          after?.result.calls.length ? { exchanges: after.result.calls } : undefined,
+        );
       }
       return { ok: !pages.some((p) => p.error) && !hasErrors(diagnostics), pages, diagnostics, notIngested: [...new Set(world.dangling.filter((d) => ids.has(d.source)).map((d) => d.target))] };
     },
     failed: (r) => !r.ok,
     text: (r) =>
       [
-        ...r.pages.map((p: any) => (p.error ? `FAILED ${p.title}: ${p.error}${p.model ? `  Used: ${spendText(p.model)}` : ""}` : `${p.title} -> ${p.type}, ${p.claims} claims, ${p.events} events  (${p.files[1]})${p.model ? `  ${p.attempts} attempt(s), ${spendText(p.model)}` : ""}`)),
+        ...r.pages.map((p: any) => (p.error ? `FAILED ${p.title}: ${p.error}${p.model ? `  Used: ${spendText(p.model)}` : ""}` : [`${p.title} -> ${p.type}, ${p.claims} claims, ${p.events} events  (${p.files[1]})${p.model ? `  ${p.attempts} attempt(s), ${spendText(p.model)}` : ""}`, ...(p.resolved ?? []).map(showDecision)].join("\n"))),
         ...r.diagnostics.map(showDiagnostic),
         r.notIngested.length ? `Linked but not in the world yet: ${r.notIngested.slice(0, 30).join(", ")}${r.notIngested.length > 30 ? ", ..." : ""}` : "",
       ]
         .filter(Boolean)
         .join("\n"),
+  },
+  {
+    name: "resolve",
+    summary: "Settle what sources already in the world leave open: entities that may be one and the same under close names, and properties with several stated values. The judge model decides, the claims files are rewritten, and the journal notes each decision. Ingest does this for every source it adds.",
+    args: [
+      { name: "sources", summary: "Source ids. Without any, the whole world is searched.", positional: true, rest: true },
+      { name: "dry", summary: "Only list the open questions: ask no model and change nothing.", type: "boolean" },
+    ],
+    async run(ctx, { sources, dry }) {
+      const given: string[] = Array.isArray(sources) ? sources : sources ? String(sources).split(";").map((t) => t.trim()).filter(Boolean) : [];
+      const world = await ctx.world();
+      for (const id of given) if (!world.sources.has(id)) throw new KworldError("source.not_found", `no source "${id}"`, "`kworld sources` lists them.");
+      const questions = () => [...(given.length ? given : [...world.sources.keys()]).flatMap((id) => findNameCases(world, id)), ...findValueCases(world, { sources: given.length ? given : undefined })];
+      const open = questions();
+      if (dry === true || dry === "true") {
+        return {
+          ok: true,
+          dry: true,
+          open: open.length,
+          questions: open.map((q) =>
+            q.kind === "name"
+              ? { kind: q.kind, source: q.source, name: q.key, candidates: q.candidates.map((c) => c.id) }
+              : { kind: q.kind, source: q.source, subject: q.subject, name: world.entities.get(q.subject)?.names[0] ?? q.subject, prop: q.prop, values: q.options.map((o) => o.text) },
+          ),
+          sources: [],
+          decisions: [],
+        };
+      }
+      // One journal entry per source that raised questions, in the order the sources entered the world.
+      const raised = new Set(open.map((q) => q.source));
+      const fileOf = (id: string) => world.sources.get(id)?.file ?? "";
+      const order = buildOrder([...raised].map(fileOf), readJournal(ctx.worldDir));
+      const done: any[] = [];
+      for (const id of [...raised].sort((a, b) => order.indexOf(fileOf(a)) - order.indexOf(fileOf(b)))) {
+        const llm = withBudget(ctx.llm ?? createLlm());
+        ctx.onEvent?.("source", { target: id });
+        const r = await resolveSources(ctx.worldDir, [id], llm, { onStep: (step: JournalStep) => ctx.onEvent?.("step", { target: id, ...step }) });
+        if (!r.decisions.length && !r.calls.length) continue;
+        const entry = appendJournal(
+          ctx.worldDir,
+          { op: "resolve", source: id, file: fileOf(id), by: r.decisions[0]?.by ?? r.calls[0]?.model, steps: r.steps, model: { ...llm.spend }, ...(r.decisions.length ? { resolved: r.decisions } : {}) },
+          r.calls.length ? { exchanges: r.calls } : undefined,
+        );
+        done.push({ source: id, journal: entry.id, decisions: r.decisions, changed: r.changed, model: { ...llm.spend }, failed: r.steps.some((s) => !s.ok) });
+        // A model that cannot be reached fails every remaining source the same way.
+        if (!r.decisions.length) break;
+      }
+      const after = await ctx.world();
+      const left = [...(given.length ? given : [...after.sources.keys()]).flatMap((id) => findNameCases(after, id)), ...findValueCases(after, { sources: given.length ? given : undefined })].length;
+      return { ok: !done.some((d) => d.failed), dry: false, open: left, questions: [], sources: done, decisions: done.flatMap((d) => d.decisions) };
+    },
+    failed: (r) => !r.ok,
+    text: (r) =>
+      r.dry
+        ? [`Open questions: ${r.open}`, ...r.questions.map((q: any) => (q.kind === "name" ? `  name ${q.name} (${q.source}): the same as one of ${q.candidates.join(", ")}?` : `  value ${q.name}.${q.prop} (${q.source}): ${q.values.join(" | ")}`))].join("\n")
+        : [
+            ...r.sources.flatMap((s: any) => [`${s.source}: ${s.decisions.length} question(s), ${spendText(s.model)}${s.changed.length ? `; rewrote ${s.changed.join(", ")}` : ""}`, ...s.decisions.map(showDecision)]),
+            r.sources.length ? "" : "Nothing to settle.",
+            `Still open: ${r.open}`,
+          ]
+            .filter(Boolean)
+            .join("\n"),
   },
   {
     name: "run",

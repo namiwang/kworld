@@ -374,6 +374,7 @@ export class World {
         knowers: d.knowers,
         file: src.file,
         line: d.line,
+        index: i,
       });
     });
 

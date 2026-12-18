@@ -423,7 +423,7 @@ describe("the lab: building a world step by step", () => {
     const r = await runOp("ingest", dir, { kind: "text", targets: ["tale/001"] }, { llm, onEvent: (name, d: any) => name === "step" && seen.push(`${d.step}:${d.ok}`) });
     expect(r.ok).toBe(true);
     expect(r.pages[0]).toMatchObject({ source: "tale/001", events: 1, attempts: 2 });
-    expect(seen).toEqual(["read:true", "prepare:true", "extract:true", "check:false", "repair:true", "check:true"]);
+    expect(seen).toEqual(["read:true", "prepare:true", "extract:true", "check:false", "repair:true", "check:true", "resolve:true"]);
     // The model was given the skill's rules, the vocabulary and the text; the repair was given the checker's finding.
     expect(prompts[0]).toContain("### Entities");
     expect(prompts[0]).toContain("- location (");
@@ -440,7 +440,9 @@ describe("the lab: building a world step by step", () => {
     const journal = await runOp("journal", dir);
     expect(journal.map((e: any) => e.op)).toEqual(["new", "add", "ingest"]);
     expect(journal[2]).toMatchObject({ kind: "text", source: "tale/001", by: "fake-model", result: { events: 1, errors: 0 }, model: { calls: 2, input: 4000, output: 800 } });
-    expect(journal[2].steps.map((s: any) => s.step)).toEqual(["read", "prepare", "extract", "check", "repair", "check"]);
+    expect(journal[2].steps.map((s: any) => s.step)).toEqual(["read", "prepare", "extract", "check", "repair", "check", "resolve"]);
+    expect(journal[2].steps.at(-1).note).toContain("nothing to settle");
+    expect(journal[2].resolved).toBeUndefined();
     const step = await runOp("step", dir, { n: 1 });
     expect(step.before).toEqual({ entities: 0, claims: 0, events: 0 });
     expect(step.after.entities).toBe(2);
@@ -799,5 +801,129 @@ describe("model providers", () => {
         }).complete(req),
       ).rejects.toMatchObject({ code: "llm.unreachable", message: expect.stringContaining("connection refused") });
     });
+  });
+});
+
+describe("settling what a source leaves open", () => {
+  const reply = (text: string) => ({ text, provider: "anthropic" as const, model: "fake-model", usage: { input: 1000, output: 100 }, ms: 1 });
+  const file = (...lines: string[]) => ["```yaml", 'kworld: "0.1"', "source: { id: x/1, kind: chapter }", ...lines, "```"].join("\n");
+
+  test("ingest asks the judge model about a close name and about several values, applies the answers and notes them", async () => {
+    mkdirSync(TMP, { recursive: true });
+    const dir = join(mkdtempSync(join(TMP, "settle-")), "blank");
+    await runOp("new", dir, { dir, name: "Blank", blank: true });
+    await runOp("addsource", dir, { work: "tale", name: "001", text: "Mira came to Stonebridge in the spring and kept the ferry there." });
+    await runOp("addsource", dir, { work: "tale", name: "002", text: "In the autumn Mira of Stonebridge was chosen mayor. Some say she was always a baker." });
+
+    const files = [
+      file("entities:", "  - { key: Mira, type: Person, summary: A ferry keeper. }", "claims:", "  - { subject: Mira, prop: office, value: ferry keeper, quote: kept the ferry }"),
+      file(
+        "entities:",
+        "  - { key: Mira of Stonebridge, type: Person }",
+        "claims:",
+        "  - { subject: Mira of Stonebridge, prop: office, value: mayor, quote: was chosen mayor }",
+        "  - { subject: Mira of Stonebridge, prop: office, value: baker, quote: always a baker }",
+      ),
+    ];
+    const asked: { role: string; system?: string; prompt: string }[] = [];
+    const llm: LlmClient = {
+      async complete(req) {
+        asked.push({ role: req.role, system: req.system, prompt: req.prompt });
+        if (req.role === "ingest") return reply(files.shift()!);
+        if (req.prompt.includes("(name)")) return reply('{"answers": [{"id": "n1", "same": "mira", "reason": "the same ferry keeper of Stonebridge"}]}');
+        return reply('Here it is: {"answers": [{"id": "v1", "verdicts": {"a": "former", "b": "current", "c": "wrong"}, "reason": "she became mayor later; the text only reports a rumour about baking"}]}');
+      },
+    };
+
+    // The first source raises no question, so no judge call is made for it.
+    const first = await runOp("ingest", dir, { kind: "text", targets: ["tale/001"] }, { llm });
+    expect(first.ok).toBe(true);
+    expect(asked.map((a) => a.role)).toEqual(["ingest"]);
+
+    const seen: string[] = [];
+    const second = await runOp("ingest", dir, { kind: "text", targets: ["tale/002"] }, { llm, onEvent: (name, d: any) => name === "step" && seen.push(d.step) });
+    expect(second.ok).toBe(true);
+    expect(seen).toEqual(["read", "prepare", "extract", "check", "resolve", "resolve", "settle"]);
+    expect(asked.map((a) => a.role)).toEqual(["ingest", "ingest", "judge", "judge"]);
+    // The name question carries the introduced name, where the text uses it, and the entity it may be.
+    expect(asked[2]!.prompt).toContain("introduced: Mira of Stonebridge (Person)");
+    expect(asked[2]!.prompt).toContain("- mira: Mira (Person). A ferry keeper.");
+    // The value question is asked after the name was settled: all three values now belong to one entity, each with its quote.
+    expect(asked[3]!.prompt).toContain("Property: office");
+    expect(asked[3]!.prompt).toMatch(/a\) ferry keeper\n\s+- stated by tale\/001 .*"kept the ferry"/);
+    expect(asked[3]!.prompt).toContain("c) baker");
+    expect(asked[3]!.system).toContain('"former"');
+
+    // The world holds only the result: one Mira, mayor now, ferry keeper as a former value, and no baker.
+    const w = await World.load(dir);
+    expect([...w.entities.keys()]).toEqual(["mira"]);
+    expect(w.entities.get("mira")!.names).toEqual(["Mira", "Mira of Stonebridge"]);
+    expect(w.state().value("mira", "office")).toBe("mayor");
+    expect(w.claims.filter((c) => c.prop === "office").map((c) => [c.value, c.rank])).toEqual([["ferry keeper", "deprecated"], ["mayor", "normal"]]);
+    expect(checkWorld(w).filter((d) => d.severity !== "info")).toEqual([]);
+    expect(await Bun.file(join(dir, "claims", "tale", "002.yaml")).text()).not.toContain("baker");
+    expect(second.pages[0]).toMatchObject({ claims: 1, model: { calls: 3 } });
+
+    // The journal keeps what was weighed, including the statement that was removed and the text it quoted.
+    const entry = (await runOp("journal", dir)).at(-1);
+    expect(entry.resolved.map((d: any) => [d.kind, d.name, d.settled, d.outcome])).toEqual([
+      ["name", "Mira of Stonebridge", true, "the same as Mira (mira)"],
+      ["value", "Mira", true, "current: mayor; former: ferry keeper; removed: baker"],
+    ]);
+    expect(entry.resolved[1].values[2]).toEqual({ text: "baker", verdict: "wrong", claims: [{ id: "tale/002#c2", source: "tale/002", quote: "always a baker" }] });
+    expect(entry.resolved[1].reason).toContain("rumour");
+    const full = await runOp("journal", dir, { id: entry.id });
+    expect(full.exchange.exchanges.map((x: any) => x.step)).toEqual(["extract", "resolve", "resolve"]);
+    expect(full.exchange.exchanges[2].reply).toContain('"verdicts"');
+    // The review lists the decisions, and nothing is left open.
+    const review = await runOp("review", dir);
+    expect(review.decided.length).toBe(2);
+    expect(review.conflicts).toEqual([]);
+    expect((await runOp("resolve", dir, { dry: true })).open).toBe(0);
+    // The build view shows the decisions with the step that made them.
+    const step = await runOp("step", dir, { n: 2 });
+    expect(step.resolve.own.map((d: any) => d.kind)).toEqual(["name", "value"]);
+    expect((await runOp("step", dir, { n: 1 })).resolve.later.map((d: any) => d.outcome)).toEqual(["current: mayor; former: ferry keeper; removed: baker"]);
+  });
+
+  test("`resolve` settles a world that is already built; an unusable answer or an unreachable model changes nothing", async () => {
+    const dir = copyTiny();
+    writeFileSync(join(dir, "claims", "other.yaml"), 'kworld: "0.1"\nsource: { id: book/1, kind: chapter, work: book }\nentities:\n  - { key: Ada, type: Person }\nclaims:\n  - { subject: Ada, prop: mood, value: furious }\n');
+    const before = await Bun.file(join(dir, "claims", "other.yaml")).text();
+    const dry = await runOp("resolve", dir, { dry: true });
+    expect(dry).toMatchObject({ open: 1, questions: [{ kind: "value", name: "Ada", prop: "mood", values: ["calm", "furious"] }] });
+
+    // No key: the question stays open and the operation reports a failure.
+    const noKey: LlmClient = { complete: async () => Promise.reject(new KworldError("llm.no_key", "no API key")) };
+    const failed = await runOp("resolve", dir, {}, { llm: noKey });
+    expect(failed).toMatchObject({ ok: false, open: 1, decisions: [] });
+    // Two current values is not an answer: it is asked once, noted as undecided, and the files stay as they were.
+    const answers = ['{"answers": [{"id": "v1", "verdicts": {"a": "current", "b": "current"}, "reason": "both"}]}', '{"answers": [{"id": "v1", "verdicts": {"a": "current", "b": "also"}, "reason": "calm by nature, furious today"}]}'];
+    let calls = 0;
+    const llm: LlmClient = { complete: async () => (calls++, { text: answers.shift()!, provider: "anthropic", model: "fake-judge", usage: { input: 500, output: 50 }, ms: 1 }) };
+    const undecided = await runOp("resolve", dir, {}, { llm });
+    expect(undecided.decisions).toMatchObject([{ settled: false, outcome: "undecided: left as it was" }]);
+    expect(undecided.open).toBe(1);
+    expect(await Bun.file(join(dir, "claims", "other.yaml")).text()).toBe(before);
+
+    // Both hold: the current one is marked, so reads have one answer and the checker no longer reports a conflict.
+    const done = await runOp("resolve", dir, { sources: ["authored/base"] }, { llm });
+    expect(done).toMatchObject({ ok: true, open: 0, decisions: [{ settled: true, outcome: "current: calm; also: furious", by: "fake-judge" }] });
+    const w = await World.load(dir);
+    expect(w.state().value("ada", "mood")).toBe("calm");
+    expect(w.state().values("ada", "mood")).toEqual(["calm", "furious"]);
+    expect(checkWorld(w).filter((d) => d.code === "conflict.values")).toEqual([]);
+    // Settled questions are not asked again.
+    expect((await runOp("resolve", dir, {}, { llm })).sources).toEqual([]);
+    expect(calls).toBe(2);
+    const journal = await runOp("journal", dir);
+    expect(journal.filter((e: any) => e.op === "resolve").map((e: any) => [e.source, e.by, e.resolved?.[0]?.settled])).toEqual([["authored/base", "claude-haiku-5-5", undefined], ["authored/base", "fake-judge", false], ["authored/base", "fake-judge", true]]);
+
+    // A later source that states a value nobody stated reopens the property.
+    writeFileSync(join(dir, "claims", "third.yaml"), 'kworld: "0.1"\nsource: { id: book/2, kind: chapter, work: book, position: 2 }\nentities:\n  - { key: Ada, type: Person }\nclaims:\n  - { subject: Ada, prop: mood, value: weary }\n');
+    const { findValueCases } = await import("../src/ingest/resolve.ts");
+    const again = await World.load(dir);
+    expect(findValueCases(again, { sources: ["book/2"] })).toEqual([]);
+    expect(findValueCases(again, { sources: ["book/2"], fresh: true }).map((q) => q.options.map((o) => o.text))).toEqual([["calm", "furious", "weary"]]);
   });
 });

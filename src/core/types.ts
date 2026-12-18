@@ -87,6 +87,8 @@ export interface Claim {
   knowers?: string[];
   file?: string;
   line?: number;
+  /** Place in the `claims:` list of its file, for claims a file states (not those an event started). */
+  index?: number;
 }
 
 export interface Effect {

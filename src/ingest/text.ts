@@ -3,18 +3,21 @@
 // what the agent would look up with kworld commands: the vocabulary, the world's
 // naming notes and the names already known. Its reply is a claims file. The file is
 // checked like any other; if the checker finds errors, they go back to the model
-// for a corrected file, a limited number of times. Every step is journalled.
+// for a corrected file, a limited number of times. A file without errors then has
+// its open questions settled (resolve.ts): close names, and properties that now
+// have several values. Every step is journalled.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { parseDocument } from "yaml";
 import { checkWorld } from "../core/check.ts";
 import { FORMAT_VERSION, listFiles } from "../core/files.ts";
-import { appendJournal, type JournalEntry, type JournalStep } from "../core/journal.ts";
+import { appendJournal, type Decision, type JournalEntry, type JournalStep, type ModelCall } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import type { Usage } from "../llm/config.ts";
 import { effortFor, modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
+import { resolveSources } from "./resolve.ts";
 
 const SKILL = join(import.meta.dir, "..", "..", "skills", "ingest-chapter", "SKILL.md");
 
@@ -25,17 +28,7 @@ export interface TextIngestOptions {
 }
 
 /** One model call of an ingest, as kept in journal/raw/. */
-export interface CallRecord {
-  step: "extract" | "repair";
-  model: string;
-  prompt: string;
-  reply?: string;
-  usage?: Usage;
-  ms?: number;
-  error?: string;
-  /** What the checker found in the file written from this reply. */
-  check?: { errors: number; warnings: number; counts: { entities: number; claims: number; events: number }; findings: Diagnostic[] };
-}
+export type CallRecord = ModelCall;
 
 export interface TextIngestResult {
   ok: boolean;
@@ -46,6 +39,8 @@ export interface TextIngestResult {
   diagnostics: Diagnostic[];
   counts: { entities: number; claims: number; events: number };
   model: Spend;
+  /** Questions the file raised and how they were settled. */
+  resolved: Decision[];
   journal: JournalEntry;
 }
 
@@ -224,6 +219,23 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
     throw e;
   }
 
+  // A file with errors is not settled: its names and values are not reliable yet.
+  let resolved: Decision[] = [];
+  if (!found.some((d) => d.severity === "error")) {
+    const settled = await resolveSources(worldDir, [at.id], llm, { fresh: true, onStep: (s) => (steps.push(s), opts.onStep?.(s)) });
+    resolved = settled.decisions;
+    exchanges.push(...settled.calls);
+    if (settled.changed.length) {
+      const world = await World.load(worldDir);
+      found = checkWorld(world).filter((d) => d.file === at.claimsPath && d.severity !== "info");
+      counts = {
+        entities: world.decisions.filter((d) => d.source === at.id).length,
+        claims: world.claims.filter((c) => c.source === at.id).length,
+        events: world.events.filter((e) => e.source === at.id).length,
+      };
+    }
+  }
+
   const errors = found.filter((d) => d.severity === "error").length;
   const journal = appendJournal(
     worldDir,
@@ -236,11 +248,12 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
       steps,
       result: { ...counts, errors, warnings: found.length - errors },
       model: { ...llm.spend },
+      ...(resolved.length ? { resolved } : {}),
       ...(previous !== null ? { note: "replaced an earlier extraction of this source" } : {}),
     },
     { system, effort: effort ?? null, exchanges },
   );
-  return { ok: !errors, source: at.id, file: at.claimsPath, attempts, steps, diagnostics: found, counts, model: { ...llm.spend }, journal };
+  return { ok: !errors, source: at.id, file: at.claimsPath, attempts, steps, diagnostics: found, counts, model: { ...llm.spend }, resolved, journal };
 }
 
 /** Saves raw text as a source, ready to be ingested. */

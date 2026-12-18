@@ -15,11 +15,54 @@ export interface JournalStep {
   ms?: number;
 }
 
+/** One model call of an ingest, as kept in journal/raw/. A call that failed has an `error` and no reply. */
+export interface ModelCall {
+  step: "extract" | "repair" | "resolve";
+  model: string;
+  prompt: string;
+  /** The instructions of this call, when they differ from the ones the entry starts with. */
+  system?: string;
+  reply?: string;
+  usage?: { input: number; output: number; cached?: number; reasoning?: number };
+  ms?: number;
+  error?: string;
+  /** What the checker found in the file written from this reply. */
+  check?: { errors: number; warnings: number; counts: { entities: number; claims: number; events: number }; findings: unknown[] };
+}
+
+/** What was decided about one stated value: see src/ingest/resolve.ts. */
+export type Verdict = "current" | "former" | "also" | "wrong" | "undecided";
+
+/**
+ * One question that adding a source raised, and how it was settled. The world's files hold only the result;
+ * this record holds what was weighed, including statements that were removed.
+ */
+export interface Decision {
+  kind: "name" | "value";
+  /** The source whose addition raised the question. */
+  source: string;
+  /** value: the entity the property belongs to. name: the existing entity chosen, absent when it stays a new one. */
+  subject?: string;
+  /** The entity's name (value), or the name the source introduced (name). */
+  name: string;
+  prop?: string;
+  /** The result in a few words. */
+  outcome: string;
+  reason: string;
+  /** The model that decided. */
+  by: string;
+  /** False when the answer could not be used and nothing was changed. */
+  settled: boolean;
+  values?: { text: string; verdict: Verdict; claims: { id: string; source: string; quote?: string }[] }[];
+  /** name: the existing entities it could have been. */
+  candidates?: string[];
+}
+
 export interface JournalEntry {
   id: string;
   at: string;
-  /** new (world created), add (raw source added), ingest (claims file written), remove. */
-  op: "new" | "add" | "ingest" | "remove";
+  /** new (world created), add (raw source added), ingest (claims file written), remove, resolve (open questions of a source settled later). */
+  op: "new" | "add" | "ingest" | "remove" | "resolve";
   /** How an ingest was done: by code from a wiki page, by a model from text, or by hand. */
   kind?: "wiki" | "text" | "manual";
   source?: string;
@@ -33,6 +76,8 @@ export interface JournalEntry {
   model?: { calls: number; input: number; output: number; cached?: number; reasoning?: number };
   /** Path under journal/raw/ holding the full exchange with the model. */
   raw?: string;
+  /** Questions this step raised and how they were settled. */
+  resolved?: Decision[];
   note?: string;
 }
 
