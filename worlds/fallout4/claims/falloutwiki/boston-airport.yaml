@@ -45,6 +45,7 @@ claims:
     ref: Arthur Maxson
     soft: true
     quote: "''After Reunions:''<br/>[[Arthur Maxson|Elder Maxson]]<br />[[Gavil|Knight Sergeant Gavil]]"
+    rank: preferred
   - subject: Boston Airport
     prop: leader
     ref: Gavil

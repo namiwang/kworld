@@ -38,6 +38,7 @@ claims:
     ref: Vic (Fallout 4)
     soft: true
     quote: "[[Vic (Fallout 4)|Vic]] {{Icon|dead}}<br />[[John Hancock]]"
+    rank: deprecated
   - subject: Goodneighbor
     prop: leader
     ref: John Hancock

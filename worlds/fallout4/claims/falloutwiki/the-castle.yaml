@@ -56,12 +56,7 @@ claims:
     qualifiers: &a1
       note: until 2240
     quote: "[[McGann|General McGann]] (until [[Timeline (2200-2249)#2240|2240]])<br />[[Sole Survivor]] (optional)"
-  - subject: The Castle
-    prop: leader
-    ref: Timeline (2200-2249)
-    soft: true
-    qualifiers: *a1
-    quote: "[[McGann|General McGann]] (until [[Timeline (2200-2249)#2240|2240]])<br />[[Sole Survivor]] (optional)"
+    rank: deprecated
   - subject: The Castle
     prop: leader
     ref: Sole Survivor

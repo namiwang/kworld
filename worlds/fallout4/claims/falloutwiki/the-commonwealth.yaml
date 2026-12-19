@@ -37,24 +37,13 @@ claims:
     qualifiers: &a1
       note: Diamond City
     quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
-  - subject: The Commonwealth
-    prop: leader
-    ref: Diamond City
-    soft: true
-    qualifiers: *a1
-    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
+    rank: preferred
   - subject: The Commonwealth
     prop: leader
     ref: John Hancock
     soft: true
     qualifiers: &a2
       note: Goodneighbor
-    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
-  - subject: The Commonwealth
-    prop: leader
-    ref: Goodneighbor
-    soft: true
-    qualifiers: *a2
     quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
   - subject: The Commonwealth
     prop: leader
@@ -65,22 +54,10 @@ claims:
     quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
   - subject: The Commonwealth
     prop: leader
-    ref: The Institute
-    soft: true
-    qualifiers: *a3
-    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
-  - subject: The Commonwealth
-    prop: leader
     ref: Desdemona
     soft: true
     qualifiers: &a4
       note: The Railroad
-    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
-  - subject: The Commonwealth
-    prop: leader
-    ref: The Railroad
-    soft: true
-    qualifiers: *a4
     quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
   - subject: The Commonwealth
     prop: leader
@@ -91,22 +68,10 @@ claims:
     quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
   - subject: The Commonwealth
     prop: leader
-    ref: Commonwealth Minutemen
-    soft: true
-    qualifiers: *a5
-    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
-  - subject: The Commonwealth
-    prop: leader
     ref: Arthur Maxson
     soft: true
     qualifiers: &a6
       note: Brotherhood of Steel
-    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
-  - subject: The Commonwealth
-    prop: leader
-    ref: Commonwealth Brotherhood of Steel
-    soft: true
-    qualifiers: *a6
     quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
   - subject: The Commonwealth
     prop: leader
@@ -117,22 +82,10 @@ claims:
     quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
   - subject: The Commonwealth
     prop: leader
-    ref: Church of the Children of Atom
-    soft: true
-    qualifiers: *a7
-    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
-  - subject: The Commonwealth
-    prop: leader
     ref: Kessler
     soft: true
     qualifiers: &a8
       note: Bunker Hill
-    quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
-  - subject: The Commonwealth
-    prop: leader
-    ref: Bunker Hill
-    soft: true
-    qualifiers: *a8
     quote: "[[McDonough|Mayor McDonough]] ([[Diamond City]])<br />[[John Hancock]] ([[Goodneighbor]])<br />[[Shaun]] ([[The Institut"
   - subject: The Commonwealth
     prop: containedIn

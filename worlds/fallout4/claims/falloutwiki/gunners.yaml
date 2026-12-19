@@ -30,6 +30,7 @@ claims:
     ref: Cypress (Nuka-World)
     soft: true
     quote: "[[Cypress (Nuka-World)|Col. Cypress]]"
+    rank: preferred
   - subject: Gunners
     prop: leader
     ref: Kaylor

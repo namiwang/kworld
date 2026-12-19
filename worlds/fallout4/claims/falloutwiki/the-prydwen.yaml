@@ -53,6 +53,7 @@ claims:
     ref: Arthur Maxson
     soft: true
     quote: "[[Arthur Maxson|Elder Maxson]]<br />[[Kells|Lancer-Captain Kells]]"
+    rank: preferred
   - subject: The Prydwen
     prop: leader
     ref: Kells

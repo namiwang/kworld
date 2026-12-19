@@ -46,6 +46,7 @@ claims:
     ref: Preston Garvey
     soft: true
     quote: "[[Preston Garvey]]<br/>[[Gristle]]"
+    rank: preferred
   - subject: Concord
     prop: leader
     ref: Gristle
