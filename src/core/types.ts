@@ -10,8 +10,6 @@ export interface TimeRef {
   span?: Span;
   /** The span was not stated by the source; it was filled in from neighbouring events. */
   inferred?: boolean;
-  /** The source marked the date as approximate or uncertain. */
-  approx?: boolean;
 }
 
 export type Ref = { ref: string };
@@ -19,13 +17,6 @@ export type Value = string | number | boolean | Ref;
 
 export const isRef = (v: unknown): v is Ref =>
   typeof v === "object" && v !== null && typeof (v as Ref).ref === "string";
-
-/** Points a claim at the source text. Same fields as a W3C Web Annotation TextQuoteSelector. */
-export interface Quote {
-  exact: string;
-  prefix?: string;
-  suffix?: string;
-}
 
 /** Where a fact came from: a source text, a person writing by hand, or a run. */
 export type Status = "source" | "authored" | "generated";
@@ -81,10 +72,8 @@ export interface Claim {
   source: string;
   status: Status;
   rank: Rank;
-  quote?: Quote;
-  /** Record time: when the claim entered the world data. */
-  recordedAt?: string;
-  knowers?: string[];
+  /** Words copied from the source text that support the claim. */
+  quote?: string;
   file?: string;
   line?: number;
   /** Place in the `claims:` list of its file, for claims a file states (not those an event started). */
@@ -119,12 +108,10 @@ export interface WorldEvent {
   place?: string;
   /** Entity that stands for this event when other sources refer to it by name. */
   about?: string;
-  parent?: string;
-  after?: string[];
   effects: Effect[];
   source: string;
   status: Status;
-  quote?: Quote;
+  quote?: string;
   file?: string;
   line?: number;
 }
@@ -156,7 +143,6 @@ export interface EntityDraft {
 }
 
 export type TimeDraft = string | { text: string; calendar?: string };
-export type QuoteDraft = string | Quote;
 
 export interface ClaimDraft {
   id?: string;
@@ -169,8 +155,7 @@ export interface ClaimDraft {
   from?: TimeDraft;
   to?: TimeDraft;
   rank?: Rank;
-  quote?: QuoteDraft;
-  knowers?: string[];
+  quote?: string;
   /** A soft claim that points at an unknown entity is kept as text instead of failing. */
   soft?: boolean;
   line?: number;
@@ -191,13 +176,11 @@ export interface EventDraft {
   title: string;
   summary?: string;
   time?: TimeDraft;
-  after?: string[];
-  parent?: string;
   participants?: (string | { who: string; role?: string })[];
   place?: string;
   about?: string;
   effects?: EffectDraft[];
-  quote?: QuoteDraft;
+  quote?: string;
   /** Set by the run time: the resolved span, so no calendar parsing is needed. */
   span?: Span;
   line?: number;

@@ -6,8 +6,9 @@
 import { applyChangeset } from "../core/check.ts";
 import { entityCard } from "../core/context.ts";
 import type { Outcome, Proposal, StateView } from "../core/pack.ts";
-import { modelDecide, modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
-import { makeRng, type Rng } from "../core/time.ts";
+import { modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
+import { modelDecide } from "./agent.ts";
+import { makeRng, type Rng } from "../core/rng.ts";
 import { KworldError, type Changeset, type Diagnostic, type Source, type Value } from "../core/types.ts";
 import type { World } from "../core/world.ts";
 
@@ -136,9 +137,7 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
   if (provider === "model" && !opts.llm) {
     throw new KworldError("llm.not_configured", "model-backed agents need a model client", "Pass `llm`, or set `run.agents.provider: scripted`.");
   }
-  const llm = withBudget(opts.llm ?? { complete: () => Promise.reject(new KworldError("llm.not_configured", "no model client")) }, {
-    maxCalls: cfg.budget?.maxModelCalls ?? 200,
-  });
+  const llm = withBudget(opts.llm ?? { complete: () => Promise.reject(new KworldError("llm.not_configured", "no model client")) }, cfg.budget?.maxModelCalls ?? 200);
 
   const id = `run-s${seed}-${new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14)}`;
   const source: Source = { id: `run/${id}`, kind: "run", title: `Run ${id}`, wasGeneratedBy: `kworld run, policy ${policy.id}, seed ${seed}`, generatedAt: new Date().toISOString() };

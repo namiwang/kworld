@@ -35,7 +35,7 @@ export function viewClaim(world: World, c: Claim): ClaimView {
     source: c.source,
     status: c.status,
     rank: c.rank,
-    quote: c.quote?.exact,
+    quote: c.quote,
     startedBy: c.startedBy,
     endedBy: c.endedBy,
   };
@@ -57,8 +57,7 @@ export interface EventView {
   source: string;
   status: string;
   quote?: string;
-  effects: string[];
-  /** The same effects in parts, for a page that links the entities: what the event set, added or ended. */
+  /** What the event set, added or ended. */
   changes: { subject: string; name: string; prop: string; op: "set" | "add" | "end"; value?: unknown; text?: string }[];
 }
 
@@ -78,8 +77,7 @@ export function viewEvent(world: World, e: WorldEvent): EventView {
     about: e.about ? { id: e.about, name: name(e.about) } : undefined,
     source: e.source,
     status: e.status,
-    quote: e.quote?.exact,
-    effects: e.effects.map((fx) => `${name(fx.subject)}.${fx.prop} ${fx.op === "end" ? "ends" : `${fx.op === "add" ? "+=" : "="} ${fx.value === undefined ? "" : showValue(world, fx.value)}`}`),
+    quote: e.quote,
     changes: e.effects.map((fx) => ({ subject: fx.subject, name: name(fx.subject), prop: fx.prop, op: fx.op, ...(fx.op === "end" || fx.value === undefined ? {} : { value: fx.value, text: showValue(world, fx.value) }) })),
   };
 }

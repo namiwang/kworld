@@ -80,22 +80,6 @@ const noActionAfterDeath = defineConstraint({
   },
 });
 
-const childWithinParent = defineConstraint({
-  id: "common.child_within_parent",
-  summary: "A detailed event lies inside the time of the event it belongs to.",
-  on: ["event"],
-  check({ event, world }) {
-    const parent = event!.parent ? world.event(event!.parent) : undefined;
-    const a = event!.time.span;
-    const b = parent?.time.span;
-    if (!a || !b || event!.time.inferred || parent!.time.inferred) return null;
-    if (a.from >= b.from && a.to <= b.to) return null;
-    return violation(`"${event!.title}" (${world.formatTime(a)}) is outside its parent "${parent!.title}" (${world.formatTime(b)})`, {
-      evidence: [parent!.id],
-    });
-  },
-});
-
 const containmentAcyclic = defineConstraint({
   id: "common.containment_acyclic",
   summary: "No place contains itself, directly or through other places.",
@@ -299,6 +283,6 @@ export const common = definePack({
       sameAs: { on: "*", value: "string", many: true, summary: "Id of the same thing elsewhere, e.g. a Wikidata id." },
     },
   },
-  constraints: [noActionAfterDeath, childWithinParent, containmentAcyclic, noSelfReference],
+  constraints: [noActionAfterDeath, containmentAcyclic, noSelfReference],
   actions: [move, claim, recruit, attack],
 });

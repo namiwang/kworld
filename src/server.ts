@@ -13,35 +13,28 @@
 // header must name this machine.
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 import { KworldError } from "./core/types.ts";
-import type { LlmClient } from "./llm/index.ts";
-import { findOp, makeContext, ops } from "./ops.ts";
+import { findOp, makeContext, ops } from "./ops/index.ts";
 import type { RunHandle } from "./run/engine.ts";
 
-const STATIC: Record<string, [string, string]> = {
-  "/": ["index.html", "text/html; charset=utf-8"],
-  "/console.js": ["console.js", "text/javascript; charset=utf-8"],
-  "/lab.js": ["lab.js", "text/javascript; charset=utf-8"],
-  "/console.css": ["console.css", "text/css; charset=utf-8"],
-};
+const CONSOLE = join(import.meta.dir, "console");
+const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 const failure = (e: unknown) => (e instanceof KworldError ? { code: e.code, message: e.message, hint: e.hint } : { code: "internal", message: String(e) });
 
-export interface HandlerOptions {
-  /** When set, API calls must carry it (header `x-kworld-token` or `?token=`). `serve` always sets one. */
-  token?: string;
-  /** Model client for operations that need one; the real one when absent. */
-  llm?: LlmClient;
-}
-
-export function makeHandler(worldDir: string, opts: HandlerOptions = {}) {
+/** `token` is what every API call must carry (header `x-kworld-token` or `?token=`). */
+function makeHandler(worldDir: string, token: string) {
   const first = resolve(worldDir);
   // The page's files are read once, when the server starts. A server that keeps running while the code on disk
   // changes then still serves the page that matches its own operations, not a newer page it cannot answer.
-  const pages = new Map(Object.entries(STATIC).map(([route, [name, type]]) => [route, { name, type, body: readFileSync(join(import.meta.dir, "console", name), "utf8") }]));
+  const pages = new Map(
+    readdirSync(CONSOLE)
+      .filter((name) => TYPES[extname(name)])
+      .map((name) => [name === "index.html" ? "/" : `/${name}`, { name, type: TYPES[extname(name)]!, body: readFileSync(join(CONSOLE, name), "utf8") }]),
+  );
   // Worlds that can be picked: the directories next to the served one that hold a world.yaml.
   const root = dirname(first);
   const runs = new Map<string, RunHandle>();
@@ -72,16 +65,14 @@ export function makeHandler(worldDir: string, opts: HandlerOptions = {}) {
     if (file) {
       // Never cached by the browser either: after a restart the page and its scripts are fetched again together.
       const headers = { "content-type": file.type, "cache-control": "no-store" };
-      return new Response(file.name === "index.html" ? file.body.replace("__KWORLD_TOKEN__", opts.token ?? "") : file.body, { headers });
+      return new Response(file.name === "index.html" ? file.body.replace("__KWORLD_TOKEN__", token) : file.body, { headers });
     }
     if (!url.pathname.startsWith("/api/")) return json({ ok: false, error: { code: "not_found", message: url.pathname } }, 404);
 
-    if (opts.token) {
-      const host = (req.headers.get("host") ?? url.host).replace(/:\d+$/, "");
-      if (!["127.0.0.1", "localhost", "[::1]"].includes(host)) return json({ ok: false, error: { code: "forbidden", message: "this server answers on this machine only" } }, 403);
-      if ((req.headers.get("x-kworld-token") ?? url.searchParams.get("token")) !== opts.token) {
-        return json({ ok: false, error: { code: "forbidden", message: "missing or wrong token", hint: "Open the console page, or pass the token printed when the server started." } }, 403);
-      }
+    const host = (req.headers.get("host") ?? url.host).replace(/:\d+$/, "");
+    if (!["127.0.0.1", "localhost", "[::1]"].includes(host)) return json({ ok: false, error: { code: "forbidden", message: "this server answers on this machine only" } }, 403);
+    if ((req.headers.get("x-kworld-token") ?? url.searchParams.get("token")) !== token) {
+      return json({ ok: false, error: { code: "forbidden", message: "missing or wrong token", hint: "Open the console page, or pass the token printed when the server started." } }, 403);
     }
 
     try {
@@ -118,7 +109,6 @@ export function makeHandler(worldDir: string, opts: HandlerOptions = {}) {
               }
             };
             const ctx = makeContext(dir, (entry) => send("entry", entry), {
-              llm: opts.llm,
               onEvent: send,
               onRun(handle) {
                 started = handle;
@@ -162,7 +152,7 @@ export function makeHandler(worldDir: string, opts: HandlerOptions = {}) {
         }
         // "-" means "read the key from standard input", which only the command line has.
         if (input.key === "-") throw new KworldError("models.no_stdin", "a key cannot be read from standard input over HTTP", "Send the key itself.");
-        const result = await op.run(makeContext(op.name === "new" ? first : dirOf(url), undefined, { llm: opts.llm }), input);
+        const result = await op.run(makeContext(op.name === "new" ? first : dirOf(url)), input);
         return json({ ok: !(op.failed?.(result) ?? false), op: op.name, result });
       }
       return json({ ok: false, error: { code: "not_found", message: url.pathname } }, 404);
@@ -174,7 +164,7 @@ export function makeHandler(worldDir: string, opts: HandlerOptions = {}) {
 
 export async function serve(worldDir: string, port: number) {
   const token = process.env.KWORLD_TOKEN ?? crypto.randomUUID().replace(/-/g, "");
-  const server = Bun.serve({ port, hostname: "127.0.0.1", idleTimeout: 0, fetch: makeHandler(worldDir, { token }) });
+  const server = Bun.serve({ port, hostname: "127.0.0.1", idleTimeout: 0, fetch: makeHandler(worldDir, token) });
   console.log(`kworld console: http://${server.hostname}:${server.port}  (world: ${resolve(worldDir)})`);
   console.log(`API token for other programs: ${token}  (send it as the x-kworld-token header)`);
   await new Promise(() => {});

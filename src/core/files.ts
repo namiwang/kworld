@@ -11,10 +11,6 @@ export const FORMAT_VERSION = "0.1";
 
 const value = z.union([z.string(), z.number(), z.boolean(), z.object({ ref: z.string() })]);
 const time = z.union([z.string(), z.object({ text: z.string(), calendar: z.string().optional() })]);
-const quote = z.union([
-  z.string(),
-  z.object({ exact: z.string(), prefix: z.string().optional(), suffix: z.string().optional() }),
-]);
 const rank = z.enum(["preferred", "normal", "deprecated"]);
 
 const entityDraft = z.strictObject({
@@ -36,8 +32,7 @@ const claimDraft = z.strictObject({
   from: time.optional(),
   to: time.optional(),
   rank: rank.optional(),
-  quote: quote.optional().describe("Words copied from the source text that support the claim."),
-  knowers: z.array(z.string()).optional(),
+  quote: z.string().optional().describe("Words copied from the source text that support the claim."),
   soft: z.boolean().optional(),
 });
 
@@ -56,13 +51,11 @@ const eventDraft = z.strictObject({
   title: z.string(),
   summary: z.string().optional(),
   time: time.optional().describe("The date as written in the source. Leave out when the source gives none."),
-  after: z.array(z.string()).optional(),
-  parent: z.string().optional(),
   participants: z.array(z.union([z.string(), z.strictObject({ who: z.string(), role: z.string().optional() })])).optional(),
   place: z.string().optional(),
   about: z.string().optional(),
   effects: z.array(effectDraft).optional().describe("Facts that start or stop holding because of this event."),
-  quote: quote.optional(),
+  quote: z.string().optional(),
 });
 
 const sourceMeta = z.strictObject({

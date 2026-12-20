@@ -1,13 +1,19 @@
-// Wiki ingest by code, with no model: fetch a MediaWiki page, read its infobox and
-// links, and write a claims file. What each infobox field means is declared as data
-// in the world's ingest.yaml, so a new wiki needs a mapping, not new code.
+// Wiki ingest by code: fetch a MediaWiki page, read its infobox and links, and
+// write a claims file. What each infobox field means is declared as data in the
+// world's ingest.yaml, so a new wiki needs a mapping, not new code. A model is
+// asked only to settle what a page leaves open (resolve.ts).
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parse as parseYamlText, stringify } from "yaml";
 import { z } from "zod";
+import { checkWorld, hasErrors, sourceReport } from "../core/check.ts";
 import { FORMAT_VERSION, type ClaimsFile } from "../core/files.ts";
-import { KworldError } from "../core/types.ts";
+import { appendJournal, type Decision, type JournalStep } from "../core/journal.ts";
+import { KworldError, type Diagnostic } from "../core/types.ts";
+import { World } from "../core/world.ts";
+import { withBudget, type LlmClient, type Spend } from "../llm/index.ts";
+import { resolveSources, type ResolveResult } from "./resolve.ts";
 
 const fieldSpec = z.strictObject({
   prop: z.string().optional().describe("Property the field becomes."),
@@ -18,7 +24,7 @@ const fieldSpec = z.strictObject({
   effect: z.strictObject({ prop: z.string(), value: z.union([z.string(), z.number(), z.boolean()]) }).optional().describe("What that event changes on the page's entity."),
 });
 
-export const wikiConfigSchema = z.strictObject({
+const wikiConfigSchema = z.strictObject({
   site: z.strictObject({
     id: z.string().describe("Work id, also the folder name under sources/ and claims/."),
     api: z.string(),
@@ -29,9 +35,9 @@ export const wikiConfigSchema = z.strictObject({
   fields: z.record(z.string(), fieldSpec).describe("Keyed by field name, or by `<infobox kind>.<field>` when a field means different things in different infoboxes."),
   ignore: z.array(z.string()).optional(),
 });
-export type WikiConfig = z.infer<typeof wikiConfigSchema>;
+type WikiConfig = z.infer<typeof wikiConfigSchema>;
 
-export function loadWikiConfig(worldDir: string): WikiConfig {
+function loadWikiConfig(worldDir: string): WikiConfig {
   const path = join(worldDir, "ingest.yaml");
   if (!existsSync(path)) throw new KworldError("ingest.no_config", `no ingest.yaml in ${worldDir}`, "Wiki ingest needs a mapping from infobox fields to properties. See worlds/fallout4/ingest.yaml.");
   const parsed = wikiConfigSchema.safeParse(parseYamlText(readFileSync(path, "utf8"))?.wiki);
@@ -39,14 +45,14 @@ export function loadWikiConfig(worldDir: string): WikiConfig {
   return parsed.data;
 }
 
-export interface WikiPage {
+interface WikiPage {
   title: string;
   wikitext: string;
   revision?: string;
   redirectedFrom?: string;
 }
 
-export async function fetchWikiPage(cfg: WikiConfig, title: string): Promise<WikiPage> {
+async function fetchWikiPage(cfg: WikiConfig, title: string): Promise<WikiPage> {
   const url = `${cfg.site.api}?action=query&prop=revisions&rvprop=content%7Cids&rvslots=main&redirects=1&format=json&formatversion=2&titles=${encodeURIComponent(title)}`;
   const res = await fetch(url, { headers: { "User-Agent": "kworld/0.1" } });
   if (!res.ok) throw new KworldError("ingest.fetch_failed", `${cfg.site.api} answered ${res.status} for "${title}"`);
@@ -93,7 +99,7 @@ function splitTop(s: string, sep: string): string[] {
 }
 
 /** Finds the first `{{Infobox ...}}` and returns its kind and raw `name = value` fields. */
-export function parseInfobox(wikitext: string): { kind: string; fields: Map<string, string>; end: number } | null {
+function parseInfobox(wikitext: string): { kind: string; fields: Map<string, string>; end: number } | null {
   const m = wikitext.match(/\{\{\s*Infobox[ _]+/i);
   if (!m || m.index === undefined) return null;
   let depth = 0;
@@ -125,7 +131,7 @@ export function parseInfobox(wikitext: string): { kind: string; fields: Map<stri
   return { kind, fields, end };
 }
 
-export interface CleanItem {
+interface CleanItem {
   text: string;
   links: string[];
   /** Text in trailing brackets, e.g. "formerly" or "2282-2288". */
@@ -135,7 +141,7 @@ export interface CleanItem {
 const linkTarget = (t: string) => t.split("#")[0].replace(/_/g, " ").trim();
 
 /** Turns wikitext into plain text and collects link targets. */
-export function cleanWikitext(raw: string): { text: string; links: string[] } {
+function cleanWikitext(raw: string): { text: string; links: string[] } {
   const links: string[] = [];
   let s = raw
     .replace(/<!--[\s\S]*?-->/g, "")
@@ -167,7 +173,7 @@ export function cleanWikitext(raw: string): { text: string; links: string[] } {
 }
 
 /** Splits a field value into its lines (<br>, <hr>, list markers) and cleans each one. */
-export function fieldItems(raw: string): CleanItem[] {
+function fieldItems(raw: string): CleanItem[] {
   const pieces = raw
     .replace(/<ref[^>]*\/>/g, "")
     .replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, "")
@@ -185,7 +191,7 @@ export function fieldItems(raw: string): CleanItem[] {
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
 /** Reads the first date in English text and returns it in EDTF, or undefined. */
-export function toEdtf(text: string): string | undefined {
+function toEdtf(text: string): string | undefined {
   const full = text.match(/([A-Z][a-z]+)\s+(\d{1,2}),?\s+(\d{4})/);
   if (full && MONTHS.includes(full[1].toLowerCase())) {
     return `${full[3]}-${String(MONTHS.indexOf(full[1].toLowerCase()) + 1).padStart(2, "0")}-${full[2].padStart(2, "0")}`;
@@ -194,7 +200,7 @@ export function toEdtf(text: string): string | undefined {
 }
 
 /** The first paragraph of prose after the infobox. */
-export function leadParagraph(wikitext: string, from: number): string | undefined {
+function leadParagraph(wikitext: string, from: number): string | undefined {
   const body = wikitext.slice(from).replace(/<ref[^>]*\/>/g, "").replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, "");
   for (const para of body.split(/\n\s*\n|\n(?===)/)) {
     const t = para.trim();
@@ -210,7 +216,7 @@ export function leadParagraph(wikitext: string, from: number): string | undefine
 const PRESENTATION = /^(image|label|map marker|local map|icon|caption|games|mentions|image desc)/;
 
 /** Builds a claims file from one wiki page. Pure: no network and no disk. */
-export function extractWikiPage(cfg: WikiConfig, page: WikiPage, textPath: string): ClaimsFile {
+function extractWikiPage(cfg: WikiConfig, page: WikiPage, textPath: string): ClaimsFile {
   const box = parseInfobox(page.wikitext);
   const kindCfg = box ? cfg.infoboxes[box.kind] : undefined;
   const key = page.title;
@@ -316,7 +322,7 @@ export function extractWikiPage(cfg: WikiConfig, page: WikiPage, textPath: strin
 }
 
 /** Saves the raw page and its claims file into the world. Returns their paths, relative to the world. */
-export function writeWikiPage(worldDir: string, cfg: WikiConfig, page: WikiPage): { text: string; claims: string; file: ClaimsFile } {
+function writeWikiPage(worldDir: string, cfg: WikiConfig, page: WikiPage): { text: string; claims: string; file: ClaimsFile } {
   const name = slug(page.title);
   const text = join("sources", cfg.site.id, `${name}.wikitext`);
   const claims = join("claims", cfg.site.id, `${name}.yaml`);
@@ -325,4 +331,80 @@ export function writeWikiPage(worldDir: string, cfg: WikiConfig, page: WikiPage)
   writeFileSync(join(worldDir, text), page.wikitext);
   writeFileSync(join(worldDir, claims), stringify(file, { lineWidth: 0 }));
   return { text, claims, file };
+}
+
+// ---------------------------------------------------------------- the whole step
+
+export interface WikiIngestResult {
+  ok: boolean;
+  pages: ({ title: string; source: string; type: string; claims: number; events: number; files: [string, string]; model?: Spend; resolved?: Decision[] } | { title: string; error: string })[];
+  diagnostics: Diagnostic[];
+  /** Pages these ones link to that are not in the world. */
+  notIngested: string[];
+}
+
+/** A page as it was saved by an earlier ingest: the raw text, with the title and revision its claims file notes. */
+function savedPage(worldDir: string, cfg: WikiConfig, title: string): WikiPage {
+  const name = slug(title);
+  const old = parseYamlText(readFileSync(join(worldDir, "claims", cfg.site.id, `${name}.yaml`), "utf8"));
+  const plain = old.source.title.replace(/\s*\([^)]*\)$/, "");
+  return { title: old.source.title, wikitext: readFileSync(join(worldDir, "sources", cfg.site.id, `${name}.wikitext`), "utf8"), revision: old.source.revision, redirectedFrom: old.entities?.[0]?.names?.find((n: string) => n !== plain) };
+}
+
+/**
+ * Adds wiki pages to the world: fetch each one (or, with `offline`, read the saved copy; without titles, every
+ * saved copy), extract it by code, have the judge model settle what it leaves open, and journal it.
+ * A page that raises no question asks no model.
+ */
+export async function ingestWiki(worldDir: string, titles: string[], client: LlmClient, opts: { offline?: boolean; onStep?: (title: string, step: JournalStep) => void } = {}): Promise<WikiIngestResult> {
+  const cfg = loadWikiConfig(worldDir);
+  const dir = join(worldDir, "sources", cfg.site.id);
+  if (opts.offline && !titles.length && existsSync(dir)) titles = readdirSync(dir).filter((f) => f.endsWith(".wikitext")).map((f) => f.replace(/\.wikitext$/, ""));
+  if (!titles.length) throw new KworldError("ingest.no_targets", "give at least one page title");
+
+  const failed: { title: string; error: string }[] = [];
+  const written: { title: string; source: string; type: string; files: [string, string]; settled: ResolveResult; spend: Spend }[] = [];
+  for (const title of titles) {
+    try {
+      const page = opts.offline ? savedPage(worldDir, cfg, title) : await fetchWikiPage(cfg, title);
+      const w = writeWikiPage(worldDir, cfg, page);
+      const llm = withBudget(client);
+      const settled = await resolveSources(worldDir, [w.file.source.id], llm, { fresh: true, onStep: (step) => opts.onStep?.(page.title, step) });
+      written.push({ title: page.title, source: w.file.source.id, type: w.file.entities?.[0]?.type ?? "", files: [w.text, w.claims], settled, spend: { ...llm.spend } });
+    } catch (e) {
+      failed.push({ title, error: e instanceof KworldError ? e.message : String(e) });
+    }
+  }
+
+  const world = await World.load(worldDir);
+  const all = checkWorld(world);
+  const diagnostics: Diagnostic[] = [];
+  const pages = written.map((p) => {
+    const report = sourceReport(world, p.source, p.files[1], all);
+    diagnostics.push(...report.found);
+    const decisions = p.settled.decisions;
+    appendJournal(
+      worldDir,
+      {
+        op: "ingest",
+        kind: "wiki",
+        source: p.source,
+        file: p.files[1],
+        by: "code",
+        steps: [
+          { step: opts.offline ? "read" : "fetch", ok: true, note: opts.offline ? `saved page ${p.files[0]}` : `page "${p.title}" from ${cfg.site.id}` },
+          { step: "extract", ok: true, note: `infobox and links by the mapping in ingest.yaml: ${p.type}, ${report.counts.claims} claims, ${report.counts.events} events` },
+          { step: "check", ok: !report.errors, note: report.note },
+          ...p.settled.steps,
+        ],
+        result: { ...report.counts, errors: report.errors, warnings: report.warnings },
+        ...(p.spend.calls ? { model: p.spend } : {}),
+        ...(decisions.length ? { resolved: decisions } : {}),
+      },
+      p.settled.calls.length ? { exchanges: p.settled.calls } : undefined,
+    );
+    return { title: p.title, source: p.source, type: p.type, claims: report.counts.claims, events: report.counts.events, files: p.files, ...(p.spend.calls ? { model: p.spend } : {}), ...(decisions.length ? { resolved: decisions } : {}) };
+  });
+  const ids = new Set(written.map((p) => p.source));
+  return { ok: !failed.length && !hasErrors(diagnostics), pages: [...pages, ...failed], diagnostics, notIngested: [...new Set(world.dangling.filter((d) => ids.has(d.source)).map((d) => d.target))] };
 }

@@ -1,23 +1,19 @@
-// Language-model access. Code that needs a model takes an `LlmClient`, so tests
-// and other programs can pass their own. `createLlm` returns the real one, which
+// Language-model access. Code that needs a model takes an `LlmClient`, so a
+// program that embeds kworld can pass its own. `createLlm` returns the real one, which
 // sends each request to the provider named in the model reference:
 //   claude-sonnet-5-5         the provider `anthropic`
 //   <provider>/<model>        any provider the user has set up (see config.ts)
 // A provider speaks one of two wire formats, the Anthropic Messages API or
 // OpenAI chat completions, at whatever address it is given. Both go through
 // xsai, a small library with one interface over several wire formats and no
-// vendor SDK underneath; `modelForProvider` below is the only place that knows
-// the wire. kworld records the tokens each call used and nothing about money:
+// vendor SDK underneath; `modelForProvider` and `ask` below are the only places
+// that know the wire. kworld records the tokens each call used and nothing about money:
 // a gateway or tracing service in front of the provider does that better.
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { HttpError, XSAIError, generateText, type LanguageModel, type Message, type StreamTextOptions } from "@xsai/text";
 import { chat } from "@xsai/text-chat";
 import { messages } from "@xsai/text-messages";
-import { contextText } from "../core/context.ts";
-import type { JudgeDef, Proposal, StateView } from "../core/pack.ts";
-import { KworldError, type Diagnostic } from "../core/types.ts";
+import { KworldError } from "../core/types.ts";
 import type { World } from "../core/world.ts";
 import { BUILT_IN, parseModelRef, providerReady, resolveProvider, userProviders, type ModelRef, type Provider, type ProviderMap, type Usage } from "./config.ts";
 
@@ -63,20 +59,13 @@ export const modelFor = (world: World, role: Role): string => world.config.model
 /** The thinking effort the world sets for a role, if it sets one. */
 export const effortFor = (world: World, role: Role): Effort | undefined => world.config.models?.effort?.[role];
 
-/** Stands in for the network in tests. */
-export type Fetcher = (request: Request) => Promise<Response>;
-
 const noKey = (p: Provider) =>
   new KworldError(
     "llm.no_key",
     `no API key for the provider "${p.id}"`,
-    `Set one in the console (Settings, Providers) or with \`kworld setprovider ${p.id} --key -\` (reads the key from standard input)${p.id === p.protocol ? `, or in ${BUILT_IN[p.protocol].keyEnv[0]}` : ""}.`,
+    `Set one in the console (Settings, Providers) or with \`kworld setprovider ${p.id} --key -\` (reads the key from standard input)${p.id === p.protocol ? `, or in ${BUILT_IN[p.protocol].keyEnv}` : ""}.`,
   );
 
-// Claude models that take an effort setting.
-const TAKES_EFFORT = /^claude-(fable|mythos|opus-5|opus-4-[5-8]|sonnet-5|sonnet-4-6|haiku-5)/;
-// Claude models whose safety decline Anthropic's own API can retry on another model inside the same call.
-const HAS_FALLBACK = /^claude-(fable-5|opus-5|sonnet-5-5)/;
 const MAX_TOKENS: Record<Role, number> = { ingest: 64000, agent: 8000, judge: 4000 };
 // A whole chapter's claims file can take many minutes to write.
 const TIMEOUT_MS = 30 * 60 * 1000;
@@ -84,53 +73,23 @@ const TIMEOUT_MS = 30 * 60 * 1000;
 const trimSlash = (url: string) => url.replace(/\/+$/, "");
 
 /** The xsai model and the call options for one request. All wire details live here. */
-function modelForProvider(req: LlmRequest, ref: ModelRef, p: Provider, fetcher?: Fetcher): { model: LanguageModel; options: StreamTextOptions } {
+function modelForProvider(req: LlmRequest, ref: ModelRef, p: Provider): { model: LanguageModel; options: StreamTextOptions } {
   if (!providerReady(p)) throw noKey(p);
   const user: Message = { role: "user", content: req.prompt };
-  // The user's own headers go last, so they can add to or replace what kworld sends (a gateway token, a different way to pass the key).
-  const headers = { ...(p.bearer && p.apiKey ? { Authorization: `Bearer ${p.apiKey}` } : {}), ...p.headers };
-  // Character decisions and rule checks are short, frequent calls: little thinking unless the world says otherwise.
-  const brief = req.role !== "ingest";
+  // Character decisions and questions to the judge are short, frequent calls: little thinking unless the world says otherwise.
+  const effort = req.effort ?? (req.role === "ingest" ? undefined : "low");
+  // Room for the reply (thinking counts as output) and the thinking effort. Not every server takes both:
+  // one that rejects the request is asked once more without what it may not know (see `ask`).
+  // The user's own headers can add to or replace what is sent (a gateway token, a different way to pass the key).
+  const options = { headers: p.headers, maxOutputTokens: req.maxTokens ?? MAX_TOKENS[req.role], ...(effort ? { reasoningEffort: effort } : {}) };
 
   if (p.protocol === "anthropic") {
-    // Only Anthropic's own address is known to take this; a gateway or another vendor's server may reject it.
-    const fallback = HAS_FALLBACK.test(ref.model) && trimSlash(p.baseUrl) === BUILT_IN.anthropic.baseUrl;
-    const effort = req.effort ?? (brief && TAKES_EFFORT.test(ref.model) ? "low" : undefined);
-    const model = messages({
-      model: ref.model,
-      // The base URL is the server's root, as with Anthropic's own tools; the API lives under /v1.
-      baseURL: `${trimSlash(p.baseUrl).replace(/\/v1$/, "")}/v1/`,
-      fetch: fetcher,
-      // A key goes in x-api-key; a token (ANTHROPIC_AUTH_TOKEN) goes in Authorization, set above.
-      ...(p.bearer ? {} : { apiKey: p.apiKey }),
-      ...(fallback ? { extraBody: { fallbacks: "default" } } : {}),
-    });
     // The system text is the same for every chapter of an ingest, so it is worth caching; the prompt after it varies.
     const system: Message[] = req.system ? [{ role: "system", content: [{ type: "text", text: req.system, providerMetadata: { messages: { cacheControl: { type: "ephemeral" } } } }] }] : [];
-    return {
-      model,
-      options: {
-        input: [...system, user],
-        headers,
-        maxOutputTokens: req.maxTokens ?? MAX_TOKENS[req.role],
-        ...(effort ? { reasoningEffort: effort } : {}),
-        ...(fallback ? { providerOptions: { messages: { betas: ["server-side-fallback-2026-07-01"] } } } : {}),
-      },
-    };
+    // The base URL is the server's root, as with Anthropic's own tools; the API lives under /v1.
+    return { model: messages({ model: ref.model, baseURL: `${trimSlash(p.baseUrl).replace(/\/v1$/, "")}/v1/`, apiKey: p.apiKey }), options: { ...options, input: [...system, user] } };
   }
-
-  const effort = req.effort ?? (brief ? "low" : undefined);
-  return {
-    model: chat({ model: ref.model, baseURL: p.baseUrl, apiKey: p.apiKey, fetch: fetcher }),
-    // Two optional settings: room for the reply (thinking counts as output on most servers, so a long reply
-    // needs it) and the thinking effort. A server that rejects the request is asked once more without them (see `ask`).
-    options: {
-      input: [...(req.system ? [{ role: "system", content: req.system } as Message] : []), user],
-      headers,
-      maxOutputTokens: req.maxTokens ?? MAX_TOKENS[req.role],
-      ...(effort ? { reasoningEffort: effort } : {}),
-    },
-  };
+  return { model: chat({ model: ref.model, baseURL: p.baseUrl, apiKey: p.apiKey }), options: { ...options, input: [...(req.system ? [{ role: "system", content: req.system } as Message] : []), user] } };
 }
 
 /** The server's own words from an error body, when it sent JSON with a message. */
@@ -168,12 +127,24 @@ export interface Spent {
   usage: Usage;
 }
 
-async function ask(req: LlmRequest, ref: ModelRef, p: Provider, fetcher: Fetcher | undefined, retries: number): Promise<{ text: string; model: string; usage: Usage }> {
-  const { model, options } = modelForProvider(req, ref, p, fetcher);
+/** Providers and models that turned out not to take the optional settings. Later calls leave them out from the start. */
+const plain = new Set<string>();
+
+async function ask(req: LlmRequest, ref: ModelRef, p: Provider, retries: number): Promise<{ text: string; model: string; usage: Usage }> {
+  const { model, options } = modelForProvider(req, ref, p);
+  const key = `${p.id}/${ref.model}`;
+  // The Messages API needs its token limit; chat completions can do without.
+  const strip = () => {
+    options.reasoningEffort = undefined;
+    if (p.protocol === "openai") options.maxOutputTokens = undefined;
+  };
+  if (plain.has(key)) strip();
+  let stripped = false;
   let failures = 0;
   while (true) {
     try {
       const out = await generateText(model, { ...options, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (stripped) plain.add(key);
       const answered = out.model ?? ref.model;
       const u = out.usage;
       const usage: Usage = { input: u?.inputTokens ?? 0, output: u?.outputTokens ?? 0, ...(u?.cacheReadInputTokens ? { cached: u.cacheReadInputTokens } : {}), ...(u?.reasoningTokens ? { reasoning: u.reasoningTokens } : {}) };
@@ -189,11 +160,11 @@ async function ask(req: LlmRequest, ref: ModelRef, p: Provider, fetcher: Fetcher
       return { text: out.text, model: answered, usage };
     } catch (e) {
       if (e instanceof KworldError) throw e;
-      // Chat-completions servers differ in the optional settings they take (a token limit above their own, an
-      // effort setting they do not know). After a "bad request", ask once more with the required fields only.
-      if (p.protocol === "openai" && e instanceof HttpError && e.status === 400 && (options.maxOutputTokens || options.reasoningEffort)) {
-        options.maxOutputTokens = undefined;
-        options.reasoningEffort = undefined;
+      // Servers differ in the optional settings they take (an effort setting they do not know, a token limit above
+      // their own). After a "bad request", ask once more without them.
+      if (e instanceof HttpError && e.status === 400 && !stripped && !plain.has(key)) {
+        strip();
+        stripped = true;
         continue;
       }
       const attempt = failures++;
@@ -211,8 +182,6 @@ export interface LlmOptions {
    * (a function is called for every request, so keys can change). Left out, the user's config file is read.
    */
   providers?: ProviderMap | (() => ProviderMap);
-  /** Replaces the network in tests. */
-  fetch?: Fetcher;
   /** How many times a request that failed for a passing reason (rate limit, overload, network) is tried again. Default 2. */
   retries?: number;
 }
@@ -225,15 +194,10 @@ export function createLlm(opts: LlmOptions = {}): LlmClient {
       const ref = parseModelRef(req.model, map);
       const provider = resolveProvider(ref.provider, map);
       const started = Date.now();
-      const out = await ask(req, ref, provider, opts.fetch, opts.retries ?? 2);
+      const out = await ask(req, ref, provider, opts.retries ?? 2);
       return { ...out, provider: provider.id, ms: Date.now() - started };
     },
   };
-}
-
-export interface Budget {
-  /** Most model calls. */
-  maxCalls?: number;
 }
 
 export interface Spend {
@@ -248,123 +212,38 @@ export interface Spend {
   reasoning: number;
 }
 
-export const noSpend = (): Spend => ({ calls: 0, input: 0, output: 0, cached: 0, reasoning: 0 });
-
-export function addSpend(total: Spend, usage: Usage): Spend {
-  total.calls++;
-  total.input += usage.input;
-  total.output += usage.output;
-  total.cached += usage.cached ?? 0;
-  total.reasoning += usage.reasoning ?? 0;
-  return total;
-}
-
 /** "12,345 tokens in (10,000 cached), 678 out (200 thinking)". */
 export function spendText(s: { input: number; output: number; cached?: number; reasoning?: number }): string {
   const n = (x: number) => x.toLocaleString("en-US");
   return `${n(s.input)} tokens in${s.cached ? ` (${n(s.cached)} cached)` : ""}, ${n(s.output)} out${s.reasoning ? ` (${n(s.reasoning)} thinking)` : ""}`;
 }
 
-/** Counts calls and tokens, and refuses the next call once the budget is used up. */
-export function withBudget(client: LlmClient, budget: Budget = {}, onCall?: (req: LlmRequest, reply: LlmReply) => void): LlmClient & { spend: Spend } {
-  const spend = noSpend();
+/** Counts calls and tokens, and refuses the next call once `maxCalls` are used up. */
+export function withBudget(client: LlmClient, maxCalls?: number): LlmClient & { spend: Spend } {
+  const spend: Spend = { calls: 0, input: 0, output: 0, cached: 0, reasoning: 0 };
+  const add = (usage: Usage) => {
+    spend.calls++;
+    spend.input += usage.input;
+    spend.output += usage.output;
+    spend.cached += usage.cached ?? 0;
+    spend.reasoning += usage.reasoning ?? 0;
+  };
   return {
     spend,
     async complete(req) {
-      if (budget.maxCalls !== undefined && spend.calls >= budget.maxCalls) throw new KworldError("budget.exhausted", `the limit of ${budget.maxCalls} model calls is used up`, "Raise the limit, or run fewer steps.");
+      if (maxCalls !== undefined && spend.calls >= maxCalls) throw new KworldError("budget.exhausted", `the limit of ${maxCalls} model calls is used up`, "Raise the limit, or run fewer steps.");
       let reply: LlmReply;
       try {
         reply = await client.complete(req);
       } catch (e) {
         // A call that failed after the model answered (declined, cut off) still used tokens.
         const spent = (e as { spent?: Spent }).spent;
-        if (spent) addSpend(spend, spent.usage);
+        if (spent) add(spent.usage);
         else spend.calls++;
         throw e;
       }
-      addSpend(spend, reply.usage);
-      onCall?.(req, reply);
+      add(reply.usage);
       return reply;
     },
   };
-}
-
-export interface ModelDecision {
-  proposal: Proposal | null;
-  /** What was sent and what came back, for the run's decision record. */
-  prompt: string;
-  reply: LlmReply;
-  /** Why the reply gave no usable action, when it did not. */
-  problem?: string;
-}
-
-const AGENT_SYSTEM = "You decide the next action of one character in a simulated world. Stay in character and use only the listed actions.";
-
-/** An agent that asks a model what the actor does. The reply must hold one JSON object. */
-export async function modelDecide(llm: LlmClient, world: World, state: StateView, actor: string): Promise<ModelDecision> {
-  const actions = [...world.registry.actions.values()].map((a) => ({ action: a.id, summary: a.summary, params: a.params ?? {} }));
-  const prompt = [
-    contextText(world, actor, 3000, state),
-    "",
-    "## Actions you can take",
-    JSON.stringify(actions, null, 2),
-    "",
-    'Reply with one JSON object: {"action": "<id>", "params": {...}, "reason": "<one sentence>"}.',
-    'Reference parameters take an entity id as {"ref": "<id>"}. Reply {"action": null, "reason": "..."} to do nothing.',
-  ].join("\n");
-  let reply: LlmReply;
-  try {
-    reply = await llm.complete({ role: "agent", model: modelFor(world, "agent"), effort: effortFor(world, "agent"), system: AGENT_SYSTEM, prompt });
-  } catch (e) {
-    // A declined or cut-off reply is this one actor's problem: it does nothing this step and the run goes on.
-    // Anything else (no key, a used-up budget, an unreachable server) would fail the next actor the same way.
-    const spent = (e as { spent?: Spent }).spent;
-    if (!(e instanceof KworldError) || !spent || !/^llm\.(cut_off|refused)$/.test(e.code)) throw e;
-    return { proposal: null, prompt, reply: { text: "", provider: spent.provider, model: spent.model, usage: spent.usage, ms: 0 }, problem: e.message };
-  }
-  const match = reply.text.match(/\{[\s\S]*\}/);
-  if (!match) return { proposal: null, prompt, reply, problem: "the reply holds no JSON object" };
-  try {
-    const parsed = JSON.parse(match[0]) as Partial<Proposal> & { action: string | null };
-    return { proposal: parsed.action ? { action: parsed.action, params: parsed.params, reason: parsed.reason } : null, prompt, reply };
-  } catch {
-    return { proposal: null, prompt, reply, problem: "the JSON in the reply does not parse" };
-  }
-}
-
-/**
- * Runs the rules that a model judges. Findings are warnings in v1. Verdicts are
- * cached in judge.lock.json, keyed by rule and input, so a repeat check uses no tokens.
- */
-export async function runJudges(world: World, llm: LlmClient, items: { kind: "event" | "claim"; name: string; id: string; data: unknown }[]): Promise<Diagnostic[]> {
-  const lockPath = join(world.dir, "judge.lock.json");
-  const lock: Record<string, string> = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, "utf8")) : {};
-  const out: Diagnostic[] = [];
-  let dirty = false;
-  for (const judge of world.registry.judges.values() as IterableIterator<JudgeDef>) {
-    if (world.config.rules?.[judge.id] === false) continue;
-    for (const item of items) {
-      if (!judge.on.some((t) => t === item.kind || t === `${item.kind}:${item.name}`)) continue;
-      const input = JSON.stringify(item.data);
-      const key = `${judge.id}:${Bun.hash(judge.prompt + input).toString(16)}`;
-      let verdict = lock[key];
-      if (verdict === undefined) {
-        const reply = await llm.complete({
-          role: "judge",
-          model: modelFor(world, "judge"),
-          effort: effortFor(world, "judge"),
-          system: 'You check one change to a world against one rule. Reply "OK" or "VIOLATION: <reason>".',
-          prompt: `${judge.prompt}\n\nChange:\n${input}`,
-        });
-        verdict = reply.text.trim();
-        lock[key] = verdict;
-        dirty = true;
-      }
-      if (verdict.toUpperCase().startsWith("VIOLATION")) {
-        out.push({ code: judge.id, rule: judge.id, severity: "warning", message: verdict.replace(/^VIOLATION:?\s*/i, ""), evidence: [item.id] });
-      }
-    }
-  }
-  if (dirty) writeFileSync(lockPath, JSON.stringify(lock, null, 2));
-  return out;
 }

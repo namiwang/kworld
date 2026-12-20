@@ -6,7 +6,7 @@
 // lunar month m falls somewhere between the 21st of Gregorian month m and the
 // 20th of Gregorian month m + 2.
 
-import type { Calendar, CalendarDef, CalendarKind, ParsedTime } from "../core/time.ts";
+import type { Calendar, CalendarDef, CalendarKind } from "../core/time.ts";
 import type { Span } from "../core/types.ts";
 import { civil, dayNumber } from "./gregorian.ts";
 
@@ -69,7 +69,7 @@ export const regnal: CalendarKind = (def: CalendarDef): Calendar => {
   return {
     id: def.id,
     kind: "regnal",
-    parse(text: string): ParsedTime | null {
+    parse(text: string): Span | null {
       const m = text.trim().match(pattern);
       if (!m) return null;
       const era = eras.find((e) => e.name === m[1])!;
@@ -79,13 +79,13 @@ export const regnal: CalendarKind = (def: CalendarDef): Calendar => {
       if (m[4]) {
         const month = fromChineseNumber(m[4]);
         if (!month || month > 12) return null;
-        return { span: lunarWindow(year, month, month) };
+        return lunarWindow(year, month, month);
       }
       if (m[3]) {
         const [a, b] = SEASON_MONTHS[m[3]];
-        return { span: lunarWindow(year, a, b) };
+        return lunarWindow(year, a, b);
       }
-      return { span: lunarWindow(year, 1, 12) };
+      return lunarWindow(year, 1, 12);
     },
     format(span: Span): string {
       const label = (day: number) => {

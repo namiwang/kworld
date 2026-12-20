@@ -3,7 +3,7 @@
 //
 // Date syntax: `[Era ]Y`, `[Era ]Y-M` or `[Era ]Y-M-D`; M is a month number or a month name.
 
-import type { Calendar, CalendarDef, CalendarKind, ParsedTime } from "../core/time.ts";
+import type { Calendar, CalendarDef, CalendarKind } from "../core/time.ts";
 import type { Span } from "../core/types.ts";
 
 interface Month {
@@ -64,7 +64,7 @@ export const declared: CalendarKind = (def: CalendarDef): Calendar => {
   return {
     id: def.id,
     kind: "declared",
-    parse(text: string): ParsedTime | null {
+    parse(text: string): Span | null {
       let rest = text.trim();
       let offset = 0;
       const era = eras.find((e) => rest.toLowerCase().startsWith(e.name.toLowerCase() + " "));
@@ -75,14 +75,14 @@ export const declared: CalendarKind = (def: CalendarDef): Calendar => {
       const m = rest.match(/^(-?\d+)(?:-([^-]+?))?(?:-(\d+))?$/);
       if (!m) return null;
       const y = Number(m[1]) + offset;
-      if (!m[2]) return { span: { from: yearStart(y), to: yearStart(y) + yearDays(y) - 1 } };
+      if (!m[2]) return { from: yearStart(y), to: yearStart(y) + yearDays(y) - 1 };
       const mo = monthIndex(m[2]);
       if (mo < 1 || mo > months.length) return null;
-      if (!m[3]) return { span: { from: monthStart(y, mo), to: monthStart(y, mo) + monthDays(y, mo) - 1 } };
+      if (!m[3]) return { from: monthStart(y, mo), to: monthStart(y, mo) + monthDays(y, mo) - 1 };
       const d = Number(m[3]);
       if (d < 1 || d > monthDays(y, mo)) return null;
       const n = monthStart(y, mo) + d - 1;
-      return { span: { from: n, to: n } };
+      return { from: n, to: n };
     },
     format(span: Span): string {
       const a = toDate(span.from);

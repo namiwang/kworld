@@ -61,8 +61,8 @@ export interface Decision {
 export interface JournalEntry {
   id: string;
   at: string;
-  /** new (world created), add (raw source added), ingest (claims file written), remove, resolve (open questions of a source settled later). */
-  op: "new" | "add" | "ingest" | "remove" | "resolve";
+  /** new (world created), add (raw source added), ingest (claims file written), resolve (open questions of a source settled later). */
+  op: "new" | "add" | "ingest" | "resolve";
   /** How an ingest was done: by code from a wiki page, by a model from text, or by hand. */
   kind?: "wiki" | "text" | "manual";
   source?: string;
@@ -92,9 +92,16 @@ export function readJournal(worldDir: string): JournalEntry[] {
     .map((line) => JSON.parse(line) as JournalEntry);
 }
 
+let lastStamp = "";
+let sameStamp = 0;
+
 export function appendJournal(worldDir: string, entry: Omit<JournalEntry, "id" | "at">, raw?: unknown): JournalEntry {
   const at = new Date().toISOString();
-  const id = `j${at.replace(/[-:.TZ]/g, "").slice(0, 17)}`;
+  // The id is the time to the millisecond; entries written within the same one get a number after it.
+  const stamp = at.replace(/[-:.TZ]/g, "").slice(0, 17);
+  sameStamp = stamp === lastStamp ? sameStamp + 1 : 0;
+  lastStamp = stamp;
+  const id = `j${stamp}${sameStamp ? `-${sameStamp}` : ""}`;
   const full: JournalEntry = { id, at, ...entry };
   if (raw !== undefined) {
     mkdirSync(join(worldDir, "journal", "raw"), { recursive: true });
@@ -107,9 +114,9 @@ export function appendJournal(worldDir: string, entry: Omit<JournalEntry, "id" |
 
 /**
  * The order in which the claims files entered the world. Files named in the
- * journal come in journal order. Files the journal does not know (written by
- * hand or before the journal existed) come first, hand-written ones last among
- * them, since they usually build on what the sources say.
+ * journal come in journal order. Files the journal does not know (made outside
+ * kworld) come first, hand-written ones last among them, since they usually
+ * build on what the sources say.
  */
 export function buildOrder(files: string[], journal: JournalEntry[]): string[] {
   const first = new Map<string, number>();

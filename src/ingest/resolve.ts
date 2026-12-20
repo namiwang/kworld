@@ -20,9 +20,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument } from "yaml";
+import { valueConflicts } from "../core/check.ts";
 import { showValue } from "../core/context.ts";
 import type { Decision, JournalStep, ModelCall, Verdict } from "../core/journal.ts";
-import { KworldError, isRef, type Claim, type Value } from "../core/types.ts";
+import { KworldError, type Claim, type Value } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import { effortFor, modelFor, spendText, type LlmClient } from "../llm/index.ts";
 
@@ -67,7 +68,6 @@ export interface ResolveResult {
 }
 
 const norm = (s: string) => s.trim().toLowerCase();
-const valueKey = (v: Value) => (isRef(v) ? `ref:${v.ref}` : `${typeof v}:${v}`);
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Two names are close when one contains the other: 玄德 and 刘玄德, Hancock and John Hancock. */
@@ -154,46 +154,26 @@ export function findNameCases(world: World, sourceId: string, fresh = false): Na
 }
 
 /**
- * Properties that hold one value at a time and have several stated values.
+ * The value conflicts (see `valueConflicts`) that are still to be asked about.
  * `sources` limits the search to questions these sources take part in. With `fresh`
  * they were just added: a value of theirs that nobody else states reopens a property
  * that was settled before.
  */
 export function findValueCases(world: World, opts: { sources?: string[]; fresh?: boolean } = {}): ValueCase[] {
   const mine = opts.sources ? new Set(opts.sources) : null;
-  const groups = new Map<string, Claim[]>();
-  for (const c of world.claims) {
-    // Facts that events start and end, facts with dates and former values are history, not disagreement.
-    if (c.startedBy || c.endedBy || c.rank === "deprecated" || c.index === undefined || !c.file) continue;
-    if (c.from?.span || c.to?.span) continue;
-    const def = world.registry.props.get(c.prop);
-    if (!def || def.many) continue;
-    const key = `${c.subject}\u0000${c.prop}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key)!.push(c);
-  }
-  const tierOf = (c: Claim) => Math.floor(world.sourceOrder(world.sources.get(c.source) ?? { id: c.source, kind: "authored" }) / 1e6);
   const out: ValueCase[] = [];
-  for (const all of groups.values()) {
-    // The world's own ranking of its sources is a decision already made: a better-ranked source is not questioned.
-    const best = Math.min(...all.map(tierOf));
-    const members = all.filter((c) => tierOf(c) === best);
-    const byValue = new Map<string, Claim[]>();
-    for (const c of members) byValue.set(valueKey(c.value), [...(byValue.get(valueKey(c.value)) ?? []), c]);
-    if (byValue.size < 2) continue;
-    const theirs = mine ? members.filter((c) => mine.has(c.source)) : members;
+  for (const q of valueConflicts(world)) {
+    const theirs = q.values.filter((claims) => !mine || claims.some((c) => mine.has(c.source)));
     if (!theirs.length) continue;
-    if (members.some((c) => c.rank === "preferred")) {
-      if (!opts.fresh || !mine) continue;
-      if (theirs.every((m) => members.some((o) => !mine.has(o.source) && valueKey(o.value) === valueKey(m.value)))) continue;
-    }
+    // A settled question is asked again only for a value that the new sources alone state.
+    if (q.settled && !(opts.fresh && mine && theirs.some((claims) => claims.every((c) => mine.has(c.source))))) continue;
     out.push({
       kind: "value",
       id: `v${out.length + 1}`,
-      source: theirs[0]!.source,
-      subject: members[0]!.subject,
-      prop: members[0]!.prop,
-      options: [...byValue.values()].map((claims, i) => ({ label: String.fromCharCode(97 + (i % 26)) + (i >= 26 ? String(Math.floor(i / 26)) : ""), value: claims[0]!.value, text: showValue(world, claims[0]!.value), claims })),
+      source: theirs[0]!.find((c) => !mine || mine.has(c.source))!.source,
+      subject: q.subject,
+      prop: q.prop,
+      options: q.values.map((claims, i) => ({ label: String.fromCharCode(97 + (i % 26)) + (i >= 26 ? String(Math.floor(i / 26)) : ""), value: claims[0]!.value, text: showValue(world, claims[0]!.value), claims })),
     });
   }
   return out;
@@ -243,7 +223,7 @@ function questionText(world: World, q: Case): string {
     ...q.options.flatMap((o) => [
       `${o.label}) ${o.text}`,
       ...o.claims.map((c) => {
-        const text = c.quote?.exact;
+        const text = c.quote;
         const wider = text ? around(world.sourceText(c.source), text) : undefined;
         const note = c.qualifiers ? Object.entries(c.qualifiers).map(([k, v]) => `${k}: ${showValue(world, v)}`).join("; ") : "";
         return `   - stated by ${sourceLine(world, c.source)}${text ? `: "${text}"` : ", without a quote"}${wider && wider !== text ? `; in the text: "…${wider}…"` : ""}${note ? `; ${note}` : ""}${c.rank === "preferred" ? "; chosen as the current value earlier" : ""}`;
@@ -324,7 +304,7 @@ function decide(world: World, q: Case, a: Answer | undefined, by: string): { dec
 
   const name = world.entities.get(q.subject)?.names[0] ?? q.subject;
   const base = { kind: "value" as const, source: q.source, subject: q.subject, name, prop: q.prop, by };
-  const record = (verdict: (label: string) => Verdict) => q.options.map((o) => ({ text: o.text, verdict: verdict(o.label), claims: o.claims.map((c) => ({ id: c.id, source: c.source, ...(c.quote ? { quote: c.quote.exact } : {}) })) }));
+  const record = (verdict: (label: string) => Verdict) => q.options.map((o) => ({ text: o.text, verdict: verdict(o.label), claims: o.claims.map((c) => ({ id: c.id, source: c.source, ...(c.quote ? { quote: c.quote } : {}) })) }));
   const given = a?.verdicts ?? {};
   const problem = !a?.verdicts
     ? "the model gave no usable answer"

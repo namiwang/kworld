@@ -17,8 +17,6 @@ import {
   type Entity,
   type EntityDraft,
   type MergeDecision,
-  type Quote,
-  type QuoteDraft,
   type Source,
   type Span,
   type TimeDraft,
@@ -145,14 +143,15 @@ export class World {
 
   /** Adds every source at once: names first, then claims and events, then the timeline. */
   ingestAll(sets: Changeset[]) {
-    const ordered = [...sets].sort((a, b) => this.sourceOrder(a.source) - this.sourceOrder(b.source) || a.source.id.localeCompare(b.source.id));
+    const ordered = [...sets].sort((a, b) => this.bySource(a.source, b.source) || a.source.id.localeCompare(b.source.id));
     const fresh: Changeset[] = [];
     for (const cs of ordered) {
       if (this.sources.has(cs.source.id)) {
         this.loadDiagnostics.push({ code: "source.duplicate", severity: "error", message: `two claims files use the source id "${cs.source.id}"`, file: cs.source.file });
         continue;
       }
-      this.stageEntities(cs, this.loadDiagnostics);
+      this.drafts.set(cs.source.id, cs);
+      this.declare(cs, this.loadDiagnostics);
       fresh.push(cs);
     }
     const staged = fresh.map((cs) => this.stageRest(cs, this.loadDiagnostics));
@@ -162,30 +161,30 @@ export class World {
   }
 
   /**
-   * Lower is more trusted. `sources.ranking` lists source ids, works, or source
-   * kinds (such as `authored`); the first entry that matches decides. Inside one
-   * rank, sources keep the order of their position in the work.
+   * How much a source is trusted; lower is more. `sources.ranking` lists source ids, works, or source
+   * kinds (such as `authored`), and a source has the place of the first of these that is listed.
+   * Sources the ranking does not name share the last place.
    */
-  sourceOrder(src: Source): number {
+  tier(src: Source | undefined): number {
     const ranking = this.config.sources?.ranking ?? [];
-    const keys = [src.id, src.work, src.id.split("/")[0], src.kind];
-    let i = ranking.length;
-    for (const key of keys) {
+    for (const key of src ? [src.id, src.work, src.id.split("/")[0], src.kind] : []) {
       const at = key ? ranking.indexOf(key) : -1;
-      if (at >= 0) {
-        i = at;
-        break;
-      }
+      if (at >= 0) return at;
     }
-    return i * 1e6 + (src.position ?? 0);
+    return ranking.length;
+  }
+
+  /** Orders sources: the more trusted first, then by position in their work. */
+  private bySource(a: Source | undefined, b: Source | undefined): number {
+    return this.tier(a) - this.tier(b) || (a?.position ?? 0) - (b?.position ?? 0);
   }
 
   // ---------------------------------------------------------------- name matching
 
-  private stageEntities(cs: Changeset, sink: Diagnostic[]) {
-    this.sources.set(cs.source.id, cs.source);
-    this.drafts.set(cs.source.id, cs);
-    const local = new Map<string, string>();
+  /** Registers the source of a changeset and matches the entities it declares. */
+  private declare(cs: Changeset, sink: Diagnostic[]) {
+    if (!this.sources.has(cs.source.id)) this.sources.set(cs.source.id, cs.source);
+    const local = this.local.get(cs.source.id) ?? new Map<string, string>();
     this.local.set(cs.source.id, local);
     for (const d of cs.entities) {
       const id = this.matchEntity(cs.source, d, sink);
@@ -338,14 +337,10 @@ export class World {
     const named = typeof draft === "string" ? undefined : draft.calendar;
     const tryIds = named ? [named] : (this.config.time?.calendars ?? [...this.calendars.keys()]);
     for (const id of tryIds) {
-      const parsed = this.calendars.get(id)?.parse(text);
-      if (parsed) return { text, calendar: id, span: parsed.span, ...(parsed.approx ? { approx: true } : {}) };
+      const span = this.calendars.get(id)?.parse(text);
+      if (span) return { text, calendar: id, span };
     }
     return { text, ...(named ? { calendar: named } : {}) };
-  }
-
-  private quoteOf(q: QuoteDraft | undefined): Quote | undefined {
-    return q === undefined ? undefined : typeof q === "string" ? { exact: q } : q;
   }
 
   /** Resolves the claims and events of a changeset. `now` gives run-time events their time. */
@@ -374,22 +369,15 @@ export class World {
         source: src.id,
         status: cs.status,
         rank: d.rank ?? "normal",
-        quote: this.quoteOf(d.quote),
-        recordedAt: src.generatedAt,
-        knowers: d.knowers,
+        quote: d.quote,
         file: src.file,
         line: d.line,
         index: i,
       });
     });
 
-    const localId = (id: string) => `${src.id}#${id}`;
-    const eventId = new Map<string, string>();
-    cs.events.forEach((d, i) => eventId.set(d.id ?? `e${i + 1}`, localId(d.id ?? `e${i + 1}`)));
-    const eventRef = (id: string) => eventId.get(id) ?? id;
-
     cs.events.forEach((d, i) => {
-      const id = eventId.get(d.id ?? `e${i + 1}`)!;
+      const id = `${src.id}#${d.id ?? `e${i + 1}`}`;
       const participants = (d.participants ?? []).flatMap((p) => {
         const who = typeof p === "string" ? p : p.who;
         const pid = this.resolveMention(src.id, who);
@@ -433,12 +421,10 @@ export class World {
         participants,
         place,
         about,
-        parent: d.parent ? eventRef(d.parent) : undefined,
-        after: d.after?.map(eventRef),
         effects,
         source: src.id,
         status: cs.status,
-        quote: this.quoteOf(d.quote),
+        quote: d.quote,
         file: src.file,
         line: d.line,
       });
@@ -486,7 +472,7 @@ export class World {
       all.push(...events);
     }
     const index = new Map(all.map((e, i) => [e, i]));
-    all.sort((a, b) => a.key - b.key || this.sourceOrder(this.sources.get(a.source)!) - this.sourceOrder(this.sources.get(b.source)!) || index.get(a)! - index.get(b)!);
+    all.sort((a, b) => a.key - b.key || this.bySource(this.sources.get(a.source), this.sources.get(b.source)) || index.get(a)! - index.get(b)!);
     this.events = all;
     this.eventIndex.clear();
     all.forEach((e, i) => {
@@ -541,13 +527,7 @@ export class World {
   /** Resolves a changeset against the world without adding it, so it can be checked first. */
   stage(cs: Changeset, now: number): Staged {
     const sink: Diagnostic[] = [];
-    if (!this.sources.has(cs.source.id)) this.sources.set(cs.source.id, cs.source);
-    if (!this.local.has(cs.source.id)) this.local.set(cs.source.id, new Map());
-    const local = this.local.get(cs.source.id)!;
-    for (const d of cs.entities) {
-      const id = this.matchEntity(cs.source, d, sink);
-      for (const n of [d.key, ...(d.names ?? [])]) if (!local.has(n)) local.set(n, id);
-    }
+    this.declare(cs, sink);
     const staged = this.stageRest(cs, sink, now);
     for (const e of staged.events) {
       e.time = { ...e.time, span: e.time.span ?? { from: now, to: now } };
@@ -598,10 +578,9 @@ export class World {
     return lo;
   }
 
-  private rankScore(c: Claim): number {
-    const rank = c.rank === "preferred" ? 0 : c.rank === "normal" ? 1 : 2;
-    return rank * 1e9 + this.sourceOrder(this.sources.get(c.source) ?? { id: c.source, kind: "authored" });
-  }
+  /** Orders the claims that answer one question: a preferred one first, then the more trusted source, then the later change. */
+  private byRank = (a: Claim, b: Claim): number =>
+    Number(b.rank === "preferred") - Number(a.rank === "preferred") || this.bySource(this.sources.get(a.source), this.sources.get(b.source)) || (b.fromOrder ?? -1) - (a.fromOrder ?? -1);
 
   /**
    * The world just before the event at `order` (default: after the last event).
@@ -619,8 +598,7 @@ export class World {
     };
     const claims = (subject: string, prop?: string) =>
       (this.bySubject.get(subject) ?? []).filter((c) => (!prop || c.prop === prop) && valid(c));
-    const ranked = (subject: string, prop: string) =>
-      claims(subject, prop).sort((a, b) => this.rankScore(a) - this.rankScore(b) || (b.fromOrder ?? -1) - (a.fromOrder ?? -1));
+    const ranked = (subject: string, prop: string) => claims(subject, prop).sort(this.byRank);
     return {
       order,
       now: at,

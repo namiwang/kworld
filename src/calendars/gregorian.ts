@@ -2,7 +2,7 @@
 // Date syntax is a subset of EDTF (ISO 8601-2): years, months, days, intervals with
 // open ends, unspecified digits (228X, 22XX), and the ? ~ % marks for uncertain dates.
 
-import type { Calendar, CalendarKind, ParsedTime } from "../core/time.ts";
+import type { Calendar, CalendarKind } from "../core/time.ts";
 import { OPEN } from "../core/time.ts";
 import type { Span } from "../core/types.ts";
 
@@ -61,14 +61,10 @@ function parseOne(text: string): Span | null {
   return null;
 }
 
-export function parseEdtf(input: string): ParsedTime | null {
+export function parseEdtf(input: string): Span | null {
   let text = input.trim();
-  let approx = false;
-  const strip = (s: string) => {
-    const m = s.match(/^(.*?)[?~%]$/);
-    if (m) approx = true;
-    return m ? m[1] : s;
-  };
+  // A date marked uncertain or approximate (?, ~, %) is read as the date itself.
+  const strip = (s: string) => s.replace(/[?~%]$/, "");
   if (text.includes("/")) {
     const [a, b, ...rest] = text.split("/");
     if (rest.length) return null;
@@ -76,11 +72,9 @@ export function parseEdtf(input: string): ParsedTime | null {
     const from = open(a) ? null : parseOne(strip(a));
     const to = open(b) ? null : parseOne(strip(b));
     if ((!open(a) && !from) || (!open(b) && !to) || (!from && !to)) return null;
-    return { span: { from: from ? from.from : -OPEN, to: to ? to.to : OPEN }, approx: approx || undefined };
+    return { from: from ? from.from : -OPEN, to: to ? to.to : OPEN };
   }
-  text = strip(text);
-  const span = parseOne(text);
-  return span ? { span, approx: approx || undefined } : null;
+  return parseOne(strip(text));
 }
 
 const pad = (n: number, w: number) => (n < 0 ? "-" : "") + String(Math.abs(n)).padStart(w, "0");

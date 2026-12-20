@@ -43,14 +43,12 @@ export interface Provider {
   headers: Record<string, string>;
   /** Where the key was found. */
   keyFrom: "config" | "environment" | null;
-  /** The key is a token to send as `Authorization: Bearer` (it came from ANTHROPIC_AUTH_TOKEN). */
-  bearer?: boolean;
 }
 
 /** The two providers that exist without setup. */
-export const BUILT_IN: Record<Protocol, { baseUrl: string; keyEnv: string[]; urlEnv: string }> = {
-  anthropic: { baseUrl: "https://api.anthropic.com", keyEnv: ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"], urlEnv: "ANTHROPIC_BASE_URL" },
-  openai: { baseUrl: "https://api.openai.com/v1", keyEnv: ["OPENAI_API_KEY"], urlEnv: "OPENAI_BASE_URL" },
+export const BUILT_IN: Record<Protocol, { baseUrl: string; keyEnv: string; urlEnv: string }> = {
+  anthropic: { baseUrl: "https://api.anthropic.com", keyEnv: "ANTHROPIC_API_KEY", urlEnv: "ANTHROPIC_BASE_URL" },
+  openai: { baseUrl: "https://api.openai.com/v1", keyEnv: "OPENAI_API_KEY", urlEnv: "OPENAI_BASE_URL" },
 };
 const isBuiltIn = (id: string): id is Protocol => id === "anthropic" || id === "openai";
 
@@ -61,7 +59,7 @@ export interface UserConfig {
   providers?: ProviderMap;
 }
 
-export const configPath = () => process.env.KWORLD_CONFIG ?? join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "kworld", "config.json");
+export const configPath = () => join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "kworld", "config.json");
 
 export function readUserConfig(): UserConfig {
   const path = configPath();
@@ -98,8 +96,7 @@ export function resolveProvider(id: string, map: ProviderMap): Provider {
   const protocol = saved?.protocol ?? (isBuiltIn(id) ? id : undefined);
   if (protocol !== "anthropic" && protocol !== "openai") throw new KworldError("llm.bad_provider", `provider "${id}" has no protocol`, "Set it to anthropic (Messages API) or openai (chat completions).");
   const base = isBuiltIn(id) ? BUILT_IN[id] : undefined;
-  const envName = base?.keyEnv.find((name) => process.env[name]);
-  const envKey = envName ? process.env[envName] : undefined;
+  const envKey = base ? process.env[base.keyEnv] || undefined : undefined;
   const baseUrl = saved?.baseUrl || (base ? process.env[base.urlEnv] || base.baseUrl : "");
   if (!baseUrl) throw new KworldError("llm.bad_provider", `provider "${id}" has no base URL`, `Set one: \`kworld setprovider ${id} --url <base url>\`.`);
   return {
@@ -109,7 +106,6 @@ export function resolveProvider(id: string, map: ProviderMap): Provider {
     apiKey: saved?.apiKey || envKey,
     headers: saved?.headers ?? {},
     keyFrom: saved?.apiKey ? "config" : envKey ? "environment" : null,
-    bearer: !saved?.apiKey && envName === "ANTHROPIC_AUTH_TOKEN",
   };
 }
 

@@ -1,9 +1,10 @@
-// Packs. A pack adds schema, calendars, constraints, actions, resolvers, hooks,
+// Packs. A pack adds schema, calendars, constraints, actions, resolvers,
 // processes and agent policies. Packs load in order and a later pack replaces an
 // earlier definition that has the same id.
 
-import type { CalendarDef, CalendarKind, Rng } from "./time.ts";
-import type { Claim, Diagnostic, EffectDraft, Entity, Severity, Span, Value, WorldEvent } from "./types.ts";
+import type { Rng } from "./rng.ts";
+import type { CalendarDef, CalendarKind } from "./time.ts";
+import type { Claim, EffectDraft, Entity, Severity, Value, WorldEvent } from "./types.ts";
 import type { World } from "./world.ts";
 
 // ---- schema (declarative) ----
@@ -73,16 +74,7 @@ export interface ConstraintDef {
   check(ctx: CheckContext): Finding | Finding[] | null | undefined | void;
 }
 
-/** A rule judged by a language model. In v1 its findings are warnings only. */
-export interface JudgeDef {
-  id: string;
-  summary: string;
-  on: Trigger[];
-  /** Instructions for the judge. The change under review is appended as JSON. */
-  prompt: string;
-}
-
-// ---- actions, resolvers, hooks, processes, policies ----
+// ---- actions, resolvers, processes, policies ----
 
 export interface Outcome {
   type: string;
@@ -120,13 +112,6 @@ export interface ResolverDef {
   resolve(ctx: ActionContext): Outcome | Outcome[];
 }
 
-export interface HookDef {
-  id: string;
-  on: "beforeCommit" | "afterCommit";
-  /** A beforeCommit hook can return a finding to stop the commit. */
-  run(ctx: { world: World; state: StateView; event: WorldEvent }): Finding | null | undefined | void;
-}
-
 export interface ProcessDef {
   id: string;
   summary: string;
@@ -159,25 +144,20 @@ export interface Pack {
   calendarKinds?: Record<string, CalendarKind>;
   calendars?: CalendarDef[];
   constraints?: ConstraintDef[];
-  judges?: JudgeDef[];
   actions?: ActionDef[];
   resolvers?: ResolverDef[];
-  hooks?: HookDef[];
   processes?: ProcessDef[];
   policies?: PolicyDef[];
 }
 
 export const definePack = (pack: Pack): Pack => pack;
 export const defineConstraint = (c: ConstraintDef): ConstraintDef => c;
-export const defineJudge = (j: JudgeDef): JudgeDef => j;
 export const defineAction = (a: ActionDef): ActionDef => a;
 export const defineResolver = (r: ResolverDef): ResolverDef => r;
-export const defineHook = (h: HookDef): HookDef => h;
 export const defineProcess = (p: ProcessDef): ProcessDef => p;
 export const definePolicy = (p: PolicyDef): PolicyDef => p;
 
 export const violation = (message: string, extra: Omit<Finding, "message"> = {}): Finding => ({ message, ...extra });
-export const ok = (): null => null;
 
 /** Everything the loaded packs define, with later packs overriding earlier ones by id. */
 export class Registry {
@@ -188,11 +168,9 @@ export class Registry {
   calendarKinds = new Map<string, CalendarKind>();
   calendars = new Map<string, CalendarDef>();
   constraints = new Map<string, ConstraintDef & { pack: string }>();
-  judges = new Map<string, JudgeDef & { pack: string }>();
   actions = new Map<string, ActionDef & { pack: string }>();
   /** Keyed by action id: the last resolver registered for an action wins. */
   resolvers = new Map<string, ResolverDef & { pack: string }>();
-  hooks = new Map<string, HookDef & { pack: string }>();
   processes = new Map<string, ProcessDef & { pack: string }>();
   policies = new Map<string, PolicyDef & { pack: string }>();
 
@@ -205,13 +183,9 @@ export class Registry {
     for (const [k, v] of Object.entries(pack.calendarKinds ?? {})) this.calendarKinds.set(k, v);
     for (const c of pack.calendars ?? []) this.calendars.set(c.id, c);
     for (const c of pack.constraints ?? []) this.constraints.set(c.id, { ...c, ...tag });
-    for (const j of pack.judges ?? []) this.judges.set(j.id, { ...j, ...tag });
     for (const a of pack.actions ?? []) this.actions.set(a.id, { ...a, ...tag });
     for (const r of pack.resolvers ?? []) this.resolvers.set(r.action, { ...r, ...tag });
-    for (const h of pack.hooks ?? []) this.hooks.set(h.id, { ...h, ...tag });
     for (const p of pack.processes ?? []) this.processes.set(p.id, { ...p, ...tag });
     for (const p of pack.policies ?? []) this.policies.set(p.id, { ...p, ...tag });
   }
 }
-
-export type { Diagnostic, Span };

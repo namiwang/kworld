@@ -1,6 +1,5 @@
 // The checker. Schema-level checks come from the declarations in packs; code rules
-// are pack constraints. Every change, from any origin, is checked here before it is
-// committed.
+// are pack constraints.
 
 import type { CheckContext, ConstraintDef, Finding, PropDef, Trigger } from "./pack.ts";
 import { isRef, type Changeset, type Claim, type Diagnostic, type Severity, type Value, type WorldEvent } from "./types.ts";
@@ -29,7 +28,6 @@ export const DIAGNOSTIC_DOCS: Record<string, string> = {
   "time.unparsed": "No calendar of the world could read the date text, so the event was placed by its neighbours. Give a date only when the source states one.",
   "conflict.values": "Sources give different values for a property that holds one value at a time, and nothing has settled which one holds. Ingest settles this when it adds a source; `kworld resolve` does it for sources already in the world.",
   "rule.failed": "A pack rule threw an error while running.",
-  "judge.skipped": "Rules judged by a language model did not run because no model is configured.",
 };
 
 const ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 };
@@ -85,14 +83,14 @@ function checkClaimSchema(world: World, c: Claim, out: Diagnostic[]) {
   }
 }
 
-function checkQuote(world: World, item: { quote?: { exact: string }; source: string; file?: string; line?: number; id: string }, out: Diagnostic[]) {
+function checkQuote(world: World, item: { quote?: string; source: string; file?: string; line?: number; id: string }, out: Diagnostic[]) {
   if (!item.quote) return;
   const text = world.sourceText(item.source);
-  if (text === null || text.includes(item.quote.exact)) return;
+  if (text === null || text.includes(item.quote)) return;
   out.push({
     code: "quote.not_found",
     severity: "warning",
-    message: `quote not found in the source text: "${item.quote.exact.slice(0, 40)}"`,
+    message: `quote not found in the source text: "${item.quote.slice(0, 40)}"`,
     file: item.file,
     line: item.line,
     evidence: [item.id],
@@ -165,36 +163,60 @@ function originOf(world: World, evidence?: string[]): { file?: string; line?: nu
   return undefined;
 }
 
-/** Values given for a single-valued property by claims that no event started. */
-function findConflicts(world: World, out: Diagnostic[]) {
+export interface ValueConflict {
+  subject: string;
+  prop: string;
+  /** The claims that disagree, grouped by the value they state. */
+  values: Claim[][];
+  /** The claims marked preferred state one value: the question was answered, and reads return that value. */
+  settled: boolean;
+}
+
+const valueKey = (v: Value) => (isRef(v) ? `ref:${v.ref}` : `${typeof v}:${v}`);
+
+/**
+ * Properties that hold one value at a time and have several stated values for one entity. Facts that events
+ * start or end, facts with dates and former values are history, not disagreement. The world's ranking of its
+ * sources is a decision already made, so only the claims of the most trusted sources count, and with them any
+ * claim marked preferred, since that one wins a read whatever its source.
+ */
+export function valueConflicts(world: World): ValueConflict[] {
   const groups = new Map<string, Claim[]>();
   for (const c of world.claims) {
-    if (c.startedBy || c.rank === "deprecated") continue;
+    if (c.startedBy || c.endedBy || c.rank === "deprecated" || c.from?.span || c.to?.span) continue;
     const def = world.registry.props.get(c.prop);
     if (!def || def.many) continue;
     const key = `${c.subject}\u0000${c.prop}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(c);
   }
+  const tier = (c: Claim) => world.tier(world.sources.get(c.source));
+  const out: ValueConflict[] = [];
+  for (const all of groups.values()) {
+    const best = Math.min(...all.map(tier));
+    const members = all.filter((c) => tier(c) === best || c.rank === "preferred");
+    const byValue = new Map<string, Claim[]>();
+    for (const c of members) byValue.set(valueKey(c.value), [...(byValue.get(valueKey(c.value)) ?? []), c]);
+    const chosen = new Set(members.filter((c) => c.rank === "preferred").map((c) => valueKey(c.value)));
+    if (byValue.size > 1) out.push({ subject: members[0]!.subject, prop: members[0]!.prop, values: [...byValue.values()], settled: chosen.size === 1 });
+  }
+  return out;
+}
+
+function findConflicts(world: World, out: Diagnostic[]) {
   const show = (v: Value) => (isRef(v) ? v.ref : String(v));
-  for (const claims of groups.values()) {
-    // Source ranking and claim rank settle a disagreement: only the best-ranked claims can conflict.
-    const undated = claims.filter((c) => !c.from?.span && !c.to?.span);
-    const score = (c: Claim) => (c.rank === "preferred" ? 0 : 1e6) + Math.floor(world.sourceOrder(world.sources.get(c.source) ?? { id: c.source, kind: "authored" }) / 1e6);
-    const best = Math.min(...undated.map(score));
-    const timeless = undated.filter((c) => score(c) === best);
-    const values = [...new Set(timeless.map((c) => show(c.value)))];
-    if (values.length < 2) continue;
-    const c = timeless[0];
-    const winner = world.state().value(c.subject, c.prop);
+  for (const q of valueConflicts(world)) {
+    if (q.settled) continue;
+    const claims = q.values.flat();
+    const winner = world.state().value(q.subject, q.prop);
     out.push({
       code: "conflict.values",
       severity: "warning",
-      message: `${c.subject} has ${values.length} values for "${c.prop}": ${timeless.map((x) => `${show(x.value)} (${x.source})`).join("; ")}. Reads return ${winner === undefined ? "none" : show(winner)}.`,
-      subject: c.subject,
-      file: c.file,
-      line: c.line,
-      evidence: timeless.map((x) => x.id),
+      message: `${q.subject} has ${q.values.length} values for "${q.prop}": ${claims.map((x) => `${show(x.value)} (${x.source})`).join("; ")}. Reads return ${winner === undefined ? "none" : show(winner)}.`,
+      subject: q.subject,
+      file: claims[0]!.file,
+      line: claims[0]!.line,
+      evidence: claims.map((x) => x.id),
       fix: "Run `kworld resolve` to have the judge model settle it. By hand: mark the current value `rank: preferred` or a former one `rank: deprecated`, give the claims dates, or rank the sources under `sources.ranking` in world.yaml.",
     });
   }
@@ -221,10 +243,32 @@ export function checkWorld(world: World): Diagnostic[] {
   }
   findConflicts(world, out);
   runConstraints(world, "world", undefined, out);
-  if (world.registry.judges.size) {
-    out.push({ code: "judge.skipped", severity: "info", message: `${world.registry.judges.size} rule(s) judged by a language model did not run: no model is configured` });
-  }
   return sortDiagnostics(out);
+}
+
+export interface SourceReport {
+  /** Names the source declares, and the claims and events it put into the world. */
+  counts: { entities: number; claims: number; events: number };
+  /** What the checker says about the source's file, notes left out. */
+  found: Diagnostic[];
+  errors: number;
+  warnings: number;
+  /** The same in a line of text, for a journal step. */
+  note: string;
+}
+
+/** What one source put into the world and what the checker says about its file. */
+export function sourceReport(world: World, sourceId: string, file = world.sources.get(sourceId)?.file, all = checkWorld(world)): SourceReport {
+  const found = all.filter((d) => file !== undefined && d.file === file && d.severity !== "info");
+  const errors = found.filter((d) => d.severity === "error").length;
+  const warnings = found.length - errors;
+  const counts = {
+    entities: world.decisions.filter((d) => d.source === sourceId).length,
+    claims: world.claims.filter((c) => c.source === sourceId).length,
+    events: world.events.filter((e) => e.source === sourceId).length,
+  };
+  const note = errors ? `${errors} errors, ${warnings} warnings` : `no errors, ${warnings} warnings; ${counts.entities} names, ${counts.claims} claims, ${counts.events} events`;
+  return { counts, found, errors, warnings, note };
 }
 
 /** Checks events and claims that are staged but not yet committed. */
@@ -253,23 +297,13 @@ export interface ApplyResult {
 }
 
 /**
- * The one write path: stage the change, check it, run hooks, then commit or reject.
+ * How a run changes the world: stage the change, check it, then commit or reject.
  * A change with any error-level diagnostic is rejected and leaves the world as it was.
  */
 export function applyChangeset(world: World, cs: Changeset, now: number): ApplyResult {
   const staged = world.stage(cs, now);
   const diagnostics = checkStaged(world, staged);
-  const hooks = [...world.registry.hooks.values()];
-  for (const hook of hooks.filter((h) => h.on === "beforeCommit")) {
-    for (const event of staged.events) {
-      const f = hook.run({ world, state: world.state(Number.POSITIVE_INFINITY, now), event });
-      if (f) diagnostics.push({ code: hook.id, rule: hook.id, severity: f.severity ?? "error", message: f.message, subject: f.subject, evidence: f.evidence, fix: f.fix });
-    }
-  }
   if (hasErrors(diagnostics)) return { ok: false, diagnostics, events: [] };
   world.commit(staged);
-  for (const hook of hooks.filter((h) => h.on === "afterCommit")) {
-    for (const event of staged.events) hook.run({ world, state: world.state(Number.POSITIVE_INFINITY, now), event });
-  }
   return { ok: true, diagnostics, events: staged.events };
 }

@@ -5,7 +5,7 @@
 //               2 wrong usage, 3 unexpected internal error.
 
 import { KworldError } from "./core/types.ts";
-import { findOp, makeContext, ops, showEntry, type Op } from "./ops.ts";
+import { findOp, makeContext, ops, showEntry, type Op } from "./ops/index.ts";
 
 const EXIT = { ok: 0, failed: 1, usage: 2, internal: 3 } as const;
 

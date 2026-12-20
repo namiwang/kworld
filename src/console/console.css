@@ -69,8 +69,6 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .log { font-family: var(--mono); font-size: 12px; max-height: 70vh; overflow: auto; white-space: pre-wrap; }
 .log .rejected { color: var(--error); }
 .log .meta { color: var(--muted); }
-.stat { display: inline-block; margin-right: 24px; }
-.stat b { font-size: 22px; display: block; }
 
 /* Entity views */
 .seg { display: inline-flex; }
