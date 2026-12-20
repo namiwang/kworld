@@ -3,7 +3,9 @@
 // what the agent would look up with kworld commands: the vocabulary, the world's
 // naming notes and the names already known. Its reply is a claims file. The file is
 // checked like any other; if the checker finds errors, they go back to the model
-// for a corrected file, a limited number of times. A file without errors then has
+// for a corrected file, a limited number of times. The warnings of a file without
+// errors go back once, and the correction is kept only if it is valid and has fewer
+// of them. A file without errors then has
 // its open questions settled (resolve.ts): close names, and properties that now
 // have several values. Every step is journalled.
 
@@ -20,10 +22,14 @@ import type { Usage } from "../llm/config.ts";
 import { effortFor, modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
 import { resolveSources } from "./resolve.ts";
 
+/** Warnings the Resolve step settles with the judge model. They are not sent back to the model that extracts. */
+const SETTLED_LATER = new Set(["conflict.values", "merge.ambiguous_name"]);
+const forModel = (found: Diagnostic[]) => found.filter((d) => !SETTLED_LATER.has(d.code));
+
 const SKILL = join(import.meta.dir, "..", "..", "skills", "ingest-chapter", "SKILL.md");
 
 export interface TextIngestOptions {
-  /** How many times errors may be sent back for a corrected file. */
+  /** How many times errors may be sent back for a corrected file (default 2). With 0 nothing goes back, warnings neither. */
   repairs?: number;
   onStep?: (step: JournalStep) => void;
 }
@@ -129,7 +135,7 @@ export function knownState(world: World, text: string, room = 6000): string[] {
   return lines;
 }
 
-function userPrompt(world: World, at: ReturnType<typeof locateText>, text: string): string {
+function userPrompt(world: World, at: ReturnType<typeof locateText>, text: string, title?: string): string {
   const notesPath = join(world.dir, "ingest-notes.md");
   const names = [...world.entities.values()].map((e) => `${e.id === e.names[0] ? "" : `${e.id} | `}${e.type} | ${e.names.join(", ")}`);
   const position = Number.parseInt(at.name, 10);
@@ -157,7 +163,7 @@ function userPrompt(world: World, at: ReturnType<typeof locateText>, text: strin
     "source:",
     `  id: ${at.id}`,
     "  kind: chapter",
-    "  title: <the text's own title, or a short one you give it>",
+    title ? `  title: ${JSON.stringify(title)}` : "  title: <the text's own title, or a short one you give it>",
     `  work: ${at.work}`,
     ...(Number.isFinite(position) ? [`  position: ${position}`] : []),
     `  text: ${at.textPath}`,
@@ -190,6 +196,9 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
 
   const claimsAbs = join(worldDir, at.claimsPath);
   const previous = existsSync(claimsAbs) ? readFileSync(claimsAbs, "utf8") : null;
+  // A source that is extracted again keeps the title it has: the text may not carry one, and a model makes one up.
+  const kept = previous === null ? undefined : parseDocument(previous).getIn(["source", "title"]);
+  const title = typeof kept === "string" && kept.trim() ? kept : undefined;
   // The names the model is told about are those of the rest of the world, without an older extraction of this same text.
   const before = await World.load(worldDir, { files: listFiles(join(worldDir, "claims"), ".yaml").filter((f) => f !== claimsAbs) });
   // Without its packs the world has no vocabulary to give the model: stop before spending anything.
@@ -198,7 +207,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const model = modelFor(before, "ingest");
   const effort = effortFor(before, "ingest");
   const system = systemPrompt(before);
-  const first = userPrompt(before, at, text);
+  const first = userPrompt(before, at, text, title);
   say("prepare", true, `${before.entities.size} names already known, with the current state of those the text names; model ${model}${effort ? `, ${effort} effort` : ""}`);
 
   let prompt = first;
@@ -207,9 +216,19 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   let attempts = 0;
   let counts = { entities: 0, claims: 0, events: 0 };
   let answeredBy = model;
-  const maxAttempts = 1 + (opts.repairs ?? 2);
+  const repairs = opts.repairs ?? 2;
+  let errorRounds = 0;
+  // A reply without errors that still has warnings goes back once more. `good` is that reply, kept in case the
+  // correction is no better.
+  let good: { file: string; found: Diagnostic[]; counts: typeof counts } | null = null;
+  const keep = (why: string) => {
+    writeFileSync(claimsAbs, good!.file);
+    found = good!.found;
+    counts = good!.counts;
+    say("check", true, `kept the reply before it, ${why}: no errors, ${found.length} warnings; ${counts.entities} names, ${counts.claims} claims, ${counts.events} events`);
+  };
   try {
-    while (attempts < maxAttempts) {
+    while (true) {
       attempts++;
       const started = Date.now();
       const call: CallRecord = { step: attempts === 1 ? "extract" : "repair", model, prompt };
@@ -224,12 +243,13 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
       const doc = parseDocument(yaml);
       if (!doc.errors.length && doc.contents) {
         doc.set("kworld", FORMAT_VERSION);
-        for (const [key, value] of Object.entries({ id: at.id, kind: "chapter", work: at.work, text: at.textPath, wasAttributedTo: `${reply.model} (model), skill ingest-chapter`, wasGeneratedBy: "kworld ingest text", generatedAt: new Date().toISOString().slice(0, 10) })) {
+        for (const [key, value] of Object.entries({ id: at.id, kind: "chapter", work: at.work, text: at.textPath, wasAttributedTo: `${reply.model} (model), skill ingest-chapter`, wasGeneratedBy: "kworld ingest text", generatedAt: new Date().toISOString().slice(0, 10), ...(title ? { title } : {}) })) {
           doc.setIn(["source", key], value);
         }
       }
       mkdirSync(dirname(claimsAbs), { recursive: true });
-      writeFileSync(claimsAbs, doc.errors.length ? `${yaml}\n` : doc.toString({ lineWidth: 0 }));
+      const fileText = doc.errors.length ? `${yaml}\n` : doc.toString({ lineWidth: 0 });
+      writeFileSync(claimsAbs, fileText);
       written = true;
 
       const world = await World.load(worldDir);
@@ -242,22 +262,34 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
       };
       say("check", !errors.length, errors.length ? `${errors.length} errors, ${found.length - errors.length} warnings` : `no errors, ${found.length} warnings; ${counts.entities} names, ${counts.claims} claims, ${counts.events} events`);
       call.check = { errors: errors.length, warnings: found.length - errors.length, counts, findings: found };
-      if (!errors.length) break;
-      if (attempts < maxAttempts) {
-        prompt = [
-          first,
-          "",
-          "## Your previous reply",
-          "```yaml",
-          yaml,
-          "```",
-          "",
-          "## What the validator found in it",
-          ...found.map((d) => `- ${d.severity} ${d.code}${d.line ? ` (line ${d.line})` : ""}: ${d.message}${d.fix ? ` Fix: ${d.fix}` : ""}`),
-          "",
-          "Reply with the complete corrected file in one ```yaml block.",
-        ].join("\n");
-      }
+
+      // What goes back to the model, if anything: errors up to `repairs` times, then the warnings of a valid file once.
+      let tail: string;
+      if (good) {
+        // This reply answered the warnings. It replaces the one before it only when it is valid and has fewer of them.
+        if (errors.length) keep(`the correction has ${errors.length} errors`);
+        else if (forModel(found).length >= forModel(good.found).length) keep("the correction has as many warnings");
+        break;
+      } else if (errors.length) {
+        if (errorRounds++ >= repairs) break;
+        tail = "Reply with the complete corrected file in one ```yaml block.";
+      } else if (forModel(found).length && repairs > 0) {
+        good = { file: fileText, found, counts };
+        tail = "Reply with the complete corrected file in one ```yaml block. It has no errors: these are warnings. Correct what the text supports, as each fix suggests, and change nothing else.";
+      } else break;
+      prompt = [
+        first,
+        "",
+        "## Your previous reply",
+        "```yaml",
+        yaml,
+        "```",
+        "",
+        "## What the validator found in it",
+        ...(good ? forModel(found) : found).map((d) => `- ${d.severity} ${d.code}${d.line ? ` (line ${d.line})` : ""}: ${d.message}${d.fix ? ` Fix: ${d.fix}` : ""}`),
+        "",
+        tail,
+      ].join("\n");
     }
   } catch (e) {
     say("failed", false, e instanceof KworldError ? `${e.code}: ${e.message}` : String(e));

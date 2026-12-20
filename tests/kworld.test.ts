@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, test } from "bun:test";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { declared } from "../src/calendars/declared.ts";
 import { dayNumber, formatEdtf, parseEdtf } from "../src/calendars/gregorian.ts";
@@ -498,6 +498,45 @@ describe("the lab: building a world step by step", () => {
     expect(entry.exchange.exchanges[1].prompt).toContain("What the validator found");
     expect(entry.exchange.system).toContain("### Entities");
     await expect(runOp("journal", dir, { id: "nope" })).rejects.toMatchObject({ code: "journal.not_found" });
+  });
+
+  test("warnings of a valid file go back to the model once, and the better reply is kept", async () => {
+    mkdirSync(TMP, { recursive: true });
+    const misquoted = claims("Stonebridge").replace("quote: Mira came to Stonebridge", "quote: Mira arrived at Stonebridge");
+    const build = async (...replies: string[]) => {
+      const dir = join(mkdtempSync(join(TMP, "warn-")), "blank");
+      await runOp("new", dir, { dir, name: "Blank", blank: true });
+      await runOp("addsource", dir, { work: "tale", name: "001", text: TALE });
+      const prompts: string[] = [];
+      const llm: LlmClient = { complete: async (req) => (prompts.push(req.prompt), reply(replies[prompts.length - 1]!)) };
+      const seen: string[] = [];
+      const r = await runOp("ingest", dir, { kind: "text", targets: ["tale/001"] }, { llm, onEvent: (name, d: any) => name === "step" && seen.push(`${d.step}:${d.ok}`) });
+      return { r, prompts, seen, file: readFileSync(join(dir, "claims", "tale", "001.yaml"), "utf8") };
+    };
+    // A quote that is not in the text is a warning. It goes back, and the corrected file has none.
+    const fixed = await build(misquoted, claims("Stonebridge"));
+    expect(fixed.seen).toEqual(["read:true", "prepare:true", "extract:true", "check:true", "repair:true", "check:true", "resolve:true"]);
+    expect(fixed.prompts[1]).toContain("warning quote.not_found");
+    expect(fixed.prompts[1]).toContain("these are warnings");
+    expect(fixed.r.diagnostics).toEqual([]);
+    expect(fixed.file).toContain("Mira came to Stonebridge");
+    // A correction that breaks the file is dropped: the valid reply stays, with its warning. Nothing goes back again.
+    const broken = await build(misquoted, claims("Stonebrige"), claims("Stonebridge"));
+    expect(broken.prompts.length).toBe(2);
+    expect(broken.seen).toEqual(["read:true", "prepare:true", "extract:true", "check:true", "repair:true", "check:false", "check:true", "resolve:true"]);
+    expect(broken.r.ok).toBe(true);
+    expect(broken.r.diagnostics.map((d: any) => d.code)).toEqual(["quote.not_found"]);
+    expect(broken.file).toContain("Mira arrived at Stonebridge");
+    // A correction that leaves the warning is dropped as well.
+    const same = await build(misquoted, misquoted.replace("A ferry keeper.", "Keeps a ferry."));
+    expect(same.file).toContain("A ferry keeper.");
+    // With no repairs allowed, nothing goes back.
+    const dir = join(mkdtempSync(join(TMP, "warn-")), "blank");
+    await runOp("new", dir, { dir, name: "Blank", blank: true });
+    await runOp("addsource", dir, { work: "tale", name: "001", text: TALE });
+    let calls = 0;
+    await runOp("ingest", dir, { kind: "text", targets: ["tale/001"], repairs: 0 }, { llm: { complete: async () => (calls++, reply(misquoted)) } });
+    expect(calls).toBe(1);
   });
 
   test("a step compares the world with and without one source", async () => {

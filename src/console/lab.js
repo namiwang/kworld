@@ -116,7 +116,7 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
   };
   const callRows = calls.map(
     (c, i) => `<div class="call"><div><span class="${c.ok ? "ok" : "error"}">${c.ok ? "✓" : "✗"}</span> <b>Call ${i + 1}: ${c.step === "repair" ? "repair" : "extract"}</b> ${esc(c.note)} <span class="muted">${secs(c.ms)}</span></div>
-      ${c.check ? `<div class="small"><span class="${c.check.ok ? "ok" : "error"}">${c.check.ok ? "✓" : "✗"}</span> checked: ${esc(c.check.note)}${!c.check.ok && calls[i + 1] ? " → sent back for a repair" : ""}</div>` : ""}
+      ${c.check ? `<div class="small"><span class="${c.check.ok ? "ok" : "error"}">${c.check.ok ? "✓" : "✗"}</span> checked: ${esc(c.check.note)}${calls[i + 1] ? (c.check.ok ? " → its warnings were sent back once" : " → sent back for a repair") : ""}</div>` : ""}
       ${told(c, i)}</div>`,
   );
   const who = j?.kind === "wiki" ? "by code, from the page's infobox and links" : j?.kind === "manual" ? `outside kworld, by ${esc(j.by ?? "someone")}` : j?.by ? `by ${esc(j.by)}` : "";
