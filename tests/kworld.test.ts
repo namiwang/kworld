@@ -367,6 +367,45 @@ describe("operations and HTTP", () => {
     expect(brief.text).toStartWith("# 刘备");
   });
 
+  test("state after a number of events, and where a date falls in the timeline", async () => {
+    const events = await runOp("events", FALLOUT);
+    // Before any event nothing has happened to the entity; after all of them the state is the latest one.
+    const none = await runOp("show", FALLOUT, { id: "the-institute", order: 0 });
+    expect(none.events).toEqual([]);
+    const all = await runOp("show", FALLOUT, { id: "the-institute", order: events.length });
+    const latest = await runOp("show", FALLOUT, { id: "the-institute" });
+    expect(all.state).toEqual(latest.state);
+    expect(all.events.length).toBe(latest.events.length);
+    expect(none.events.length).toBeLessThan(latest.events.length);
+    // A date says how many events have happened by its start and by its end. An event dated only "2077" sits
+    // at the start of that year; the one dated 2077-10-23 comes later in it.
+    const t = await runOp("time", FALLOUT, { text: "2077" });
+    expect([t.order, t.orderEnd]).toEqual([3, 4]);
+    expect(events.slice(0, t.orderEnd).every((e: { date: string }) => e.date.startsWith("2077"))).toBe(true);
+    expect(events[t.orderEnd].date.startsWith("2077")).toBe(false);
+    const then = await runOp("graph", FALLOUT, { order: t.order });
+    expect(then.nodes.length).toBeGreaterThan(0);
+    await expect(runOp("show", FALLOUT, { id: "the-institute", order: "soon" })).rejects.toThrow("not a number of events");
+  });
+
+  test("rules come in layers: kworld, each pack, the world", async () => {
+    const r = await runOp("rules", SANGUO);
+    expect(r.layers.map((l: { kind: string }) => l.kind)).toEqual(["core", "pack", "pack", "world"]);
+    const [core, common, pack, world] = r.layers;
+    expect(core.checks.some((c: { id: string }) => c.id === "conflict.values")).toBe(true);
+    expect(core.principles.length).toBeGreaterThan(3);
+    expect(common.builtIn).toBe(true);
+    expect(common.props.some((p: { id: string }) => p.id === "holder")).toBe(true);
+    expect(pack.builtIn).toBe(false);
+    expect(pack.props.some((p: { id: string }) => p.id === "courtesyName")).toBe(true);
+    // The pack's resolvers take over the outcome of the common actions.
+    expect(pack.resolvers.map((x: { id: string }) => x.id).sort()).toEqual(["attack", "claim", "move", "recruit"]);
+    expect(world.ranking).toEqual(["sanguoyanyi", "authored"]);
+    expect(world.trust).toEqual(["./pack"]);
+    // Nothing in these packs replaces a definition of an earlier one.
+    expect(r.layers.flatMap((l: any) => [...(l.props ?? []), ...(l.constraints ?? [])]).some((x: any) => x.replaces || x.replacedBy)).toBe(false);
+  });
+
   test("the HTTP API serves the same operations", async () => {
     const handle = makeHandler(TINY);
     const post = async (name: string, body: unknown) => (await handle(new Request(`http://x/api/op/${name}`, { method: "POST", body: JSON.stringify(body) }))).json() as Promise<any>;

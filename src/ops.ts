@@ -84,11 +84,93 @@ function need(world: World, idOrName: string) {
   );
 }
 
-function stateAt(world: World, at?: string) {
+function stateAt(world: World, at?: string, order?: number | string) {
+  // `order` is a place in the timeline: the state after that many events.
+  if (order !== undefined && order !== null && order !== "") {
+    const n = Math.max(0, Math.floor(Number(order)));
+    if (Number.isNaN(n)) throw new KworldError("time.bad_order", `"${order}" is not a number of events`, "`kworld events` numbers the timeline.");
+    return n >= world.events.length ? world.state() : world.state(n);
+  }
   if (!at) return world.state();
   const t = world.parseTime(at);
   if (!t?.span) throw new KworldError("time.unparsed", `no calendar of this world can read "${at}"`, "`kworld time <text>` shows how dates are read.");
   return world.state(world.orderAt(t.span.from), t.span.from);
+}
+
+/** What a claims file is always held to and how a world is always built, whatever its packs say. */
+const CORE_PRINCIPLES = [
+  "One claims file per source. Entity pages, the timeline and every state are compiled from those files.",
+  "A name in a file is the entity of that type that already has the name; a name no entity has makes a new entity.",
+  "When a source is added, the judge model settles what it leaves open: a new name close to a known one, and a property that holds one value but has several stated. The answer is written to the files at once.",
+  "Among several stated values the preferred one wins, then the source that ranks higher in this world.",
+  "Events are ordered by their dates; inside one work the order of telling wins over loose dates.",
+  "Code of a pack runs only when world.yaml lists the pack under trust. Ingest never writes code.",
+];
+
+/**
+ * The rules of a world, layer by layer: what kworld itself always does, what each pack adds in load order,
+ * and what the world's own world.yaml sets. A definition replaced by a later layer says so.
+ */
+function ruleLayers(world: World) {
+  const r = world.registry;
+  const last = new Map<string, string>();
+  const packLayers = r.packs.map((p) => {
+    const tag = <T extends { id: string }>(kind: string, items: T[]) =>
+      items.map((x) => {
+        const replaces = last.get(`${kind}:${x.id}`);
+        last.set(`${kind}:${x.id}`, p.id);
+        return { ...x, kind, ...(replaces ? { replaces } : {}) } as T & { kind: string; replaces?: string; replacedBy?: string };
+      });
+    const named = (o: Record<string, object> | undefined) => Object.entries(o ?? {}).map(([id, v]) => ({ id, ...v }));
+    return {
+      id: p.id,
+      kind: "pack" as const,
+      builtIn: p.id.startsWith("kworld."),
+      summary: p.summary ?? "",
+      types: tag("type", named(p.schema?.types)),
+      eventTypes: tag("eventType", named(p.schema?.eventTypes)),
+      props: tag("prop", named(p.schema?.props)),
+      calendarKinds: Object.keys(p.calendarKinds ?? {}),
+      calendars: tag("calendar", (p.calendars ?? []).map((c) => ({ id: c.id, kindOf: c.kind }))),
+      constraints: tag("rule", (p.constraints ?? []).map((c) => ({ id: c.id, summary: c.summary, on: c.on, by: "code", ...ruleSetting(world, c) }))),
+      judges: tag("rule", (p.judges ?? []).map((j) => ({ id: j.id, summary: j.summary, on: j.on, by: "model", enabled: world.config.rules?.[j.id] !== false, severity: "warning" as const, params: {} }))),
+      actions: tag("action", (p.actions ?? []).map((a) => ({ id: a.id, summary: a.summary, params: a.params ?? {} }))),
+      resolvers: tag("resolver", (p.resolvers ?? []).map((x) => ({ id: x.action, name: x.id }))),
+      processes: tag("process", (p.processes ?? []).map((x) => ({ id: x.id, summary: x.summary, every: x.every }))),
+      policies: tag("policy", (p.policies ?? []).map((x) => ({ id: x.id, summary: x.summary }))),
+      hooks: tag("hook", (p.hooks ?? []).map((x) => ({ id: x.id, on: x.on }))),
+    };
+  });
+  for (const layer of packLayers) {
+    for (const list of [layer.types, layer.eventTypes, layer.props, layer.calendars, layer.constraints, layer.judges, layer.actions, layer.resolvers, layer.processes, layer.policies, layer.hooks]) {
+      for (const x of list) if (last.get(`${x.kind}:${x.id}`) !== layer.id) x.replacedBy = last.get(`${x.kind}:${x.id}`);
+    }
+  }
+  const known = new Set([...r.constraints.keys(), ...r.judges.keys()]);
+  return [
+    {
+      id: "kworld",
+      kind: "core" as const,
+      summary: "Built into kworld. Holds for every world; no pack and no world can change it.",
+      principles: CORE_PRINCIPLES,
+      checks: Object.entries(DIAGNOSTIC_DOCS).map(([id, summary]) => ({ id, summary })),
+    },
+    ...packLayers,
+    {
+      id: world.config.id,
+      kind: "world" as const,
+      name: world.config.name,
+      summary: "This world's own settings, in its world.yaml.",
+      packs: world.config.packs ?? [],
+      trust: world.config.trust ?? [],
+      ranking: world.config.sources?.ranking ?? [],
+      calendars: [...world.calendars.values()].map((c) => ({ id: c.id, kindOf: c.kind })),
+      calendarOrder: world.config.time?.calendars ?? [],
+      display: world.config.time?.display ?? null,
+      settings: Object.entries(world.config.rules ?? {}).map(([id, setting]) => ({ id, setting, known: known.has(id) })),
+      run: world.config.run ?? {},
+    },
+  ];
 }
 
 const NEW_WORLD = (id: string, name: string) => `kworld: "${FORMAT_VERSION}"
@@ -167,6 +249,10 @@ export const ops: Op[] = [
         name: world.config.name,
         summary: world.config.summary,
         license: world.config.license,
+        language: world.config.language,
+        trust: world.config.trust ?? [],
+        ranking: world.config.sources?.ranking ?? [],
+        display: world.config.time?.display ?? null,
         totals: { sources: world.sources.size, entities: world.entities.size, claims: world.claims.length, events: world.events.length },
         entitiesByType: byType,
         timeline: first ? { from: world.formatTime(first.time.span), to: world.formatTime(last.time.span) } : null,
@@ -253,6 +339,7 @@ export const ops: Op[] = [
       const r = world.registry;
       return {
         packs: r.packs.map((p) => ({ id: p.id, summary: p.summary })),
+        layers: ruleLayers(world),
         constraints: [...r.constraints.values()].map((c) => ({ id: c.id, kind: "code", pack: c.pack, on: c.on, summary: c.summary, ...ruleSetting(world, c) })),
         judges: [...r.judges.values()].map((j) => ({ id: j.id, kind: "model", pack: j.pack, on: j.on, summary: j.summary, enabled: world.config.rules?.[j.id] !== false, severity: "warning" })),
         actions: [...r.actions.values()].map((a) => ({ id: a.id, pack: a.pack, summary: a.summary, params: a.params ?? {}, resolver: r.resolvers.get(a.id)?.id ?? `${a.id} (built in)` })),
@@ -311,10 +398,11 @@ export const ops: Op[] = [
     args: [
       { name: "id", summary: "Entity id or a name only one entity has.", positional: true, required: true },
       { name: "at", summary: "Date, as read by the world's calendars." },
+      { name: "order", summary: "Instead of a date: the state after this many events of the timeline.", type: "number" },
     ],
-    async run(ctx, { id, at }) {
+    async run(ctx, { id, at, order }) {
       const world = await ctx.world();
-      const state = stateAt(world, at);
+      const state = stateAt(world, at, order);
       return { at: at ?? null, ...entityCard(world, need(world, id).id, state) };
     },
     text: (r) =>
@@ -341,10 +429,11 @@ export const ops: Op[] = [
       { name: "limit", summary: "Most entities to return (default 60).", type: "number" },
       { name: "together", summary: "Also link entities that share at least this many events.", type: "number" },
       { name: "at", summary: "Date, as read by the world's calendars." },
+      { name: "order", summary: "Instead of a date: the state after this many events of the timeline.", type: "number" },
     ],
-    async run(ctx, { id, depth, limit, together, at }) {
+    async run(ctx, { id, depth, limit, together, at, order }) {
       const world = await ctx.world();
-      return { at: at ?? null, ...relationGraph(world, { center: id ? need(world, id).id : undefined, depth, limit, together }, stateAt(world, at)) };
+      return { at: at ?? null, ...relationGraph(world, { center: id ? need(world, id).id : undefined, depth, limit, together }, stateAt(world, at, order)) };
     },
     text: (r) => {
       const name = new Map<string, string>(r.nodes.map((n: any) => [n.id, n.name]));
@@ -469,7 +558,8 @@ export const ops: Op[] = [
       const world = await ctx.world();
       const t = world.parseTime(calendar ? { text, calendar } : text);
       if (!t?.span) throw new KworldError("time.unparsed", `no calendar of this world can read "${text}"`, `Calendars: ${[...world.calendars.keys()].join(", ")}`);
-      return { text, calendar: t.calendar, span: t.span, as: Object.fromEntries([...world.calendars.values()].map((c) => [c.id, c.format(t.span!)])) };
+      // How many events of the timeline have happened by the start and by the end of that date.
+      return { text, calendar: t.calendar, span: t.span, order: world.orderAt(t.span.from), orderEnd: world.orderAt(t.span.to), as: Object.fromEntries([...world.calendars.values()].map((c) => [c.id, c.format(t.span!)])) };
     },
     text: (r) => [`"${r.text}" read by ${r.calendar}: axis ${r.span.from}..${r.span.to}`, ...Object.entries(r.as).map(([k, v]) => `  ${k}: ${v}`)].join("\n"),
   },

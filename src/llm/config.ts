@@ -93,7 +93,7 @@ export const providerIds = (map: ProviderMap): string[] => [...new Set(["anthrop
 export function resolveProvider(id: string, map: ProviderMap): Provider {
   const saved = map[id];
   if (!saved && !isBuiltIn(id)) {
-    throw new KworldError("llm.unknown_provider", `no provider "${id}" is set up`, `Known providers: ${providerIds(map).join(", ")}. Add one in the console (Models tab) or with \`kworld setprovider ${id} --protocol openai --url <base url> --key -\`.`);
+    throw new KworldError("llm.unknown_provider", `no provider "${id}" is set up`, `Known providers: ${providerIds(map).join(", ")}. Add one in the console (Settings, Providers) or with \`kworld setprovider ${id} --protocol openai --url <base url> --key -\`.`);
   }
   const protocol = saved?.protocol ?? (isBuiltIn(id) ? id : undefined);
   if (protocol !== "anthropic" && protocol !== "openai") throw new KworldError("llm.bad_provider", `provider "${id}" has no protocol`, "Set it to anthropic (Messages API) or openai (chat completions).");
@@ -135,7 +135,7 @@ export function parseModelRef(ref: string, map: ProviderMap): ModelRef {
   if (cut < 0) return { provider: "anthropic", model: ref };
   const head = ref.slice(0, cut);
   if (!providerIds(map).includes(head)) {
-    throw new KworldError("llm.unknown_provider", `"${ref}" names the provider "${head}", which is not set up`, `Known providers: ${providerIds(map).join(", ")}. Add one in the console (Models tab) or with \`kworld setprovider ${head} --protocol openai --url <base url> --key -\`.`);
+    throw new KworldError("llm.unknown_provider", `"${ref}" names the provider "${head}", which is not set up`, `Known providers: ${providerIds(map).join(", ")}. Add one in the console (Settings, Providers) or with \`kworld setprovider ${head} --protocol openai --url <base url> --key -\`.`);
   }
   return { provider: head, model: ref.slice(cut + 1) };
 }

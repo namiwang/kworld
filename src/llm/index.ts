@@ -70,7 +70,7 @@ const noKey = (p: Provider) =>
   new KworldError(
     "llm.no_key",
     `no API key for the provider "${p.id}"`,
-    `Set one in the console (Models tab) or with \`kworld setprovider ${p.id} --key -\` (reads the key from standard input)${p.id === p.protocol ? `, or in ${BUILT_IN[p.protocol].keyEnv[0]}` : ""}.`,
+    `Set one in the console (Settings, Providers) or with \`kworld setprovider ${p.id} --key -\` (reads the key from standard input)${p.id === p.protocol ? `, or in ${BUILT_IN[p.protocol].keyEnv[0]}` : ""}.`,
   );
 
 // Claude models that take an effort setting.
@@ -149,7 +149,7 @@ function asKworldError(e: unknown, p: Provider): unknown {
   const name = `the provider "${p.id}"`;
   if (e instanceof HttpError) {
     const said = serverMessage(e.body);
-    if (e.status === 401 || e.status === 403) return new KworldError("llm.bad_key", `${name} rejected the API key: ${said}`, "Check the key in the console's Models tab.");
+    if (e.status === 401 || e.status === 403) return new KworldError("llm.bad_key", `${name} rejected the API key: ${said}`, "Check the key in the console (Settings, Providers).");
     if (e.status === 429) return new KworldError("llm.rate_limited", `${name} is rate limiting this key: ${said}`, "Wait and try again.");
     return new KworldError("llm.api_error", `${name} answered ${e.status}: ${said}`, e.status === 404 ? `Check the base URL (${p.baseUrl}) and the model name.` : undefined);
   }

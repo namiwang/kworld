@@ -316,7 +316,9 @@ export const labOps: Op[] = [
         .map((f) => relative(join(ctx.worldDir, "sources"), f).replace(/\.txt$/, ""))
         .filter((id) => id.split("/").length === 2 && !have.has(join("claims", `${id}.yaml`)))
         .map((id) => ({ id, path: join("sources", `${id}.txt`), chars: statSync(join(ctx.worldDir, "sources", `${id}.txt`)).size, failed: journal.filter((e) => e.op === "ingest" && e.source === id && e.note === "failed").map((e) => e.id) }));
-      return { steps, pending, totals: { entities: world.entities.size, claims: world.claims.length, events: world.events.length } };
+      // Findings that belong to no step: about world.yaml, a pack, or a file that is not in the build order.
+      const loose = all.filter((d) => d.severity !== "info" && !(d.file && have.has(d.file)));
+      return { steps, pending, loose, totals: { entities: world.entities.size, claims: world.claims.length, events: world.events.length } };
     },
     text: (r) =>
       [
