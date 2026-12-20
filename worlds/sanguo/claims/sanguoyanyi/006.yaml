@@ -2,322 +2,268 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/006
   kind: chapter
-  title: 第六回 焚金阙董卓行凶 匿玉玺孙坚背约
+  title: 焚金阙董卓行凶 匿玉玺孙坚背约
   work: sanguoyanyi
   position: 6
   text: sources/sanguoyanyi/006.txt
-  wasAttributedTo: Claude (agent), skill ingest-chapter
-  generatedAt: "2026-12-14"
-
+  wasAttributedTo: kimi-for-coding (model), skill ingest-chapter
+  wasGeneratedBy: kworld ingest text
+  generatedAt: 2026-12-20
 entities:
-  - { key: 张飞, type: Person, summary: 刘备结义兄弟，追吕布至虎牢关下。 }
-  - { key: 刘备, type: Person, names: [玄德], summary: 随公孙瓒讨董卓，后为平原相。 }
-  - { key: 关羽, type: Person, summary: 刘备结义兄弟。 }
-  - { key: 袁绍, type: Person, names: [本初], summary: 讨董盟主，按兵不动，向孙坚索传国玺。 }
-  - { key: 袁术, type: Person, names: [公路], summary: 督粮诸侯，曾听谗不发粮草致孙坚败绩。 }
-  - { key: 孙坚, type: Person, names: [文台], summary: 长沙太守，先入洛阳，于井中得传国玉玺而匿之。 }
-  - { key: 程普, type: Person, summary: 孙坚部将，识传国玺来历，劝孙坚回江东。 }
-  - { key: 黄盖, type: Person, summary: 孙坚部将，使铁鞭。 }
+  - { key: 刘备, type: Person, names: [ 玄德 ], summary: 参与讨伐董卓的汉室宗亲。 }
+  - { key: 关羽, type: Person, names: [ 云长 ], summary: 刘备的结义兄弟，随其征战。 }
+  - { key: 张飞, type: Person, names: [ 翼德 ], summary: 刘备的结义兄弟，随其征战。 }
+  - { key: 袁绍, type: Person, names: [ 本初 ], summary: 十八路诸侯盟主。 }
+  - { key: 孙坚, type: Person, names: [ 文台 ], summary: 讨伐董卓的将领，在洛阳井中得传国玉玺。 }
+  - { key: 程普, type: Person, summary: 孙坚部将，辨识传国玉玺并劝孙坚速归江东。 }
+  - { key: 黄盖, type: Person, summary: 孙坚部将。 }
   - { key: 韩当, type: Person, summary: 孙坚部将。 }
-  - { key: 董卓, type: Person, summary: 丞相，焚洛阳，劫天子迁都长安。 }
-  - { key: 李儒, type: Person, summary: 董卓谋士，献迁都长安之计。 }
-  - { key: 吕布, type: Person, names: [温侯], summary: 董卓部将，为董卓断后。 }
-  - { key: 李傕, type: Person, summary: 董卓爱将。 }
+  - { key: 袁术, type: Person, summary: 拒发孙坚粮草而被其责问的诸侯。 }
+  - { key: 李傕, type: Person, summary: 董卓部将，曾奉命向孙坚提亲。 }
   - { key: 郭汜, type: Person, summary: 董卓部将。 }
-  - { key: 赵岑, type: Person, summary: 董卓部将，献汜水关。 }
-  - { key: 徐荣, type: Person, summary: 荥阳太守，为董卓设伏击曹操。 }
-  - { key: 汉献帝, type: Person, summary: 天子，被董卓劫往长安。 }
-  - { key: 杨彪, type: Person, summary: 司徒，谏阻迁都被罢为庶民。 }
-  - { key: 黄琬, type: Person, summary: 太尉，谏阻迁都被罢为庶民。 }
-  - { key: 荀爽, type: Person, summary: 司徒，谏阻迁都被罢为庶民。 }
-  - { key: 周毖, type: Person, summary: 尚书，曾保用袁绍，谏迁都被斩。 }
-  - { key: 伍琼, type: Person, summary: 城门校尉，曾保用袁绍，谏迁都被斩。 }
-  - { key: 曹操, type: Person, summary: 力主追击董卓，独自引兵追袭，败于荥阳。 }
-  - { key: 夏侯惇, type: Person, summary: 曹操部将。 }
+  - { key: 董卓, type: Person, names: [ 仲颖 ], summary: 控制朝政的相国，焚毁洛阳并挟持天子迁都长安。 }
+  - { key: 李儒, type: Person, summary: 董卓谋士，建议迁都长安并设伏对付追兵。 }
+  - { key: 吕布, type: Person, names: [ 奉先 ], summary: 董卓麾下猛将。 }
+  - { key: 杨彪, type: Person, summary: 反对迁都长安而被罢为庶民的朝臣。 }
+  - { key: 黄琬, type: Person, summary: 太尉，因反对迁都长安被罢为庶民。 }
+  - { key: 荀爽, type: Person, summary: 司徒，因反对迁都长安被罢为庶民。 }
+  - { key: 周毖, type: Person, summary: 尚书，因谏阻迁都而被董卓处斩。 }
+  - { key: 伍琼, type: Person, summary: 城门校尉，因谏阻迁都而被董卓处斩。 }
+  - { key: 赵岑, type: Person, summary: 见董卓放弃洛阳后献出汜水关的将领。 }
+  - { key: 曹操, type: Person, names: [ 孟德 ], summary: 诸侯之一，独率兵马追击董卓，兵败荥阳。 }
+  - { key: 夏侯惇, type: Person, summary: 曹操部将，在荥阳之战中刺杀徐荣。 }
   - { key: 夏侯渊, type: Person, summary: 曹操部将。 }
   - { key: 曹仁, type: Person, summary: 曹操部将。 }
-  - { key: 曹洪, type: Person, summary: 曹操之弟，荥阳败后让马救操，负操渡水。 }
+  - { key: 曹洪, type: Person, summary: 曹操部将，在荥阳之战中救下曹操。 }
   - { key: 李典, type: Person, summary: 曹操部将。 }
   - { key: 乐进, type: Person, summary: 曹操部将。 }
-  - { key: 颜良, type: Person, summary: 袁绍部将。 }
-  - { key: 文丑, type: Person, summary: 袁绍部将。 }
-  - { key: 公孙瓒, type: Person, summary: 讨董诸侯之一，料袁绍无能而北归。 }
-  - { key: 刘岱, type: Person, summary: 兖州太守，借粮不得而杀乔瑁。 }
-  - { key: 乔瑁, type: Person, summary: 东郡太守。 }
-  - { key: 刘表, type: Person, names: [景升], summary: 荆州刺史，山阳高平人，汉室宗亲，“江夏八俊”之一。 }
-  - { key: 蒯良, type: Person, summary: 延平人，辅佐刘表。 }
-  - { key: 蒯越, type: Person, names: [异度, 蒯异度], summary: 延平人，辅佐刘表。 }
-  - { key: 蔡瑁, type: Person, summary: 襄阳人，辅佐刘表。 }
-  - { key: 十八路诸侯, type: Organization, summary: 以袁绍为盟主的讨董卓诸侯联军。 }
-  - { key: 洛阳, type: Place, summary: 东都，被董卓焚为焦土。 }
-  - { key: 长安, type: Place, summary: 西都，董卓迁帝于此。 }
-  - { key: 汜水关, type: Place }
-  - { key: 虎牢关, type: Place }
-  - { key: 荥阳, type: Place }
-  - { key: 河内, type: Place }
-  - { key: 建章殿, type: Place, summary: 洛阳宫中殿宇，孙坚设帐于其基上。 }
-  - { key: 江东, type: Place }
-  - { key: 长沙, type: Place }
-  - { key: 荆州, type: Place }
-  - { key: 扬州, type: Place }
-  - { key: 平原, type: Place }
-  - { key: 关东, type: Place }
-  - { key: 东郡, type: Place }
-  - { key: 高平, type: Place, summary: 属山阳。 }
-  - { key: 延平, type: Place }
-  - { key: 襄阳, type: Place }
-  - { key: 传国玉玺, type: Thing, names: [传国玺, 玉玺], summary: 方圆四寸，上鑴五龙交纽，傍缺一角以黄金镶之，篆文“受命于天，既寿永昌”。 }
-
+  - { key: 徐荣, type: Person, summary: 荥阳太守，奉命设伏并射伤曹操，后被夏侯惇所杀。 }
+  - { key: 汉献帝, type: Person, names: [ 皇子协, 陈留王 ], summary: 被董卓挟持迁往长安的皇帝。 }
+  - { key: 刘表, type: Person, names: [ 景升 ], summary: 荆州刺史，汉室宗亲，受袁绍之托截夺孙坚所得玉玺。 }
+  - { key: 蒯良, type: Person, summary: 延平人，刘表辅臣之一。 }
+  - { key: 蒯越, type: Person, summary: 延平人，刘表辅臣，奉命截击孙坚。 }
+  - { key: 蔡瑁, type: Person, summary: 襄阳人，刘表辅臣，奉命截击孙坚。 }
+  - { key: 陈翔, type: Person, names: [ 仲麟 ], summary: 汝南人，与刘表齐名的名士。 }
+  - { key: 范滂, type: Person, names: [ 孟博 ], summary: 与刘表齐名的名士。 }
+  - { key: 孔昱, type: Person, names: [ 世元 ], summary: 鲁国人，与刘表齐名的名士。 }
+  - { key: 范康, type: Person, names: [ 仲真 ], summary: 渤海人，与刘表齐名的名士。 }
+  - { key: 檀敷, type: Person, names: [ 文友 ], summary: 山阳人，与刘表齐名的名士。 }
+  - { key: 张俭, type: Person, names: [ 元节 ], summary: 与刘表齐名的名士。 }
+  - { key: 岑晊, type: Person, names: [ 公孝 ], summary: 南阳人，与刘表齐名的名士。 }
+  - { key: 公孙瓒, type: Person, summary: 讨董诸侯，见袁绍无能后率众北归。 }
+  - { key: 刘岱, type: Person, summary: 兖州刺史，杀乔瑁而吞并其众。 }
+  - { key: 乔瑁, type: Person, summary: 东郡太守，被刘岱所杀。 }
+  - { key: 颜良, type: Person, summary: 袁绍麾下将领。 }
+  - { key: 文丑, type: Person, summary: 袁绍麾下将领。 }
+  - { key: 传国玉玺, type: Thing, summary: 孙坚在洛阳建章殿井中打捞所得、上刻受命于天既寿永昌的玉玺。 }
+  - { key: 洛阳, type: Place, summary: 东汉都城，被董卓焚毁后由诸侯进驻。 }
+  - { key: 长安, type: Place, summary: 董卓挟持天子迁都所往之地。 }
+  - { key: 虎牢关, type: Place, summary: 董卓军驻守的关隘，董卓弃洛阳后被刘备等攻入。 }
+  - { key: 汜水关, type: Place, summary: 赵岑向孙坚一方献出的关隘。 }
+  - { key: 荥阳, type: Place, summary: 徐荣设伏、曹操追击董卓兵败之地。 }
+  - { key: 河内, type: Place, summary: 曹操荥阳败退后聚集残兵返回之地。 }
+  - { key: 扬州, type: Place, summary: 曹操脱离讨董诸侯后投奔之地。 }
+  - { key: 平原, type: Place, summary: 公孙瓒命刘备任平原相之地。 }
+  - { key: 东郡, type: Place, summary: 乔瑁故治，刘岱杀乔瑁后控制其地。 }
+  - { key: 关东, type: Place, summary: 袁绍离开洛阳后领兵前往的地区。 }
+  - { key: 江东, type: Place, summary: 程普劝孙坚携玉玺速归之地。 }
+  - { key: 荆州, type: Place, summary: 刘表所治，其军在此截击孙坚。 }
+  - { key: 高平, type: Place, summary: 刘表的籍贯。 }
 claims:
-  - { subject: 李傕, prop: allegiance, ref: 董卓, quote: 乃董卓爱将李傕 }
-  - { subject: 李傕, prop: description, value: 董卓爱将, quote: 乃董卓爱将李傕 }
-  - { subject: 李儒, prop: allegiance, ref: 董卓, quote: 卓怒，问李儒 }
-  - { subject: 杨彪, prop: office, value: 司徒, quote: 司徒杨彪曰 }
-  - { subject: 黄琬, prop: office, value: 太尉, quote: 太尉黄琬曰 }
-  - { subject: 荀爽, prop: office, value: 司徒, quote: 司徒荀爽谏曰 }
-  - { subject: 周毖, prop: office, value: 尚书, quote: 乃尚书周毖、城门校尉伍琼也 }
-  - { subject: 伍琼, prop: office, value: 城门校尉, quote: 乃尚书周毖、城门校尉伍琼也 }
-  - { subject: 赵岑, prop: allegiance, ref: 董卓, quote: 却说卓将赵岑 }
-  - { subject: 徐荣, prop: office, value: 荥阳太守, quote: 董卓行至荥阳地方，太守徐荣出接 }
-  - { subject: 徐荣, prop: allegiance, ref: 董卓, quote: 董卓行至荥阳地方，太守徐荣出接 }
-  - { subject: 建章殿, prop: containedIn, ref: 洛阳, quote: 屯兵城内，设帐于建章殿基上 }
-  - { subject: 传国玉玺, prop: description, value: 方圆四寸，上鑴五龙交纽，傍缺一角，以黄金镶之, quote: 上鑴五龙交纽；傍缺一角，以黄金镶之 }
-  - { subject: 传国玉玺, prop: description, value: 篆文八字：受命于天，既寿永昌, quote: 受命于天，既寿永昌 }
-  - { subject: 传国玉玺, prop: description, value: 十常侍作乱、少帝出北邙时失于宫中, quote: 劫少帝出北邙，回宫失此宝 }
-  - { subject: 程普, prop: allegiance, ref: 孙坚, quote: 坚背后程普，黄盖，韩当，亦掣刀在手 }
-  - { subject: 黄盖, prop: allegiance, ref: 孙坚, quote: 坚背后程普，黄盖，韩当，亦掣刀在手 }
-  - { subject: 韩当, prop: allegiance, ref: 孙坚, quote: 坚背后程普，黄盖，韩当，亦掣刀在手 }
-  - { subject: 颜良, prop: allegiance, ref: 袁绍, quote: 绍背后颜良、文丑皆拔剑出鞘 }
-  - { subject: 文丑, prop: allegiance, ref: 袁绍, quote: 绍背后颜良、文丑皆拔剑出鞘 }
-  - { subject: 夏侯惇, prop: allegiance, ref: 曹操, quote: 徐荣勿伤吾主 }
-  - { subject: 夏侯渊, prop: allegiance, ref: 曹操, quote: 徐荣勿伤吾主 }
-  - { subject: 曹仁, prop: allegiance, ref: 曹操, quote: 领夏侯惇，夏侯渊，曹仁，曹洪，李典，乐进 }
-  - { subject: 曹洪, prop: allegiance, ref: 曹操, quote: 天下可无洪，不可无公 }
-  - { subject: 李典, prop: allegiance, ref: 曹操, quote: 领夏侯惇，夏侯渊，曹仁，曹洪，李典，乐进 }
-  - { subject: 乐进, prop: allegiance, ref: 曹操, quote: 领夏侯惇，夏侯渊，曹仁，曹洪，李典，乐进 }
-  - { subject: 刘表, prop: courtesyName, value: 景升, quote: 却说荆州刺史刘表，字景升 }
+  - { subject: 刘表, prop: courtesyName, value: 景升, quote: 字景升 }
   - { subject: 刘表, prop: nativePlace, ref: 高平, quote: 山阳高平人也 }
-  - { subject: 刘表, prop: office, value: 荆州刺史, quote: 却说荆州刺史刘表，字景升 }
-  - { subject: 荆州, prop: holder, ref: 刘表, quote: 却说荆州刺史刘表，字景升 }
-  - { subject: 刘表, prop: description, value: 汉室宗亲，与名士七人为友，时号“江夏八俊”, quote: 与名士七人为友，时号“江夏八俊” }
-  - { subject: 蒯良, prop: nativePlace, ref: 延平, quote: 有延平人蒯良、蒯越 }
-  - { subject: 蒯越, prop: nativePlace, ref: 延平, quote: 有延平人蒯良、蒯越 }
-  - { subject: 蔡瑁, prop: nativePlace, ref: 襄阳, quote: 襄阳人蔡瑁为辅 }
-  - { subject: 蒯良, prop: allegiance, ref: 刘表, quote: 有延平人蒯良、蒯越，襄阳人蔡瑁为辅 }
-  - { subject: 蒯越, prop: allegiance, ref: 刘表, quote: 有延平人蒯良、蒯越，襄阳人蔡瑁为辅 }
-  - { subject: 蔡瑁, prop: allegiance, ref: 刘表, quote: 有延平人蒯良、蒯越，襄阳人蔡瑁为辅 }
-
+  - { subject: 刘表, prop: description, value: 汉室宗亲，幼时与七位名士交好，时号江夏八俊, quote: 乃汉室宗亲 }
+  - { subject: 刘表, prop: friend, ref: 陈翔, quote: 刘表与此七人为友 }
+  - { subject: 刘表, prop: friend, ref: 范滂, quote: 刘表与此七人为友 }
+  - { subject: 刘表, prop: friend, ref: 孔昱, quote: 刘表与此七人为友 }
+  - { subject: 刘表, prop: friend, ref: 范康, quote: 刘表与此七人为友 }
+  - { subject: 刘表, prop: friend, ref: 檀敷, quote: 刘表与此七人为友 }
+  - { subject: 刘表, prop: friend, ref: 张俭, quote: 刘表与此七人为友 }
+  - { subject: 刘表, prop: friend, ref: 岑晊, quote: 刘表与此七人为友 }
+  - { subject: 陈翔, prop: courtesyName, value: 仲麟, quote: 汝南陈翔，字仲麟 }
+  - { subject: 范滂, prop: courtesyName, value: 孟博, quote: 范滂，字孟博 }
+  - { subject: 孔昱, prop: courtesyName, value: 世元, quote: 孔昱，字世元 }
+  - { subject: 范康, prop: courtesyName, value: 仲真, quote: 范康，字仲真 }
+  - { subject: 檀敷, prop: courtesyName, value: 文友, quote: 檀敷，字文友 }
+  - { subject: 张俭, prop: courtesyName, value: 元节, quote: 张俭，字元节 }
+  - { subject: 岑晊, prop: courtesyName, value: 公孝, quote: 岑晊，字公孝 }
+  - { subject: 传国玉玺, prop: description, value: 方圆四寸，上镌五龙交纽，旁缺一角以黄金镶之，篆文为受命于天既寿永昌, quote: 受命于天，既寿永昌 }
 events:
   - id: e1
-    type: attack
-    title: 张飞攻虎牢关不下而回，诸侯为刘关张贺功
-    participants: [张飞, 刘备, 关羽]
-    place: 虎牢关
-    quote: 关上矢石如雨，不得进而回
+    type: speech
+    title: 孙坚画地斥责袁术拒发粮草
+    participants: [ 孙坚, 袁术, 程普, 黄盖, { who: 袁绍, role: orders_attack } ]
+    quote: 而将军却听谗言，不发粮草
   - id: e2
     type: meeting
-    title: 孙坚至袁术寨责其不发粮草，袁术斩进谗之人以谢
-    participants: [孙坚, 程普, 黄盖, 袁术]
-    quote: 术惶恐无言，命斩进谗之人，以谢孙坚
-  - id: e3
-    type: meeting
-    title: 李傕为董卓向孙坚求结亲，孙坚怒斥逐之
-    participants: [李傕, 孙坚, 董卓]
+    title: 李傕奉命向孙坚提亲遭拒
+    participants: [ { who: 李傕, role: envoy }, 孙坚, { who: 董卓, role: mentioned } ]
     quote: 安肯与逆贼结亲耶
-  - id: e4
+  - id: e3
     type: plot
-    title: 李儒劝迁帝于长安，董卓引吕布星夜回洛阳
-    participants: [董卓, 李儒, 吕布, 李傕]
+    title: 李儒劝董卓弃洛阳迁都长安
+    place: 虎牢关
+    participants: [ 李儒, 董卓, 吕布, { who: 李傕, role: reports } ]
     effects:
       - { subject: 董卓, prop: location, ref: 洛阳 }
       - { subject: 吕布, prop: location, ref: 洛阳 }
-    quote: 遂引吕布星夜回洛阳，商议迁都
-  - id: e5
-    type: event
-    title: 董卓朝堂议迁都，罢谏阻的杨彪、黄琬、荀爽为庶民
-    participants: [董卓, 杨彪, 黄琬, 荀爽]
+    quote: 不若引兵回洛阳，迁帝于长安
+  - id: e4
+    type: speech
+    title: 朝议迁都，杨彪黄琬荀爽被罢为庶民
     place: 洛阳
+    participants: [ 董卓, 杨彪, 黄琬, 荀爽 ]
     effects:
-      - { subject: 杨彪, prop: office, op: end }
-      - { subject: 黄琬, prop: office, op: end }
-      - { subject: 荀爽, prop: office, op: end }
+      - { subject: 杨彪, prop: office, value: 庶民 }
+      - { subject: 黄琬, prop: office, value: 庶民 }
+      - { subject: 荀爽, prop: office, value: 庶民 }
     quote: 即日罢杨彪、黄琬、荀爽为庶民
-  - id: e6
+  - id: e5
     type: execution
-    title: 周毖、伍琼谏迁都，董卓斥为袁绍一党，斩于都门
-    participants: [董卓, { who: 周毖, role: victim }, { who: 伍琼, role: victim }]
+    title: 周毖伍琼谏阻迁都被斩
     place: 洛阳
+    participants: [ 董卓, { who: 周毖, role: executed }, { who: 伍琼, role: executed } ]
     effects:
       - { subject: 周毖, prop: alive, value: false }
+      - { subject: 伍琼, prop: office, value: 城门校尉 }
       - { subject: 伍琼, prop: alive, value: false }
     quote: 叱武士推出都门斩首
-  - id: e7
-    type: execution
-    title: 董卓依李儒计籍没洛阳富户数千家，尽斩于城外取其金赀
-    participants: [董卓, 李儒]
-    place: 洛阳
-    quote: 尽斩于城外，取其金赀
-  - id: e8
-    type: move
-    title: 李傕、郭汜驱洛阳之民数百万口赴长安，死者不可胜数
-    participants: [李傕, 郭汜]
-    place: 洛阳
-    effects:
-      - { subject: 李傕, prop: location, ref: 长安 }
-      - { subject: 郭汜, prop: location, ref: 长安 }
-    quote: 尽驱洛阳之民数百万口，前赴长安
-  - id: e9
+  - id: e6
     type: event
-    title: 董卓焚洛阳宗庙宫府民居，吕布发掘先皇后妃陵寝
-    participants: [董卓, 吕布]
+    title: 董卓焚毁洛阳，驱民劫帝迁往长安
     place: 洛阳
-    effects:
-      - { subject: 洛阳, prop: description, value: 南北两宫被董卓焚毁，宫庭尽为焦土，二三百里并无鸡犬人烟 }
-    quote: 南北两宫，火焰相接；洛阳宫庭，尽为焦土
-  - id: e10
-    type: move
-    title: 董卓劫天子并后妃迁都长安
-    participants: [董卓, { who: 汉献帝, role: captive }]
+    participants: [ 董卓, 李傕, 郭汜, 吕布, { who: 汉献帝, role: abducted } ]
     effects:
       - { subject: 董卓, prop: location, ref: 长安 }
       - { subject: 汉献帝, prop: location, ref: 长安 }
-      - { subject: 吕布, prop: location, ref: 长安 }
-      - { subject: 长安, prop: holder, ref: 董卓 }
       - { subject: 洛阳, prop: holder, op: end }
-    quote: 劫了天子并后妃等，竟望长安去了
-  - id: e11
+    quote: 洛阳宫庭，尽为焦土
+  - id: e7
     type: surrender
-    title: 赵岑献汜水关，孙坚先入，刘关张杀入虎牢关
-    participants: [赵岑, 孙坚, 刘备, 关羽, 张飞]
+    title: 赵岑献汜水关，孙坚刘备等分入两关
     place: 汜水关
+    participants: [ { who: 赵岑, role: surrendered }, { who: 孙坚, role: attacker }, { who: 刘备, role: attacker }, { who: 关羽, role: attacker }, { who: 张飞, role: attacker }, { who: 袁绍, role: ally } ]
     effects:
-      - { subject: 汜水关, prop: holder, ref: 十八路诸侯 }
-      - { subject: 虎牢关, prop: holder, ref: 十八路诸侯 }
-    quote: 见卓已弃洛阳而去，便献了汜水关
-  - id: e12
-    type: move
-    title: 孙坚飞奔洛阳救灭大火，诸侯于荒地上屯兵
-    participants: [孙坚, 袁绍]
+      - { subject: 汜水关, prop: holder, ref: 孙坚 }
+      - { subject: 赵岑, prop: allegiance, op: end }
+      - { subject: 虎牢关, prop: holder, op: end }
+    quote: 便献了汜水关
+  - id: e8
+    type: speech
+    title: 孙坚灭火入洛阳，曹操劝袁绍追击董卓
     place: 洛阳
+    participants: [ 孙坚, 曹操, 袁绍 ]
     effects:
       - { subject: 孙坚, prop: location, ref: 洛阳 }
-      - { subject: 袁绍, prop: location, ref: 洛阳 }
-      - { subject: 洛阳, prop: holder, ref: 十八路诸侯 }
-    quote: 坚先发兵救灭了火，令众诸侯各于荒地上屯住军马
-  - id: e13
-    type: campaign
-    title: 曹操劝袁绍追袭董卓不从，自引兵万馀星夜追赶
-    participants: [曹操, 袁绍, 夏侯惇, 夏侯渊, 曹仁, 曹洪, 李典, 乐进]
-    place: 洛阳
-    quote: 遂自引兵万馀
-  - id: e14
-    type: battle
-    title: 荥阳之战，吕布、李傕、郭汜三路大败曹操
-    participants: [吕布, 李傕, 郭汜, 董卓, 李儒, { who: 曹操, role: defeated }, 夏侯惇, 夏侯渊, 曹仁]
+    quote: 董贼焚烧宫室，劫迁天子
+  - id: e9
+    type: plot
+    title: 董卓从李儒之计，命徐荣伏兵荥阳
     place: 荥阳
-    quote: 布引铁骑掩杀，操军大败，回望荥阳而走
-  - id: e15
+    participants: [ 董卓, 李儒, { who: 徐荣, role: ambusher }, { who: 吕布, role: rear_guard } ]
+    effects:
+      - { subject: 徐荣, prop: office, value: 荥阳太守 }
+    quote: 可教徐荣伏军荥阳城外山坞之旁
+  - id: e10
     type: battle
-    title: 徐荣伏兵尽出，箭中曹操肩膊，曹洪让马并负操渡水
-    participants: [徐荣, 曹操, 曹洪]
+    title: 曹操追击董卓，与吕布李傕郭汜战于荥阳而败
     place: 荥阳
-    quote: 荣搭上箭，射中操肩膊
-  - id: e16
+    participants: [ { who: 曹操, role: attacker }, { who: 吕布, role: defender }, { who: 夏侯惇, role: attacker }, { who: 夏侯渊, role: attacker }, { who: 曹仁, role: attacker }, { who: 李傕, role: defender }, { who: 郭汜, role: defender } ]
+    quote: 操军大败，回望荥阳而走
+  - id: e11
     type: battle
-    title: 夏侯惇刺徐荣于马下，曹操聚残兵五百馀人回河内
-    participants: [夏侯惇, 夏侯渊, 曹操, 曹仁, 李典, 乐进, 曹洪, { who: 徐荣, role: defeated }]
+    title: 徐荣设伏射伤曹操，曹洪救主脱逃
+    place: 荥阳
+    participants: [ { who: 徐荣, role: ambusher }, { who: 曹操, role: wounded }, { who: 曹洪, role: rescuer } ]
+    quote: 天下可无洪，不可无公
+  - id: e12
+    type: battle
+    title: 夏侯惇斩徐荣，曹操率残兵同回河内
+    place: 荥阳
+    participants: [ { who: 夏侯惇, role: killer }, { who: 徐荣, role: defeated }, 夏侯渊, 曹仁, 李典, 乐进, { who: 曹操, role: commander } ]
     effects:
       - { subject: 徐荣, prop: alive, value: false }
       - { subject: 曹操, prop: location, ref: 河内 }
-    quote: 惇刺徐荣于马下，杀散馀兵
-  - id: e17
+    quote: 惇刺徐荣于马下
+  - id: e13
     type: event
-    title: 孙坚屯兵洛阳城内，掩闭陵寝，草创太庙祭祀
-    participants: [孙坚]
+    title: 孙坚重修宫庙祭祀，从建章殿井中捞出传国玉玺
     place: 洛阳
-    quote: 凡董卓所掘陵寝，尽皆掩闭
-  - id: e18
-    type: event
-    title: 孙坚于建章殿南井中得传国玉玺
-    participants: [孙坚, 程普]
-    place: 建章殿
+    participants: [ 孙坚 ]
     effects:
       - { subject: 传国玉玺, prop: owner, ref: 孙坚 }
-    quote: 启视之，乃一玉玺：方圆四寸
-  - id: e19
-    type: plot
-    title: 程普述传国玺来历，孙坚决意托疾辞归江东，别图大事
-    participants: [孙坚, 程普]
+    quote: 乃一玉玺：方圆四寸
+  - id: e14
+    type: speech
+    title: 程普解说玉玺来历，劝孙坚秘携而归江东
     place: 洛阳
-    quote: 此处不可久留，宜速回江东，别图大事
-  - id: e20
-    type: event
-    title: 军士告密，袁绍当众索玺，孙坚指天为誓不认，拔寨离洛阳
-    participants: [孙坚, 袁绍, 颜良, 文丑, 程普, 黄盖, 韩当]
+    participants: [ 程普, 孙坚 ]
+    quote: 宜速回江东，别图大事
+  - id: e15
+    type: meeting
+    title: 孙坚向袁绍辞行并指天誓否认藏玺
     place: 洛阳
+    participants: [ 孙坚, 袁绍, 程普, 黄盖, 韩当, 颜良, 文丑 ]
     effects:
-      - { subject: 孙坚, prop: memberOf, ref: 十八路诸侯, op: end }
-      - { subject: 孙坚, prop: hostileTo, ref: 袁绍 }
-      - { subject: 袁绍, prop: hostileTo, ref: 孙坚 }
-    quote: 坚随即上马，拔寨离洛阳而去
-  - id: e21
+      - { subject: 袁绍, prop: location, ref: 洛阳 }
+    quote: 吾知公疾乃害传国玺耳
+  - id: e16
     type: plot
-    title: 袁绍致书荆州刺史刘表，教于路上截夺玉玺
-    participants: [袁绍, 刘表]
+    title: 袁绍致书刘表，命其途中截夺玉玺
+    place: 洛阳
+    participants: [ 袁绍, { who: 刘表, role: recipient }, { who: 孙坚, role: target } ]
     quote: 送与刺史刘表，教就路上截住夺之
-  - id: e22
-    type: move
-    title: 曹操败回，席间责诸侯迟疑不进，自引军投扬州
-    participants: [曹操, 袁绍]
+  - id: e17
+    type: speech
+    title: 曹操败归后纵论用兵，见诸侯异心而投扬州
     place: 洛阳
+    participants: [ 曹操, 袁绍 ]
     effects:
-      - { subject: 曹操, prop: memberOf, ref: 十八路诸侯, op: end }
       - { subject: 曹操, prop: location, ref: 扬州 }
     quote: 自引军投扬州去了
-  - id: e23
+  - id: e18
     type: appointment
-    title: 公孙瓒拔寨北行，至平原令刘备为平原相
-    participants: [公孙瓒, 刘备, 关羽, 张飞]
+    title: 公孙瓒北归，命刘备为平原相
     place: 平原
+    participants: [ 公孙瓒, { who: 刘备, role: appointed }, 关羽, 张飞 ]
     effects:
-      - { subject: 公孙瓒, prop: memberOf, ref: 十八路诸侯, op: end }
       - { subject: 刘备, prop: office, value: 平原相 }
       - { subject: 刘备, prop: location, ref: 平原 }
-      - { subject: 平原, prop: holder, ref: 刘备 }
-      - { subject: 刘备, prop: allegiance, ref: 公孙瓒 }
-    quote: 至平原，令玄德为平原相，自去守地养军
-  - id: e24
+      - { subject: 关羽, prop: location, ref: 平原 }
+      - { subject: 张飞, prop: location, ref: 平原 }
+    quote: 至平原，令玄德为平原相
+  - id: e19
     type: murder
-    title: 刘岱借粮不得，突入乔瑁营杀死乔瑁，尽降其众
-    participants: [刘岱, { who: 乔瑁, role: victim }]
+    title: 刘岱借粮不成，杀乔瑁并吞并其众
+    place: 东郡
+    participants: [ { who: 刘岱, role: attacker }, { who: 乔瑁, role: victim } ]
     effects:
       - { subject: 乔瑁, prop: alive, value: false }
-      - { subject: 东郡, prop: holder, op: end }
-    quote: 岱引军突入瑁营，杀死乔瑁，尽降其众
-  - id: e25
+      - { subject: 东郡, prop: holder, ref: 刘岱 }
+    quote: 岱引军突入瑁营，杀死乔瑁
+  - id: e20
     type: move
-    title: 袁绍见众人各自分散，领兵离洛阳投关东，诸侯联盟解散
-    participants: [袁绍]
+    title: 袁绍见诸侯分散，离洛阳投关东
     place: 洛阳
+    participants: [ 袁绍 ]
     effects:
       - { subject: 袁绍, prop: location, ref: 关东 }
-      - { subject: 洛阳, prop: holder, op: end }
-    quote: 就领兵拔寨，离洛阳，投关东去了
-  - id: e26
-    type: attack
-    title: 刘表得袁绍书，令蒯越、蔡瑁引兵一万截孙坚
-    participants: [刘表, 蒯越, 蔡瑁, 孙坚]
+    quote: 离洛阳，投关东去了
+  - id: e21
+    type: campaign
+    title: 刘表得袁绍书，遣蒯越蔡瑁引兵截击孙坚
+    place: 荆州
+    participants: [ 刘表, 蒯越, 蔡瑁, { who: 孙坚, role: target } ]
     effects:
-      - { subject: 刘表, prop: hostileTo, ref: 孙坚 }
-      - { subject: 孙坚, prop: hostileTo, ref: 刘表 }
+      - { subject: 刘表, prop: office, value: 荆州刺史 }
+      - { subject: 蒯越, prop: allegiance, ref: 刘表 }
+      - { subject: 蔡瑁, prop: allegiance, ref: 刘表 }
     quote: 随令蒯越、蔡瑁引兵一万来截孙坚
-  - id: e27
+  - id: e22
     type: battle
-    title: 黄盖鞭打蔡瑁，孙坚乘势杀过界口
-    participants: [孙坚, 黄盖, 蒯越, { who: 蔡瑁, role: defeated }]
-    quote: 瑁拨回马走，孙坚乘势杀过界口
-  - id: e28
-    type: battle
-    title: 刘表亲自引军设伏，蒯越、蔡瑁合围，孙坚被困垓心
-    participants: [刘表, 蒯越, 蔡瑁, 孙坚]
+    title: 孙坚与刘表军交战，被伏兵围困垓心
+    place: 荆州
+    participants: [ { who: 孙坚, role: commander }, { who: 黄盖, role: attacker }, { who: 刘表, role: commander }, { who: 蒯越, role: attacker }, { who: 蔡瑁, role: defender } ]
+    effects:
+      - { subject: 孙坚, prop: location, ref: 荆州 }
     quote: 将孙坚困在垓心

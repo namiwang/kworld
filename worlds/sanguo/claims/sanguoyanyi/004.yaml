@@ -2,114 +2,110 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/004
   kind: chapter
-  title: 第四回 废汉帝陈留王为帝 谋董贼孟德献刀
+  title: 废汉帝陈留践位 谋董贼孟德献刀
   work: sanguoyanyi
   position: 4
   text: sources/sanguoyanyi/004.txt
-  url: https://zh.wikisource.org/wiki/三國演義/第004回
-  license: Public domain
-  wasAttributedTo: Claude (agent), skill ingest-chapter
-  generatedAt: "2026-12-15"
-
+  wasAttributedTo: "kimi-for-coding (model), skill ingest-chapter"
+  generatedAt: "2026-12-20"
+  wasGeneratedBy: kworld ingest text
 entities:
-  - { key: 董卓, type: Person, summary: 废少帝立献帝，自为相国，残暴专权。 }
-  - { key: 袁绍, type: Person, names: [本初], summary: 与董卓争废立，出奔冀州，拜渤海太守。 }
-  - { key: 李儒, type: Person, summary: 董卓谋士，奉命鸩杀少帝。 }
-  - { key: 袁隗, type: Person, summary: 太傅，袁绍之叔。 }
-  - { key: 周毖, type: Person, summary: 侍中。 }
-  - { key: 伍琼, type: Person, summary: 校尉。 }
-  - { key: 汉少帝, type: Person, names: [少帝, 弘农王], summary: 四月登基，九月被董卓废为弘农王，后被鸩杀。 }
-  - { key: 汉献帝, type: Person, names: [陈留王, 献帝], summary: 灵帝中子，名协，表字伯和，九岁被董卓立为帝。 }
-  - { key: 何太后, type: Person, summary: 少帝之母。 }
-  - { key: 唐妃, type: Person, summary: 少帝之妃。 }
-  - { key: 丁管, type: Person, summary: 尚书，以象简击董卓。 }
-  - { key: 蔡邕, type: Person, summary: 被董卓强征，一月三迁，拜为侍中。 }
-  - { key: 伍孚, type: Person, names: [德瑜], summary: 越骑校尉，朝服内藏刀刺董卓。 }
-  - { key: 吕布, type: Person, names: [奉先], summary: 董卓义子，侍立左右。 }
-  - { key: 王允, type: Person, summary: 司徒，托言寿诞聚旧臣谋董卓。 }
-  - { key: 曹操, type: Person, names: [孟德], summary: 骁骑校尉，借七星宝刀行刺董卓不成而逃。 }
-  - { key: 陈宫, type: Person, names: [公台], summary: 中牟县令，弃官从曹操而逃。 }
-  - { key: 吕伯奢, type: Person, summary: 曹操之父的结义弟兄，住成皋。 }
-  - { key: 曹嵩, type: Person, summary: 曹操之父，已避往陈留。 }
-  - { key: 七星宝刀, type: Thing, summary: 王允所藏宝刀，七宝嵌饰，极其锋利。 }
-  - { key: 洛阳, type: Place }
-  - { key: 冀州, type: Place }
-  - { key: 渤海, type: Place }
-  - { key: 永安宫, type: Place }
-  - { key: 阳城, type: Place }
-  - { key: 中牟县, type: Place }
-  - { key: 成皋, type: Place }
-  - { key: 陈留, type: Place }
-  - { key: 东郡, type: Place }
-  - { key: 谯郡, type: Place }
-
+  - { key: 袁绍, type: Person, names: [ 本初 ], summary: 因不满董卓专权而出奔冀州，后被任命为渤海太守。 }
+  - { key: 董卓, type: Person, names: [ 仲颖 ], summary: 废少帝、立献帝，自为相国，专权暴虐。 }
+  - { key: 李儒, type: Person, names: [], summary: 董卓亲信，奉命入宫杀害少帝、何太后与唐妃。 }
+  - { key: 袁隗, type: Person, names: [], summary: 袁绍之叔，在朝堂上附议董卓废立皇帝。 }
+  - { key: 周毖, type: Person, names: [], summary: 侍中，劝董卓赦免袁绍并授其郡守之职。 }
+  - { key: 伍琼, type: Person, names: [], summary: 校尉，劝董卓以郡守之职收拢袁绍。 }
+  - { key: 汉少帝, type: Person, names: [ 皇子辩 ], summary: 被董卓废为弘农王，后遭李儒鸩杀。 }
+  - { key: 汉献帝, type: Person, names: [ 皇子协, 陈留王 ], summary: 汉灵帝中子，九岁时被董卓拥立为皇帝。 }
+  - { key: 汉灵帝, type: Person, names: [], summary: 东汉皇帝，汉献帝之父。 }
+  - { key: 何太后, type: Person, names: [ 何后 ], summary: 少帝之母，被董卓囚禁于永安宫，后遭杀害。 }
+  - { key: 丁管, type: Person, names: [], summary: 尚书，因以象简击打董卓而被处死。 }
+  - { key: 唐妃, type: Person, names: [ 唐氏 ], summary: 汉少帝之妃，与少帝、何太后同被李儒杀害。 }
+  - { key: 蔡邕, type: Person, names: [], summary: 东汉名士，受董卓威胁入朝，一月三迁，拜为侍中。 }
+  - { key: 伍孚, type: Person, names: [ 德瑜 ], summary: 越骑校尉，刺董卓未遂，被剖剐处死。 }
+  - { key: 王允, type: Person, names: [], summary: 司徒，设宴结交群臣，与曹操商议刺杀董卓。 }
+  - { key: 曹操, type: Person, names: [ 孟德, 阿瞒, 吉利 ], summary: 借七星宝刀刺杀董卓未遂，逃亡途中与陈宫同行。 }
+  - { key: 吕布, type: Person, names: [ 奉先 ], summary: 董卓麾下将领，在曹操刺董时侍立董卓身旁。 }
+  - { key: 陈宫, type: Person, names: [ 公台 ], summary: 中牟县令，释放曹操后弃官相随。 }
+  - { key: 曹嵩, type: Person, names: [], summary: 曹操之父，因朝廷通缉曹操而避居陈留。 }
+  - { key: 吕伯奢, type: Person, names: [], summary: 曹嵩结义弟兄，在曹操夜宿其庄时遭曹操杀害。 }
+  - { key: 冀州, type: Place, summary: 袁绍出京后投奔之地。 }
+  - { key: 渤海, type: Place, summary: 袁绍被董卓任命为太守之地。 }
+  - { key: 嘉德殿, type: Place, summary: 董卓大会文武并宣布废立之事的宫殿。 }
+  - { key: 永安宫, type: Place, summary: 董卓囚禁弘农王、何太后与唐妃的宫殿。 }
+  - { key: 阳城, type: Place, summary: 董卓率军屠戮村民、掠夺妇女财物之地。 }
+  - { key: 相府, type: Place, summary: 董卓府第，曹操在此试图行刺。 }
+  - { key: 中牟县, type: Place, summary: 曹操逃亡途中被守关军士擒获之地。 }
+  - { key: 成皋, type: Place, summary: 曹操与陈宫逃亡途中投宿吕伯奢庄的地方。 }
+  - { key: 陈留, type: Place, summary: 曹嵩为避祸而前往之地。 }
+  - { key: 七星宝刀, type: Thing, summary: 王允所有、曹操借来刺杀董卓的宝刀。 }
 claims:
-  - { subject: 袁绍, prop: relative, ref: 袁隗, qualifiers: { kind: 叔 }, quote: 汝侄无礼 }
   - { subject: 汉献帝, prop: courtesyName, value: 伯和, quote: 表字伯和 }
-  - { subject: 伍孚, prop: courtesyName, value: 德瑜, quote: 越骑校尉伍孚，字德瑜 }
+  - { subject: 汉献帝, prop: parent, ref: 汉灵帝, quote: 灵帝中子 }
+  - { subject: 唐妃, prop: spouse, ref: 汉少帝, quote: 帝妃唐氏 }
+  - { subject: 伍孚, prop: courtesyName, value: 德瑜, quote: 字德瑜 }
   - { subject: 陈宫, prop: courtesyName, value: 公台, quote: 吾姓陈，名宫，字公台 }
-  - { subject: 陈宫, prop: nativePlace, ref: 东郡, quote: 老母妻子，皆在东郡 }
-  - { subject: 曹操, prop: description, value: 宁教我负天下人，休教天下人负我, quote: 宁教我负天下人，休教天下人负我 }
-
+  - { subject: 吕伯奢, prop: swornSibling, ref: 曹嵩, quote: 是吾父结义弟兄 }
 events:
   - id: e1
-    type: escape
-    title: 袁绍辞别百官，悬节东门，出奔冀州
-    participants: [袁绍, 董卓, 李儒]
-    place: 洛阳
+    type: move
+    title: 袁绍辞别百官，出京奔冀州
+    participants: [ 袁绍, 董卓, 李儒 ]
     effects:
       - { subject: 袁绍, prop: location, ref: 冀州 }
-      - { subject: 袁绍, prop: hostileTo, ref: 董卓 }
-    quote: 悬节东门，奔冀州去了
+    quote: 袁绍手提宝剑，辞别百官而出
   - id: e2
     type: appointment
-    title: 董卓从周毖、伍琼之言，拜袁绍为渤海太守
-    participants: [董卓, 周毖, 伍琼, { who: 袁绍, role: appointee }]
+    title: 董卓纳周毖、伍琼之言，拜袁绍为渤海太守
+    participants: [ 董卓, 袁绍, 袁隗, 周毖, 伍琼 ]
     effects:
       - { subject: 袁绍, prop: office, value: 渤海太守 }
-      - { subject: 渤海, prop: holder, ref: 袁绍 }
       - { subject: 袁绍, prop: location, ref: 渤海 }
+      - { subject: 渤海, prop: holder, ref: 袁绍 }
+      - { subject: 袁隗, prop: office, value: 太傅 }
+      - { subject: 周毖, prop: office, value: 侍中 }
+      - { subject: 伍琼, prop: office, value: 校尉 }
     quote: 即日差人拜绍为渤海太守
   - id: e3
-    type: deposition
-    title: 董卓废少帝为弘农王
-    participants: [董卓, 李儒, { who: 汉少帝, role: deposed }, 何太后]
-    place: 洛阳
+    type: enthronement
+    title: 董卓废少帝为弘农王，立陈留王为皇帝
+    time: 九月朔
+    participants: [ 董卓, 李儒, 汉少帝, 汉献帝, 何太后 ]
+    place: 嘉德殿
     effects:
-      - { subject: 汉少帝, prop: office, value: 弘农王 }
-    quote: 兹废皇帝为弘农王，皇太后还政
+      - { subject: 汉少帝, prop: title, value: 弘农王 }
+      - { subject: 汉献帝, prop: office, value: 皇帝 }
+    quote: 请奉陈留王为皇帝，应天顺人
   - id: e4
     type: execution
-    title: 尚书丁管以象简击董卓，被斩
-    participants: [{ who: 丁管, role: victim }, 董卓]
-    place: 洛阳
+    title: 丁管以象简击董卓，被牵出斩首
+    participants: [ { who: 丁管, role: attacker }, { who: 董卓, role: target } ]
     effects:
       - { subject: 丁管, prop: alive, value: false }
-    quote: 卓命牵出斩之
+      - { subject: 丁管, prop: office, value: 尚书 }
+    quote: 乃尚书丁管也。卓命牵出斩之
   - id: e5
-    type: enthronement
-    title: 陈留王即位，是为献帝，改元初平；董卓自为相国
-    time: 初平元年
-    participants: [汉献帝, 董卓]
-    place: 洛阳
+    type: appointment
+    title: 董卓自为相国，囚禁弘农王、何太后与唐妃
+    participants: [ 董卓, 汉少帝, 何太后, 唐妃 ]
     effects:
-      - { subject: 汉献帝, prop: office, value: 皇帝 }
       - { subject: 董卓, prop: office, value: 相国 }
       - { subject: 汉少帝, prop: location, ref: 永安宫 }
       - { subject: 何太后, prop: location, ref: 永安宫 }
-    quote: 卓请陈留王登殿
+      - { subject: 唐妃, prop: location, ref: 永安宫 }
+    quote: 卓命扶何太后并弘农王及帝妃唐氏于永安宫闲住
   - id: e6
     type: appointment
-    title: 董卓强征蔡邕，一月三迁，拜为侍中
-    participants: [董卓, 李儒, { who: 蔡邕, role: appointee }]
+    title: 董卓强召蔡邕，一月三迁其官
+    participants: [ 董卓, 李儒, 蔡邕 ]
     effects:
       - { subject: 蔡邕, prop: office, value: 侍中 }
-      - { subject: 蔡邕, prop: allegiance, ref: 董卓 }
     quote: 一月三迁其官，拜为侍中
   - id: e7
     type: murder
-    title: 李儒奉董卓命入永安宫，鸩杀少帝，撺何太后下楼，绞死唐妃
-    participants: [李儒, { who: 汉少帝, role: victim }, { who: 何太后, role: victim }, { who: 唐妃, role: victim }]
+    title: 李儒奉董卓之命杀害少帝、何太后与唐妃
+    participants: [ { who: 董卓, role: instigator }, { who: 李儒, role: executioner }, { who: 汉少帝, role: victim }, { who: 何太后, role: victim }, { who: 唐妃, role: victim } ]
     place: 永安宫
     effects:
       - { subject: 汉少帝, prop: alive, value: false }
@@ -117,73 +113,86 @@ events:
       - { subject: 唐妃, prop: alive, value: false }
     quote: 以鸩酒灌杀少帝
   - id: e8
-    type: event
-    title: 董卓于阳城杀社赛村民，掠妇女财物，扬言杀贼大胜
-    participants: [董卓]
+    type: attack
+    title: 董卓纵军屠戮阳城村民，掠夺妇女财物
+    time: 二月
+    participants: [ { who: 董卓, role: attacker } ]
     place: 阳城
-    quote: 卓命军士围住，尽皆杀之
+    quote: 悬头千馀颗于车下
   - id: e9
     type: execution
-    title: 伍孚刺董卓不成，被剖剐
-    participants: [{ who: 伍孚, role: victim }, 董卓, 吕布]
-    place: 洛阳
+    title: 伍孚刺董卓未遂，被吕布擒住后剖剐处死
+    participants: [ { who: 伍孚, role: attacker }, { who: 董卓, role: target }, { who: 吕布, role: captor } ]
     effects:
       - { subject: 伍孚, prop: alive, value: false }
-    quote: 卓大怒，命牵出剖剐之
+      - { subject: 伍孚, prop: office, value: 越骑校尉 }
+    quote: 命牵出剖剐之
   - id: e10
     type: plot
-    title: 袁绍自渤海致密书于王允，约共图董卓
-    participants: [袁绍, 王允]
+    title: 袁绍在渤海密书王允，请其伺机图谋董卓
+    participants: [ { who: 袁绍, role: correspondent }, { who: 王允, role: recipient } ]
     quote: 乃差人赍密书来见王允
   - id: e11
-    type: plot
-    title: 王允托言寿诞聚旧臣，曹操请借七星宝刀行刺董卓
-    participants: [王允, 曹操]
-    place: 洛阳
+    type: oath
+    title: 王允设宴，曹操立誓借七星宝刀刺杀董卓
+    participants: [ { who: 王允, role: host }, { who: 曹操, role: volunteer } ]
     effects:
+      - { subject: 曹操, prop: office, value: 骁骑校尉 }
+      - { subject: 王允, prop: office, value: 司徒 }
       - { subject: 七星宝刀, prop: owner, ref: 曹操 }
-    quote: 允随取宝刀与之
+    quote: 操沥酒设誓，允随取宝刀与之
   - id: e12
-    type: plot
-    title: 曹操行刺董卓，被镜中照见，诈称献刀
-    participants: [曹操, 董卓, 吕布]
-    place: 洛阳
+    type: attack
+    title: 曹操在相府拔刀刺董，被镜中照见后假称献刀
+    participants: [ { who: 曹操, role: attacker }, { who: 董卓, role: target }, { who: 吕布, role: guard } ]
+    place: 相府
     effects:
+      - { subject: 曹操, prop: allegiance, ref: 董卓 }
       - { subject: 七星宝刀, prop: owner, ref: 董卓 }
-    quote: 操有宝刀一口，献上恩相
+    quote: 不想董卓仰面看衣镜中，照见曹操在背后拔刀
   - id: e13
-    type: escape
-    title: 曹操乘马出东门逃走，董卓画影图形捉拿
-    participants: [曹操, 董卓, 李儒]
-    place: 洛阳
-    effects:
-      - { subject: 曹操, prop: hostileTo, ref: 董卓 }
-      - { subject: 曹操, prop: office, op: end }
-    quote: 卓遂令遍行文书，画影图形，捉拿曹操
+    type: plot
+    title: 董卓确认曹操行刺，下文书画影图形捉拿曹操
+    participants: [ { who: 董卓, role: issuer }, { who: 李儒, role: advisor }, { who: 曹操, role: fugitive } ]
+    quote: 画影图形，捉拿曹操
   - id: e14
-    type: arrest
-    title: 曹操在中牟县被擒，县令陈宫夜审后弃官相从
-    participants: [曹操, 陈宫]
+    type: escape
+    title: 曹操逃出相府，经中牟时被守关军士擒获
+    participants: [ 曹操 ]
+    effects:
+      - { subject: 曹操, prop: allegiance, op: end }
+      - { subject: 曹操, prop: location, ref: 中牟县 }
+    quote: 为守关军士所获，擒见县令
+  - id: e15
+    type: recruit
+    title: 陈宫释放曹操，弃官相随逃往曹氏故乡
+    participants: [ 陈宫, 曹操 ]
     place: 中牟县
     effects:
+      - { subject: 陈宫, prop: office, op: end }
       - { subject: 陈宫, prop: allegiance, ref: 曹操 }
     quote: 今感公忠义，愿弃一官，从公而逃
-  - id: e15
+  - id: e16
+    type: move
+    title: 曹操与陈宫行至成皋，投宿吕伯奢庄
+    participants: [ 曹操, 陈宫, 吕伯奢 ]
+    place: 成皋
+    effects:
+      - { subject: 曹操, prop: location, ref: 成皋 }
+      - { subject: 陈宫, prop: location, ref: 成皋 }
+      - { subject: 曹嵩, prop: location, ref: 陈留 }
+    quote: 行了三日，至成皋地方
+  - id: e17
     type: murder
-    title: 曹操疑吕伯奢家人加害，与陈宫杀其家八口
-    participants: [曹操, 陈宫]
+    title: 曹操误认吕伯奢家人磨刀谋害，连杀八口
+    participants: [ { who: 曹操, role: killer }, { who: 陈宫, role: accomplice }, { who: 吕伯奢, role: mentioned } ]
     place: 成皋
     quote: 不问男女，皆杀之，一连杀死八口
-  - id: e16
+  - id: e18
     type: murder
-    title: 曹操路遇吕伯奢，挥剑杀之
-    participants: [曹操, 陈宫, { who: 吕伯奢, role: victim }]
+    title: 曹操追斩吕伯奢，称宁教我负天下人
+    participants: [ { who: 曹操, role: killer }, { who: 陈宫, role: witness }, { who: 吕伯奢, role: victim } ]
     place: 成皋
     effects:
       - { subject: 吕伯奢, prop: alive, value: false }
     quote: 操挥剑砍伯奢于驴下
-  - id: e17
-    type: event
-    title: 陈宫见曹操狠心，夜宿客店时欲拔剑杀之
-    participants: [陈宫, 曹操]
-    quote: 便欲拔剑来杀曹操
