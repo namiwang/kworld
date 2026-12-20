@@ -74,7 +74,7 @@ const noActionAfterDeath = defineConstraint({
         return violation(`${nameOf(state, p.id)} takes part in "${event!.title}" after their death`, {
           subject: p.id,
           evidence: death ? [death.id] : [],
-          fix: "Check that the right person is named, give the participant a passive role, or switch this rule off for worlds where the dead can act.",
+          fix: `Check that the right person is named, give the participant one of the passive roles (${passive.join(", ")}), or switch this rule off for worlds where the dead can act.`,
         });
       });
   },

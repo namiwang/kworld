@@ -246,6 +246,11 @@ export class World {
     }
 
     if (!entity) {
+      // An id that no entity has yet makes a new entity with that id: the file names it, it does not point at one.
+      if (d.id) {
+        how = "new entity";
+        detail = "with the id the file gives";
+      }
       entity = { id: d.id ?? this.newId(d.key, d.type), type: d.type, names: [], payload: {}, sources: [] };
       this.entities.set(entity.id, entity);
     }

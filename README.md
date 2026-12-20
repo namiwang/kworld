@@ -87,7 +87,7 @@ A decision is made once. The result depends on the order in which sources are ad
 
 | World | Built from | How it was ingested |
 |---|---|---|
-| `worlds/sanguo` | 三国演义, chapters 1 to 10 (public-domain text from Wikisource) | By an agent following `skills/ingest-chapter`, one chapter at a time |
+| `worlds/sanguo` | 三国演义, chapters 1 to 10 (public-domain text from Wikisource) | By a model through `kworld ingest text`, one chapter at a time (kimi-for-coding at low effort); every call is in the world's journal |
 | `worlds/fallout4` | 53 pages of the Fallout wiki (CC BY-SA 3.0) | By code: infoboxes and links, mapped in `worlds/fallout4/ingest.yaml` |
 
 Each world also has one hand-written file, `claims/authored/setup.yaml`, with what its sources do not say and a run needs: which places are next to each other and how strong each side is.

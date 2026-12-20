@@ -358,7 +358,7 @@ describe("operations and HTTP", () => {
   });
 
   test("state at a date, and a briefing that fits a budget", async () => {
-    const early = await runOp("show", SANGUO, { id: "冀州", at: "中平元年" });
+    const early = await runOp("show", SANGUO, { id: "冀州", at: "建宁二年" });
     expect(early.state.find((c: { prop: string }) => c.prop === "holder")).toBeUndefined();
     const late = await runOp("show", SANGUO, { id: "冀州" });
     expect(late.state.find((c: { prop: string }) => c.prop === "holder").text).toBe("袁绍");
