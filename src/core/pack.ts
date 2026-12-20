@@ -57,6 +57,7 @@ export interface CheckContext {
 export interface Finding {
   message: string;
   subject?: string;
+  /** Ids of the claims or events the finding rests on. For a rule on the whole world, the last one is where the finding is reported: give last the statement that made the world break the rule. */
   evidence?: string[];
   fix?: string;
   severity?: Severity;

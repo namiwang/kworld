@@ -263,7 +263,7 @@ views.build = async function build(selected, tryId) {
   // With nothing asked for, the last step is opened: the newest state of the build.
   const pick = selected === undefined && !tryId ? b.steps.at(-1) : typeof selected === "number" ? b.steps.find((s) => s.n === selected) : b.steps.find((s) => s.source === selected || String(s.n) === selected);
   const bad = b.steps.filter((s) => s.errors || s.warnings).length;
-  main.innerHTML = h`${b.loose.length ? `<div class="panel" style="margin-bottom:12px"><b class="warning">${plural(b.loose.length, "finding")} that belong to no step</b> <span class="muted small">about world.yaml, a pack, or a file outside the build</span>${b.loose.map(diag).join("")}</div>` : ""}
+  main.innerHTML = h`${b.loose.length ? `<div class="panel" style="margin-bottom:12px"><b class="warning">${plural(b.loose.length, "finding")} that belong to no step</b> <span class="muted small">about the world as a whole, world.yaml or a pack, not about what one source says</span>${b.loose.map(diag).join("")}</div>` : ""}
     <div class="cols build">
     <div class="panel side">
       <div class="row between"><h2>Steps <span class="muted small">${b.steps.length}</span></h2><button class="primary" id="add-open">Add a source</button></div>

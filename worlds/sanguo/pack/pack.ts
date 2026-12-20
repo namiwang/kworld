@@ -64,7 +64,13 @@ const holderAlive = defineConstraint({
       .entities("Place")
       .map((p) => ({ place: p.id, holder: refOf(state.value(p.id, "holder")) }))
       .filter((x) => x.holder && state.entity(x.holder)?.type === "Person" && !isAlive(state, x.holder))
-      .map((x) => violation(`${nameOf(state, x.place)} is held by ${nameOf(state, x.holder!)}, who is dead`, { subject: x.place, fix: "Add the event in which the place passed to a successor." }));
+      // The evidence ends with the death: the source that tells it is the one that should say who took the place over.
+      .map((x) =>
+        violation(`${nameOf(state, x.place)} is held by ${nameOf(state, x.holder!)}, who is dead`, {
+          subject: x.place,
+          evidence: [...state.claims(x.place, "holder"), ...state.claims(x.holder!, "alive")].map((c) => c.id),
+          fix: `Give the event in which ${nameOf(state, x.holder!)} dies an effect that passes ${nameOf(state, x.place)} to a successor, or one that ends the holding.`,
+        }));
   },
 });
 

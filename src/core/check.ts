@@ -137,19 +137,32 @@ function runConstraints(world: World, kind: "world" | "event" | "claim", item: W
       out.push({ code: "rule.failed", severity: "warning", rule: rule.id, message: `rule ${rule.id} threw: ${(e as Error).message}` });
     }
     for (const f of findings) {
+      // A rule on the whole world has no item of its own. Its finding is reported where the last claim or event
+      // of its evidence is written: the statement that made the world break the rule.
+      const at = item ?? originOf(world, f.evidence);
       out.push({
         code: rule.id,
         rule: rule.id,
         severity: f.severity ?? setting.severity,
         message: f.message,
-        file: item?.file,
-        line: item?.line,
+        file: at?.file,
+        line: at?.line,
         subject: f.subject,
         evidence: f.evidence,
         fix: f.fix,
       });
     }
   }
+}
+
+/** The claim or event that the last usable id of `evidence` names. An effect's claim is written in its event. */
+function originOf(world: World, evidence?: string[]): { file?: string; line?: number } | undefined {
+  for (const id of [...(evidence ?? [])].reverse()) {
+    const claim = world.claims.find((c) => c.id === id);
+    const hit = (claim?.file ? claim : undefined) ?? world.events.find((e) => e.id === (claim?.startedBy ?? id));
+    if (hit?.file) return hit;
+  }
+  return undefined;
 }
 
 /** Values given for a single-valued property by claims that no event started. */

@@ -505,6 +505,9 @@ describe("the lab: building a world step by step", () => {
     // Sources come in the order they were added; hand-written files that build on them come after.
     expect(steps.map((s: any) => s.file).slice(0, 2)).toEqual(["claims/sanguoyanyi/001.yaml", "claims/sanguoyanyi/002.yaml"]);
     expect(steps.at(-1).file).toBe("claims/authored/setup.yaml");
+    // A finding of a rule on the whole world is reported in the source that made the world break it, not apart.
+    const whole = (await runOp("validate", SANGUO)).diagnostics.filter((d: any) => d.code === "sanguo.holder_alive");
+    for (const d of whole) expect(d.file).toBe(d.evidence.at(-1).replace(/^(.*)#.*$/, "claims/$1.yaml"));
     const second = await runOp("step", SANGUO, { n: 2 });
     expect(second.before.entities).toBe(steps[0].newEntities);
     expect(second.after.entities).toBe(steps[0].newEntities + steps[1].newEntities);

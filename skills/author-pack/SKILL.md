@@ -28,7 +28,7 @@ A later pack replaces an earlier definition with the same id. Use this to tune `
 ## Rules for pack code
 
 - Resolvers, processes and policies must be pure: read only the `state` they are given and use only the `rng` they are given. No clock, no `Math.random`, no network. This keeps runs repeatable.
-- A constraint reads the state just before the event it checks (`ctx.state`). Return evidence claim ids so the diagnostic can point at them.
+- A constraint reads the state just before the event it checks (`ctx.state`). Return evidence claim ids so the diagnostic can point at them. A rule on the whole world (`on: ["world"]`) has no file of its own: its finding is reported in the file of the last evidence id, so give last the statement that made the world break the rule.
 - Prefer a schema declaration to a code rule, and a code rule to a model judge. Code is cheaper and repeatable.
 - Give every definition an id prefixed with the pack id (`sanguo.battle`).
 
