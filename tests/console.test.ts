@@ -42,7 +42,7 @@ function stubPage(worldDir: string, llm?: LlmClient) {
     }
     close() {}
   }
-  const api = new Function("document", "fetch", "EventSource", `${script}\nreturn { views, show, sourceDetail, entityDetail, stepDetail, ui, run, drawRun };`)(document, fetch, EventSource);
+  const api = new Function("document", "fetch", "EventSource", `${script}\nreturn { views, show, entityDetail, stepDetail, setTime, ui, run, drawRun };`)(document, fetch, EventSource);
   return { api, element, streams };
 }
 
@@ -53,21 +53,38 @@ for (const [name, entity, source] of [
   test(`console views render for ${name}`, async () => {
     const { api, element } = stubPage(join(import.meta.dir, "..", "worlds", name));
     const main = element("main");
-    for (const view of ["world", "timeline", "activity", "check", "vocabulary", "rules", "run", "models"]) {
+    for (const view of ["world", "timeline", "activity", "rules", "run", "models", "providers", "worldsettings"]) {
       await api.views[view]();
       expect(main.innerHTML.length).toBeGreaterThan(200);
       expect(main.innerHTML).not.toContain("undefined");
     }
     // Build: the list of steps, then one step with what it changed and the source text next to what was extracted.
     await api.views.build(source);
-    expect(main.innerHTML).toContain("Add a text");
-    // The five stages of the source, with what it changed in the world under the last one.
+    expect(main.innerHTML).toContain("Add a source");
+    expect(element("steps").innerHTML).toContain('class="on"');
+    // The five stages of the step as tabs, each with a few words; one is open. Under Extract the text sits
+    // next to what was extracted from it; under Update, what the step changed in the world.
     for (const stage of ["Source", "Extract", "Check", "Resolve", "Update"]) expect(element("trace").innerHTML).toContain(`<b>${stage}</b>`);
+    expect(element("trace").innerHTML.match(/class="stage-pane on"/g)?.length).toBe(1);
     expect(element("trace").innerHTML).toContain("How each name was matched");
+    expect(element("trace").innerHTML).toContain("<mark");
+    expect(element("trace").innerHTML).toContain("What was extracted");
     expect(element("trace").innerHTML).not.toContain("undefined");
     expect(element("trace").innerHTML).not.toContain("NaN");
-    expect(element("srcdetail").innerHTML).toContain("<mark");
-    expect(element("srcdetail").innerHTML).toContain("Extracted");
+    // With no step asked for, the last one is opened.
+    await api.views.build();
+    expect(element("detail").innerHTML).toMatch(/Step (\d+) of \1 /);
+    // Rules: one layer for kworld itself, one per pack, one for the world; and everything in effect.
+    await api.views.rules();
+    expect(main.innerHTML).toContain("In effect");
+    expect(main.innerHTML).toContain("kworld.common");
+    expect(main.innerHTML).toContain("world.yaml");
+    for (const part of ["Vocabulary", "Checks", "Run", "This world's settings"]) expect(element("rules").innerHTML).toContain(part);
+    await api.views.rules("0");
+    expect(element("rules").innerHTML).toContain("Always checked");
+    await api.views.rules("2");
+    expect(element("rules").innerHTML).toContain("pack of this world");
+    expect(element("rules").innerHTML).not.toContain("undefined");
     // Run: a saved shape of a run draws a map, a chart and its decisions.
     const result = await (await import("../src/ops.ts")).runOp("run", join(import.meta.dir, "..", "worlds", name), { steps: 4, seed: 2 });
     const saved = await (await import("../src/ops.ts")).runOp("runs", join(import.meta.dir, "..", "worlds", name), { id: result.id });
@@ -85,15 +102,30 @@ for (const [name, entity, source] of [
     // The first page: with nothing picked, the graph of the whole world, and the world's counts in the header.
     await api.show("");
     expect(element("groups").innerHTML).toContain('class="on">World');
-    expect(element("tabs").innerHTML).toContain("Timeline");
+    expect(element("tabs").innerHTML).toContain("Events");
     expect(element("eview").innerHTML).toContain("<svg");
     await new Promise((r) => setTimeout(r, 50));
     expect(element("world-stats").innerHTML).toContain("entities");
     // Addresses from before the pages were grouped still open the right page.
     await api.show("check");
     expect(element("groups").innerHTML).toContain('class="on">Build');
+    await api.show("vocabulary");
+    expect(element("groups").innerHTML).toContain('class="on">Rules');
+    await api.show("providers");
+    expect(element("tabs").innerHTML).toContain('class="on">Providers');
     await api.show("overview");
     expect(element("groups").innerHTML).toContain('class="on">World');
+    // The time bar: one mark per event, and the page follows the moment it is moved to.
+    expect(element("timebar").innerHTML).toContain("Go to a date");
+    expect(element("tticks").innerHTML).toContain('class="cursor"');
+    api.setTime(1);
+    await new Promise((r) => setTimeout(r, 200));
+    expect(element("twhen").textContent).toContain("after event 1 of");
+    expect(element("detail").innerHTML).toContain("after event 1 of");
+    expect(element("eview").innerHTML).not.toContain("undefined");
+    api.setTime(null);
+    await new Promise((r) => setTimeout(r, 200));
+    expect(element("twhen").textContent).toContain("latest state");
     // One entity, in each of its three views.
     await api.views.world(entity);
     expect(element("eview").innerHTML).toContain('class="infobox"');
@@ -139,7 +171,8 @@ test("in an empty world, pasting a text and pressing Save and extract adds step 
   const llm: LlmClient = { complete: async (req) => ({ text: calls++ ? yaml : yaml.replace("subject: Mira", "subject: Mirra"), provider: "anthropic", model: req.model, usage: { input: 900, output: 80 }, ms: 2 }) };
   const { api, element, streams } = stubPage(dir, llm);
   await api.views.build();
-  expect(element("main").innerHTML).toContain("Nothing yet");
+  expect(element("steps").innerHTML).toContain("Nothing yet");
+  expect(element("detail").innerHTML).toContain("Add a text");
   element("t-work").value = "tale";
   element("t-name").value = "001";
   element("t-text").value = "Mira kept the ferry at Stonebridge.";
@@ -148,7 +181,7 @@ test("in an empty world, pasting a text and pressing Save and extract adds step 
   await new Promise((r) => setTimeout(r, 50));
   expect(element("progress").innerHTML).toContain("2 model call(s)");
   expect(element("progress").innerHTML).not.toContain("failed");
-  expect(element("detail").innerHTML).toContain("Source 1 of 1");
+  expect(element("detail").innerHTML).toContain("Step 1 of 1");
   // Both calls are in the Extract stage, the first with the check that sent it back.
   const trace = () => element("trace").innerHTML;
   expect(trace()).toContain("Call 1: extract");
@@ -156,7 +189,7 @@ test("in an empty world, pasting a text and pressing Save and extract adds step 
   expect(trace()).toContain("Call 2: repair");
   expect(trace()).toContain("1 became new entities");
   expect(trace()).toContain("about entities this source introduced");
-  expect(element("srcdetail").innerHTML).toContain("<mark");
+  expect(trace()).toContain("<mark");
   // Asking for the exchange shows what each call was sent and what it answered.
   const id = (await runOp("journal", dir)).at(-1).id;
   element("trace").onclick({ target: { closest: () => ({ dataset: { exchange: id } }) } });

@@ -47,21 +47,24 @@ const sourceLink = (id) => `<a data-source="${esc(id)}" class="mono small">${esc
 const valueCell = (c) => (c.value && typeof c.value === "object" ? entityLink(c.value.ref, c.text) : esc(c.text));
 
 const views = {
-  // The first page: the world drawn as a graph, with its entities to pick from. What the old overview page
-  // listed sits in one line above it, and the counts are in the page header on every page.
+  // The first page: the world drawn as a graph, with its entities to pick from and a time bar that moves
+  // the whole page to any moment of the timeline.
   async world(selected) {
-    const [list, o] = await Promise.all([op("list"), op("overview")]);
+    const [list, o, events] = await Promise.all([op("list"), op("overview"), op("events")]);
     const types = Object.entries(o.entitiesByType).sort((a, b) => b[1] - a[1]);
-    main.innerHTML = h`<div class="about">
-        <div>${o.summary ? esc(o.summary) : '<span class="muted">This world has no summary.</span>'}</div>
-        <div class="small muted">${o.timeline ? `Events from ${esc(o.timeline.from)} to ${esc(o.timeline.to)}` : "No events yet"}
-          · packs ${esc(o.packs.join(", ") || "none")} · calendars ${esc(o.calendars.join(", ") || "none")}${o.license ? ` · ${esc(o.license)}` : ""} · <span class="mono">${esc(o.id)}</span></div></div>
+    ui.events = events;
+    if (ui.at !== null && ui.at >= events.length) ui.at = null;
+    ui.entity = null;
+    ui.marks = new Set();
+    main.innerHTML = h`<div class="about">${o.summary ? esc(o.summary) : '<span class="muted">This world has no summary.</span>'}</div>
+      <div class="panel timebar" id="timebar"></div>
       <div class="cols">
-      <div class="panel"><h2>Entities <span class="muted small">${list.length}</span></h2>
+      <div class="panel side"><h2>Entities <span class="muted small">${list.length}</span></h2>
         <div class="row"><input id="q" placeholder="Search names" style="flex:1" /><select id="type"><option value="">All</option>${types.map(([t, n]) => `<option value="${esc(t)}">${esc(t)} (${n})</option>`)}</select></div>
         <div class="list" id="elist"></div></div>
       <div id="detail"></div></div>`;
     ui.linkify = makeLinker(list);
+    drawTimebar();
     const draw = () => {
       const q = document.getElementById("q").value.toLowerCase();
       const type = document.getElementById("type").value;
@@ -78,9 +81,10 @@ const views = {
     else await worldGraph();
   },
 
+  // Every event in timeline order. An event's number leads to the world as it stood just after it.
   async timeline() {
     const events = await op("events");
-    main.innerHTML = h`<div class="panel"><h2>Timeline <span class="muted small">${events.length} events</span></h2>
+    main.innerHTML = h`<div class="panel"><h2>Events <span class="muted small">${events.length}, in timeline order. A number shows the world as it stood just after that event.</span></h2>
       <div class="row"><input id="q" placeholder="Filter by title, person or place" style="flex:1" /></div>
       <table id="tl"></table></div>`;
     const draw = () => {
@@ -89,7 +93,7 @@ const views = {
         "<tr><th>#</th><th>Date</th><th>Event</th><th>Who</th><th>Where</th><th>Source</th></tr>" +
         events
           .filter((e) => !q || `${e.title} ${e.participants.map((p) => p.name).join(" ")} ${e.place?.name ?? ""}`.toLowerCase().includes(q))
-          .map((e) => `<tr><td class="muted">${e.order}</td><td>${esc(e.date)}${e.inferred ? ' <span class="muted small">about</span>' : ""}</td>
+          .map((e) => `<tr><td><a data-moment="${e.order + 1}" title="Show the world just after this event">${e.order + 1}</a></td><td>${esc(e.date)}${e.inferred ? ' <span class="muted small">about</span>' : ""}</td>
             <td>${esc(e.title)} <span class="tag">${esc(e.type)}</span></td>
             <td>${e.participants.map((p) => entityLink(p.id, p.name)).join(", ")}</td><td>${e.place ? entityLink(e.place.id, e.place.name) : ""}</td><td>${sourceLink(e.source)}</td></tr>`)
           .join("");
@@ -98,50 +102,96 @@ const views = {
     draw();
   },
 
-  async check() {
-    const [v, review] = await Promise.all([op("validate"), op("review")]);
-    const notes = v.diagnostics.filter((d) => d.severity === "info");
-    const rest = v.diagnostics.filter((d) => d.severity !== "info");
-    main.innerHTML = h`<div class="split">
-      <div class="panel"><h2>Check: ${tally(v.counts)}</h2>
-        ${rest.map(diag)}${rest.length ? "" : '<p class="muted">No errors or warnings.</p>'}
-        <details><summary class="muted">${notes.length} notes</summary>${notes.slice(0, 300).map(diag)}</details></div>
-      <div class="panel"><h2>Review queue</h2>
-        <h3>Conflicts between sources (${review.conflicts.length})</h3>${review.conflicts.map(diag)}
-        <h3>Unclear names (${review.names.length})</h3>${review.names.map(diag)}
-        <h3>Linked but not in the world (${review.notIngested.length})</h3>
-        <div class="small">${review.notIngested.slice(0, 80).map((n) => `<span class="tag">${n.links}× ${esc(n.target)}</span>`)}</div></div></div>`;
-  },
-
-  // What a run plays by: the rules that reject an outcome, what characters can do, what happens by itself.
-  async rules() {
+  // The rules of this world, layer by layer: what kworld always does, what each pack adds, what the world sets.
+  async rules(pick) {
     const r = await op("rules");
-    const none = '<p class="muted small">None in this world\'s packs.</p>';
-    main.innerHTML = h`<div class="split">
-      <div class="panel"><h2>Rules <span class="muted small">checked on the world and on every outcome of a run</span></h2>
-        ${r.constraints.length + r.judges.length ? `<table>${[...r.constraints, ...r.judges].map((c) => `<tr><td class="mono">${esc(c.id)}</td><td>${c.enabled ? esc(c.severity) : '<span class="muted">off</span>'}</td><td>${esc(c.kind)}</td><td>${esc(c.summary)}</td></tr>`).join("")}</table>` : none}
-        <h3>Processes <span class="small">happen by themselves as time passes</span></h3>${r.processes.length ? `<table>${r.processes.map((p) => `<tr><td class="mono">${esc(p.id)}</td><td>every ${p.every}</td><td>${esc(p.summary)}</td></tr>`).join("")}</table>` : none}</div>
-      <div class="panel"><h2>Actions <span class="muted small">what a character can choose in a run</span></h2>
-        ${r.actions.length ? `<table>${r.actions.map((a) => `<tr><td class="mono">${esc(a.id)}(${esc(Object.keys(a.params).join(", "))})</td><td>${esc(a.summary)}</td><td class="mono small">${esc(a.resolver)}</td></tr>`).join("")}</table>` : none}
-        <h3>Agent policies <span class="small">scripts that choose for a character</span></h3>${r.policies.length ? `<table>${r.policies.map((p) => `<tr><td class="mono">${esc(p.id)}</td><td>${esc(p.summary)}</td></tr>`).join("")}</table>` : none}</div></div>`;
-  },
+    const layers = r.layers;
+    const packs = layers.filter((l) => l.kind === "pack");
+    const core = layers.find((l) => l.kind === "core");
+    const world = layers.find((l) => l.kind === "world");
+    const title = (l) => (l.kind === "world" ? (l.name ?? l.id) : l.id);
+    const kind = (l) => (l.kind === "core" ? "built in" : l.kind === "world" ? "world.yaml" : l.builtIn ? "pack, ships with kworld" : "pack of this world");
+    const size = (l) => (l.kind === "core" ? `${l.principles.length} fixed behaviours, ${l.checks.length} checks` : l.kind === "world" ? `${l.settings.length} rule changes, ${l.ranking.length} ranked sources` : `${l.types.length + l.eventTypes.length + l.props.length} words, ${l.constraints.length + l.judges.length} rules, ${l.actions.length + l.processes.length + l.policies.length + l.resolvers.length} for a run`);
+    main.innerHTML = h`<div class="cols">
+      <div class="panel side"><h2>Layers</h2>
+        <p class="small muted">The rules of this world come in layers. Each one adds to those before it, and a later layer replaces an earlier definition that has the same id.</p>
+        <div class="list layers" id="layers">
+          <div data-layer=""><b>In effect</b><div class="small muted">Everything this world ends up with</div></div>
+          ${layers.map((l, i) => `<div data-layer="${i}"><span class="muted">${i + 1}</span> <b>${esc(title(l))}</b> <span class="tag">${esc(kind(l))}</span><div class="small muted">${esc(size(l))}</div></div>`)}
+        </div></div>
+      <div class="panel" id="rules"></div></div>`;
 
-  // The words a source may be written in. This is what the ingest model is given, and what the checker accepts.
-  async vocabulary() {
-    const s = await op("schema");
-    main.innerHTML = h`<div class="split">
-      <div class="panel"><h2>Vocabulary <span class="muted small">given to the ingest model; anything else is an error in Check</span></h2>
-        <h3>Entity types</h3><table>${Object.entries(s.types).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="small muted">${esc(v.summary)}</td></tr>`)}</table>
-        <h3>Event types</h3><table>${Object.entries(s.eventTypes).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="small muted">${esc(v?.summary)}</td></tr>`)}</table>
-        <h3>Calendars</h3><div>${s.calendars.map((c) => `<span class="tag">${esc(c.id)}: ${esc(c.kind)}</span>`)}</div></div>
-      <div class="panel"><h2>Properties</h2>
-        <table><tr><th>Name</th><th>Value</th><th>On</th><th></th></tr>${Object.entries(s.props).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="small">${esc(v.value)}${v.many ? ", many" : ""}</td><td class="small">${esc(v.on === "*" ? "any" : v.on.join(", "))}</td><td class="small muted">${esc(v.summary)} <span class="tag">${esc(v.pack)}</span></td></tr>`)}</table></div></div>`;
-  },
+    const draw = (sel) => {
+      const layer = sel === "" ? null : layers[Number(sel)];
+      setAddress("rules", sel);
+      for (const d of document.querySelectorAll("#layers [data-layer]")) d.classList.toggle("on", d.dataset.layer === sel);
+      // The definitions of one kind: those of the picked layer, or the ones that hold once every layer is loaded.
+      const from = (key) => (layer ? (layer[key] ?? []).map((x) => ({ ...x, layer: layer.id })) : packs.flatMap((l) => l[key].filter((x) => !x.replacedBy).map((x) => ({ ...x, layer: l.id }))));
+      const where = (x) => (layer ? `${x.replaces ? `<span class="tag">replaces the one from ${esc(x.replaces)}</span>` : ""}${x.replacedBy ? `<span class="tag warning">replaced by ${esc(x.replacedBy)}</span>` : ""}` : `<span class="tag">${esc(x.layer)}</span>`);
+      const gone = (x) => (x.replacedBy ? ' class="gone"' : "");
+      const table = (rows) => (rows.length ? `<table>${rows.join("")}</table>` : "");
+      const part = (name, hint, html) => (html ? `<h3>${name}${hint ? ` <span class="small">${hint}</span>` : ""}</h3>${html}` : "");
+      const group = (name, hint, parts) => (parts.join("") ? `<section class="rgroup"><h2>${name} <span class="muted small">${hint}</span></h2>${parts.join("")}</section>` : "");
+      const changed = new Set(world.settings.map((s) => s.id));
 
+      const types = from("types");
+      const eventTypes = from("eventTypes");
+      const props = from("props");
+      const rules = [...from("constraints"), ...from("judges")];
+      const actions = from("actions");
+      const resolvers = from("resolvers");
+      const settledBy = new Map(packs.flatMap((l) => l.resolvers.filter((x) => !x.replacedBy).map((x) => [x.id, `${x.name} (${l.id})`])));
+      const calendars = layer ? from("calendars") : world.calendars;
+
+      const vocabulary = group("Vocabulary", "the words a source may be written in. The ingest model is given them; anything else is an error.", [
+        part("Entity types", "", table(types.map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small muted">${esc(x.summary)}</td><td>${where(x)}</td></tr>`))),
+        part("Properties", "", props.length ? `<table><tr><th>Name</th><th>Value</th><th>On</th><th></th><th></th></tr>${props.map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small">${esc(x.value)}${x.many ? ", many" : ""}</td><td class="small">${esc(x.on === "*" ? "any" : x.on.join(", "))}</td><td class="small muted">${esc(x.summary)}</td><td>${where(x)}</td></tr>`).join("")}</table>` : ""),
+        part("Event types", "", groupBy(eventTypes, (x) => x.layer).map(([id, xs]) => `<div class="chips">${layer ? "" : `<span class="small muted">${esc(id)}</span> `}${xs.map((x) => `<span class="tag${x.replacedBy ? " gone" : ""}" title="${esc(x.summary ?? "")}">${esc(x.id)}</span>`).join("")}</div>`).join("")),
+        part("Calendars", layer ? "" : `tried in this order when a date names none: ${esc(world.calendarOrder.join(", ") || "any")}${world.display ? `; dates are shown in ${esc(world.display)}` : ""}`, calendars.length ? `<div class="chips">${calendars.map((c) => `<span class="tag">${esc(c.id)}: ${esc(c.kindOf)}</span>`).join("")}</div>` : ""),
+        part("Kinds of calendar", "code that reads and writes dates", layer?.calendarKinds?.length ? `<div class="chips">${layer.calendarKinds.map((k) => `<span class="tag">${esc(k)}</span>`).join("")}</div>` : ""),
+      ]);
+      const builtIn = `<table>${core.checks.map((c) => `<tr><td class="mono">${esc(c.id)}</td><td class="small">${esc(c.summary)}</td></tr>`).join("")}</table>`;
+      const checks = group("Checks", "run on every source that is added and on every outcome of a run.", [
+        !layer ? part("Built into kworld", "", `<details><summary>${core.checks.length} checks that are always on</summary>${builtIn}</details>`) : "",
+        part("Rules", "", table(rules.map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small">${x.enabled ? esc(x.severity) : '<span class="muted">off</span>'}${changed.has(x.id) ? ' <span class="tag">set by this world</span>' : ""}</td><td class="small muted">judged by ${esc(x.by)}</td><td class="small">${esc(x.summary)}</td><td>${where(x)}</td></tr>`))),
+        part("Hooks", "code that runs when an event is committed", table(from("hooks").map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small">${esc(x.on)}</td><td>${where(x)}</td></tr>`))),
+      ]);
+      const run = group("Run", "what moves the world forward when it runs by itself.", [
+        part("Actions", "what a character can choose", table(actions.map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}(${esc(Object.keys(x.params).join(", "))})</td><td class="small">${esc(x.summary)}</td><td class="small muted">${layer ? "" : `outcome by ${esc(settledBy.get(x.id) ?? "the action itself")}`}</td><td>${where(x)}</td></tr>`))),
+        layer ? part("Resolvers", "code that works out the outcome of an action", table(resolvers.map((x) => `<tr${gone(x)}><td class="mono">${esc(x.name)}</td><td class="small">decides the outcome of <span class="mono">${esc(x.id)}</span></td><td>${where(x)}</td></tr>`))) : "",
+        part("Processes", "happen by themselves as time passes", table(from("processes").map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small">every ${esc(x.every)}</td><td class="small">${esc(x.summary)}</td><td>${where(x)}</td></tr>`))),
+        part("Agent policies", "scripts that choose for a character", table(from("policies").map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small">${esc(x.summary)}${world.run.policy === x.id ? ' <span class="tag">used by this world</span>' : ""}</td><td>${where(x)}</td></tr>`))),
+      ]);
+      const fixed = `<ul class="plain">${core.principles.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
+      const own = `<table class="facts">
+        <tr><th>Packs, in load order</th><td>${world.packs.map((p) => `<span class="mono">${esc(p)}</span>${world.trust.includes(p) ? ' <span class="tag">its code is trusted</span>' : ""}`).join(", ") || '<span class="muted">none</span>'}</td></tr>
+        <tr><th>Source ranking</th><td>${world.ranking.length ? `${world.ranking.map((s) => `<span class="mono">${esc(s)}</span>`).join(" › ")} <span class="small muted">when sources disagree and no decision says otherwise, the one further left wins</span>` : '<span class="muted">none: sources rank the same</span>'}</td></tr>
+        <tr><th>Calendars</th><td>${world.calendars.map((c) => `<span class="mono">${esc(c.id)}</span>`).join(", ")}${world.calendarOrder.length ? ` <span class="small muted">tried in the order ${esc(world.calendarOrder.join(", "))}${world.display ? `; shown in ${esc(world.display)}` : ""}</span>` : ""}</td></tr>
+        <tr><th>Rule changes</th><td>${world.settings.length ? world.settings.map((s) => `<div><span class="mono">${esc(s.id)}</span> ${esc(s.setting === false ? "off" : s.setting === true ? "on" : JSON.stringify(s.setting))}${s.known ? "" : ' <span class="warning small">no loaded pack has a rule with this id</span>'}</div>`).join("") : '<span class="muted">none: every rule runs as its pack defines it</span>'}</td></tr>
+        <tr><th>Run</th><td>${world.run.start ? `starts at ${esc(world.run.start)}` : '<span class="muted">no start set</span>'}${world.run.step ? `, ${esc(world.run.step)} axis units a step` : ""}${world.run.policy ? `, characters follow <span class="mono">${esc(world.run.policy)}</span>` : ""}</td></tr></table>`;
+
+      const head = layer
+        ? `<h2>${esc(title(layer))} <span class="tag">${esc(kind(layer))}</span></h2><p class="muted">${esc(layer.summary)}</p>`
+        : `<h2>In effect <span class="muted small">every layer loaded, with the layer each definition comes from</span></h2>`;
+      const body = !layer
+        ? `<section class="rgroup"><h2>Always <span class="muted small">how kworld builds any world</span></h2><details><summary>${core.principles.length} fixed behaviours</summary>${fixed}</details></section>${vocabulary}${checks}${run}<section class="rgroup"><h2>This world's settings <span class="muted small">world.yaml</span></h2>${own}</section>`
+        : layer.kind === "core"
+          ? `<section class="rgroup"><h2>How every world is built <span class="muted small">fixed behaviour</span></h2>${fixed}</section><section class="rgroup"><h2>Always checked <span class="muted small">${core.checks.length} checks no world can switch off</span></h2>${builtIn}</section>`
+          : layer.kind === "world"
+            ? `<section class="rgroup">${own}</section>`
+            : `${vocabulary}${checks}${run}` || '<p class="muted">This pack defines nothing.</p>';
+      document.getElementById("rules").innerHTML = head + body;
+    };
+    main.onclick = (ev) => {
+      const el = ev.target.closest?.("[data-layer]");
+      if (el) draw(el.dataset.layer);
+    };
+    draw(layers[Number(pick)] && pick !== undefined && pick !== "" ? String(pick) : "");
+  },
 };
 
-async function sourceDetail(id, detail = document.getElementById("detail")) {
-  const s = await op("source", { id });
+/** A source's text with every quote marked, next to what was extracted from it. Each side scrolls on its own. */
+function sourcePairHtml(s) {
   // Mark every quote that occurs in the text, longest first so short ones do not split long ones.
   const quotes = [...new Set([...s.events, ...s.claims].map((x) => x.quote).filter(Boolean))].sort((a, b) => b.length - a.length);
   let text = esc(s.text ?? "");
@@ -152,28 +202,135 @@ async function sourceDetail(id, detail = document.getElementById("detail")) {
     text = text.replace(`\u0000${i}\u0001`, `<mark id="q${i}">${esc(q)}</mark>`);
   });
   const jump = (q) => (q && quotes.includes(q) ? ` <a class="small" data-quote="${quotes.indexOf(q)}">quote</a>` : "");
-  detail.className = "";
-  detail.innerHTML = h`<div class="panel" style="margin-bottom:16px"><h2>${esc(s.source.title ?? s.source.id)} <span class="mono muted small">${esc(s.source.id)}</span></h2>
-      <div class="small muted">${esc(s.source.kind)}${s.source.url ? ` · <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.url)}</a>` : ""}${s.source.license ? ` · ${esc(s.source.license)}` : ""}
-        ${s.source.wasAttributedTo ? ` · extracted by ${esc(s.source.wasAttributedTo)}` : ""}${s.source.wasGeneratedBy ? ` · ${esc(s.source.wasGeneratedBy)}` : ""} · claims file ${esc(s.source.file)}</div>
-      ${s.diagnostics.map(diag)}</div>
-    <div class="split">
-      <div class="panel"><h2>Source text</h2><div class="text" id="stext">${text || '<span class="muted">This source has no text on disk.</span>'}</div></div>
-      <div class="panel"><h2>Extracted</h2>
-        <h3>Names (${s.decisions.length})</h3>
-        <table>${s.decisions.map((d) => `<tr><td>${esc(d.key)}</td><td>${entityLink(d.entity)}</td><td class="small ${d.how === "ambiguous name" ? "warning" : "muted"}">${esc(d.how)}${d.detail ? `: ${esc(d.detail)}` : ""}</td></tr>`)}</table>
-        <h3>Events (${s.events.length})</h3>
-        <table>${s.events.map((e) => `<tr><td class="small">${esc(e.date)}${e.inferred ? ' <span class="muted">about</span>' : ""}</td><td>${esc(e.title)}${jump(e.quote)}<div class="small muted">${esc(e.effects.join("; "))}</div></td></tr>`)}</table>
-        <h3>Claims (${s.claims.length})</h3>
-        <table>${s.claims.map((c) => `<tr><td>${entityLink(c.subject)}</td><td class="mono small">${esc(c.prop)}</td><td>${valueCell(c)}${c.rank !== "normal" ? `<span class="tag">${esc(c.rank)}</span>` : ""}${c.startedBy ? "" : jump(c.quote)}</td></tr>`)}</table>
-        ${s.dangling.length ? `<h3>Links to things not in the world (${s.dangling.length})</h3><div class="small">${[...new Set(s.dangling.map((d) => d.target))].map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+  return h`<div class="pair">
+      <div class="pane"><h3>Source text <span class="small">quoted words are marked</span></h3><div class="text" id="stext">${text || '<span class="muted">This source has no text on disk.</span>'}</div></div>
+      <div class="pane"><h3>Extracted <span class="small">${s.decisions.length} names, ${s.events.length} events, ${s.claims.length} claims</span></h3>
+        <details open><summary>Names (${s.decisions.length})</summary>
+        <table>${s.decisions.map((d) => `<tr><td>${esc(d.key)}</td><td>${entityLink(d.entity)}</td><td class="small ${d.how === "ambiguous name" ? "warning" : "muted"}">${esc(d.how)}${d.detail ? `: ${esc(d.detail)}` : ""}</td></tr>`)}</table></details>
+        <details open><summary>Events (${s.events.length})</summary>
+        <table>${s.events.map((e) => `<tr><td class="small">${esc(e.date)}${e.inferred ? ' <span class="muted">about</span>' : ""}</td><td>${esc(e.title)}${jump(e.quote)}<div class="small muted">${esc(e.effects.join("; "))}</div></td></tr>`)}</table></details>
+        <details open><summary>Claims (${s.claims.length})</summary>
+        <table>${s.claims.map((c) => `<tr><td>${entityLink(c.subject)}</td><td class="mono small">${esc(c.prop)}</td><td>${valueCell(c)}${c.rank !== "normal" ? `<span class="tag">${esc(c.rank)}</span>` : ""}${c.startedBy ? "" : jump(c.quote)}</td></tr>`)}</table></details>
+        ${s.dangling.length ? `<details><summary>Links to things not in the world (${s.dangling.length})</summary><div class="small">${[...new Set(s.dangling.map((d) => d.target))].map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div></details>` : ""}
       </div></div>`;
+}
+
+// ---- time: the moment the World page shows ----
+//
+// ui.at is how many events of the timeline have happened; null is the latest state. The time bar sets it,
+// and the graph and the entity pages are drawn for that moment.
+
+const atOrder = () => (ui.at === null ? {} : { order: ui.at });
+
+function momentText() {
+  const n = ui.events.length;
+  if (ui.at === null || ui.at >= n) return n ? `after all ${n} events, the latest state` : "at its only moment: this world has no events";
+  if (ui.at === 0) return "before the first event";
+  const e = ui.events[ui.at - 1];
+  return `after event ${ui.at} of ${n}, ${e.date}${e.inferred ? " (about)" : ""}`;
+}
+
+/** The parts of the time bar that change with the moment: the ticks, the cursor and the two lines of text. */
+function updateTimebar() {
+  const events = ui.events;
+  const n = events.length;
+  const ticks = document.getElementById("tticks");
+  if (!n || !ticks) return;
+  const at = ui.at ?? n;
+  const x = (k) => ((k / n) * 1000).toFixed(1);
+  ticks.innerHTML = `<svg viewBox="0 0 1000 30" preserveAspectRatio="none" role="img" aria-label="Events of the timeline">
+    ${events.map((e, i) => `<line class="${i < at ? "past" : ""}${ui.marks.has(e.id) ? " mine" : ""}" x1="${x(i + 0.5)}" x2="${x(i + 0.5)}" y1="${ui.marks.has(e.id) ? 2 : 11}" y2="30" />`).join("")}
+    <line class="cursor" x1="${x(at)}" x2="${x(at)}" y1="0" y2="30" /></svg>`;
+  document.getElementById("twhen").textContent = momentText();
+  const line = (label, e) => `<div><span class="muted">${label}</span> ${e ? `${ui.linkify(e.title)} <span class="muted">${esc(e.date)}${e.inferred ? " (about)" : ""}</span>` : '<span class="muted">nothing</span>'}</div>`;
+  document.getElementById("tnow").innerHTML = line("Just happened:", events[at - 1]) + line("Next:", events[at]);
+}
+
+/** Draws the time bar and wires it. Called when the page opens and when another entity is picked. */
+function drawTimebar() {
+  const bar = document.getElementById("timebar");
+  if (!bar) return;
+  const events = ui.events;
+  const n = events.length;
+  if (!n) {
+    bar.innerHTML = '<span class="muted">This world has no events yet, so there is one moment only.</span>';
+    return;
+  }
+  // A date label where the date changes, left out when it would run into the one before it.
+  const labels = [];
+  let lastAt = -100;
+  events.forEach((e, i) => {
+    const pos = (i / n) * 100;
+    if ((i && events[i - 1].date === e.date) || pos - lastAt < 10 || pos > 90) return;
+    lastAt = pos;
+    labels.push(`<span style="left:${pos.toFixed(1)}%">${esc(e.date.length > 14 ? `${e.date.slice(0, 13)}…` : e.date)}</span>`);
+  });
+  const who = ui.marks.size ? ui.entityName : null;
+  bar.innerHTML = h`<div class="row tb-head"><b>Time</b>
+      <span class="seg" id="tsteps"><button data-t="first" title="Before the first event">⏮</button><button data-t="back" title="One event back (left arrow)">◀</button><button data-t="on" title="One event on (right arrow)">▶</button><button data-t="last" title="The latest state">⏭</button></span>
+      <span id="twhen"></span>
+      ${who ? `<span class="seg" id="tmine" title="The tall marks are the events ${esc(who)} takes part in"><button data-t="mine-back">◀ ${esc(who)}'s events</button><button data-t="mine-on">▶</button></span>` : ""}
+      <span class="tb-go"><input id="tdate" placeholder="Go to a date, e.g. ${esc(events[Math.floor(n / 2)].dateText ?? events[Math.floor(n / 2)].date)}" /><button id="tgo">Go</button></span></div>
+    <div class="tstrip" id="tstrip" title="Click or drag to pick a moment"><div class="tlabels">${labels}</div><div id="tticks"></div></div>
+    <div class="small tb-now" id="tnow"></div>`;
+  updateTimebar();
+  const strip = document.getElementById("tstrip");
+  const pickAt = (ev) => {
+    const r = strip.getBoundingClientRect();
+    setTime(Math.round(((ev.clientX - r.left) / r.width) * n));
+  };
+  strip.onpointerdown = (ev) => {
+    strip.setPointerCapture?.(ev.pointerId);
+    pickAt(ev);
+    strip.onpointermove = pickAt;
+  };
+  strip.onpointerup = () => (strip.onpointermove = null);
+  strip.onpointercancel = strip.onpointerup;
+  bar.onclick = (ev) => {
+    const b = ev.target.closest?.("[data-t]");
+    if (b) stepTime(b.dataset.t);
+  };
+  const go = async () => {
+    const text = document.getElementById("tdate").value.trim();
+    if (!text) return;
+    try {
+      setTime((await op("time", { text })).orderEnd);
+    } catch (e) {
+      document.getElementById("tnow").innerHTML = `<span class="error">${esc(e.message)}</span>`;
+    }
+  };
+  document.getElementById("tgo").onclick = go;
+  document.getElementById("tdate").onkeydown = (ev) => ev.key === "Enter" && go();
+}
+
+/** Moves the page to the moment after `k` events; at or past the last event that is the latest state. */
+function setTime(k) {
+  const v = k === null || k >= ui.events.length ? null : Math.max(0, k);
+  if (v === ui.at) return;
+  ui.at = v;
+  updateTimebar();
+  // While the bar is dragged the moment changes many times a second; the page follows a little behind.
+  clearTimeout(ui.timer);
+  ui.timer = setTimeout(() => (ui.entity ? entityDetail(ui.entity) : worldGraph()), 90);
+}
+
+function stepTime(how) {
+  const n = ui.events.length;
+  const at = ui.at ?? n;
+  if (how === "first") return setTime(0);
+  if (how === "last") return setTime(null);
+  if (how === "back") return setTime(at - 1);
+  if (how === "on") return setTime(at + 1);
+  // To just after the entity's previous or next event.
+  const mine = ui.events.filter((e) => ui.marks.has(e.id)).map((e) => e.order + 1);
+  const to = how === "mine-back" ? mine.filter((k) => k < at).at(-1) : mine.find((k) => k > at);
+  if (to !== undefined) setTime(to);
 }
 
 // ---- entities: three views of the same card ----
 
 // What the entity pane remembers while the page is open.
-const ui = { view: "wiki", depth: 1, together: false, hidden: new Set(), linkify: (text) => esc(text) };
+const ui = { view: "wiki", depth: 1, together: false, hidden: new Set(), linkify: (text) => esc(text), at: null, events: [], marks: new Set(), entity: null, entityName: "", seq: 0, timer: null, stage: null };
 
 const label = (prop) => prop.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
 
@@ -234,7 +391,7 @@ function wikiView(c) {
   );
   const earlier = facts(c.past).map(([prop, lines]) => `<tr><th>${esc(label(prop))}</th><td>${lines.join("")}</td></tr>`);
   return h`<article class="wiki">
-    <aside class="infobox"><div class="infobox-title">${esc(c.entity.names[0])}</div><div class="small muted">${esc(c.entity.type)}${c.at ? `, as of ${esc(c.at)}` : ""}</div>
+    <aside class="infobox"><div class="infobox-title">${esc(c.entity.names[0])}</div><div class="small muted">${esc(c.entity.type)}${ui.at === null ? "" : `, ${esc(momentText())}`}</div>
       <table>${box}</table>${box.length ? "" : '<div class="small muted">No facts at this point.</div>'}</aside>
     <p class="lead">${c.entity.summary ? ui.linkify(c.entity.summary, self) : '<span class="muted">No summary.</span>'}</p>
     ${inbound.length ? `<h3>Relations</h3><ul>${inbound.join("")}</ul>` : ""}
@@ -378,14 +535,17 @@ function graphSvg(g, hidden) {
 }
 
 /** Fills `target` with the graph around `id` (or of the whole world) and its controls. */
-async function graphPanel(target, id, at) {
+async function graphPanel(target, id) {
+  const seq = ++ui.seq;
   let g;
   try {
-    g = await op("graph", { ...(id ? { id, depth: ui.depth } : {}), ...(at ? { at } : {}), ...(ui.together ? { together: id ? 2 : 3 } : {}), limit: id ? 60 : 80 });
+    g = await op("graph", { ...(id ? { id, depth: ui.depth } : {}), ...atOrder(), ...(ui.together ? { together: id ? 2 : 3 } : {}), limit: id ? 60 : 80 });
   } catch (e) {
     target.innerHTML = showError(e);
     return;
   }
+  // Another moment was asked for while this graph was on its way.
+  if (seq !== ui.seq) return;
   const props = groupBy(g.edges, (e) => e.prop).map(([prop, es]) => [prop, es.length]).sort((a, b) => b[1] - a[1]);
   const kinds = [...new Set(g.nodes.map((n) => kindOf(n.type)))].sort();
   const draw = () => {
@@ -408,11 +568,11 @@ async function graphPanel(target, id, at) {
       const b = ev.target.closest("[data-depth]");
       if (!b) return;
       ui.depth = Number(b.dataset.depth);
-      graphPanel(target, id, at);
+      graphPanel(target, id);
     };
     document.getElementById("gtogether").onchange = (ev) => {
       ui.together = ev.target.checked;
-      graphPanel(target, id, at);
+      graphPanel(target, id);
     };
     document.getElementById("gprops").onclick = (ev) => {
       const b = ev.target.closest("[data-gprop]");
@@ -477,33 +637,49 @@ async function worldGraph() {
   const detail = document.getElementById("detail");
   detail.className = "";
   setAddress("world");
+  const had = ui.entity;
+  ui.entity = null;
+  ui.marks = new Set();
+  if (had) drawTimebar();
   for (const d of document.querySelectorAll("#elist [data-entity]")) d.classList.remove("on");
-  detail.innerHTML = '<div class="panel"><h2>Relations in this world <span class="muted small">the best-connected entities; click one, or pick from the list, for its own page</span></h2><div id="eview"></div></div>';
-  await graphPanel(document.getElementById("eview"), undefined, undefined);
+  detail.innerHTML = `<div class="panel"><h2>Relations in this world <span class="muted small">${esc(momentText())}. These are the best-connected entities; click one, or pick from the list, for its own page.</span></h2><div id="eview"></div></div>`;
+  await graphPanel(document.getElementById("eview"), undefined);
 }
 
-async function entityDetail(id, at) {
+async function entityDetail(id) {
   const detail = document.getElementById("detail");
+  const seq = ++ui.seq;
   let c;
+  let mine;
   try {
-    c = await op("show", at ? { id, at } : { id });
+    // With a newly picked entity, also every event it takes part in, for the marks on the time bar.
+    [c, mine] = await Promise.all([op("show", { id, ...atOrder() }), ui.entity === id ? null : op("events", { entity: id })]);
   } catch (e) {
     detail.innerHTML = showError(e);
     return;
   }
+  // Another moment or entity was asked for while this one was on its way.
+  if (seq !== ui.seq) return;
   for (const d of document.querySelectorAll("#elist [data-entity]")) d.classList.toggle("on", d.dataset.entity === c.entity.id);
+  if (mine) {
+    // The time bar marks the events this entity takes part in.
+    ui.entity = c.entity.id;
+    ui.entityName = c.entity.names[0];
+    ui.marks = new Set(mine.map((e) => e.id));
+    drawTimebar();
+  }
   detail.className = "";
   detail.innerHTML = h`<div class="panel"><div class="small"><a id="to-world">← The whole world</a></div>
       <h2>${esc(c.entity.names[0])} <span class="tag">${esc(c.entity.type)}</span> <span class="mono muted small">${esc(c.entity.id)}</span></h2>
       ${c.entity.names.length > 1 ? `<div class="muted">Also called: ${esc(c.entity.names.slice(1).join(", "))}</div>` : ""}
       <div class="row" style="margin-top:8px"><span class="seg" id="eviews">${[["wiki", "Wiki"], ["graph", "Graph"], ["data", "Data"]].map(([v, name]) => `<button data-view="${v}" class="${v === ui.view ? "on" : ""}">${name}</button>`)}</span>
-        State as of <input id="at" placeholder="a date, e.g. ${esc(c.events[0]?.dateText ?? c.events[0]?.date ?? "2287")}" value="${esc(at ?? "")}" /><button id="at-go">Show</button><span class="muted small">empty = latest</span></div>
+        <span class="muted small">Shown ${esc(momentText())}. The time bar above moves it.</span></div>
       <div id="eview"></div></div>`;
   const body = document.getElementById("eview");
   document.getElementById("to-world").onclick = () => worldGraph();
   const draw = async () => {
     setAddress("world", c.entity.id, ui.view);
-    if (ui.view === "graph") await graphPanel(body, c.entity.id, at);
+    if (ui.view === "graph") await graphPanel(body, c.entity.id);
     else body.innerHTML = ui.view === "data" ? dataView(c) : wikiView(c);
   };
   document.getElementById("eviews").onclick = (ev) => {
@@ -513,24 +689,22 @@ async function entityDetail(id, at) {
     for (const x of document.querySelectorAll("#eviews button")) x.classList.toggle("on", x === b);
     draw();
   };
-  const go = () => entityDetail(id, document.getElementById("at").value.trim() || undefined);
-  document.getElementById("at-go").onclick = go;
-  document.getElementById("at").onkeydown = (ev) => ev.key === "Enter" && go();
   await draw();
 }
 
 // The address keeps the tab, the picked entity or source, and the entity view, so a page can be linked to and reloaded.
 const setAddress = (...parts) => here && history.replaceState(null, "", `#${parts.filter(Boolean).map(encodeURIComponent).join("/")}`);
 
-// The pages, in four groups by what they are for. A page is the view function of the same name.
+// The pages, in groups by what they are for. A page is the view function of the same name.
 const GROUPS = [
-  { name: "World", hint: "Look at the world as it stands", pages: [["world", "Relations"], ["timeline", "Timeline"]] },
-  { name: "Build", hint: "How the world was made from its sources, step by step", pages: [["build", "Sources"], ["activity", "Activity"], ["check", "Check"], ["vocabulary", "Vocabulary"]] },
-  { name: "Run", hint: "Let the world run and watch every decision", pages: [["run", "Simulate"], ["rules", "Rules"]] },
-  { name: "Settings", hint: "Model providers and the models this world uses", pages: [["models", "Models"]] },
+  { name: "World", hint: "Look at the world, at any moment of its timeline", pages: [["world", "Relations"], ["timeline", "Events"]] },
+  { name: "Build", hint: "How the world was made from its sources, step by step", pages: [["build", "Steps"], ["activity", "Activity"]] },
+  { name: "Rules", hint: "What the world is held to, layer by layer", pages: [["rules", "Rules"]] },
+  { name: "Run", hint: "Let the world run and watch every decision", pages: [["run", "Simulate"]] },
+  { name: "Settings", hint: "Models, providers and this world's own settings", pages: [["models", "Models"], ["providers", "Providers"], ["worldsettings", "World"]] },
 ];
-// Addresses from before the pages were grouped still work.
-const MOVED = { overview: "world", entities: "world", sources: "build", settings: "models" };
+// Addresses of pages that were moved or dropped still open the page that took their place.
+const MOVED = { overview: "world", entities: "world", sources: "build", check: "build", vocabulary: "rules", settings: "models" };
 const pageOf = (tab) => (views[MOVED[tab] ?? tab] ? (MOVED[tab] ?? tab) : "world");
 
 function drawNav(tab) {
@@ -545,7 +719,7 @@ async function drawStats() {
     const o = await op("overview");
     const n = (x) => Number(x).toLocaleString("en-US");
     document.getElementById("world-name").textContent = o.name;
-    document.getElementById("world-stats").innerHTML = `<a data-tab="build">${n(o.totals.sources)} sources</a> · <a data-tab="world">${n(o.totals.entities)} entities</a> · ${n(o.totals.claims)} claims · <a data-tab="timeline">${n(o.totals.events)} events</a> · <a data-tab="check">${tally(o.counts)}</a>`;
+    document.getElementById("world-stats").innerHTML = `<a data-tab="build">${n(o.totals.sources)} sources</a> · <a data-tab="world">${n(o.totals.entities)} entities</a> · ${n(o.totals.claims)} claims · <a data-tab="timeline">${n(o.totals.events)} events</a> · <a data-tab="build" title="Findings are listed with the step they belong to">${tally(o.counts)}</a>`;
   } catch {
     document.getElementById("world-stats").innerHTML = "";
   }
@@ -566,12 +740,22 @@ async function show(tab, arg, more) {
 }
 
 document.addEventListener("click", (ev) => {
-  const el = ev.target.closest("[data-tab],[data-entity],[data-source],[data-quote]");
+  const el = ev.target.closest("[data-tab],[data-entity],[data-source],[data-quote],[data-moment]");
   if (!el) return;
   if (el.dataset.tab) show(el.dataset.tab);
   else if (el.dataset.quote) document.getElementById(`q${el.dataset.quote}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
-  else if (el.dataset.entity) {
+  else if (el.dataset.moment) {
+    ui.at = Number(el.dataset.moment);
+    show("world");
+  } else if (el.dataset.entity) {
     if (document.getElementById("elist")) entityDetail(el.dataset.entity);
     else show("world", el.dataset.entity);
   } else if (el.dataset.source) show("build", el.dataset.source);
+});
+
+// On the World page the left and right arrow keys move the time bar by one event.
+document.addEventListener("keydown", (ev) => {
+  if (!document.getElementById("timebar") || ev.target.closest?.("input,textarea,select") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (ev.key === "ArrowLeft") stepTime("back");
+  else if (ev.key === "ArrowRight") stepTime("on");
 });

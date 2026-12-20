@@ -19,15 +19,16 @@ const spendLine = (s) => {
 //              with several stated values. The answer is applied to the files at once.
 //   5 Update   what the file changed in the world: names matched or created, facts added, confirmed or changed
 // A source can be tried several times. Each try is one journal entry; the last one that worked is the one in the world.
+// The stages sit side by side as tabs with a few words each; one of them is open below.
 
 const secs = (ms) => (ms ? `${(ms / 1000).toFixed(1)}s` : "");
 const clock = (at) => String(at ?? "").replace("T", " ").slice(0, 16);
 const failedTry = (j) => j.note === "failed" || (j.steps ?? []).some((s) => s.step === "failed");
 const more = (summary, body, open) => `<details${open ? " open" : ""}><summary>${summary}</summary>${body}</details>`;
 
-/** One stage of the pipeline. `state` is ok, bad, warn, wait or none (nothing known). */
-const stage = (n, name, state, head, body) =>
-  `<li class="stage is-${state}"><div class="stage-head"><span class="stage-n">${n}</span><b>${name}</b> <span class="stage-sum">${head}</span></div>${body ? `<div class="stage-body">${body}</div>` : ""}</li>`;
+/** One stage of the pipeline. `state` is ok, bad, warn, wait or none (nothing known); `short` is the few words on its tab. */
+const stage = (n, name, state, short, head, body) => ({ n, name, state, short, head, body });
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** Groups a journal entry's steps into model calls, each with the check that followed it. */
 function callsOf(steps) {
@@ -76,8 +77,10 @@ function settledHtml(d, when) {
  *   kept  true when this try is the one the world's file comes from
  *   x     the full exchange of the try (from `journal --id`), once it was asked for
  *   live  true while the try is still going
+ *   t     the result of the `source` operation: the text and what was extracted from it
+ *   open  the stage to show; when absent, the first stage that needs a look, or the last one
  */
-function pipelineHtml({ j, s, kept, x, live }) {
+function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
   const steps = j?.steps ?? [];
   const { calls, other } = callsOf(steps);
   const note = (name) => other.find((o) => o.step === name)?.note;
@@ -93,9 +96,10 @@ function pipelineHtml({ j, s, kept, x, live }) {
       1,
       "Source",
       read || src ? "ok" : live ? "wait" : "none",
+      src ? esc(src.kind ?? "source") : read ? "read" : live ? "waiting" : "no record",
       esc(read ?? (src ? `${src.kind ?? "source"} ${src.id}` : "waiting")),
       src
-        ? `<div class="small muted">${esc(src.kind ?? "")}${src.title ? ` · ${esc(src.title)}` : ""}${src.text ? ` · <span class="mono">${esc(src.text)}</span>` : ""}${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.url)}</a>` : ""}${src.license ? ` · ${esc(src.license)}` : ""}${added ? ` · saved ${esc(clock(added.at))} by ${esc(added.by ?? "?")}` : ""}${kept ? ' · <a data-jump="stext">read the text below</a>' : ""}</div>`
+        ? `<div class="small muted">${esc(src.kind ?? "")}${src.title ? ` · ${esc(src.title)}` : ""}${src.text ? ` · <span class="mono">${esc(src.text)}</span>` : ""}${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.url)}</a>` : ""}${src.license ? ` · ${esc(src.license)}` : ""}${added ? ` · saved ${esc(clock(added.at))} by ${esc(added.by ?? "?")}` : ""}</div>${t?.text ? `<div class="text plain">${esc(t.text)}</div>` : kept ? '<div class="small muted">The text of this source is not on disk.</div>' : ""}`
         : "",
     ),
   );
@@ -123,14 +127,15 @@ function pipelineHtml({ j, s, kept, x, live }) {
       2,
       "Extract",
       !j ? "none" : failed ? "bad" : calls.length || extracted ? "ok" : live ? "wait" : "none",
+      !j ? "no record" : failed ? "failed" : j.model?.calls ? plural(j.model.calls, "model call") : j.kind === "wiki" ? "by code" : j.kind === "manual" ? "outside kworld" : calls.length ? plural(calls.length, "call") : live ? "working…" : "done",
       j ? [who, usage].filter(Boolean).join(" · ") || (live ? "waiting for the model…" : "") : `no record${src?.wasAttributedTo ? `; the file says it was made by ${esc(src.wasAttributedTo)}` : ""}`,
-      j
+      (j
         ? `${note("prepare") ? `<div class="small muted">Given to the model: the extraction instructions, this world's vocabulary, and ${esc(note("prepare"))}.</div>` : ""}
           ${callRows.join("")}${live && !failed && (!calls.length || (calls.at(-1).check && !calls.at(-1).check.ok)) ? '<div class="call muted">Waiting for the model… a chapter can take minutes.</div>' : ""}
           ${j.raw && !x ? `<div class="row" style="margin:6px 0 0"><button data-exchange="${esc(j.id)}">Show what was sent and answered</button><span class="small muted">kept in ${esc(j.raw)}</span></div>` : ""}
           ${x?.system ? more(`The instructions every call starts with <span class="muted">${x.system.length.toLocaleString("en-US")} characters</span>`, `<pre>${esc(x.system)}</pre>`) : ""}
           ${x === null ? '<div class="small muted">The full exchange of this try is not on this computer (journal/raw/ is not committed with the world).</div>' : ""}`
-        : '<div class="small muted">This file was written before the journal existed, or by hand. <span class="mono">kworld record</span> adds an entry for it.</div>',
+        : '<div class="small muted">This file was written before the journal existed, or by hand. <span class="mono">kworld record</span> adds an entry for it.</div>') + (kept && t ? `<h3>What was extracted</h3>${sourcePairHtml(t)}` : ""),
     ),
   );
 
@@ -141,19 +146,22 @@ function pipelineHtml({ j, s, kept, x, live }) {
     const own = s.diagnostics.own;
     const errors = own.filter((d) => d.severity === "error").length;
     const elsewhere = s.diagnostics.added.filter((d) => d.file !== s.file);
+    const notes = (t?.diagnostics ?? []).filter((d) => d.severity === "info");
     out.push(
       stage(
         3,
         "Check",
         errors ? "bad" : own.length ? "warn" : "ok",
+        own.length ? `${plural(errors, "error")}, ${plural(own.length - errors, "warning")}` : "clean",
         `${errors ? `<span class="error">${errors} errors</span>` : "no errors"}, ${own.length - errors} warnings in this file${elsewhere.length ? `; ${elsewhere.length} new finding(s) elsewhere in the world` : ""}${s.diagnostics.gone.length ? `; ${s.diagnostics.gone.length} resolved` : ""}`,
         `${own.map(diag).join("")}
          ${elsewhere.length ? `<div class="small muted" style="margin-top:6px">New elsewhere, because of this step:</div>${elsewhere.map(diag).join("")}` : ""}
-         ${s.diagnostics.gone.length ? `<div class="small muted" style="margin-top:6px">Resolved by this step:</div>${s.diagnostics.gone.map(diag).join("")}` : ""}${judges}`,
+         ${s.diagnostics.gone.length ? `<div class="small muted" style="margin-top:6px">Resolved by this step:</div>${s.diagnostics.gone.map(diag).join("")}` : ""}
+         ${notes.length ? more(`${plural(notes.length, "note")} <span class="muted">nothing to fix: mostly links to things that are not in the world yet</span>`, notes.map(diag).join("")) : ""}${judges}`,
       ),
     );
   } else {
-    out.push(stage(3, "Check", lastCheck ? (lastCheck.ok ? "ok" : "bad") : live ? "wait" : "none", lastCheck ? esc(lastCheck.note) : failed ? "not reached" : live ? "waiting" : "no record", ""));
+    out.push(stage(3, "Check", lastCheck ? (lastCheck.ok ? "ok" : "bad") : live ? "wait" : "none", lastCheck ? (lastCheck.ok ? "passed" : "errors") : failed ? "not reached" : live ? "waiting" : "no record", lastCheck ? esc(lastCheck.note) : failed ? "not reached" : live ? "waiting" : "no record", ""));
   }
 
   // 4 Resolve
@@ -164,13 +172,13 @@ function pipelineHtml({ j, s, kept, x, live }) {
   const open = own.filter((d) => !d.settled).length;
   const removed = own.flatMap((d) => d.values ?? []).filter((v) => v.verdict === "wrong").length;
   const asked = (x?.exchanges ?? []).filter((c) => c.step === "resolve");
-  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   const laterNote = later.length ? `${plural(later.length, "decision")} about its statements when later sources were added` : "";
   out.push(
     stage(
       4,
       "Resolve",
       own.length ? (open ? "warn" : "ok") : settleSteps.length ? (settleSteps.every((st) => st.ok) ? "ok" : "warn") : live ? "wait" : later.length ? "ok" : "none",
+      own.length ? `${own.length - open} settled${open ? `, ${open} open` : ""}` : settleSteps.length ? (settleSteps.every((st) => st.ok) ? "nothing to settle" : "not finished") : later.length ? `${later.length} later` : failed ? "not reached" : live ? "waiting" : "not run",
       [
         own.length
           ? `${plural(own.length, "question")}: ${own.length - open} settled${open ? `, <span class="warning">${open} left open</span>` : ""}${removed ? `, ${plural(removed, "statement")} removed` : ""}`
@@ -200,7 +208,8 @@ function pipelineHtml({ j, s, kept, x, live }) {
   // 5 Update
   if (kept && s) {
     const count = (how) => s.names.filter((d) => d.how === how).length;
-    const delta = (name) => `${s.after[name] - s.before[name] >= 0 ? "+" : ""}${s.after[name] - s.before[name]} ${name} <span class="muted">(${s.before[name]} → ${s.after[name]})</span>`;
+    const signed = (n) => `${n >= 0 ? "+" : ""}${n}`;
+    const delta = (name) => `${signed(s.after[name] - s.before[name])} ${name} <span class="muted">(${s.before[name]} → ${s.after[name]})</span>`;
     const by = (effect) => s.update.claims.filter((c) => c.effect === effect);
     const claimRow = (c) => `<tr><td>${entityLink(c.subject, c.subjectName)}</td><td class="mono small">${esc(c.prop)}</td>
       <td>${c.effect === "event" && c.was ? `<span class="muted">${esc(c.was.join(", "))} →</span> ` : ""}${valueCell(c)}${c.was && c.effect !== "event" ? ` <span class="small muted">${c.effect === "adds" ? "besides" : "others say"}: ${esc(c.was.join(", "))}</span>` : ""}</td>
@@ -212,6 +221,7 @@ function pipelineHtml({ j, s, kept, x, live }) {
         5,
         "Update",
         "ok",
+        `${signed(s.after.entities - s.before.entities)} entities, ${signed(s.after.claims - s.before.claims)} claims`,
         `${delta("entities")}, ${delta("claims")}, ${delta("events")}`,
         `<h3>Names (${s.names.length})</h3>
          <div>${count("new entity")} became new entities, ${count("matched by name")} matched an entity already in the world by name, ${count("explicit id")} by explicit id${count("ambiguous name") ? `, <span class="warning">${count("ambiguous name")} unclear</span>` : ""}</div>
@@ -231,9 +241,15 @@ function pipelineHtml({ j, s, kept, x, live }) {
       ),
     );
   } else {
-    out.push(stage(5, "Update", live ? "wait" : "none", live ? "waiting" : failed ? "nothing was written: the world stayed as it was" : "this try's file was replaced by a later one, so nothing of it is in the world", ""));
+    out.push(stage(5, "Update", live ? "wait" : "none", live ? "waiting" : failed ? "nothing written" : "replaced", live ? "waiting" : failed ? "nothing was written: the world stayed as it was" : "this try's file was replaced by a later one, so nothing of it is in the world", ""));
   }
-  return `<ol class="pipe">${out.join("")}</ol>`;
+  // Which stage is open: the one asked for; else, while a try is going, the stage it is at; else the first
+  // stage with a problem; else what the step changed in the world.
+  const auto = live ? out.find((st) => st.state === "wait") : out.find((st) => st.state === "bad" || st.state === "warn");
+  const shown = wanted ?? (auto ?? (kept ? out[4] : out[1])).n;
+  return `<div class="stages"><div class="stage-tabs">${out
+    .map((st) => `<button class="stage-tab is-${st.state}${st.n === shown ? " on" : ""}" data-stage="${st.n}"><span class="stage-n">${st.n}</span><span class="stage-name"><b>${st.name}</b><span class="stage-short">${st.short}</span></span></button>`)
+    .join("")}</div>${out.map((st) => `<section class="stage-pane${st.n === shown ? " on" : ""}" data-pane="${st.n}"><div class="stage-sum">${st.head}</div>${st.body ? `<div class="stage-body">${st.body}</div>` : ""}</section>`).join("")}</div>`;
 }
 
 /** The buttons that pick one try of a source, newest first. */
@@ -244,27 +260,32 @@ const triesHtml = (tries, picked, keptId) =>
 
 views.build = async function build(selected, tryId) {
   const b = await op("steps");
-  const pick = typeof selected === "number" ? b.steps.find((s) => s.n === selected) : b.steps.find((s) => s.source === selected || String(s.n) === selected);
-  main.innerHTML = h`<div class="cols">
-    <div class="panel">
-      <h2>Sources <span class="muted small">in the order they were added</span></h2>
-      <div class="list steps" id="steps">${b.steps.map(
-        (s) => `<div data-step="${s.n}" class="${pick?.n === s.n ? "on" : ""}"><span class="muted">${s.n}.</span> ${esc(s.title)}
-          <div class="small muted">+${s.newEntities} entities, ${s.claims} claims, ${s.events} events${s.errors ? ` <span class="error">${s.errors}E</span>` : ""}${s.warnings ? ` <span class="warning">${s.warnings}W</span>` : ""}${s.attempts > 1 ? ` · ${s.attempts} tries${s.failedAttempts ? `, <span class="error">${s.failedAttempts} failed</span>` : ""}` : ""}${s.journalled ? "" : ' <span class="tag" title="Written before the journal existed, or by hand">no record</span>'}</div></div>`,
-      )}${b.steps.length ? "" : '<div class="muted">Nothing yet. Add a first source below.</div>'}</div>
+  // With nothing asked for, the last step is opened: the newest state of the build.
+  const pick = selected === undefined && !tryId ? b.steps.at(-1) : typeof selected === "number" ? b.steps.find((s) => s.n === selected) : b.steps.find((s) => s.source === selected || String(s.n) === selected);
+  const bad = b.steps.filter((s) => s.errors || s.warnings).length;
+  main.innerHTML = h`${b.loose.length ? `<div class="panel" style="margin-bottom:12px"><b class="warning">${plural(b.loose.length, "finding")} that belong to no step</b> <span class="muted small">about world.yaml, a pack, or a file outside the build</span>${b.loose.map(diag)}</div>` : ""}
+    <div class="cols build">
+    <div class="panel side">
+      <div class="row between"><h2>Steps <span class="muted small">${b.steps.length}</span></h2><button class="primary" id="add-open">Add a source</button></div>
+      <div class="small muted" style="margin-bottom:6px">One step per source, in the order they were added.${bad ? ` <label><input type="checkbox" id="only-bad" /> Only the ${bad} with errors or warnings</label>` : ""}</div>
+      <div class="list steps" id="steps"></div>
       ${b.pending.length ? `<h3>Saved, not in the world yet</h3>${b.pending.map((p) => `<div class="row small" style="margin:4px 0"><span class="mono">${esc(p.id)}</span> <span class="muted">${p.chars} bytes</span> <button data-extract="${esc(p.id)}">Extract</button>${p.failed.length ? `<a class="error" data-failed="${esc(p.failed.at(-1))}">${p.failed.length} failed ${p.failed.length > 1 ? "tries" : "try"}</a>` : ""}</div>`).join("")}` : ""}
-
-      <details${b.steps.length ? "" : " open"}><summary><b>Add a text</b></summary>
-        <div class="row" style="margin-top:8px"><input id="t-work" placeholder="work, e.g. mynovel" style="flex:1" /><input id="t-name" placeholder="part, e.g. 001" style="width:90px" /></div>
-        <textarea id="t-text" rows="5" placeholder="Paste a chapter, a story, any prose."></textarea>
-        <div class="row"><button class="primary" id="t-extract">Save and extract</button><button id="t-save">Save only</button></div>
-        <p class="small muted">Extraction is done by the ingest model (Settings) and uses tokens.</p></details>
-      <details><summary><b>Add wiki pages</b></summary>
-        <div class="row" style="margin-top:8px"><input id="titles" placeholder="Page titles, separated by ;" style="flex:1" /><button id="ingest">Ingest</button></div>
-        <div class="row"><button id="reextract">Re-extract saved pages</button></div></details>
       <div id="progress" class="small"></div>
     </div>
-    <div id="detail" class="muted">${b.steps.length ? "Pick a source to see how it was read, extracted, checked, settled and merged into the world." : "This world is empty."}</div></div>`;
+    <div id="detail"></div></div>`;
+
+  const list = { onlyBad: false, picked: pick?.n ?? null };
+  const drawList = () => {
+    const shown = b.steps.filter((s) => !list.onlyBad || s.errors || s.warnings);
+    byId("steps").innerHTML =
+      shown
+        .map(
+          (s) => `<div data-step="${s.n}" class="${list.picked === s.n ? "on" : ""}"><span class="muted">${s.n}.</span> ${esc(s.title)}
+          <div class="small muted">+${s.newEntities} entities, ${s.claims} claims, ${s.events} events${s.errors ? ` <span class="error">${plural(s.errors, "error")}</span>` : ""}${s.warnings ? ` <span class="warning">${plural(s.warnings, "warning")}</span>` : ""}${s.attempts > 1 ? ` · ${s.attempts} tries${s.failedAttempts ? `, <span class="error">${s.failedAttempts} failed</span>` : ""}` : ""}${s.journalled ? "" : ' <span class="tag" title="Written before the journal existed, or by hand">no record</span>'}</div></div>`,
+        )
+        .join("") || '<div class="muted">Nothing yet. Add a first source.</div>';
+  };
+  drawList();
 
   const progress = byId("progress");
   const report = (r) =>
@@ -273,8 +294,7 @@ views.build = async function build(selected, tryId) {
   const finish = (r) => {
     const html = report(r);
     const done = r.pages.find((p) => p.source);
-    if (done) views.build(done.source).then(() => (byId("progress").innerHTML = html));
-    else views.build().then(() => (byId("progress").innerHTML = html));
+    views.build(done?.source).then(() => (byId("progress").innerHTML = html));
     drawStats();
   };
   // A text ingest is watched live: the same five stages, filled in as the steps come.
@@ -284,7 +304,7 @@ views.build = async function build(selected, tryId) {
     const draw = () => {
       const detail = byId("detail");
       detail.className = "";
-      detail.innerHTML = `<div class="panel"><h2>Extracting ${esc(live.target)} <span class="muted small">live</span></h2>${pipelineHtml({ j: { kind: "text", steps: live.steps }, s: null, kept: false, live: true })}</div>`;
+      detail.innerHTML = `<div class="panel"><div class="small muted">Being added now</div><h2>${esc(live.target)}</h2>${pipelineHtml({ j: { kind: "text", steps: live.steps }, s: null, kept: false, live: true })}</div>`;
     };
     draw();
     stream("ingest", { kind: "text", targets: targets.join(";") }, {
@@ -300,10 +320,6 @@ views.build = async function build(selected, tryId) {
       failed: (e) => (progress.innerHTML = showError(e)),
     });
   };
-  const save = async () => {
-    const r = await op("addsource", { work: byId("t-work").value, name: byId("t-name").value, text: byId("t-text").value });
-    return r.id;
-  };
   const guard = (f) => async () => {
     try {
       await f();
@@ -311,37 +327,86 @@ views.build = async function build(selected, tryId) {
       progress.innerHTML = showError(e);
     }
   };
-  byId("t-extract").onclick = guard(async () => extract([await save()]));
-  byId("t-save").onclick = guard(async () => (await save(), views.build()));
-  const wiki = (input) =>
-    guard(async () => {
-      progress.innerHTML = "Working…";
-      finish(await op("ingest", input));
-    })();
-  byId("ingest").onclick = () => wiki({ kind: "wiki", targets: byId("titles").value.split(";").map((t) => t.trim()).filter(Boolean) });
-  byId("reextract").onclick = () => wiki({ kind: "wiki", offline: true });
+
+  // The form that adds a source. It takes the place of a step's detail.
+  const addForm = async () => {
+    const detail = byId("detail");
+    list.picked = null;
+    drawList();
+    setAddress("build");
+    detail.className = "";
+    detail.innerHTML = h`<div class="panel"><div class="small muted">It becomes step ${b.steps.length + 1}</div><h2>Add a source</h2>
+      <p class="small muted">A source is saved, extracted into a claims file, checked, its open questions are settled, and the world is updated. Each of these is shown as it happens.</p>
+      <div class="split">
+        <div class="card"><b>Add a text</b>
+          <div class="small muted">A chapter, a story, any prose. The ingest model reads it and the judge model settles what it leaves open (Settings, Models); both use tokens.</div>
+          <div class="fields"><label class="grow">Work<input id="t-work" placeholder="e.g. mynovel" /></label><label>Part<input id="t-name" placeholder="e.g. 001" style="width:90px" /></label></div>
+          <textarea id="t-text" rows="12" placeholder="Paste the text here."></textarea>
+          <div class="row"><button class="primary" id="t-extract">Save and extract</button><button id="t-save">Save only</button></div></div>
+        <div class="card"><b>Add wiki pages</b>
+          <div class="small muted">Pages are read by code, from their infobox and links. A model is asked only when a page leaves a question open.</div>
+          <div class="fields"><label class="grow">Page titles, separated by ;<input id="titles" placeholder="e.g. Diamond City; Nick Valentine" /></label></div>
+          <div class="row"><button class="primary" id="ingest">Fetch and ingest</button><button id="reextract" title="Reads the pages already saved under sources/ again, without fetching">Re-extract saved pages</button></div>
+          <div id="wanted"></div></div>
+      </div></div>`;
+    const save = async () => (await op("addsource", { work: byId("t-work").value, name: byId("t-name").value, text: byId("t-text").value })).id;
+    byId("t-extract").onclick = guard(async () => extract([await save()]));
+    byId("t-save").onclick = guard(async () => (await save(), views.build()));
+    const wiki = (input) =>
+      guard(async () => {
+        progress.innerHTML = "Working…";
+        finish(await op("ingest", input));
+      })();
+    byId("ingest").onclick = () => wiki({ kind: "wiki", targets: byId("titles").value.split(";").map((x) => x.trim()).filter(Boolean) });
+    byId("reextract").onclick = () => wiki({ kind: "wiki", offline: true });
+    try {
+      const wanted = (await op("review")).notIngested;
+      if (wanted.length) byId("wanted").innerHTML = `<div class="small muted" style="margin-top:8px">Linked from this world but not in it yet. Click one to put it on the list:</div><div class="chips">${wanted.slice(0, 40).map((w) => `<a class="tag" data-want="${esc(w.target)}">${w.links}× ${esc(w.target)}</a>`).join("")}</div>`;
+    } catch {
+      /* the list of wanted pages is a convenience; the form works without it */
+    }
+  };
+  byId("add-open").onclick = addForm;
+  if (byId("only-bad")) {
+    byId("only-bad").onchange = (ev) => {
+      list.onlyBad = ev.target.checked;
+      drawList();
+    };
+  }
+
   main.onclick = (ev) => {
-    const el = ev.target.closest?.("[data-step],[data-extract],[data-failed],[data-jump]");
+    const el = ev.target.closest?.("[data-step],[data-extract],[data-failed],[data-stage],[data-want]");
     if (!el) return;
-    if (el.dataset.jump) byId(el.dataset.jump)?.scrollIntoView({ block: "start", behavior: "smooth" });
-    else if (el.dataset.extract) extract([el.dataset.extract]);
+    if (el.dataset.stage) {
+      // The picked stage stays open while moving from step to step.
+      ui.stage = Number(el.dataset.stage);
+      for (const x of document.querySelectorAll("#detail [data-stage]")) x.classList.toggle("on", x === el);
+      for (const x of document.querySelectorAll("#detail [data-pane]")) x.classList.toggle("on", x.dataset.pane === el.dataset.stage);
+    } else if (el.dataset.want) {
+      const box = byId("titles");
+      box.value = [...box.value.split(";").map((x) => x.trim()).filter(Boolean), el.dataset.want].join("; ");
+    } else if (el.dataset.extract) extract([el.dataset.extract]);
     else if (el.dataset.failed) tryDetail(el.dataset.failed);
     else {
-      for (const d of document.querySelectorAll("#steps [data-step]")) d.classList.toggle("on", d === el);
-      stepDetail(Number(el.dataset.step));
+      list.picked = Number(el.dataset.step);
+      drawList();
+      stepDetail(list.picked);
     }
   };
   for (const d of document.querySelectorAll("#steps .on")) d.scrollIntoView({ block: "nearest" });
   if (pick) await stepDetail(pick.n, tryId);
   else if (tryId) await tryDetail(tryId);
+  else await addForm();
 };
 
-/** One source in the world: its tries, the five stages of the picked one, then the text next to what was extracted. */
+/** One step: its tries, and the five stages of the picked try, one of them open. */
 async function stepDetail(n, tryId) {
   const detail = byId("detail");
   let s;
+  let t = null;
   try {
     s = await op("step", { n });
+    if (s.source) t = await op("source", { id: s.source.id });
   } catch (e) {
     detail.innerHTML = showError(e);
     return;
@@ -351,14 +416,17 @@ async function stepDetail(n, tryId) {
   const keptId = [...tries].reverse().find((j) => !failedTry(j))?.id ?? null;
   const state = { picked: tries.some((j) => j.id === tryId) ? tryId : keptId, exchanges: new Map() };
   detail.className = "";
-  detail.innerHTML = h`<div class="panel" style="margin-bottom:16px">
-      <h2>Source ${s.n} of ${s.of}: ${esc(s.source?.title ?? s.file)} <span class="mono muted small">${esc(s.file)}</span></h2>
-      <div id="tries"></div><div id="trace"></div></div><div id="srcdetail"></div>`;
+  detail.innerHTML = h`<div class="panel">
+      <div class="row between"><div><div class="small muted">Step ${s.n} of ${s.of} · <span class="mono">${esc(s.file)}</span></div>
+        <h2>${esc(s.source?.title ?? s.file)}</h2></div>
+        <span class="seg"><button data-step="${s.n - 1}" ${s.n > 1 ? "" : "disabled"}>← Previous</button><button data-step="${s.n + 1}" ${s.n < s.of ? "" : "disabled"}>Next →</button></span></div>
+      <div id="tries"></div><div id="trace"></div></div>`;
   const draw = () => {
-    const j = tries.find((t) => t.id === state.picked) ?? null;
+    const j = tries.find((x) => x.id === state.picked) ?? null;
+    const kept = !j || j.id === keptId;
     setAddress("build", s.source?.id ?? String(n), j && j.id !== keptId ? j.id : undefined);
     byId("tries").innerHTML = triesHtml(tries, state.picked, keptId);
-    byId("trace").innerHTML = pipelineHtml({ j, s, kept: !j || j.id === keptId, x: j ? state.exchanges.get(j.id) : undefined });
+    byId("trace").innerHTML = pipelineHtml({ j, s, t, kept, x: j ? state.exchanges.get(j.id) : undefined, open: ui.stage ?? undefined });
   };
   const pickTry = (ev) => {
     const el = ev.target.closest?.("[data-try],[data-exchange]");
@@ -376,7 +444,6 @@ async function stepDetail(n, tryId) {
   byId("tries").onclick = pickTry;
   byId("trace").onclick = pickTry;
   draw();
-  if (s.source) await sourceDetail(s.source.id, byId("srcdetail"));
 }
 
 /** A try whose source has no file in the world (every try of it failed): the stages as far as they got. */
@@ -386,7 +453,7 @@ async function tryDetail(id) {
     const j = await op("journal", { id });
     setAddress("build", j.source, j.id);
     detail.className = "";
-    detail.innerHTML = `<div class="panel"><h2>${esc(j.source ?? j.id)} <span class="muted small">${esc(clock(j.at))} · not in the world</span></h2>${pipelineHtml({ j, s: null, kept: false, x: j.exchange })}</div>`;
+    detail.innerHTML = `<div class="panel"><div class="small muted">${esc(clock(j.at))} · not in the world</div><h2>${esc(j.source ?? j.id)}</h2>${pipelineHtml({ j, s: null, kept: false, x: j.exchange })}</div>`;
   } catch (e) {
     detail.innerHTML = showError(e);
   }
@@ -585,7 +652,7 @@ views.run = async function runView(savedId) {
         <button class="primary" id="r-go">Run</button><button id="r-step" title="Run one step, then wait">Step</button><button id="r-pause" disabled>Pause</button><button id="r-resume" disabled>Resume</button><button id="r-stop" disabled>Stop</button>
         <span id="status" class="muted small"></span></div>
       <div class="row small">Saved runs <select id="saved"><option value="">(pick one to look at it again)</option>${saved.map((r) => `<option value="${esc(r.id)}">${esc(r.id)} · seed ${r.seed}, ${r.steps} steps, ${esc(r.provider)}</option>`)}</select>
-        <span class="muted">With model characters each actor costs one model call per step, up to ${models.budget.maxModelCalls ?? 200} calls a run.</span></div>
+        <span class="muted">With model characters each actor costs one model call per step, up to ${models.budget.maxModelCalls ?? 200} calls a run. What a run plays by is under <a data-tab="rules">Rules</a>.</span></div>
       <div id="rerror"></div>
       <div class="split">
         <div><h3>Who holds what <span id="rwhen" class="small"></span></h3>
@@ -689,93 +756,171 @@ views.run = async function runView(savedId) {
   } else drawRun();
 };
 
-// ---- Models: bring your own host and key ----
+// ---- Settings: three pages ----
+//   Models     which model does each job in this world (kept in the world's world.yaml)
+//   Providers  the hosts and keys that answer model calls (kept on this computer, outside every world)
+//   World      what else the world's world.yaml says
 
-views.models = async function modelsView() {
+// The jobs a model does, in the order a world meets them.
+const ROLE_USE = [
+  ["ingest", "Ingest", "Reads a source text and writes its claims file. These are the largest calls: a whole chapter in, a whole file out."],
+  ["judge", "Judge", "Settles what a new source leaves open: whether a new name is an entity the world already has, and which of several stated values holds. Also judges the rules a pack leaves to a model."],
+  ["agent", "Agent", "Decides what a character does at each step of a run, when characters are decided by a model."],
+];
+
+views.models = async function modelsView(done) {
   const m = await op("models");
-  const keyState = (p) =>
-    p.keySet
-      ? `<span class="ok">Key set</span> <span class="muted small">from ${esc(p.keyFrom)}</span>`
-      : p.ready
-        ? '<span class="muted small">No key (this host needs none)</span>'
-        : `<span class="warning">No key</span>${p.env ? ` <span class="muted small">enter one here, or set ${esc(p.env)}</span>` : ""}`;
-  main.innerHTML = h`<div class="split">
-    <div class="panel"><h2>Model providers</h2>
-      <p class="small muted">A provider is a host you choose, with your key: the vendor's own API, a gateway, a tracing proxy or a local server. Settings are saved on this computer in <span class="mono">${esc(m.configFile)}</span>, readable only by you. They are never written into a world, and keys and header values are never shown again here.</p>
-      ${m.providers.map(
-        (p) => `<div class="provider" data-provider="${esc(p.id)}"><h3>${esc(p.id)} <span class="tag">${esc(p.protocol ?? "?")} protocol</span></h3>
-        <div class="small muted" style="margin-bottom:6px">Write its models as <span class="mono">${p.id === "anthropic" ? "&lt;model&gt;" : `${esc(p.id)}/&lt;model&gt;`}</span></div>
-        ${p.problem ? `<div class="error small">${esc(p.problem)}</div>` : ""}
-        <div class="row"><input id="url-${p.id}" value="${esc(p.baseUrl)}" style="flex:1" aria-label="Base URL" placeholder="Base URL" /></div>
-        <div style="margin-top:6px">${keyState(p)}</div>
-        <div class="row"><input type="password" id="key-${p.id}" placeholder="${p.keySet ? "Replace the key" : "API key"}" autocomplete="off" style="flex:1" /></div>
-        <div class="small" style="margin-top:6px">Extra headers: ${p.headers.length ? p.headers.map((name) => `<span class="tag">${esc(name)} <a href="#" data-dropheader="${esc(p.id)}" data-header="${esc(name)}" title="Remove this header">×</a></span>`).join(" ") : '<span class="muted">none</span>'}</div>
-        <div class="row"><input id="header-${p.id}" placeholder="Add a header, as  Name: value" autocomplete="off" style="flex:1" /></div>
-        <div class="row"><button class="primary" data-saveprovider="${esc(p.id)}">Save</button><button data-dropprovider="${esc(p.id)}">${p.builtIn ? "Forget saved settings" : "Remove"}</button></div></div>`,
-      )}
-      <h3>Add a provider</h3>
-      <div class="row"><input id="new-id" placeholder="Name, e.g. gateway" style="width:11em" /><select id="new-protocol" aria-label="Protocol">${m.protocols.map((x) => `<option value="${x}"${x === "openai" ? " selected" : ""}>${x} protocol</option>`)}</select></div>
-      <div class="row"><input id="new-url" placeholder="Base URL, e.g. https://example.com/v1" style="flex:1" /></div>
-      <div class="row"><input type="password" id="new-key" placeholder="API key (leave empty if the host needs none)" autocomplete="off" style="flex:1" /><button class="primary" id="new-add">Add</button></div>
-      <p class="small muted">Base URL: for the openai protocol, the address before <span class="mono">/chat/completions</span>; for the anthropic protocol, the address before <span class="mono">/v1/messages</span>. kworld shows the tokens each call used and nothing about money. To log, trace or price calls, point a provider at a gateway that does it.</p>
-      <div id="key-out" class="small"></div></div>
-    <div class="panel"><h2>Models of this world</h2>
-      <p class="small muted">Saved in this world's <span class="mono">world.yaml</span>. Write a Claude model id, or <span class="mono">&lt;provider&gt;/&lt;model&gt;</span> with one of the providers on the left.</p>
-      <table><tr><th>Used for</th><th>Model</th><th>Thinking</th><th></th><th></th></tr>${m.roles.map(
-        (r) => `<tr><td><b>${esc(r.role)}</b><div class="small muted">${{ ingest: "reading a text into claims", agent: "deciding for a character in a run", judge: "rules a model checks" }[r.role]}</div></td>
-          <td><input id="model-${r.role}" value="${esc(r.ref)}" style="width:100%" /><div class="small muted">${r.fromWorld ? `provider ${esc(r.provider)}` : "default"}</div></td>
-          <td><select id="effort-${r.role}" aria-label="Thinking effort"><option value="default">${r.role === "ingest" ? "model's default" : "low (default)"}</option>${m.efforts.map((x) => `<option value="${x}"${r.effort === x ? " selected" : ""}>${x}</option>`)}</select></td>
-          <td>${r.ready ? '<span class="ok">ready</span>' : `<span class="warning" title="${esc(r.problem ?? "")}">${r.problem ? "no such provider" : "no key"}</span>`}</td>
-          <td><button data-savemodel="${r.role}">Save</button> <button data-test="${r.role}" title="Sends one tiny request">Test</button></td></tr>`,
-      )}</table>
-      <p class="small muted">More thinking reads a text more closely and writes many more tokens: with a model that thinks a lot, most of a chapter's output is thinking.</p>
-      <div id="model-out" class="small" style="margin-top:8px"></div>
-      <h3>Characters in a run</h3>
-      <div class="row">Decided by <select id="agents-default"><option value="scripted">scripts from the packs</option><option value="model"${m.agents === "model" ? " selected" : ""}>the agent model</option></select><button id="agents-save">Save as this world's default</button></div>
-      <p class="small muted">Limit per run: ${m.budget.maxModelCalls ?? 200} model calls. Change it under <span class="mono">run.budget</span> in world.yaml.</p></div></div>`;
-  const out = (id, html) => (byId(id).innerHTML = html);
+  const ids = m.providers.map((p) => p.id);
+  // A model is written as <provider>/<model>; a bare name belongs to the provider anthropic.
+  const split = (r) => (r.problem ? { provider: r.ref.split("/")[0], name: r.ref.split("/").slice(1).join("/") } : { provider: r.provider, name: r.model });
+  const state = (r) =>
+    r.ready
+      ? '<span class="pill ok">ready</span>'
+      : r.problem
+        ? `<span class="pill bad">the provider ${esc(split(r).provider)} is not set up</span> <a data-tab="providers">Set it up</a>`
+        : `<span class="pill bad">the provider ${esc(r.provider)} has no key</span> <a data-tab="providers">Enter one</a>`;
+  const card = ([role, name, use]) => {
+    const r = m.roles.find((x) => x.role === role);
+    if (!r) return "";
+    const at = split(r);
+    return `<div class="card"><div><b>${name}</b> ${state(r)}${r.fromWorld ? "" : ' <span class="tag">kworld\'s default</span>'}</div>
+      <div class="small muted">${use}</div>
+      <div class="fields">
+        <label>Provider<select id="prov-${role}">${[...new Set([...ids, at.provider])].map((id) => `<option value="${esc(id)}"${id === at.provider ? " selected" : ""}>${esc(id)}${ids.includes(id) ? "" : " (not set up)"}</option>`).join("")}</select></label>
+        <label class="grow">Model<input id="name-${role}" value="${esc(at.name)}" placeholder="The model's id at that provider" /></label>
+        <label>Thinking<select id="effort-${role}"><option value="default">${role === "ingest" ? "the model's default" : "low (default)"}</option>${m.efforts.map((x) => `<option value="${x}"${r.effort === x ? " selected" : ""}>${x}</option>`).join("")}</select></label>
+      </div>
+      <div class="row"><button class="primary" data-savemodel="${role}">Save</button><button data-test="${role}" title="Sends one tiny request to what is typed here, saved or not">Test</button>${r.fromWorld ? `<button data-resetmodel="${role}">Back to the default</button>` : ""}<span id="out-${role}" class="small">${done === role ? '<span class="ok">Saved.</span>' : ""}</span></div></div>`;
+  };
+  main.innerHTML = h`<div class="narrow-page"><div class="panel"><h2>Models of this world</h2>
+    <p class="small muted">Three jobs in kworld are done by a language model, and each has its own model here. The choice is saved in this world's <span class="mono">world.yaml</span>. A model is reached through a <a data-tab="providers">provider</a>: your host and your key.</p>
+    ${ROLE_USE.map(card)}
+    <p class="small muted">More thinking reads a text more closely and writes many more tokens: with a model that thinks a lot, most of a chapter's output is thinking.</p></div></div>`;
+  const refOf = (role) => {
+    const provider = byId(`prov-${role}`).value;
+    const name = byId(`name-${role}`).value.trim();
+    return provider === "anthropic" ? name : `${provider}/${name}`;
+  };
   main.onclick = async (ev) => {
-    const el = ev.target.closest?.("[data-saveprovider],[data-dropprovider],[data-dropheader],[data-savemodel],[data-test],#new-add");
+    const el = ev.target.closest?.("[data-savemodel],[data-test],[data-resetmodel]");
     if (!el) return;
-    const d = el.dataset;
-    const onModels = d.test || d.savemodel;
+    const role = el.dataset.savemodel ?? el.dataset.test ?? el.dataset.resetmodel;
+    const out = (html) => (byId(`out-${role}`).innerHTML = html);
     try {
-      if (d.saveprovider) {
-        const id = d.saveprovider;
-        const key = byId(`key-${id}`).value.trim();
-        const header = byId(`header-${id}`).value.trim();
-        await op("setprovider", { id, url: byId(`url-${id}`).value, ...(key ? { key } : {}), ...(header ? { header } : {}) });
-        await views.models();
-      } else if (d.dropprovider) {
-        await op("setprovider", { id: d.dropprovider, remove: true });
-        await views.models();
-      } else if (d.dropheader) {
-        ev.preventDefault();
-        await op("setprovider", { id: d.dropheader, header: `${d.header}:` });
-        await views.models();
-      } else if (el.id === "new-add") {
-        const key = byId("new-key").value.trim();
-        await op("setprovider", { id: byId("new-id").value.trim(), protocol: byId("new-protocol").value, url: byId("new-url").value, ...(key ? { key } : {}) });
-        await views.models();
-      } else if (d.savemodel) {
-        await op("setmodel", { role: d.savemodel, model: byId(`model-${d.savemodel}`).value.trim(), effort: byId(`effort-${d.savemodel}`).value });
-        await views.models();
-      } else if (d.test) {
-        out("model-out", "Asking…");
-        // Tests what is typed in the box, saved or not.
-        const r = await op("testmodel", { role: d.test, model: byId(`model-${d.test}`).value.trim() });
-        out("model-out", `<span class="ok">${esc(r.answeredBy)} answered</span> “${esc(r.reply)}” through ${esc(r.provider)} in ${(r.ms / 1000).toFixed(1)}s, ${spendLine(r.usage)}`);
+      if (el.dataset.savemodel) {
+        await op("setmodel", { role, model: refOf(role), effort: byId(`effort-${role}`).value });
+        await views.models(role);
+      } else if (el.dataset.resetmodel) {
+        await op("setmodel", { role });
+        await views.models(role);
+      } else {
+        out("Asking…");
+        const r = await op("testmodel", { role, model: refOf(role) });
+        out(`<span class="ok">${esc(r.answeredBy)} answered</span> “${esc(r.reply)}” through ${esc(r.provider)} in ${(r.ms / 1000).toFixed(1)}s, ${spendLine(r.usage)}`);
       }
     } catch (e) {
-      out(onModels ? "model-out" : "key-out", showError(e));
+      out(`<span class="error">${esc(e.message)}</span>${e.hint ? ` <span class="muted">${esc(e.hint)}</span>` : ""}`);
     }
   };
+};
+
+views.providers = async function providersView(picked, done) {
+  const m = await op("models");
+  const adding = picked === "new";
+  const p = adding ? null : (m.providers.find((x) => x.id === picked) ?? m.providers[0]);
+  const status = (x) => (x.problem ? '<span class="error">not usable</span>' : x.keySet ? '<span class="ok">key set</span>' : x.ready ? '<span class="muted">needs no key</span>' : '<span class="warning">no key</span>');
+  const usedFor = (id) => m.roles.filter((r) => r.provider === id).map((r) => r.role);
+  const urlHint = (protocol) => (protocol === "anthropic" ? "The server's root: the address before <span class=\"mono\">/v1/messages</span>." : "The address before <span class=\"mono\">/chat/completions</span>, usually ending in <span class=\"mono\">/v1</span>.");
+  const field = (label, body, hint) => `<div class="field"><div class="field-name">${label}</div>${body}${hint ? `<div class="small muted">${hint}</div>` : ""}</div>`;
+  const form = adding
+    ? `<h2>Add a provider</h2>
+       <p class="small muted">Any host that speaks one of the two protocols: a gateway, a tracing proxy, another vendor, a server on this computer.</p>
+       ${field("Name", '<input id="p-id" placeholder="One word, e.g. gateway" />', "Lower-case letters, digits, - and _. Its models are then written as <span class=\"mono\">&lt;name&gt;/&lt;model&gt;</span>.")}
+       ${field("Protocol", `<select id="p-protocol">${m.protocols.map((x) => `<option value="${x}"${x === "openai" ? " selected" : ""}>${x}</option>`).join("")}</select>`, "openai is the chat completions API that most hosts offer; anthropic is the Messages API.")}
+       ${field("Base URL", '<input id="p-url" placeholder="https://example.com/v1" />', "For the openai protocol, the address before <span class=\"mono\">/chat/completions</span>; for the anthropic protocol, the address before <span class=\"mono\">/v1/messages</span>.")}
+       ${field("API key", '<input type="password" id="p-key" placeholder="Leave empty if the host needs none" autocomplete="off" />', "")}
+       <div class="row"><button class="primary" id="p-add">Add</button><span id="p-out" class="small"></span></div>`
+    : `<h2>${esc(p.id)} <span class="tag">${esc(p.protocol ?? "?")} protocol</span>${p.builtIn ? ' <span class="tag">comes with kworld</span>' : ""}</h2>
+       <p class="small muted">${usedFor(p.id).length ? `This world uses it for: ${esc(usedFor(p.id).join(", "))}.` : "This world does not use it."} ${p.id === "anthropic" ? "A model name without a provider in front belongs to this one." : `In world.yaml and on the command line its models are written as <span class="mono">${esc(p.id)}/&lt;model&gt;</span>.`}</p>
+       ${p.problem ? `<div class="error small">${esc(p.problem)}</div>` : ""}
+       ${field("Base URL", `<input id="p-url" value="${esc(p.baseUrl)}" />`, urlHint(p.protocol))}
+       ${field("API key", `<div class="small">${p.keySet ? `<span class="ok">A key is set</span> <span class="muted">(from ${esc(p.keyFrom)})</span>` : p.ready ? '<span class="muted">No key, and this host needs none.</span>' : `<span class="warning">No key yet.</span>${p.env ? ` <span class="muted">Enter one here, or set ${esc(p.env)} in the environment.</span>` : ""}`}</div><input type="password" id="p-key" placeholder="${p.keySet ? "Type a new key to replace it" : "Paste the key"}" autocomplete="off" />`, "A key is never shown again and never written into a world.")}
+       ${field("Extra headers", `<div class="small">${p.headers.length ? p.headers.map((name) => `<span class="tag">${esc(name)} <a data-dropheader="${esc(name)}" title="Remove this header">×</a></span>`).join(" ") : '<span class="muted">None.</span>'}</div><input id="p-header" placeholder="Add one, as  Name: value" autocomplete="off" />`, "Sent with every request: a gateway token, a tracing id. Only the names are shown.")}
+       <div class="row"><button class="primary" id="p-save">Save</button><button id="p-drop">${p.builtIn ? "Forget what is saved" : "Remove this provider"}</button><span id="p-out" class="small">${done ? '<span class="ok">Saved.</span>' : ""}</span></div>`;
+  main.innerHTML = h`<div class="cols">
+    <div class="panel side"><h2>Providers</h2>
+      <p class="small muted">A provider is a host that answers model calls with your key. Kept on this computer in <span class="mono">${esc(m.configFile)}</span>, readable only by you, outside every world.</p>
+      <div class="list" id="provs">${m.providers.map((x) => `<div data-prov="${esc(x.id)}" class="${p?.id === x.id ? "on" : ""}"><b>${esc(x.id)}</b> <span class="tag">${esc(x.protocol ?? "?")}</span><div class="small">${status(x)}${usedFor(x.id).length ? ` <span class="muted">· used for ${esc(usedFor(x.id).join(", "))}</span>` : ""}</div></div>`)}
+        <div data-prov="new" class="${adding ? "on" : ""}">+ Add a provider</div></div>
+      <p class="small muted">kworld shows the tokens each call used and nothing about money. To log, trace or price calls, point a provider at a gateway that does it.</p></div>
+    <div class="panel form">${form}</div></div>`;
+  setAddress("providers", adding ? "new" : p?.id);
+  const fail = (e) => (byId("p-out").innerHTML = `<span class="error">${esc(e.message)}</span>${e.hint ? ` <span class="muted">${esc(e.hint)}</span>` : ""}`);
+  const act = (f) => async (ev) => {
+    try {
+      await f(ev);
+    } catch (e) {
+      fail(e);
+    }
+  };
+  if (adding) {
+    byId("p-add").onclick = act(async () => {
+      const id = byId("p-id").value.trim();
+      const key = byId("p-key").value.trim();
+      await op("setprovider", { id, protocol: byId("p-protocol").value, url: byId("p-url").value, ...(key ? { key } : {}) });
+      await views.providers(id, true);
+    });
+  } else {
+    byId("p-save").onclick = act(async () => {
+      const key = byId("p-key").value.trim();
+      const header = byId("p-header").value.trim();
+      await op("setprovider", { id: p.id, url: byId("p-url").value, ...(key ? { key } : {}), ...(header ? { header } : {}) });
+      await views.providers(p.id, true);
+    });
+    byId("p-drop").onclick = act(async () => {
+      await op("setprovider", { id: p.id, remove: true });
+      await views.providers(p.builtIn ? p.id : undefined);
+    });
+  }
+  main.onclick = act(async (ev) => {
+    const el = ev.target.closest?.("[data-prov],[data-dropheader]");
+    if (!el) return;
+    if (el.dataset.prov) await views.providers(el.dataset.prov);
+    else {
+      await op("setprovider", { id: p.id, header: `${el.dataset.dropheader}:` });
+      await views.providers(p.id, true);
+    }
+  });
+};
+
+views.worldsettings = async function worldSettings(done) {
+  const [o, m] = await Promise.all([op("overview"), op("models")]);
+  const row = (name, value) => `<tr><th>${name}</th><td>${value}</td></tr>`;
+  const none = '<span class="muted">not set</span>';
+  const limits = Object.entries(m.budget).map(([k, v]) => `${esc(k)} ${esc(v)}`);
+  main.innerHTML = h`<div class="narrow-page"><div class="panel"><h2>This world <span class="muted small">what its world.yaml says</span></h2>
+    <p class="small muted">Read from <span class="mono">world.yaml</span> in the world's directory. Edit that file to change a line that has no control here. What the packs define is under <a data-tab="rules">Rules</a>.</p>
+    <table class="facts">
+      ${row("Name", esc(o.name))}${row("Id", `<span class="mono">${esc(o.id)}</span>`)}${row("Summary", o.summary ? esc(o.summary) : none)}
+      ${row("Language", o.language ? esc(o.language) : none)}${row("Licence of the data", o.license ? esc(o.license) : none)}
+      ${row("Packs", o.packs.map((p) => `<span class="mono">${esc(p)}</span>`).join(", ") || none)}
+      ${row("Trusted to run code", o.trust.map((p) => `<span class="mono">${esc(p)}</span>`).join(", ") || '<span class="muted">no local pack</span>')}
+      ${row("Calendars", `${o.calendars.map((c) => `<span class="mono">${esc(c)}</span>`).join(", ") || none}${o.display ? ` <span class="small muted">dates are shown in ${esc(o.display)}</span>` : ""}`)}
+      ${row("Source ranking", o.ranking.length ? o.ranking.map((s) => `<span class="mono">${esc(s)}</span>`).join(" › ") : '<span class="muted">sources rank the same</span>')}
+    </table>
+    <h3>When the world runs</h3>
+    <table class="facts">
+      ${row("Starts at", o.run.start ? esc(o.run.start) : none)}${row("One step is", o.run.step ? `${esc(o.run.step)} units of the time axis` : none)}
+      ${row("Script for characters", o.run.policy ? `<span class="mono">${esc(o.run.policy)}</span>` : none)}
+      ${row("Limits", limits.length ? limits.join(", ") : `<span class="muted">kworld's defaults: at most ${m.budget.maxModelCalls ?? 200} model calls a run</span>`)}
+      ${row("Characters are decided by", `<span class="row" style="margin:0"><select id="agents-default"><option value="scripted">the script from the packs</option><option value="model"${m.agents === "model" ? " selected" : ""}>the agent model</option></select><button id="agents-save">Save</button><span id="agents-out" class="small">${done ? '<span class="ok">Saved.</span>' : ""}</span></span>`)}
+    </table></div></div>`;
   byId("agents-save").onclick = async () => {
     try {
       await op("setagents", { provider: byId("agents-default").value });
-      out("model-out", "Saved.");
+      await views.worldsettings(true);
     } catch (e) {
-      out("model-out", showError(e));
+      byId("agents-out").innerHTML = `<span class="error">${esc(e.message)}</span>`;
     }
   };
 };

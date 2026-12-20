@@ -98,7 +98,8 @@ Looked at and not adopted for v1: RDF, OWL and SHACL; CIDOC-CRM and GOLEM; a JSO
 
 - HTTP API for queries, operations and an event stream.
 - A web console, plain in looks, that is a lab for the whole toolkit and not only a viewer. Everything it does is an operation that the CLI and the API also have:
-  - the first page is the world itself, drawn as a graph; the pages are grouped as World, Build, Run and Settings;
+  - the first page is the world itself, drawn as a graph, with a time bar that moves it to any moment of the timeline; the pages are grouped as World, Build, Rules, Run and Settings;
+  - the rules of a world are shown in layers: kworld itself, each pack, the world's own settings;
   - start from an empty world and add sources one at a time; each source is shown as five stages (source, extract, check, resolve, update) with every model call, every try, every question that was settled, and what the source changed in the world;
   - a journal in the world records these steps; full model input and output stay out of git;
   - bring your own model host and key: any number of providers (name, protocol, base URL, key, headers) live outside worlds; models and thinking effort are chosen per role;
