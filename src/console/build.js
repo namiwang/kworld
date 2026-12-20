@@ -111,14 +111,15 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
       ${told(c, i)}</div>`,
   );
   const who = j?.kind === "wiki" ? "by code, from the page's infobox and links" : j?.kind === "manual" ? `outside kworld, by ${esc(j.by ?? "someone")}` : j?.by ? `by ${esc(j.by)}` : "";
-  const usage = j?.model?.calls ? [`${j.model.calls} model call${j.model.calls > 1 ? "s" : ""}`, spendLine(j.model), secs(calls.reduce((t, c) => t + (c.ms ?? 0), 0))].filter(Boolean).join(", ") : "";
+  // A wiki page is extracted by code: the model calls of its entry are the judge's, shown under Resolve.
+  const usage = j?.model?.calls && j.kind !== "wiki" ? [`${j.model.calls} model call${j.model.calls > 1 ? "s" : ""}`, spendLine(j.model), secs(calls.reduce((t, c) => t + (c.ms ?? 0), 0))].filter(Boolean).join(", ") : "";
   const extracted = steps.find((st) => st.step === "extract");
   out.push(
     stage(
       2,
       "Extract",
       !j ? "none" : failed && !rejected ? "bad" : calls.length || extracted ? "ok" : live ? "wait" : "none",
-      !j ? "no record" : failed && !rejected ? "failed" : j.model?.calls ? plural(j.model.calls, "model call") : j.kind === "wiki" ? "by code" : j.kind === "manual" ? "outside kworld" : calls.length ? plural(calls.length, "call") : live ? "working…" : "done",
+      !j ? "no record" : failed && !rejected ? "failed" : j.kind === "wiki" ? "by code" : j.model?.calls ? plural(j.model.calls, "model call") : j.kind === "manual" ? "outside kworld" : calls.length ? plural(calls.length, "call") : live ? "working…" : "done",
       j ? [who, usage].filter(Boolean).join(" · ") || (live ? "waiting for the model…" : "") : `no record${src?.wasAttributedTo ? `; the file says it was made by ${esc(src.wasAttributedTo)}` : ""}`,
       (j
         ? `${note("prepare") ? `<div class="small muted">Given to the model: the extraction instructions, this world's vocabulary, and ${esc(note("prepare"))}.</div>` : ""}

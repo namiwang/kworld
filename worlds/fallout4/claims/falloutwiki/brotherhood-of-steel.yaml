@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4735218"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-14
+  generatedAt: 2026-12-21
 entities:
   - key: Brotherhood of Steel
     id: brotherhood-of-steel
@@ -42,24 +42,28 @@ claims:
     qualifiers: &a1
       note: "2161"
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: Rachael (Fallout)
     soft: true
     qualifiers: *a1
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: Jonathan (Elder)
     soft: true
     qualifiers: *a1
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: Mary (Lost Hills)
     soft: true
     qualifiers: *a1
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: Roger Maxson
@@ -67,18 +71,7 @@ claims:
     qualifiers: &a2
       note: c. 2082—2135
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
-  - subject: Brotherhood of Steel
-    prop: leader
-    ref: Timeline (2050-2099)
-    soft: true
-    qualifiers: *a2
-    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
-  - subject: Brotherhood of Steel
-    prop: leader
-    ref: Timeline (2100-2149)
-    soft: true
-    qualifiers: *a2
-    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: Maxson II
@@ -86,12 +79,7 @@ claims:
     qualifiers: &a3
       note: 2135—2155
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
-  - subject: Brotherhood of Steel
-    prop: leader
-    ref: Timeline (2150-2199)
-    soft: true
-    qualifiers: *a3
-    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: John Maxson
@@ -99,12 +87,7 @@ claims:
     qualifiers: &a4
       note: 2159—?
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
-  - subject: Brotherhood of Steel
-    prop: leader
-    ref: Timeline (2150-2199)
-    soft: true
-    qualifiers: *a4
-    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: Owyn Lyons
@@ -112,6 +95,7 @@ claims:
     qualifiers:
       note: 2255—2278
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: Sarah Lyons
@@ -119,18 +103,13 @@ claims:
     qualifiers:
       note: "2278"
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
+    rank: deprecated
   - subject: Brotherhood of Steel
     prop: leader
     ref: Arthur Maxson
     soft: true
     qualifiers: &a5
       note: 2283-
-    quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
-  - subject: Brotherhood of Steel
-    prop: leader
-    ref: Timeline (2250-2300)
-    soft: true
-    qualifiers: *a5
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
   - subject: Brotherhood of Steel
     prop: headquarters

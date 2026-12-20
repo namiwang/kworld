@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4748678"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-14
+  generatedAt: 2026-12-21
 entities:
   - key: The Railroad
     id: the-railroad
@@ -40,6 +40,7 @@ claims:
     qualifiers:
       note: ?-2266
     quote: "[[Agamemnon]] (?-2266)<br />[[Wyatt]] (2266 - 2273)<br />[[Pinky Thompson]] (2273 - 2277)<br />[[Desdemona]] {{Icon|FO4}"
+    rank: deprecated
   - subject: The Railroad
     prop: leader
     ref: Wyatt

@@ -44,6 +44,7 @@ State that can change (`office`, `holder`, `location`, `allegiance`, `leader`, `
 ```
 
 - `value` for text, numbers and true/false; `ref` for another entity.
+- A claim has only the keys shown here. When the vocabulary says a property takes a qualifier, it goes under `qualifiers`: `{ subject: 曹洪, prop: relative, ref: 曹操, qualifiers: { kind: 族弟 } }`.
 - `quote` is a short run of characters copied exactly from the chapter. The checker searches the text for it. Keep it under about 30 characters and do not join pieces that are apart in the text.
 
 ### Events

@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4762897"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-14
+  generatedAt: 2026-12-21
 entities:
   - key: Commonwealth Minutemen
     id: commonwealth-minutemen
@@ -35,6 +35,7 @@ claims:
     qualifiers:
       note: "2240"
     quote: "[[McGann|General McGann]] (2240)<br />[[Joe Becker|General Joe Becker]] (2282)<br />[[Sole Survivor]] (2287, optional)"
+    rank: deprecated
   - subject: Commonwealth Minutemen
     prop: leader
     ref: Joe Becker
@@ -42,6 +43,7 @@ claims:
     qualifiers:
       note: "2282"
     quote: "[[McGann|General McGann]] (2240)<br />[[Joe Becker|General Joe Becker]] (2282)<br />[[Sole Survivor]] (2287, optional)"
+    rank: deprecated
   - subject: Commonwealth Minutemen
     prop: leader
     ref: Sole Survivor

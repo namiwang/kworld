@@ -52,7 +52,7 @@ bun src/cli.ts run --world worlds/sanguo --agents model --steps 5  # a model dec
 | World | Built from | How it was ingested |
 |---|---|---|
 | `worlds/sanguo` | 三国演义, chapters 1 to 10 (public-domain text from Wikisource) | By a model through `kworld ingest text`, one chapter at a time (kimi-for-coding at low effort). Every call is in the world's journal. |
-| `worlds/fallout4` | 53 pages of the Fallout wiki (CC BY-SA 3.0) | By code: infoboxes and links, mapped in `worlds/fallout4/ingest.yaml`. Its eight conflicts were settled by `kworld resolve`. |
+| `worlds/fallout4` | 53 pages of the Fallout wiki (CC BY-SA 3.0) | By code, one page at a time: infoboxes and links, mapped in `worlds/fallout4/ingest.yaml`. The eleven questions the pages raised were settled by the judge model (kimi-for-coding). |
 
 Each world also has one hand-written file, `claims/authored/setup.yaml`, with what its sources do not say and a run needs: which places are next to each other and how strong each side is. Both worlds are test data and are rebuilt freely.
 
@@ -153,9 +153,9 @@ Add `?world=<name>` to pick a world. The server listens on this machine only, an
 Not there yet:
 
 - **There are no automated tests.** Changes are checked by running the CLI and the console against the two example worlds.
-- **Real model calls have been tried on one OpenAI-compatible provider only**: text ingest of the ten chapters, the settling of eleven questions, and 40 model-decided turns of a run. The Anthropic protocol has never reached a real server. Since those calls, the request settings, the ingest prompt and the repair rounds were simplified, and the new form has run only against a stand-in model.
+- **Real model calls have been tried on one OpenAI-compatible provider only**: text ingest of the ten chapters, the settling of a few dozen questions, and 40 model-decided turns of a run. The Anthropic protocol has never reached a real server, and model-decided turns have not been run again since the model client was simplified.
 - With model characters most actors choose the same safe action every step.
-- Settling has been measured on eleven questions. How often the judge model is wrong over a long novel is not known, and nothing catches two records of one event, a contradiction across different properties, or a name that matched the wrong entity.
+- Settling has been tried on a few dozen questions and never scored. How often the judge model is wrong over a long novel is not known, and nothing catches two records of one event, a contradiction across different properties, or a name that matched the wrong entity.
 - The story world covers 10 of 120 chapters, and the novel gives almost no dates after chapter 4, so later events are placed by story order only.
 - A run cannot be continued after the server stops.
 - Everything in the "Later" part of the roadmap.
