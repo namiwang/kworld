@@ -4,10 +4,11 @@
 // naming notes and the names already known. Its reply is a claims file. The file is
 // checked like any other; what the checker finds goes back to the model for a
 // corrected file, a limited number of times, and the reply that checked best is
-// kept. A file without errors then has its open questions settled (resolve.ts):
-// close names, and properties that now have several values. Every step is journalled.
+// kept. If that one still has errors, the try fails and the world stays as it was.
+// Otherwise its open questions are settled (resolve.ts): close names, and properties
+// that now have several values. Every step is journalled, a failed try too.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { isMap, parseDocument } from "yaml";
 import { sourceReport, type SourceReport } from "../core/check.ts";
@@ -197,6 +198,9 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const first = userPrompt(before, at, text, title);
   say("prepare", true, `${before.entities.size} names already known, with the current state of those the text names; model ${model}${effort ? `, ${effort} effort` : ""}`);
   const raw = { system, effort: effort ?? null, exchanges };
+  let answeredBy = model;
+  /** Journals a try that put nothing into the world. */
+  const failed = () => appendJournal(worldDir, { op: "ingest", kind: "text", source: at.id, file: at.claimsPath, by: answeredBy, steps, model: { ...llm.spend }, note: "failed" }, raw);
 
   // Ask, write the reply as the claims file, check it. What the checker finds goes back to the model, `repairs`
   // times at most, and the reply that checked best is the one that stays.
@@ -208,7 +212,6 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const repairs = opts.repairs ?? 2;
   let best: Round | undefined;
   let onDisk = "";
-  let answeredBy = model;
   let prompt = first;
   for (let round = 0; ; round++) {
     const call: ModelCall = { step: round ? "repair" : "extract", model, prompt };
@@ -225,7 +228,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
         break;
       }
       say("failed", false, call.error);
-      appendJournal(worldDir, { op: "ingest", kind: "text", source: at.id, file: at.claimsPath, by: answeredBy, steps, model: { ...llm.spend }, note: "failed" }, raw);
+      failed();
       throw e instanceof KworldError ? Object.assign(e, { model: { ...llm.spend } }) : e;
     }
     answeredBy = reply.model;
@@ -268,21 +271,25 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
       `Reply with the complete corrected file in one \`\`\`yaml block.${now.report.errors ? "" : " It has no errors: these are warnings. Correct what the text supports, as each fix suggests, and change nothing else."}`,
     ].join("\n");
   }
+  const attempts = exchanges.length;
+  // A file with errors does not enter the world: what was there before the try is put back.
+  if (best.report.errors) {
+    if (previous === null) rmSync(claimsAbs, { force: true });
+    else writeFileSync(claimsAbs, previous);
+    say("reject", false, `the best of ${attempts} replies still has ${best.report.errors} errors: nothing was added to the world`);
+    failed();
+    throw Object.assign(new KworldError("ingest.invalid", `the file ${answeredBy} wrote for ${at.id} still has ${best.report.errors} errors after ${attempts} replies`, "Nothing was added to the world. The replies are in the journal; try again, with more --repairs or another model"), { model: { ...llm.spend } });
+  }
   if (onDisk !== best.file) {
     writeFileSync(claimsAbs, best.file);
-    say("check", !best.report.errors, `an earlier reply checked better and is the one kept: ${best.report.note}`);
+    say("check", true, `an earlier reply checked better and is the one kept: ${best.report.note}`);
   }
 
-  // A file with errors is not settled: its names and values are not reliable yet.
   let report = best.report;
-  let resolved: Decision[] = [];
-  const attempts = exchanges.length;
-  if (!report.errors) {
-    const settled = await resolveSources(worldDir, [at.id], llm, { fresh: true, onStep: (s) => (steps.push(s), opts.onStep?.(s)) });
-    resolved = settled.decisions;
-    exchanges.push(...settled.calls);
-    if (settled.changed.length) report = sourceReport(await World.load(worldDir), at.id, at.claimsPath);
-  }
+  const settled = await resolveSources(worldDir, [at.id], llm, { fresh: true, onStep: (s) => (steps.push(s), opts.onStep?.(s)) });
+  const resolved = settled.decisions;
+  exchanges.push(...settled.calls);
+  if (settled.changed.length) report = sourceReport(await World.load(worldDir), at.id, at.claimsPath);
 
   appendJournal(
     worldDir,

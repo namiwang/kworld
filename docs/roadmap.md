@@ -57,7 +57,7 @@ Looked at and not adopted for v1: Markdown files with front matter and `[[links]
 
 ### Checker
 
-- Every change is a changeset: a claims file, or an outcome of a run. A run's changes are checked, then committed or rejected with diagnostics.
+- Every change is a changeset: a claims file, or an outcome of a run. What kworld itself produces from a model or a run (a text ingest, an outcome of a run) is checked, then committed or rejected with diagnostics.
 - Rules are declarative (schema level) or TypeScript code.
 - Packs add schema, calendars, constraints, actions, resolvers, processes and agent policies. A later pack overrides an earlier one by id.
 - `kworld.common` holds common-sense rules. Each rule can be switched off or tuned per world.

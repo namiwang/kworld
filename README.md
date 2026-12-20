@@ -97,7 +97,7 @@ On load, kworld matches names across files, puts all events on one timeline and 
 
 ## Ingest
 
-- **Text** (`kworld ingest text <work>/<name>`): one model call reads the text and replies with a claims file. The model gets the format and rules in `skills/ingest-chapter/format.md`, the world's vocabulary, the names already known and the current state of those the text names. The reply is checked like any claims file; what the checker finds goes back to the model, twice at most (`--repairs`), and the reply that checked best is kept.
+- **Text** (`kworld ingest text <work>/<name>`): one model call reads the text and replies with a claims file. The model gets the format and rules in `skills/ingest-chapter/format.md`, the world's vocabulary, the names already known and the current state of those the text names. The reply is checked like any claims file; what the checker finds goes back to the model, twice at most (`--repairs`), and the reply that checked best is kept. If that one still has errors, the try fails and the world stays as it was; the replies are in the journal.
 - **Wiki** (`kworld ingest wiki <titles>`): code reads the infobox and links; no model.
 - **By an agent**: the skills in `skills/` let an agent do the same with its own model and the CLI.
 

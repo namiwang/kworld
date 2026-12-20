@@ -74,6 +74,8 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
   const { calls, other } = callsOf(steps);
   const note = (name) => other.find((o) => o.step === name)?.note;
   const failed = j ? failedTry(j) : false;
+  // Every call was answered, but the best reply still had errors: the file was not let into the world.
+  const rejected = note("reject");
   const out = [];
 
   // 1 Source
@@ -115,8 +117,8 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
     stage(
       2,
       "Extract",
-      !j ? "none" : failed ? "bad" : calls.length || extracted ? "ok" : live ? "wait" : "none",
-      !j ? "no record" : failed ? "failed" : j.model?.calls ? plural(j.model.calls, "model call") : j.kind === "wiki" ? "by code" : j.kind === "manual" ? "outside kworld" : calls.length ? plural(calls.length, "call") : live ? "working…" : "done",
+      !j ? "none" : failed && !rejected ? "bad" : calls.length || extracted ? "ok" : live ? "wait" : "none",
+      !j ? "no record" : failed && !rejected ? "failed" : j.model?.calls ? plural(j.model.calls, "model call") : j.kind === "wiki" ? "by code" : j.kind === "manual" ? "outside kworld" : calls.length ? plural(calls.length, "call") : live ? "working…" : "done",
       j ? [who, usage].filter(Boolean).join(" · ") || (live ? "waiting for the model…" : "") : `no record${src?.wasAttributedTo ? `; the file says it was made by ${esc(src.wasAttributedTo)}` : ""}`,
       (j
         ? `${note("prepare") ? `<div class="small muted">Given to the model: the extraction instructions, this world's vocabulary, and ${esc(note("prepare"))}.</div>` : ""}
@@ -149,7 +151,7 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
       ),
     );
   } else {
-    out.push(stage(3, "Check", lastCheck ? (lastCheck.ok ? "ok" : "bad") : live ? "wait" : "none", lastCheck ? (lastCheck.ok ? "passed" : "errors") : failed ? "not reached" : live ? "waiting" : "no record", lastCheck ? esc(lastCheck.note) : failed ? "not reached" : live ? "waiting" : "no record", ""));
+    out.push(stage(3, "Check", lastCheck ? (lastCheck.ok ? "ok" : "bad") : live ? "wait" : "none", lastCheck ? (lastCheck.ok ? "passed" : "errors") : failed ? "not reached" : live ? "waiting" : "no record", lastCheck ? esc(rejected ?? lastCheck.note) : failed ? "not reached" : live ? "waiting" : "no record", ""));
   }
 
   // 4 Resolve
@@ -490,7 +492,7 @@ views.activity = async function activity() {
               (j) => `<tr><td class="small mono">${esc(clock(j.at))}</td><td>${esc(what[j.op] ?? j.op)}${j.kind ? ` <span class="tag">${esc(j.kind)}</span>` : ""}</td>
               <td>${j.source ? (j.op === "ingest" || j.op === "resolve" ? `<a data-open="${esc(j.source)}" data-id="${esc(j.id)}" class="mono small">${esc(j.source)}</a>` : `<span class="mono small">${esc(j.source)}</span>`) : ""}</td>
               <td class="small">${esc(j.by ?? "")}</td>
-              <td class="small">${j.op === "resolve" ? decided(j) || `<span class="muted">${esc((j.steps ?? []).at(-1)?.note ?? "")}</span>` : j.op !== "ingest" ? `<span class="muted">${esc(j.note ?? "")}</span>` : failedTry(j) ? `<span class="error">failed</span> <span class="muted">${esc((j.steps ?? []).find((s) => s.step === "failed")?.note ?? "")}</span>` : j.result ? `${j.result.entities} names, ${j.result.claims} claims, ${j.result.events} events${j.result.errors ? `, <span class="error">${j.result.errors} errors</span>` : ""}${j.result.warnings ? `, <span class="warning">${j.result.warnings} warnings</span>` : ""}${decided(j) ? `; ${decided(j)}` : ""}${j.note ? ` <span class="muted">${esc(j.note)}</span>` : ""}` : ""}</td>
+              <td class="small">${j.op === "resolve" ? decided(j) || `<span class="muted">${esc((j.steps ?? []).at(-1)?.note ?? "")}</span>` : j.op !== "ingest" ? `<span class="muted">${esc(j.note ?? "")}</span>` : failedTry(j) ? `<span class="error">failed</span> <span class="muted">${esc((j.steps ?? []).find((s) => s.step === "failed" || s.step === "reject")?.note ?? "")}</span>` : j.result ? `${j.result.entities} names, ${j.result.claims} claims, ${j.result.events} events${j.result.errors ? `, <span class="error">${j.result.errors} errors</span>` : ""}${j.result.warnings ? `, <span class="warning">${j.result.warnings} warnings</span>` : ""}${decided(j) ? `; ${decided(j)}` : ""}${j.note ? ` <span class="muted">${esc(j.note)}</span>` : ""}` : ""}</td>
               <td class="small muted">${j.model?.calls ? `${j.model.calls} call${j.model.calls > 1 ? "s" : ""}, ${spendLine(j.model)}` : ""}</td><td class="small muted">${took(j)}</td></tr>`,
             )
             .join("")}</table>`
