@@ -121,11 +121,21 @@ for (const [name, entity, source] of [
     api.setTime(1);
     await new Promise((r) => setTimeout(r, 200));
     expect(element("twhen").textContent).toContain("after event 1 of");
+    // Under the bar: the timeline as a list, and the event that happened last told in full.
+    expect(element("timebar").innerHTML).toContain('data-at="1"');
+    expect(element("timebar").innerHTML).not.toContain("undefined");
+    expect(element("tnow").innerHTML).toContain("Event 1 of");
+    expect(element("tnow").innerHTML).toContain("What changed");
+    expect(element("tnow").innerHTML).not.toContain("undefined");
     expect(element("detail").innerHTML).toContain("after event 1 of");
     expect(element("eview").innerHTML).not.toContain("undefined");
     api.setTime(null);
     await new Promise((r) => setTimeout(r, 200));
     expect(element("twhen").textContent).toContain("latest state");
+    api.setTime(0);
+    expect(element("tnow").innerHTML).toContain("Nothing has happened yet");
+    api.setTime(null);
+    await new Promise((r) => setTimeout(r, 200));
     // One entity, in each of its three views.
     await api.views.world(entity);
     expect(element("eview").innerHTML).toContain('class="infobox"');

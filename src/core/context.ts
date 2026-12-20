@@ -52,10 +52,14 @@ export interface EventView {
   inferred?: boolean;
   participants: { id: string; name: string; role?: string }[];
   place?: { id: string; name: string };
+  /** The entity the event is about, when it names one that is not a participant. */
+  about?: { id: string; name: string };
   source: string;
   status: string;
   quote?: string;
   effects: string[];
+  /** The same effects in parts, for a page that links the entities: what the event set, added or ended. */
+  changes: { subject: string; name: string; prop: string; op: "set" | "add" | "end"; value?: unknown; text?: string }[];
 }
 
 export function viewEvent(world: World, e: WorldEvent): EventView {
@@ -71,10 +75,12 @@ export function viewEvent(world: World, e: WorldEvent): EventView {
     inferred: e.time.inferred,
     participants: e.participants.map((p) => ({ id: p.id, name: name(p.id), role: p.role })),
     place: e.place ? { id: e.place, name: name(e.place) } : undefined,
+    about: e.about ? { id: e.about, name: name(e.about) } : undefined,
     source: e.source,
     status: e.status,
     quote: e.quote?.exact,
     effects: e.effects.map((fx) => `${name(fx.subject)}.${fx.prop} ${fx.op === "end" ? "ends" : `${fx.op === "add" ? "+=" : "="} ${fx.value === undefined ? "" : showValue(world, fx.value)}`}`),
+    changes: e.effects.map((fx) => ({ subject: fx.subject, name: name(fx.subject), prop: fx.prop, op: fx.op, ...(fx.op === "end" || fx.value === undefined ? {} : { value: fx.value, text: showValue(world, fx.value) }) })),
   };
 }
 

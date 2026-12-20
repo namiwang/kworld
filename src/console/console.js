@@ -230,7 +230,39 @@ function momentText() {
   return `after event ${ui.at} of ${n}, ${e.date}${e.inferred ? " (about)" : ""}`;
 }
 
-/** The parts of the time bar that change with the moment: the ticks, the cursor and the two lines of text. */
+/** Runs of events that carry the same date, in timeline order: [{ from, to, date }] with `to` not included. */
+function dateRuns(events) {
+  const runs = [];
+  events.forEach((e, i) => {
+    if (i && events[i - 1].date === e.date) runs.at(-1).to = i + 1;
+    else runs.push({ from: i, to: i + 1, date: e.date });
+  });
+  return runs;
+}
+
+/** The entities an event involves: who took part, whom it is about, where it was, and whose facts it changed. */
+const touchedBy = (e) => new Set(e ? [...e.participants.map((p) => p.id), ...(e.about ? [e.about.id] : []), ...(e.place ? [e.place.id] : []), ...e.changes.flatMap((c) => [c.subject, ...(c.value?.ref ? [c.value.ref] : [])])] : []);
+
+/** One event told in full: what it was, who and where, what it changed in the world, and where it is from. */
+function eventCardHtml(e, k, n, next) {
+  const after = next
+    ? `<div class="small tb-next"><span class="muted">Next:</span> <a data-at="${k + 1}" title="Go to just after this event">${esc(next.title)}</a> <span class="muted">${esc(next.date)}${next.inferred ? " (about)" : ""}</span></div>`
+    : '<div class="small muted tb-next">This is the last event of the timeline.</div>';
+  if (!e) return `<div class="small muted">Before event 1 of ${n}</div><div class="tb-title">Nothing has happened yet</div><p class="muted">The world as its sources describe it before the timeline starts.</p>${after}`;
+  const change = (c) => `<div>${entityLink(c.subject, c.name)} <span class="muted">${esc(label(c.prop))}</span> ${c.op === "end" ? '<span class="tag">ends</span>' : `${c.op === "add" ? "+" : "→"} ${c.value?.ref ? entityLink(c.value.ref, c.text) : esc(c.text ?? "")}`}</div>`;
+  return h`<div class="small muted">Event ${k} of ${n} · ${esc(e.date)}${e.inferred ? " (about)" : ""} <span class="tag">${esc(e.type)}</span></div>
+    <div class="tb-title">${ui.linkify(e.title)}</div>
+    ${e.summary ? `<p>${ui.linkify(e.summary)}</p>` : ""}
+    <table class="tb-facts">
+      ${e.about ? `<tr><th>About</th><td>${entityLink(e.about.id, e.about.name)}</td></tr>` : ""}
+      ${e.participants.length || !e.about ? `<tr><th>Who</th><td>${e.participants.length ? e.participants.map((p) => `${entityLink(p.id, p.name)}${p.role ? ` <span class="muted small">${esc(p.role)}</span>` : ""}`).join(", ") : '<span class="muted">nobody named</span>'}</td></tr>` : ""}
+      ${e.place ? `<tr><th>Where</th><td>${entityLink(e.place.id, e.place.name)}</td></tr>` : ""}
+      <tr><th>What changed</th><td>${e.changes.length ? e.changes.map(change).join("") : '<span class="muted">no stated fact of the world changes with this event</span>'}</td></tr>
+      <tr><th>Source</th><td>${sourceLink(e.source)}${e.quote ? ` <span class="muted small">“${esc(e.quote)}”</span>` : ""}</td></tr>
+    </table>${after}`;
+}
+
+/** The parts of the time bar that change with the moment: the marks, the cursor, the list and the event told in full. */
 function updateTimebar() {
   const events = ui.events;
   const n = events.length;
@@ -238,12 +270,23 @@ function updateTimebar() {
   if (!n || !ticks) return;
   const at = ui.at ?? n;
   const x = (k) => ((k / n) * 1000).toFixed(1);
+  // Every other run of events with one date gets a band, so that it shows which events share a date.
+  // The cursor stands on the event that happened last.
   ticks.innerHTML = `<svg viewBox="0 0 1000 30" preserveAspectRatio="none" role="img" aria-label="Events of the timeline">
+    ${ui.runs.map((r, i) => (i % 2 ? `<rect class="band" x="${x(r.from)}" y="0" width="${x(r.to - r.from)}" height="30" />` : "")).join("")}
     ${events.map((e, i) => `<line class="${i < at ? "past" : ""}${ui.marks.has(e.id) ? " mine" : ""}" x1="${x(i + 0.5)}" x2="${x(i + 0.5)}" y1="${ui.marks.has(e.id) ? 2 : 11}" y2="30" />`).join("")}
-    <line class="cursor" x1="${x(at)}" x2="${x(at)}" y1="0" y2="30" /></svg>`;
+    <line class="cursor" x1="${x(Math.max(at - 0.5, 0))}" x2="${x(Math.max(at - 0.5, 0))}" y1="0" y2="30" /></svg>`;
   document.getElementById("twhen").textContent = momentText();
-  const line = (label, e) => `<div><span class="muted">${label}</span> ${e ? `${ui.linkify(e.title)} <span class="muted">${esc(e.date)}${e.inferred ? " (about)" : ""}</span>` : '<span class="muted">nothing</span>'}</div>`;
-  document.getElementById("tnow").innerHTML = line("Just happened:", events[at - 1]) + line("Next:", events[at]);
+  for (const row of document.querySelectorAll("#tlist [data-at]")) {
+    const k = Number(row.dataset.at);
+    row.classList.toggle("past", k < at);
+    row.classList.toggle("now", k === at);
+  }
+  // Keep the event that happened last in the middle of the list.
+  const list = document.getElementById("tlist");
+  const now = list.querySelector?.(".now");
+  if (now) list.scrollTop = now.offsetTop - (list.clientHeight - now.offsetHeight) / 2;
+  document.getElementById("tnow").innerHTML = eventCardHtml(events[at - 1], at, n, events[at]);
 }
 
 /** Draws the time bar and wires it. Called when the page opens and when another entity is picked. */
@@ -256,39 +299,67 @@ function drawTimebar() {
     bar.innerHTML = '<span class="muted">This world has no events yet, so there is one moment only.</span>';
     return;
   }
+  ui.runs = dateRuns(events);
   // A date label where the date changes, left out when it would run into the one before it.
   const labels = [];
   let lastAt = -100;
-  events.forEach((e, i) => {
-    const pos = (i / n) * 100;
-    if ((i && events[i - 1].date === e.date) || pos - lastAt < 10 || pos > 90) return;
+  for (const r of ui.runs) {
+    const pos = (r.from / n) * 100;
+    if (pos - lastAt < 10 || pos > 90) continue;
     lastAt = pos;
-    labels.push(`<span style="left:${pos.toFixed(1)}%">${esc(e.date.length > 14 ? `${e.date.slice(0, 13)}…` : e.date)}</span>`);
-  });
+    labels.push(`<span style="left:${pos.toFixed(1)}%">${esc(r.date.length > 14 ? `${r.date.slice(0, 13)}…` : r.date)}</span>`);
+  }
+  // The timeline as a list, each event with its date; a line is drawn where the date changes. A row leads to
+  // the moment just after its event.
+  const rows = ui.runs.flatMap((r) => events.slice(r.from, r.to).map((e, j) => `<div class="tb-row${j ? "" : " first"}${ui.marks.has(e.id) ? " mine" : ""}" data-at="${e.order + 1}" title="${esc(`${e.date}${e.inferred ? " (about)" : ""}${r.to - r.from > 1 ? `, one of ${r.to - r.from} events with this date` : ""}: ${e.title}`)}"><span class="tb-n">${e.order + 1}</span><span class="tb-d">${esc(e.date)}</span><span class="tb-t">${esc(e.title)}</span><span class="tag">${esc(e.type)}</span></div>`));
   const who = ui.marks.size ? ui.entityName : null;
   bar.innerHTML = h`<div class="row tb-head"><b>Time</b>
       <span class="seg" id="tsteps"><button data-t="first" title="Before the first event">⏮</button><button data-t="back" title="One event back (left arrow)">◀</button><button data-t="on" title="One event on (right arrow)">▶</button><button data-t="last" title="The latest state">⏭</button></span>
       <span id="twhen"></span>
-      ${who ? `<span class="seg" id="tmine" title="The tall marks are the events ${esc(who)} takes part in"><button data-t="mine-back">◀ ${esc(who)}'s events</button><button data-t="mine-on">▶</button></span>` : ""}
+      ${who ? `<span class="seg" id="tmine" title="The tall marks, and the green numbers in the list, are the events ${esc(who)} takes part in"><button data-t="mine-back">◀ ${esc(who)}'s events</button><button data-t="mine-on">▶</button></span>` : ""}
       <span class="tb-go"><input id="tdate" placeholder="Go to a date, e.g. ${esc(events[Math.floor(n / 2)].dateText ?? events[Math.floor(n / 2)].date)}" /><button id="tgo">Go</button></span></div>
-    <div class="tstrip" id="tstrip" title="Click or drag to pick a moment"><div class="tlabels">${labels}</div><div id="tticks"></div></div>
-    <div class="small tb-now" id="tnow"></div>`;
+    <div class="tstrip" id="tstrip"><div class="tlabels">${labels}</div><div id="tticks"></div><div class="ttip" id="ttip" hidden></div></div>
+    <div class="tb-body">
+      <div class="tb-list" id="tlist"><div class="tb-row" data-at="0"><span class="tb-n">0</span><span class="tb-t">Before the first event</span></div>${rows}</div>
+      <div class="tb-event" id="tnow"></div></div>`;
   updateTimebar();
   const strip = document.getElementById("tstrip");
-  const pickAt = (ev) => {
+  const tip = document.getElementById("ttip");
+  // The event whose mark is under the pointer.
+  const under = (ev) => {
     const r = strip.getBoundingClientRect();
-    setTime(Math.round(((ev.clientX - r.left) / r.width) * n));
+    return { i: Math.floor(((ev.clientX - r.left) / r.width) * n), x: ev.clientX - r.left, width: r.width };
   };
+  // A click on a mark shows the world just after that event; left of the first mark is before any event.
+  const pickAt = (ev) => {
+    const { i } = under(ev);
+    setTime(i < 0 ? 0 : Math.min(i, n - 1) + 1);
+  };
+  const showTip = (ev) => {
+    const { i, x, width } = under(ev);
+    const e = events[Math.min(Math.max(i, 0), n - 1)];
+    tip.textContent = `${e.order + 1} · ${e.date}${e.inferred ? " (about)" : ""} · ${e.title}`;
+    tip.hidden = false;
+    const half = tip.offsetWidth / 2;
+    tip.style.left = `${Math.min(Math.max(x, half), width - half)}px`;
+  };
+  let down = false;
   strip.onpointerdown = (ev) => {
+    down = true;
     strip.setPointerCapture?.(ev.pointerId);
     pickAt(ev);
-    strip.onpointermove = pickAt;
   };
-  strip.onpointerup = () => (strip.onpointermove = null);
+  strip.onpointermove = (ev) => {
+    if (down) pickAt(ev);
+    showTip(ev);
+  };
+  strip.onpointerup = () => (down = false);
   strip.onpointercancel = strip.onpointerup;
+  strip.onpointerleave = () => (tip.hidden = true);
   bar.onclick = (ev) => {
-    const b = ev.target.closest?.("[data-t]");
-    if (b) stepTime(b.dataset.t);
+    const b = ev.target.closest?.("[data-t],[data-at]");
+    if (b?.dataset.t) stepTime(b.dataset.t);
+    else if (b) setTime(Number(b.dataset.at));
   };
   const go = async () => {
     const text = document.getElementById("tdate").value.trim();
@@ -330,7 +401,7 @@ function stepTime(how) {
 // ---- entities: three views of the same card ----
 
 // What the entity pane remembers while the page is open.
-const ui = { view: "wiki", depth: 1, together: false, hidden: new Set(), linkify: (text) => esc(text), at: null, events: [], marks: new Set(), entity: null, entityName: "", seq: 0, timer: null, stage: null };
+const ui = { view: "wiki", depth: 1, together: false, hidden: new Set(), linkify: (text) => esc(text), at: null, events: [], runs: [], marks: new Set(), entity: null, entityName: "", seq: 0, timer: null, stage: null };
 
 const label = (prop) => prop.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
 
@@ -482,7 +553,7 @@ function layoutGraph(nodes, links, center) {
 }
 
 /** Builds the SVG for a graph returned by the `graph` operation, leaving out the edge kinds in `hidden`. */
-function graphSvg(g, hidden) {
+function graphSvg(g, hidden, touched = new Set()) {
   // One line per pair of entities, however many claims join them.
   const pairs = new Map();
   for (const e of g.edges) {
@@ -519,7 +590,7 @@ function graphSvg(g, hidden) {
   });
   const marks = nodes.map((n, i) => {
     const r = radius(n);
-    return `<g class="gn k${kindOf(n.type)}${n.id === g.center ? " center" : ""}" data-entity="${esc(n.id)}"><title>${esc(`${n.name} · ${n.type} · linked to ${n.degree}`)}</title>
+    return `<g class="gn k${kindOf(n.type)}${n.id === g.center ? " center" : ""}${touched.has(n.id) ? " touched" : ""}" data-entity="${esc(n.id)}"><title>${esc(`${n.name} · ${n.type} · linked to ${n.degree}`)}</title>
       ${shape(kindOf(n.type), pos[i].x, pos[i].y, r)}<text x="${pos[i].x.toFixed(1)}" y="${(pos[i].y + r * 1.15).toFixed(1)}" dy="1.1em">${esc(n.name)}</text></g>`;
   });
   const xs = pos.map((p) => p.x);
@@ -531,7 +602,7 @@ function graphSvg(g, hidden) {
   const svg = `<svg id="gsvg" class="${list.length > 45 ? "dense" : ""}" viewBox="${box.map((v) => v.toFixed(0)).join(" ")}" data-box="${box.map((v) => v.toFixed(0)).join(" ")}" role="img" aria-label="Relation graph">
     <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" /></marker></defs>
     ${edges.join("")}${marks.join("")}</svg>`;
-  return { svg, nodes: nodes.length, pairs: list.length };
+  return { svg, nodes: nodes.length, pairs: list.length, touched: nodes.filter((n) => touched.has(n.id)).length };
 }
 
 /** Fills `target` with the graph around `id` (or of the whole world) and its controls. */
@@ -549,7 +620,8 @@ async function graphPanel(target, id) {
   const props = groupBy(g.edges, (e) => e.prop).map(([prop, es]) => [prop, es.length]).sort((a, b) => b[1] - a[1]);
   const kinds = [...new Set(g.nodes.map((n) => kindOf(n.type)))].sort();
   const draw = () => {
-    const out = graphSvg(g, ui.hidden);
+    // The entities of the event that happened last get a ring.
+    const out = graphSvg(g, ui.hidden, touchedBy(ui.events[(ui.at ?? ui.events.length) - 1]));
     target.innerHTML = h`<div class="row">
         ${id ? `Steps <span class="seg" id="gdepth">${[1, 2, 3].map((d) => `<button data-depth="${d}" class="${d === ui.depth ? "on" : ""}">${d}</button>`).join("")}</span>` : ""}
         <label><input type="checkbox" id="gtogether" ${ui.together ? "checked" : ""} /> Also link those who share events</label>
@@ -558,6 +630,7 @@ async function graphPanel(target, id) {
       <div class="row small" id="gprops">Relations: ${props.map(([prop, n]) => `<button class="chip${ui.hidden.has(prop) ? " off" : ""}" data-gprop="${esc(prop)}">${esc(prop === TOGETHER ? "shared events" : label(prop))} <span class="muted">${n}</span></button>`)}</div>
       <div class="graph">${out.svg}</div>
       <div class="row small legend">${kinds.map((k) => `<span><svg class="gn k${k}" viewBox="-10 -10 20 20" width="14" height="14">${shape(k, 0, 0, 7)}</svg> ${esc(KINDS[k] ?? "Other")}</span>`)}
+        ${out.touched ? '<span><svg class="gn touched" viewBox="-10 -10 20 20" width="14" height="14"><circle r="6" /></svg> in the event that happened last</span>' : ""}
         <span><svg viewBox="0 0 30 10" width="30" height="10" class="ge"><line x1="0" y1="5" x2="30" y2="5" /></svg> stated relation</span>
         <span><svg viewBox="0 0 30 10" width="30" height="10" class="ge soft"><line x1="0" y1="5" x2="30" y2="5" /></svg> shared events only</span></div>`;
     wire();

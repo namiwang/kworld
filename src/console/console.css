@@ -214,20 +214,43 @@ details > summary { cursor: pointer; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 4px 0; align-items: center; }
 a.tag:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
-/* The time bar of the World page: one mark per event, a cursor at the moment shown. */
+/* The time bar of the World page: one mark per event, the timeline as a list, and the last event told in full. */
 .timebar { margin-bottom: 12px; padding: 10px 12px; }
 .tb-head { margin-bottom: 6px; }
 .tb-go { margin-left: auto; display: inline-flex; gap: 6px; }
 .tstrip { position: relative; cursor: pointer; touch-action: none; user-select: none; padding-top: 16px; }
 .tlabels { position: absolute; top: 0; left: 0; right: 0; height: 16px; font-size: 11px; color: var(--muted); pointer-events: none; }
 .tlabels span { position: absolute; white-space: nowrap; border-left: 1px solid var(--muted); padding-left: 3px; line-height: 16px; }
+.ttip { position: absolute; top: -10px; transform: translateX(-50%); z-index: 3; pointer-events: none; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 22px; padding: 0 8px; border-radius: 4px; background: var(--text); color: var(--bg); }
 #tticks svg { display: block; width: 100%; height: 34px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+#tticks rect.band { fill: var(--muted); opacity: 0.13; }
 #tticks line { stroke: var(--muted); opacity: 0.4; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #tticks line.past { stroke: var(--accent); opacity: 0.9; }
 #tticks line.mine { stroke-width: 3px; opacity: 1; }
-#tticks line.cursor { stroke: var(--text); stroke-width: 2px; opacity: 1; }
-.tb-now { margin-top: 6px; }
-.tb-now div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tticks line.cursor { stroke: var(--text); stroke-width: 3px; opacity: 1; }
+.tb-body { display: grid; grid-template-columns: minmax(260px, 2fr) 3fr; gap: 12px; margin-top: 8px; }
+@media (max-width: 900px) { .tb-body { grid-template-columns: 1fr; } }
+.tb-list, .tb-event { height: 204px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.tb-list { position: relative; background: var(--bg); font-size: 13px; }
+.tb-row { display: flex; gap: 8px; align-items: baseline; padding: 2px 8px 2px 5px; cursor: pointer; border-left: 3px solid transparent; color: var(--muted); }
+.tb-row.past, .tb-row.now { color: var(--text); }
+.tb-row.now { background: var(--panel); border-left-color: var(--accent); font-weight: 600; }
+.tb-row:hover { color: var(--accent); }
+.tb-n { flex: none; width: 2.6em; text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.tb-row.mine .tb-n { color: var(--accent); font-weight: 700; }
+.tb-row.first { border-top: 1px solid var(--line); }
+.tb-d { flex: none; width: 8.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 400; color: var(--muted); opacity: 0.55; }
+.tb-row.first .tb-d { opacity: 1; }
+.tb-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-row .tag { flex: none; font-weight: 400; }
+.tb-event { padding: 8px 12px; }
+.tb-title { font-size: 16px; font-weight: 600; margin: 1px 0 4px; }
+.tb-event p { margin: 0 0 6px; }
+.tb-facts th { width: 100px; white-space: nowrap; font-weight: 500; color: var(--muted); }
+.tb-facts td, .tb-facts th { border-bottom: none; padding: 1px 12px 1px 0; }
+.tb-next { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.gn.touched circle, .gn.touched polygon { stroke: var(--s3); stroke-width: calc(3.5px * var(--z, 1)); }
+.legend .gn.touched circle { fill: none; stroke-width: 3px; }
 
 /* Rules: sections of one layer. */
 .layers div { padding: 6px 8px; }
