@@ -2,325 +2,282 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/007
   kind: chapter
-  title: 第七回 袁绍磐河战公孙 孙坚跨江击刘表
+  title: "第七回 袁绍磐河战公孙 孙坚跨江击刘表"
   work: sanguoyanyi
   position: 7
   text: sources/sanguoyanyi/007.txt
-  wasAttributedTo: kimi-for-coding (model), skill ingest-chapter
+  wasAttributedTo: "kimi-for-coding (model), skill ingest-chapter"
+  generatedAt: "2026-12-20"
   wasGeneratedBy: kworld ingest text
-  generatedAt: 2026-12-20
-
 entities:
-  - { key: 孙坚, type: Person, names: [ 文台 ], summary: 江东将领，为报刘表阻路之仇而跨江攻荆州，后在岘山中伏身亡。 }
-  - { key: 程普, type: Person, names: [], summary: 孙坚部将，参与突围、攻刘表及击杀吕公。 }
-  - { key: 黄盖, type: Person, names: [], summary: 孙坚部将，负责筹备战船，后在襄阳之战中生擒黄祖。 }
-  - { key: 韩当, type: Person, names: [], summary: 孙坚部将，阵斩张虎，并曾劝孙坚因帅旗折断而班师。 }
-  - { key: 刘表, type: Person, names: [ 景升 ], summary: 镇守荆州的汉室宗亲，与孙坚交战并收葬其尸首。 }
-  - { key: 袁绍, type: Person, names: [ 本初 ], summary: 东汉将领，用逢纪之计夺取冀州，后与公孙瓒交战。 }
-  - { key: 逢纪, type: Person, names: [], summary: 袁绍谋士，献计借公孙瓒起兵之机夺取冀州。 }
-  - { key: 公孙瓒, type: Person, names: [], summary: 北平太守，与袁绍争冀州而交战，兵败后靠赵云、刘备等解围。 }
-  - { key: 韩馥, type: Person, names: [], summary: 原冀州牧，请袁绍共治州事而失去权力，后投奔张邈。 }
-  - { key: 荀谌, type: Person, names: [], summary: 韩馥谋士，劝韩馥请袁绍同治冀州。 }
-  - { key: 辛评, type: Person, names: [], summary: 韩馥谋士，参与商议如何应对公孙瓒。 }
-  - { key: 关纯, type: Person, names: [], summary: 韩馥别驾，奉命请袁绍，后与耿武伏于城外刺杀袁绍而被文丑砍死。 }
-  - { key: 耿武, type: Person, names: [], summary: 韩馥长史，谏阻委任袁绍未果，后与关纯刺杀袁绍而被颜良斩死。 }
-  - { key: 颜良, type: Person, names: [], summary: 袁绍部将，斩死耿武，并在磐河之战中率军射住公孙瓒左右两军。 }
-  - { key: 文丑, type: Person, names: [], summary: 袁绍部将，砍死关纯，在磐河与公孙瓒交锋时追逐公孙瓒。 }
-  - { key: 田丰, type: Person, names: [], summary: 袁绍属下，被分掌冀州州事，曾在赵云冲至时劝袁绍躲避。 }
-  - { key: 沮授, type: Person, names: [], summary: 袁绍属下，与田丰、许攸、逢纪分掌冀州州事。 }
-  - { key: 许攸, type: Person, names: [], summary: 袁绍属下，与田丰、沮授、逢纪分掌冀州州事。 }
-  - { key: 张邈, type: Person, names: [], summary: 陈留太守，韩馥失势后投奔于他。 }
-  - { key: 公孙越, type: Person, names: [], summary: 公孙瓒之弟，奉命向袁绍求分冀州，归途中被射死。 }
-  - { key: 赵云, type: Person, names: [ 子龙 ], summary: 常山真定人，字子龙，救公孙瓒后投奔其麾下，后斩杀麹义。 }
-  - { key: 麹义, type: Person, names: [], summary: 袁绍部将，在磐河之战中斩严纲，随后被赵云刺死。 }
-  - { key: 严纲, type: Person, names: [], summary: 公孙瓒部将，任先锋进攻麹义，被麹义斩于马下。 }
-  - { key: 刘备, type: Person, names: [ 玄德 ], summary: 与关羽、张飞赴磐河助公孙瓒击退袁绍，后被荐为平原相。 }
-  - { key: 关羽, type: Person, names: [ 云长 ], summary: 刘备义弟，随刘备、张飞赴磐河助战。 }
-  - { key: 张飞, type: Person, names: [ 翼德 ], summary: 刘备义弟，随刘备、关羽赴磐河助战。 }
-  - { key: 董卓, type: Person, names: [ 仲颖 ], summary: 在长安专权，听从李儒之议，遣使以天子诏和解袁绍、公孙瓒。 }
-  - { key: 李儒, type: Person, names: [], summary: 董卓谋士，建议假天子之诏和解袁绍与公孙瓒。 }
-  - { key: 马日䃅, type: Person, names: [], summary: 东汉太傅，与赵岐奉命赍诏前往河北和解袁绍、公孙瓒。 }
-  - { key: 赵岐, type: Person, names: [], summary: 东汉太仆，与马日䃅奉命赍诏前往河北和解袁绍、公孙瓒。 }
-  - { key: 袁术, type: Person, names: [], summary: 袁绍之弟，驻南阳，因索马、借粮未果而与袁绍、刘表不睦。 }
-  - { key: 黄祖, type: Person, names: [], summary: 刘表部将，在樊城、襄阳一线抵御孙坚，曾被黄盖生擒，后获释。 }
-  - { key: 蒯良, type: Person, names: [ 子柔 ], summary: 刘表谋士，主张深沟高垒避战，并为刘表谋划突围求援。 }
-  - { key: 蔡瑁, type: Person, names: [], summary: 刘表后妻之兄，请军出战孙坚，在岘山布阵而败，逃回襄阳。 }
-  - { key: 蒯越, type: Person, names: [], summary: 刘表属下，孙坚死后与黄祖、蔡瑁分头出城进攻江东军。 }
+  - { key: 孙坚, type: Person, names: [ 文台 ], summary: 江东诸军之主，本回跨江进攻刘表，后在岘山中伏身死。 }
+  - { key: 程普, type: Person, names: [], summary: 孙坚麾下将领，随军脱围并参加对刘表的作战。 }
+  - { key: 黄盖, type: Person, names: [], summary: 孙坚麾下将领，本回生擒黄祖。 }
+  - { key: 韩当, type: Person, names: [], summary: 孙坚麾下将领，本回斩杀张虎。 }
+  - { key: 刘表, type: Person, names: [ 景升 ], summary: 荆州之主，孙坚本回进攻的主要敌手。 }
+  - { key: 江东, type: Place, names: [], summary: 孙坚的根据地。 }
+  - { key: 袁绍, type: Person, names: [ 本初 ], summary: 在磐河、界桥一带与公孙瓒交战的诸侯。 }
+  - { key: 河内, type: Place, names: [], summary: 袁绍本回屯兵缺少粮草之地。 }
+  - { key: 韩馥, type: Person, names: [], summary: 原冀州牧，将冀州让给袁绍后投奔张邈。 }
+  - { key: 冀州, type: Place, names: [], summary: 本回由韩馥让与袁绍控制。 }
+  - { key: 逢纪, type: Person, names: [], summary: 袁绍谋士，献计暗诱公孙瓒取冀州。 }
+  - { key: 公孙瓒, type: Person, names: [], summary: 号白马将军，因冀州及公孙越之死与袁绍交战。 }
+  - { key: 荀谌, type: Person, names: [], summary: 韩馥麾下谋士，劝韩馥请袁绍同治州事。 }
+  - { key: 辛评, type: Person, names: [], summary: 韩馥麾下的谋士。 }
+  - { key: 关纯, type: Person, names: [], summary: 韩馥别驾，奉命请袁绍，后试图刺杀袁绍被杀。 }
+  - { key: 耿武, type: Person, names: [], summary: 韩馥长史，力谏不可让州事于袁绍，后刺杀袁绍被杀。 }
+  - { key: 颜良, type: Person, names: [], summary: 袁绍麾下将领，本回斩杀耿武。 }
+  - { key: 文丑, type: Person, names: [], summary: 袁绍麾下将领，本回击杀关纯并在界桥作战。 }
+  - { key: 田丰, type: Person, names: [], summary: 袁绍麾下谋士，参与冀州事务并在界桥之战中随军。 }
+  - { key: 沮授, type: Person, names: [], summary: 袁绍麾下谋士，参与分掌冀州事务。 }
+  - { key: 许攸, type: Person, names: [], summary: 袁绍麾下谋士，参与分掌冀州事务。 }
+  - { key: 张邈, type: Person, names: [], summary: 陈留太守，韩馥败后前往投奔。 }
+  - { key: 陈留, type: Place, names: [], summary: 张邈任太守之地，韩馥最后投奔此处。 }
+  - { key: 公孙越, type: Person, names: [], summary: 公孙瓒之弟，奉命向袁绍索要冀州土地，归途中被射死。 }
+  - { key: 磐河, type: Place, names: [], summary: 袁绍与公孙瓒初次会战之地。 }
+  - { key: 赵云, type: Person, names: [ 子龙 ], summary: 常山真定人，字子龙，本回救援公孙瓒并加入其麾下。 }
+  - { key: 真定, type: Place, names: [], summary: 赵云的籍贯，属常山。 }
+  - { key: 界桥, type: Place, names: [], summary: 袁绍与公孙瓒第二次大会战之地。 }
+  - { key: 严纲, type: Person, names: [], summary: 公孙瓒麾下大将，任先锋，被麹义斩杀。 }
+  - { key: 麹义, type: Person, names: [], summary: 袁绍麾下将领，以弓手伏击严纲，后被赵云刺死。 }
+  - { key: 刘备, type: Person, names: [ 玄德 ], summary: 应公孙瓒之难前来助战，本回再被表荐为平原相。 }
+  - { key: 关羽, type: Person, names: [ 云长 ], summary: 随刘备前来援助公孙瓒。 }
+  - { key: 张飞, type: Person, names: [ 翼德 ], summary: 随刘备前来援助公孙瓒。 }
+  - { key: 董卓, type: Person, names: [ 仲颖 ], summary: 在长安听李儒建议，下诏和解袁绍与公孙瓒。 }
+  - { key: 李儒, type: Person, names: [], summary: 劝董卓以天子之诏和解袁绍与公孙瓒。 }
+  - { key: 马日䃅, type: Person, names: [], summary: 太傅，奉命与赵岐携诏和解袁绍、公孙瓒。 }
+  - { key: 赵岐, type: Person, names: [], summary: 太仆，奉命与马日䃅携诏前往河北宣谕。 }
+  - { key: 长安, type: Place, names: [], summary: 董卓所在之地，并是马日䃅、赵岐复命之处。 }
+  - { key: 袁术, type: Person, names: [], summary: 在南阳求马、借粮不成，遂离间袁绍与公孙瓒并唆使孙坚伐刘表。 }
+  - { key: 南阳, type: Place, names: [], summary: 袁术本回所在之地。 }
+  - { key: 孙策, type: Person, names: [ 伯符 ], summary: 孙坚长子孙策，字伯符，随父出征并在阵前射杀陈生。 }
+  - { key: 孙权, type: Person, names: [ 仲谋 ], summary: 孙坚次子，字仲谋。 }
   - { key: 吴夫人, type: Person, names: [], summary: 孙坚之妻，生孙策、孙权、孙翊、孙匡四子。 }
-  - { key: 孙策, type: Person, names: [ 伯符 ], summary: 孙坚长子，随父出征，阵前射死陈生，孙坚死后主持江东军。 }
-  - { key: 孙权, type: Person, names: [ 仲谋 ], summary: 孙坚次子，吴夫人所生。 }
-  - { key: 孙翊, type: Person, names: [ 叔弼 ], summary: 孙坚第三子，吴夫人所生。 }
-  - { key: 孙匡, type: Person, names: [ 季佐 ], summary: 孙坚第四子，吴夫人所生。 }
-  - { key: 孙朗, type: Person, names: [ 早安 ], summary: 吴夫人之妹所生，孙坚之子。 }
-  - { key: 孙仁, type: Person, names: [], summary: 吴夫人之妹所生，孙坚之女。 }
-  - { key: 孙韶, type: Person, names: [ 公礼 ], summary: 孙坚从俞氏处过房之子。 }
-  - { key: 孙静, type: Person, names: [ 幼台 ], summary: 孙坚之弟，在孙坚出征前引诸子谏阻，劝其勿因小恨兴重兵。 }
-  - { key: 俞氏, type: Person, names: [], summary: 其子孙韶被孙坚过房收养。 }
-  - { key: 张虎, type: Person, names: [], summary: 江夏将领，随黄祖出战，被韩当一刀削去半个脑袋而死。 }
-  - { key: 陈生, type: Person, names: [], summary: 襄阳将领，随黄祖出战，被孙策射中面门落马而死。 }
-  - { key: 吕公, type: Person, names: [], summary: 刘表部健将，奉命突围求援并设伏，在岘山射死孙坚，后被程普刺死。 }
-  - { key: 桓楷, type: Person, names: [], summary: 孙策军吏，与刘表有旧，奉命入城求和，以黄祖换回孙坚尸首。 }
-
-  - { key: 汉室, type: Organization, names: [], summary: 汉朝皇室，黄祖以此斥责孙坚侵犯汉室宗亲境界。 }
-
-  - { key: 江东, type: Place, names: [], summary: 孙坚引兵败兵返回之地。 }
-  - { key: 河内, type: Place, names: [], summary: 袁绍屯兵之地。 }
-  - { key: 冀州, type: Place, names: [], summary: 原由韩馥治理，后被袁绍夺取。 }
-  - { key: 陈留, type: Place, names: [], summary: 张邈任太守之地，韩馥失势后前往投奔。 }
-  - { key: 磐河, type: Place, names: [], summary: 袁绍与公孙瓒两军会战之地。 }
-  - { key: 界桥, type: Place, names: [], summary: 磐河之战中袁绍军追杀公孙瓒军之地。 }
-  - { key: 真定, type: Place, names: [], summary: 常山郡所属之地，赵云籍贯。 }
-  - { key: 长安, type: Place, names: [], summary: 董卓所在之地，磐河之战的消息由此报知董卓。 }
-  - { key: 南阳, type: Place, names: [], summary: 袁术驻扎之地。 }
-  - { key: 荆州, type: Place, names: [], summary: 刘表所治之地，袁术曾遣使向刘表借粮。 }
-  - { key: 江夏, type: Place, names: [], summary: 黄祖所领江夏兵的来源之地。 }
-  - { key: 樊城, type: Place, names: [], summary: 孙坚渡江进攻之地，黄祖兵败后弃城退入邓城。 }
-  - { key: 邓城, type: Place, names: [], summary: 黄祖在樊城兵败后退守之地。 }
-  - { key: 汉水, type: Place, names: [], summary: 孙坚追杀黄祖败军所至之地。 }
-  - { key: 襄阳, type: Place, names: [], summary: 刘表驻守之城，孙坚随后分兵四面围攻。 }
-  - { key: 岘山, type: Place, names: [], summary: 蔡瑁布阵及吕公设伏之地，孙坚在此中伏身亡。 }
-
+  - { key: 孙翊, type: Person, names: [ 叔弼 ], summary: 孙坚第三子，字叔弼。 }
+  - { key: 孙匡, type: Person, names: [ 季佐 ], summary: 孙坚第四子，字季佐。 }
+  - { key: 孙朗, type: Person, names: [ 早安 ], summary: 孙坚之子，字早安。 }
+  - { key: 孙仁, type: Person, names: [], summary: 孙坚之女。 }
+  - { key: 孙韶, type: Person, names: [ 公礼 ], summary: 孙坚从俞氏过房的儿子，字公礼。 }
+  - { key: 孙静, type: Person, names: [ 幼台 ], summary: 孙坚之弟，字幼台，孙坚出征前曾率诸子进谏。 }
+  - { key: 樊城, type: Place, names: [], summary: 孙坚军登岸进攻、黄祖弃守之地。 }
+  - { key: 邓城, type: Place, names: [], summary: 黄祖失守樊城后退守之地。 }
+  - { key: 汉水, type: Place, names: [], summary: 孙坚军追击黄祖至江边之处。 }
+  - { key: 张虎, type: Person, names: [], summary: 江夏人，黄祖麾下将领，被韩当斩杀。 }
+  - { key: 陈生, type: Person, names: [], summary: 襄阳人，黄祖麾下将领，被孙策射死。 }
+  - { key: 蔡瑁, type: Person, names: [], summary: 刘表后妻之兄，出城与孙坚作战失败，逃回襄阳。 }
+  - { key: 襄阳, type: Place, names: [], summary: 刘表所在之地，本回被孙坚分兵四面围住攻打。 }
+  - { key: 蒯良, type: Person, names: [ 子柔 ], summary: 刘表谋士，主张避孙坚锋芒并设伏接应吕公。 }
+  - { key: 岘山, type: Place, names: [], summary: 吕公设伏之地，孙坚在此中石箭身死。 }
+  - { key: 吕公, type: Person, names: [], summary: 刘表麾下健将，奉蒯良之计突围设伏，致孙坚死亡，后被程普刺死。 }
+  - { key: 黄祖, type: Person, names: [], summary: 刘表麾下将领，本回被孙坚军击败，后遭黄盖生擒。 }
+  - { key: 蒯越, type: Person, names: [], summary: 刘表麾下将领，孙坚死后与黄祖、蔡瑁分头出城反击。 }
+  - { key: 桓楷, type: Person, names: [], summary: 孙坚军吏，因与刘表有旧，入城商议以黄祖换孙坚尸首。 }
 claims:
-  - { subject: 赵云, prop: courtesyName, value: 子龙, quote: 姓赵，名云，字子龙 }
   - { subject: 赵云, prop: nativePlace, ref: 真定, quote: 某乃常山真定人也 }
-  - { subject: 赵云, prop: description, value: 身长八尺，浓眉大眼，阔面重颐，威风凛凛, quote: 身长八尺，浓眉大眼，阔面重颐 }
-  - { subject: 公孙瓒, prop: title, value: 白马将军, quote: 号为“白马将军” }
-  - { subject: 公孙瓒, prop: sibling, ref: 公孙越, quote: 遣弟公孙越来见绍 }
-  - { subject: 袁绍, prop: sibling, ref: 袁术, quote: 自此，兄弟不睦 }
+  - { subject: 赵云, prop: courtesyName, value: 子龙, quote: 姓赵，名云，字子龙 }
+  - { subject: 公孙越, prop: sibling, ref: 公孙瓒, quote: 遣弟公孙越来见绍 }
   - { subject: 袁术, prop: sibling, ref: 袁绍, quote: 自此，兄弟不睦 }
-  - { subject: 刘表, prop: relative, ref: 蔡瑁, quote: 此人是刘表后妻之兄也 }
-  - { subject: 孙坚, prop: spouse, ref: 吴夫人, quote: 孙坚有四子，皆吴夫人所生 }
-  - { subject: 孙策, prop: courtesyName, value: 伯符, quote: 长子名策，字伯符 }
   - { subject: 孙策, prop: parent, ref: 孙坚, quote: 长子名策，字伯符 }
-  - { subject: 孙权, prop: courtesyName, value: 仲谋, quote: 次子名权，字仲谋 }
+  - { subject: 孙策, prop: parent, ref: 吴夫人, quote: 皆吴夫人所生 }
+  - { subject: 孙策, prop: courtesyName, value: 伯符, quote: 长子名策，字伯符 }
   - { subject: 孙权, prop: parent, ref: 孙坚, quote: 次子名权，字仲谋 }
-  - { subject: 孙翊, prop: courtesyName, value: 叔弼, quote: 三子名翊，字叔弼 }
+  - { subject: 孙权, prop: parent, ref: 吴夫人, quote: 皆吴夫人所生 }
+  - { subject: 孙权, prop: courtesyName, value: 仲谋, quote: 次子名权，字仲谋 }
   - { subject: 孙翊, prop: parent, ref: 孙坚, quote: 三子名翊，字叔弼 }
-  - { subject: 孙匡, prop: courtesyName, value: 季佐, quote: 四子名匡，字季佐 }
+  - { subject: 孙翊, prop: parent, ref: 吴夫人, quote: 皆吴夫人所生 }
+  - { subject: 孙翊, prop: courtesyName, value: 叔弼, quote: 三子名翊，字叔弼 }
   - { subject: 孙匡, prop: parent, ref: 孙坚, quote: 四子名匡，字季佐 }
-  - { subject: 孙朗, prop: courtesyName, value: 早安, quote: 子名朗，字早安 }
+  - { subject: 孙匡, prop: parent, ref: 吴夫人, quote: 皆吴夫人所生 }
+  - { subject: 孙匡, prop: courtesyName, value: 季佐, quote: 四子名匡，字季佐 }
+  - { subject: 吴夫人, prop: spouse, ref: 孙坚, quote: 皆吴夫人所生 }
   - { subject: 孙朗, prop: parent, ref: 孙坚, quote: 子名朗，字早安 }
-  - { subject: 孙仁, prop: parent, ref: 孙坚, quote: 女名仁 }
-  - { subject: 孙仁, prop: gender, value: 女, quote: 女名仁 }
-  - { subject: 孙韶, prop: courtesyName, value: 公礼, quote: 名韶，字公礼 }
+  - { subject: 孙朗, prop: courtesyName, value: 早安, quote: 子名朗，字早安 }
+  - { subject: 孙仁, prop: parent, ref: 孙坚, quote: 亦生一子一女 }
   - { subject: 孙韶, prop: adoptiveParent, ref: 孙坚, quote: 坚又过房俞氏一子 }
-  - { subject: 孙静, prop: courtesyName, value: 幼台, quote: 坚有一弟，名静，字幼台 }
+  - { subject: 孙韶, prop: courtesyName, value: 公礼, quote: 名韶，字公礼 }
   - { subject: 孙静, prop: sibling, ref: 孙坚, quote: 坚有一弟，名静，字幼台 }
-
+  - { subject: 孙静, prop: courtesyName, value: 幼台, quote: 名静，字幼台 }
+  - { subject: 张虎, prop: nativePlace, ref: 江夏, quote: 一个是江夏张虎 }
+  - { subject: 陈生, prop: nativePlace, ref: 襄阳, quote: 一个是襄阳陈生 }
+  - { subject: 蔡瑁, prop: relative, ref: 刘表, quote: 此人是刘表后妻之兄也 }
 events:
   - id: e1
     type: escape
     title: 孙坚突围回江东，与刘表结怨
-    participants: [ 孙坚, 程普, 黄盖, 韩当, { who: 刘表, role: pursuer } ]
-    place: 江东
+    participants: [ 孙坚, 程普, 黄盖, 韩当, { who: 刘表, role: 围攻者 } ]
     effects:
       - { subject: 孙坚, prop: location, ref: 江东 }
-      - { subject: 孙坚, prop: hostileTo, ref: 刘表 }
     quote: 自此孙坚与刘表结怨
-
   - id: e2
-    type: event
-    title: 袁绍屯兵河内，韩馥遣人送粮
-    participants: [ 袁绍, 韩馥 ]
-    place: 河内
-    effects:
-      - { subject: 袁绍, prop: location, ref: 河内 }
-      - { subject: 韩馥, prop: office, value: 冀州牧 }
-    quote: 冀州牧韩馥，遣人送粮以资军用
-
-  - id: e3
     type: plot
-    title: 逢纪献计，袁绍诱公孙瓒兴兵取冀州
-    participants: [ 袁绍, 逢纪, 公孙瓒, 韩馥 ]
+    title: 逢纪献计，袁绍诱公孙瓒起兵取冀州
+    participants: [ { who: 袁绍, role: 主谋 }, { who: 逢纪, role: 献策 }, { who: 公孙瓒, role: 被诱起兵 }, { who: 韩馥, role: 目标 } ]
+    quote: 可暗使人驰书与公孙瓒，令进兵取冀州
+  - id: e3
+    type: battle
+    title: 耿武、关纯刺杀袁绍不成被杀
+    participants: [ { who: 耿武, role: victim }, { who: 关纯, role: victim }, { who: 袁绍, role: 刺杀目标 }, { who: 颜良, role: attacker }, { who: 文丑, role: attacker } ]
     place: 冀州
-    quote: 可暗使人驰书与公孙瓒
-
-  - id: e4
-    type: speech
-    title: 荀谌劝韩馥请袁绍，耿武谏阻无效
-    participants: [ 韩馥, 荀谌, 辛评, 耿武, 关纯 ]
-    place: 冀州
-    quote: 今袁本初智勇过人
-
-  - id: e5
-    type: attack
-    title: 耿武、关纯行刺袁绍，被颜良、文丑杀死
-    participants: [ { who: 耿武, role: attacker }, { who: 关纯, role: attacker }, 袁绍, { who: 颜良, role: killer }, { who: 文丑, role: killer } ]
     effects:
       - { subject: 耿武, prop: alive, value: false }
       - { subject: 关纯, prop: alive, value: false }
-    quote: 颜良立斩耿武，文丑砍死关纯
-
-  - id: e6
-    type: event
-    title: 袁绍据冀州尽夺韩馥之权，韩馥投奔张邈
-    participants: [ 袁绍, 韩馥, 田丰, 沮授, 许攸, 逢纪, 张邈 ]
+    quote: 绍将颜良立斩耿武，文丑砍死关纯
+  - id: e4
+    type: appointment
+    title: 袁绍入据冀州，韩馥被授奋威将军
+    participants: [ { who: 袁绍, role: 入据者 }, { who: 韩馥, role: 让州者 }, 田丰, 沮授, 许攸, 逢纪 ]
     place: 冀州
     effects:
       - { subject: 冀州, prop: holder, ref: 袁绍 }
       - { subject: 袁绍, prop: location, ref: 冀州 }
       - { subject: 韩馥, prop: office, value: 奋威将军 }
+    quote: 绍入冀州，以馥为奋威将军
+  - id: e5
+    type: move
+    title: 韩馥弃家小投奔张邈
+    participants: [ { who: 韩馥, role: 投奔者 }, { who: 张邈, role: 被投奔者 } ]
+    place: 陈留
+    effects:
       - { subject: 韩馥, prop: location, ref: 陈留 }
-      - { subject: 田丰, prop: allegiance, ref: 袁绍 }
-      - { subject: 沮授, prop: allegiance, ref: 袁绍 }
-      - { subject: 许攸, prop: allegiance, ref: 袁绍 }
-      - { subject: 逢纪, prop: allegiance, ref: 袁绍 }
-    quote: 以馥为奋威将军
-
-  - id: e7
-    type: murder
-    title: 公孙越被射死，公孙瓒兴兵攻袁绍
-    participants: [ 公孙越, 公孙瓒, 袁绍 ]
-    place: 冀州
+    quote: 遂弃下家小，匹马往投陈留太守张邈去了
+  - id: e6
+    type: death
+    title: 公孙越归途中被假称董卓家将者射死
+    participants: [ { who: 公孙越, role: victim }, { who: 袁绍, role: 索要土地者 } ]
+    quote: 乱箭射死公孙越
     effects:
       - { subject: 公孙越, prop: alive, value: false }
-      - { subject: 公孙瓒, prop: hostileTo, ref: 袁绍 }
-    quote: 乱箭射死公孙越
-
-  - id: e8
+  - id: e7
     type: battle
-    title: 文丑磐河败公孙瓒，赵云飞马相救
-    participants: [ 公孙瓒, 文丑, 赵云, 袁绍 ]
+    title: 文丑败公孙瓒，赵云挺身救主
+    participants: [ { who: 文丑, role: 袁绍先锋 }, { who: 公孙瓒, role: 败退者 }, { who: 赵云, role: 救援者 } ]
     place: 磐河
-    quote: 公孙瓒就桥边与文丑交锋
-
-  - id: e9
+    quote: 与文丑大战五六十合，胜负未分
+  - id: e8
     type: recruit
-    title: 赵云说明来意，投奔公孙瓒麾下
-    participants: [ 赵云, 公孙瓒 ]
-    place: 磐河
+    title: 赵云弃袁绍投公孙瓒
+    participants: [ { who: 赵云, role: 投奔者 }, { who: 公孙瓒, role: 收用者 } ]
     effects:
       - { subject: 赵云, prop: allegiance, ref: 公孙瓒 }
     quote: 故特弃彼而投麾下
-
-  - id: e10
+  - id: e9
     type: battle
-    title: 磐河大战，严纲、麹义先后被杀，公孙瓒获胜
-    participants: [ 袁绍, 公孙瓒, 麹义, 严纲, 赵云, 颜良, 文丑 ]
+    title: 界桥之战麹义斩严纲，瓒军初败
+    participants: [ { who: 麹义, role: 伏击者 }, { who: 严纲, role: victim }, { who: 颜良, role: 弓弩手将领 }, { who: 文丑, role: 弓弩手将领 }, { who: 公孙瓒, role: 主将 }, 袁绍 ]
     place: 界桥
     effects:
       - { subject: 严纲, prop: alive, value: false }
-      - { subject: 麹义, prop: alive, value: false }
     quote: 被麹义拍马舞刀，斩于马下
-
+  - id: e10
+    type: battle
+    title: 赵云刺死麹义，孙军转败为胜
+    participants: [ { who: 赵云, role: 突击者 }, { who: 麹义, role: victim }, { who: 公孙瓒, role: 杀回者 }, { who: 袁绍, role: 败退者 } ]
+    place: 界桥
+    effects:
+      - { subject: 麹义, prop: alive, value: false }
+    quote: 一枪刺麹义于马下
   - id: e11
     type: battle
-    title: 刘备、关羽、张飞赴磐河助战，击退袁绍
-    participants: [ 刘备, 关羽, 张飞, 公孙瓒, 袁绍 ]
+    title: 刘备、关羽、张飞助公孙瓒，袁绍败逃过桥
+    participants: [ { who: 刘备, role: 援军 }, { who: 关羽, role: 援军 }, { who: 张飞, role: 援军 }, { who: 赵云, role: 冲阵者 }, { who: 袁绍, role: 败逃者 }, 公孙瓒, 田丰, 颜良 ]
     place: 界桥
-    quote: 特来助战
-
+    quote: 手中宝刀坠于马下，忙拨马而逃
   - id: e12
     type: meeting
-    title: 董卓遣马日䃅、赵岐赍诏和解袁绍、公孙瓒
+    title: 董卓遣马日䃅、赵岐宣诏和解袁、公孙
     participants: [ 董卓, 李儒, 马日䃅, 赵岐, 袁绍, 公孙瓒 ]
-    place: 长安
-    effects:
-      - { subject: 袁绍, prop: hostileTo, op: end, value: 公孙瓒 }
-      - { subject: 公孙瓒, prop: hostileTo, op: end, value: 袁绍 }
-    quote: 互相讲和
-
+    quote: 二人感德，必顺太师矣
   - id: e13
     type: appointment
-    title: 公孙瓒班师，荐刘备为平原相，刘备与赵云洒泪而别
-    participants: [ 公孙瓒, 刘备, 赵云 ]
+    title: 公孙瓒班师，表荐刘备为平原相
+    participants: [ { who: 公孙瓒, role: 表荐者 }, { who: 刘备, role: 受荐者 } ]
     effects:
       - { subject: 刘备, prop: office, value: 平原相 }
     quote: 又表荐刘玄德为平原相
-
   - id: e14
-    type: plot
-    title: 袁术与袁绍、刘表结怨，致书唆使孙坚伐刘表
-    participants: [ 袁术, 袁绍, 刘表, 孙坚 ]
-    place: 南阳
-    effects:
-      - { subject: 袁术, prop: location, ref: 南阳 }
-      - { subject: 袁术, prop: hostileTo, ref: 袁绍 }
-      - { subject: 袁绍, prop: hostileTo, ref: 袁术 }
-      - { subject: 袁术, prop: hostileTo, ref: 刘表 }
-    quote: 密遣人遗书于孙坚，使伐刘表
-
+    type: meeting
+    title: 刘备与赵云洒泪分别
+    participants: [ { who: 刘备, role: 送别者 }, { who: 赵云, role: 留事公孙瓒者 } ]
+    quote: 玄德与赵云分别，执手垂泪
   - id: e15
-    type: campaign
-    title: 孙坚决意伐刘表，黄盖先赴江边备战
-    participants: [ 孙坚, 黄盖, 程普, 韩当 ]
-    effects:
-      - { subject: 孙坚, prop: hostileTo, ref: 刘表 }
-    quote: 便差黄盖先来江边，安排战船
-
+    type: plot
+    title: 袁术求马借粮不成，致书孙坚伐刘表
+    participants: [ { who: 袁术, role: 主谋 }, { who: 孙坚, role: 受书者 }, { who: 袁绍, role: 被离间者 }, { who: 刘表, role: 借粮不允者 } ]
+    place: 南阳
+    quote: 密遣人遗书于孙坚，使伐刘表
   - id: e16
-    type: speech
-    title: 孙静谏阻兴兵无效，孙策请随父出征
-    participants: [ 孙静, 孙坚, 孙策, 孙权, 孙翊, 孙匡 ]
-    quote: 江东方稍宁，以一小恨而起重兵
-
+    type: campaign
+    title: 孙坚兴兵跨江攻刘表，孙策随行
+    participants: [ { who: 孙坚, role: 主将 }, { who: 孙策, role: 随行长子 }, 程普, 黄盖, 韩当 ]
+    quote: 遂与策登舟，杀奔樊城
   - id: e17
     type: battle
-    title: 孙坚诱尽黄祖军箭矢，三面夹攻破樊城
-    participants: [ 孙坚, 孙策, 黄祖, 程普, 黄盖, 韩当 ]
+    title: 孙坚诱黄祖军放箭，得箭后乘势登岸
+    participants: [ { who: 孙坚, role: 攻方 }, { who: 黄祖, role: 守方 } ]
+    place: 樊城
+    quote: 坚却拔船上所得之箭，约十数万
+  - id: e18
+    type: battle
+    title: 三面夹攻黄祖，黄祖弃樊城退入邓城
+    participants: [ { who: 孙坚, role: 攻方 }, 程普, 黄盖, 韩当, { who: 黄祖, role: 败退者 } ]
     place: 樊城
     effects:
       - { subject: 樊城, prop: holder, ref: 孙坚 }
-      - { subject: 孙坚, prop: location, ref: 樊城 }
       - { subject: 黄祖, prop: location, ref: 邓城 }
-    quote: 黄祖大败，弃却樊城，退入邓城
-
-  - id: e18
+    quote: 三面夹攻，黄祖大败，弃却樊城
+  - id: e19
     type: battle
-    title: 孙策射死陈生，韩当斩死张虎，黄祖败逃
-    participants: [ 孙策, 韩当, 陈生, 张虎, 黄祖, 程普 ]
-    place: 樊城
+    title: 孙策射死陈生，韩当斩张虎，黄祖败走
+    participants: [ { who: 孙策, role: attacker }, { who: 韩当, role: attacker }, { who: 陈生, role: victim }, { who: 张虎, role: victim }, { who: 黄祖, role: 败逃者 }, 孙坚, 程普 ]
+    place: 汉水
     effects:
       - { subject: 陈生, prop: alive, value: false }
       - { subject: 张虎, prop: alive, value: false }
     quote: 正射中陈生面门，应弦落马
-
-  - id: e19
-    type: speech
-    title: 黄祖败见刘表，蒯良主守，蔡瑁请战
-    participants: [ 黄祖, 刘表, 蒯良, 蔡瑁 ]
-    place: 襄阳
-    quote: 某虽不才，愿请军出城，以决一战
-
   - id: e20
     type: battle
-    title: 蔡瑁岘山布阵迎战孙坚而败，逃回襄阳
-    participants: [ 蔡瑁, 孙坚, 程普 ]
-    place: 岘山
+    title: 程普败蔡瑁，蔡瑁逃入襄阳
+    participants: [ { who: 蔡瑁, role: 守军出阵者 }, { who: 程普, role: 孙坚部将 }, { who: 孙坚, role: 攻方 } ]
+    place: 襄阳
     effects:
       - { subject: 蔡瑁, prop: location, ref: 襄阳 }
-    quote: 蔡瑁逃入襄阳
-
+    quote: 不到数合，蔡瑁败走
   - id: e21
-    type: siege
-    title: 孙坚围襄阳，刘表遣吕公突围求援袁绍
-    participants: [ 孙坚, 刘表, 蒯良, 吕公 ]
+    type: plot
+    title: 孙坚围襄阳，蒯良遣吕公突围设伏
+    participants: [ { who: 孙坚, role: 围攻者 }, 刘表, { who: 蒯良, role: 设谋者 }, { who: 吕公, role: 突围设伏者 } ]
     place: 襄阳
-    quote: 遂不听韩当之言，攻城愈急
-
+    quote: 汝分一百人上山，寻石子准备
   - id: e22
-    type: battle
-    title: 孙坚中伏死于岘山，黄盖擒黄祖，程普杀吕公
-    participants: [ 孙坚, 吕公, 黄盖, 黄祖, 程普, 孙策, 刘表 ]
+    type: death
+    title: 孙坚在岘山中吕公伏兵，中石箭身死
+    participants: [ { who: 孙坚, role: victim }, { who: 吕公, role: 设伏诱敌者 } ]
     place: 岘山
     effects:
       - { subject: 孙坚, prop: alive, value: false }
-      - { subject: 吕公, prop: alive, value: false }
-      - { subject: 黄祖, prop: captiveOf, ref: 黄盖 }
-    quote: 人马皆死于岘山之内
-
+      - { subject: 江夏, prop: holder, op: end }
+      - { subject: 汜水关, prop: holder, op: end }
+      - { subject: 樊城, prop: holder, op: end }
+    quote: 坚身中石箭，脑浆迸流，人马皆死于岘山之内
   - id: e23
+    type: battle
+    title: 黄盖生擒黄祖，程普刺死吕公
+    participants: [ { who: 黄盖, role: 生擒黄祖者 }, { who: 黄祖, role: 被俘者 }, { who: 程普, role: 保护孙策并杀吕公者 }, { who: 吕公, role: victim }, 孙策 ]
+    effects:
+      - { subject: 黄祖, prop: captiveOf, ref: 黄盖 }
+      - { subject: 吕公, prop: alive, value: false }
+    quote: 一矛刺吕公于马下
+  - id: e24
     type: meeting
-    title: 孙策遣桓楷入城，以黄祖换孙坚尸首
-    participants: [ 孙策, 桓楷, 刘表, 黄盖, 黄祖 ]
+    title: 桓楷入城议和，刘表允以黄祖换孙坚尸首
+    participants: [ { who: 桓楷, role: 使者 }, 孙策, 黄盖, { who: 刘表, role: 议和者 }, { who: 黄祖, role: 待换回者 } ]
     place: 襄阳
     effects:
       - { subject: 黄祖, prop: captiveOf, op: end }
     quote: 可速放回黄祖，两家各罢兵
-
-  - id: e24
+  - id: e25
     type: plot
-    title: 蒯良谏阻放回桓楷，请先斩桓楷再用计
-    participants: [ 蒯良, 刘表, 桓楷 ]
+    title: 蒯良谏阻放归桓楷，欲另用计
+    participants: [ { who: 蒯良, role: 进谏者 }, { who: 刘表, role: 决策者 }, { who: 桓楷, role: 欲先斩者 } ]
     place: 襄阳
     quote: 请先斩桓楷，然后用计
