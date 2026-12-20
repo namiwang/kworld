@@ -2,7 +2,7 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/009
   kind: chapter
-  title: 董卓伏诛，王允殉国
+  title: 第九回 除暴凶吕布助司徒 犯长安李傕听贾诩
   work: sanguoyanyi
   position: 9
   text: sources/sanguoyanyi/009.txt

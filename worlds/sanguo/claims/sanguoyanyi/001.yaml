@@ -2,7 +2,7 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/001
   kind: chapter
-  title: 宴桃园豪杰三结义 斩黄巾英雄首立功
+  title: 第一回 宴桃园豪杰三结义 斩黄巾英雄首立功
   work: sanguoyanyi
   position: 1
   text: sources/sanguoyanyi/001.txt

@@ -2,7 +2,7 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/008
   kind: chapter
-  title: 王司徒巧使连环计 董太师大闹凤仪亭
+  title: 第八回 王司徒巧使连环计 董太师大闹凤仪亭
   work: sanguoyanyi
   position: 8
   text: sources/sanguoyanyi/008.txt

@@ -2,7 +2,7 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/006
   kind: chapter
-  title: 焚金阙董卓行凶 匿玉玺孙坚背约
+  title: 第六回 焚金阙董卓行凶 匿玉玺孙坚背约
   work: sanguoyanyi
   position: 6
   text: sources/sanguoyanyi/006.txt

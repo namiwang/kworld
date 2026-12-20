@@ -2,7 +2,7 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/004
   kind: chapter
-  title: 废汉帝陈留践位 谋董贼孟德献刀
+  title: 第四回 废汉帝陈留王为帝 谋董贼孟德献刀
   work: sanguoyanyi
   position: 4
   text: sources/sanguoyanyi/004.txt

@@ -2,7 +2,7 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/010
   kind: chapter
-  title: 勤王室马腾举义 报父仇曹操兴师
+  title: 第十回 勤王室马腾举义 报父仇曹操兴师
   work: sanguoyanyi
   position: 10
   text: sources/sanguoyanyi/010.txt

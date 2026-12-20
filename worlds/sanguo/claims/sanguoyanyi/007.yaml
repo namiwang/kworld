@@ -2,7 +2,7 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/007
   kind: chapter
-  title: 袁绍磐河战公孙 孙坚跨江击刘表
+  title: 第七回 袁绍磐河战公孙 孙坚跨江击刘表
   work: sanguoyanyi
   position: 7
   text: sources/sanguoyanyi/007.txt
