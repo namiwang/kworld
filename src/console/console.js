@@ -44,6 +44,8 @@ function server() {
 // The published page has no server: it carries the operations itself (engine.js sets window.kworld) and runs them here.
 const inPage = !!window.kworld;
 const backend = window.kworld ?? server();
+// The published page opens with no world picked: it starts on the list of worlds.
+const NO_WORLD = inPage && !WORLD;
 const op = (name, input = {}) => backend.op(name, WORLD, input);
 /** Runs an operation that reports progress as it goes. `on` maps event names to handlers. */
 const stream = (name, params, on) => backend.stream(name, WORLD, params, on);
@@ -92,17 +94,19 @@ const GROUPS = [
 ];
 
 function drawNav(tab) {
-  const group = GROUPS.find((g) => g.pages.some(([id]) => id === tab)) ?? GROUPS[0];
-  document.getElementById("groups").innerHTML = GROUPS.map((g) => `<button data-tab="${g.pages[0][0]}" title="${esc(g.hint)}" class="${g === group ? "on" : ""}">${g.name}</button>`).join("");
-  document.getElementById("tabs").innerHTML = group.pages.length > 1 ? group.pages.map(([id, name]) => `<button data-tab="${id}" class="${id === tab ? "on" : ""}">${name}</button>`).join("") : "";
+  // The Worlds page is about no world in particular: no group is lit. With no world open there is nothing to go to.
+  const group = tab === "worlds" ? null : (GROUPS.find((g) => g.pages.some(([id]) => id === tab)) ?? GROUPS[0]);
+  document.getElementById("groups").innerHTML = NO_WORLD ? "" : GROUPS.map((g) => `<button data-tab="${g.pages[0][0]}" title="${esc(g.hint)}" class="${g === group ? "on" : ""}">${g.name}</button>`).join("");
+  document.getElementById("tabs").innerHTML = group && group.pages.length > 1 ? group.pages.map(([id, name]) => `<button data-tab="${id}" class="${id === tab ? "on" : ""}">${name}</button>`).join("") : "";
 }
 
 /** The world's counts, in the header of every page. Each one leads to the page that lists it. */
 async function drawStats() {
+  if (NO_WORLD) return;
   try {
     const o = await op("overview");
     const n = (x) => Number(x).toLocaleString("en-US");
-    document.getElementById("world-name").textContent = o.name;
+    document.title = `${o.name} · kworld`;
     document.getElementById("world-stats").innerHTML = `<a data-tab="build">${n(o.totals.sources)} sources</a> · <a data-tab="world">${n(o.totals.entities)} entities</a> · ${n(o.totals.claims)} claims · <a data-tab="timeline">${n(o.totals.events)} events</a> · <a data-tab="build" title="Findings are listed with the step they belong to">${tally(o.counts)}</a>`;
   } catch {
     document.getElementById("world-stats").innerHTML = "";
@@ -110,6 +114,7 @@ async function drawStats() {
 }
 
 async function show(tab, arg, more) {
+  if (NO_WORLD) tab = "worlds";
   if (!views[tab]) tab = "world";
   setAddress(tab, arg, more);
   drawNav(tab);
@@ -137,59 +142,100 @@ document.addEventListener("click", (ev) => {
   } else if (el.dataset.source) show("build", el.dataset.source);
 });
 
-/** The form that creates a world: empty, or as a copy of another one to experiment on. */
-views.newworld = async function newWorld() {
+/**
+ * Every world, and the place to make one: empty, or as a copy of another to experiment on. In the published
+ * page this is also where a visitor starts, and where what the browser saved is forgotten again.
+ */
+views.worlds = async function worlds() {
   const w = await backend.worlds();
+  const open = NO_WORLD ? null : (WORLD ?? w.default);
+  const published = new Set(w.published ?? []);
+  const changed = new Set(w.changed ?? []);
   const field = (label, body, hint) => `<div class="field"><div class="field-name">${label}</div>${body}${hint ? `<div class="small muted">${hint}</div>` : ""}</div>`;
-  main.innerHTML = h`<div class="panel form"><h2>New world</h2>
-    <p class="small muted">A world starts empty and grows one source at a time: each source is extracted, checked, its open questions are settled, and the world is updated. On the Build page you add a text or wiki pages of your own, or pick from the sources the other worlds were built from, in any mix.</p>
-    ${field("Name", '<input id="n-name" placeholder="e.g. My world" />')}
-    ${field("Short name", '<input id="n-dir" placeholder="e.g. my-world" />', "Letters, digits and dashes. It names the world's directory and goes into the page address.")}
-    ${field(
-      "Start from",
-      `<select id="n-fork"><option value="">Nothing: an empty world</option>${w.worlds.map((x) => `<option value="${esc(x.dir)}">A copy of ${esc(x.name)}</option>`).join("")}</select>`,
-      "A copy has everything the other world has: its sources, facts, rules and build history. Add sources to it, change it, let it run: the original stays as it is.",
-    )}
-    <div class="row"><button class="primary" id="n-create">Create</button><span id="n-out" class="small"></span></div></div>`;
-  // The short name follows the name until it is typed by hand.
-  byId("n-name").oninput = () => {
-    if (!byId("n-dir").dataset.typed) byId("n-dir").value = byId("n-name").value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const card = (x) => {
+    const mine = inPage && !published.has(x.dir);
+    const tags = [inPage ? (mine ? "yours" : "example") : "", changed.has(x.dir) && !mine ? "changed here" : "", x.dir === open ? "open now" : ""].filter(Boolean);
+    return `<div class="panel wcard"><div class="row between"><h2><a href="?world=${encodeURIComponent(x.dir)}#world">${esc(x.name)}</a></h2><span>${tags.map((t) => `<span class="tag">${t}</span>`).join("")}</span></div>
+      <div class="small muted grow">${esc(x.summary ?? "")}</div>
+      <div class="row wacts"><a class="button primary" href="?world=${encodeURIComponent(x.dir)}#world">Open</a><button data-copy="${esc(x.dir)}" title="A new world with everything this one has, to experiment on">Make a copy</button>
+        ${mine ? `<a class="quiet" data-forget="${esc(x.dir)}" data-mine="1">Delete</a>` : changed.has(x.dir) ? `<a class="quiet" data-forget="${esc(x.dir)}" title="Forget what this browser changed in this world: back to the published example">Reset</a>` : ""}</div></div>`;
   };
+  main.innerHTML = h`<div class="home">
+    <h1>Worlds</h1>
+    <p class="lead">kworld builds a world out of sources, such as the chapters of a story or the pages of a wiki. Every fact is kept with where it came from and when it held, so the world can be looked at at any moment of its timeline, checked against its rules, and left to run by itself.</p>
+    ${inPage ? '<p class="small muted">This page has no server behind it: everything runs in your browser, and what you add or change is kept in this browser only. The code, a command line and the docs are on <a href="https://github.com/namiwang/kworld">GitHub</a>.</p>' : ""}
+    <div class="wgrid">${w.worlds.map(card)}</div>
+    <div class="panel form" id="new"><h2>New world</h2>
+      <p class="small muted">A world grows one source at a time. On its Build page you add a text or wiki pages of your own, or pick from the sources the other worlds were built from, in any mix.</p>
+      ${field("Start from", `<select id="n-fork"><option value="">Nothing: an empty world</option>${w.worlds.map((x) => `<option value="${esc(x.dir)}">A copy of ${esc(x.name)}</option>`).join("")}</select>`, "A copy has everything the other world has: its sources, facts, rules and build history. The original stays as it is.")}
+      ${field("Name", '<input id="n-name" placeholder="e.g. My world" />')}
+      ${field("Short name", '<input id="n-dir" placeholder="e.g. my-world" />', "Letters, digits and dashes. It names the world's directory and goes into the page address.")}
+      <div class="row"><button class="primary" id="n-create">Create</button><span id="n-out" class="small"></span></div></div></div>`;
+  setAddress("worlds");
+  document.title = "Worlds · kworld";
+
+  // A short name that is free: from the name once it is the user's own, for a copy else from the world copied.
+  const taken = new Set(w.worlds.map((x) => x.dir));
+  const free = (base) => {
+    const plain = base.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "world";
+    for (let n = 1; ; n++) if (!taken.has(n === 1 ? plain : `${plain}-${n}`)) return n === 1 ? plain : `${plain}-${n}`;
+  };
+  const copyName = (dir) => `${w.worlds.find((x) => x.dir === dir)?.name} (copy)`;
+  const suggest = () => {
+    if (byId("n-dir").dataset.typed) return;
+    const fork = byId("n-fork").value;
+    const name = byId("n-name").value.trim();
+    const own = /[a-z0-9]/i.test(name) && name !== copyName(fork);
+    byId("n-dir").value = own || (name && !fork) ? free(name) : fork ? free(`${fork}-copy`) : "";
+  };
+  byId("n-name").oninput = suggest;
+  byId("n-fork").onchange = suggest;
   byId("n-dir").oninput = () => (byId("n-dir").dataset.typed = "1");
   byId("n-create").onclick = async () => {
     const dir = byId("n-dir").value.trim();
+    const fork = byId("n-fork").value;
+    byId("n-out").textContent = "Creating…";
     try {
-      const fork = byId("n-fork").value;
-      await op("new", { dir, name: byId("n-name").value.trim() || dir, ...(fork ? { fork } : { blank: true }) });
+      await op("new", { dir, ...(byId("n-name").value.trim() ? { name: byId("n-name").value.trim() } : {}), ...(fork ? { fork } : { blank: true }) });
       location.href = `?world=${encodeURIComponent(dir)}#build`;
     } catch (e) {
       byId("n-out").innerHTML = `<span class="error">${esc(e.message)}</span>${e.hint ? ` <span class="muted">${esc(e.hint)}</span>` : ""}`;
     }
   };
+  main.onclick = async (ev) => {
+    const el = ev.target.closest("[data-copy],[data-forget]");
+    if (!el) return;
+    if (el.dataset.copy) {
+      // The form below, filled in for a copy of this world: one more press creates it.
+      byId("n-fork").value = el.dataset.copy;
+      byId("n-name").value = copyName(el.dataset.copy);
+      delete byId("n-dir").dataset.typed;
+      suggest();
+      byId("new").scrollIntoView({ block: "center", behavior: "smooth" });
+      byId("n-name").focus();
+      return;
+    }
+    const dir = el.dataset.forget;
+    if (!confirm(el.dataset.mine ? `Delete the world "${dir}" from this browser? It is saved nowhere else.` : `Forget every change this browser made to "${dir}"?`)) return;
+    await backend.forget(dir);
+    // The world that is open may be the one that went.
+    if (el.dataset.mine && dir === open) location.href = location.pathname;
+    else location.reload();
+  };
 };
 
+/** The world switcher in the header: the worlds, and the way to the page that lists and makes them. */
 async function initWorlds() {
   const select = byId("world");
   try {
     const w = await backend.worlds();
-    select.innerHTML = w.worlds.map((x) => `<option value="${esc(x.dir)}"${x.dir === (WORLD ?? w.default) ? " selected" : ""}>${esc(x.name)}</option>`).join("");
-    select.onchange = () => (location.href = `?world=${encodeURIComponent(select.value)}`);
-    byId("new-world").onclick = () => show("newworld");
-    if (inPage) {
-      // What a visitor adds or changes is kept in this browser only. Forgetting it is the way back.
-      const dir = WORLD ?? w.default;
-      const mine = !w.published.includes(dir);
-      const forget = byId("forget-world");
-      byId("about").hidden = forget.hidden = false;
-      forget.textContent = mine ? "Delete world" : "Reset";
-      forget.title = mine ? "Delete this world from this browser" : "Forget what this browser changed in this world: back to the published example";
-      forget.onclick = async () => {
-        if (!confirm(mine ? `Delete the world "${dir}" from this browser? It is saved nowhere else.` : `Forget every change this browser made to "${dir}"?`)) return;
-        await backend.forget(dir);
-        if (mine) location.href = location.pathname;
-        else location.reload();
-      };
-    }
+    const open = NO_WORLD ? null : (WORLD ?? w.default);
+    select.innerHTML = `${open ? "" : '<option value="" selected disabled>Open a world…</option>'}${w.worlds.map((x) => `<option value="${esc(x.dir)}"${x.dir === open ? " selected" : ""}>${esc(x.name)}</option>`).join("")}<option disabled value="">──────────</option><option value="*">All worlds, new world…</option>`;
+    select.onchange = () => {
+      if (select.value !== "*") return (location.href = `?world=${encodeURIComponent(select.value)}`);
+      select.value = open ?? "";
+      show("worlds");
+    };
   } catch (e) {
     select.innerHTML = "";
   }

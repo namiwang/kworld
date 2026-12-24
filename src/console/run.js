@@ -119,7 +119,7 @@ function drawRunLog() {
   if (run.tab === "decisions") {
     const mine = run.log.filter((e) => e.kind === "decision" && e.step === step);
     const acted = mine.filter((e) => e.decision.proposal);
-    box.innerHTML = step === 0 ? '<p class="muted">Step 0 is the start: nobody has acted yet. Move the slider, or press Step.</p>' : `<div class="small muted">Step ${step}, ${esc(f?.date ?? "")}: ${mine.length} actors, ${acted.length} acted. Open one to see what it saw, weighed and rolled.</div>${[...acted, ...mine.filter((e) => !e.decision.proposal)].map(decisionHtml).join("")}`;
+    box.innerHTML = !f ? '<p class="muted">No run yet. Run goes to the last step; Step goes one step and waits.</p>' : step === 0 ? '<p class="muted">Step 0 is the start: nobody has acted yet. Move the slider, or press Step.</p>' : `<div class="small muted">Step ${step}, ${esc(f?.date ?? "")}: ${mine.length} actors, ${acted.length} acted. Open one to see what it saw, weighed and rolled.</div>${[...acted, ...mine.filter((e) => !e.decision.proposal)].map(decisionHtml).join("")}`;
   } else {
     box.innerHTML = `<div class="log">${run.log
       .filter((e) => e.kind !== "decision")
@@ -145,7 +145,8 @@ function drawRun() {
   if (head) head.textContent = f ? `step ${f.step} of ${run.frames.at(-1).step} · ${f.date}` : "";
   const st = byId("status");
   if (st) st.textContent = `${run.state}${run.id ? ` · ${run.id}` : ""}${run.spend?.calls ? ` · ${run.spend.calls} model calls, ${spendLine(run.spend)}` : ""}`;
-  for (const [id, on] of [["r-pause", run.live && run.state === "running"], ["r-resume", run.live && run.state === "paused"], ["r-stop", run.live]]) if (byId(id)) byId(id).disabled = !on;
+  for (const [id, on] of [["r-pause", run.live && run.state === "running"], ["r-resume", run.live && run.state === "paused"], ["r-stop", run.live]]) if (byId(id)) byId(id).hidden = !on;
+  for (const id of ["rslide", "rover"]) if (byId(id)) byId(id).hidden = !run.frames.length;
   drawRunMap();
   drawRunChart();
   drawRunLog();
@@ -158,16 +159,16 @@ views.run = async function runView(savedId) {
         Seed <input id="seed" type="number" value="1" style="width:70px" />
         Start <input id="start" value="${esc(o.run.start ?? "")}" style="width:150px" />
         Characters decided by <select id="agents"><option value="scripted">scripts (${esc(o.run.policy ?? "first policy")})</option><option value="model"${models.agents === "model" ? " selected" : ""}>model (${esc(models.roles.find((r) => r.role === "agent").ref)})</option></select>
-        <button class="primary" id="r-go">Run</button><button id="r-step" title="Run one step, then wait">Step</button><button id="r-pause" disabled>Pause</button><button id="r-resume" disabled>Resume</button><button id="r-stop" disabled>Stop</button>
+        <button class="primary" id="r-go">Run</button><button id="r-step" title="Run one step, then wait">Step</button><button id="r-pause" hidden>Pause</button><button id="r-resume" hidden>Resume</button><button id="r-stop" hidden>Stop</button>
         <span id="status" class="muted small"></span></div>
       <div class="row small">Saved runs <select id="saved"><option value="">(pick one to look at it again)</option>${saved.map((r) => `<option value="${esc(r.id)}">${esc(r.id)} · seed ${r.seed}, ${r.steps} steps, ${esc(r.provider)}</option>`)}</select>
         <span class="muted">With model characters each actor costs one model call per step, up to ${models.budget.maxModelCalls ?? 200} calls a run. What a run plays by is under <a data-tab="rules">Rules</a>.</span></div>
       <div id="rerror"></div>
       <div class="split">
         <div><h3>Who holds what <span id="rwhen" class="small"></span></h3>
-          <div class="row"><input id="rstep" type="range" min="0" max="0" value="0" style="flex:1" aria-label="Step" /></div>
+          <div class="row" id="rslide" hidden><input id="rstep" type="range" min="0" max="0" value="0" style="flex:1" aria-label="Step" /></div>
           <div class="graph" id="rmap"></div>
-          <h3>Over time</h3><div id="rchart"></div><div id="rlegend" class="small"></div></div>
+          <h3 id="rover" hidden>Over time</h3><div id="rchart"></div><div id="rlegend" class="small"></div></div>
         <div><div class="row" style="margin-top:12px"><span class="seg" id="rtabs"><button data-rtab="decisions" class="${run.tab === "decisions" ? "on" : ""}">Decisions</button><button data-rtab="events" class="${run.tab === "events" ? "on" : ""}">Events</button></span></div>
           <div id="rlog"></div></div>
       </div></div>`;

@@ -83,7 +83,8 @@ async function start() {
     for (const [path, text] of await saved.all()) if (path.startsWith(`${ROOT}/${name}/`)) place(path, text);
   };
   for (const [path, text] of await saved.all()) place(path, text);
-  await load(new URLSearchParams(location.search).get("world") ?? first);
+  // Only the world the address names is loaded now; another is loaded when it is first used.
+  await load(new URLSearchParams(location.search).get("world") ?? "");
   watch.changed = saved.put;
 
   const host = makeHost(ROOT, first);
@@ -100,11 +101,17 @@ async function start() {
     }
   };
   return {
-    worlds: () => answer(() => ({ ...host.worlds(), published: Object.keys(index) })),
+    worlds: () =>
+      answer(async () => {
+        // Which published worlds this browser holds changes to.
+        const paths = (await saved.all()).map(([path]) => path);
+        const published = Object.keys(index);
+        return { ...host.worlds(), published, changed: published.filter((name) => paths.some((p) => p.startsWith(`${ROOT}/${name}/`))) };
+      }),
     op: (name: string, world: string | null, input: Record<string, unknown> = {}) =>
       answer(async () => {
         // An operation on a published world, or one that takes from it, needs that world's files.
-        if (world) await load(world);
+        await load(world ?? first);
         if (name === "adopt") await load(String(input.from));
         if (name === "new" && input.fork) await load(String(input.fork));
         return (await host.op(name, world, input)).result;
@@ -117,7 +124,9 @@ async function start() {
         if (event === "done" || event === "failed") await saved.flush();
         on[event]?.(plain(data));
       };
-      return { close: host.stream(name, world, input, send).stop };
+      let running: { stop(): void } | undefined;
+      load(world ?? first).then(() => (running = host.stream(name, world, input, send)));
+      return { close: () => running?.stop() };
     },
     /** Forgets what this browser saved for a world: a published world is as published again, another is gone. */
     forget: (world: string) => saved.forget(join(ROOT, world)),

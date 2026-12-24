@@ -36,13 +36,13 @@ export function makeHost(root: string, first: string) {
       worlds: readdirSync(root)
         .filter((name) => !name.startsWith(".") && statSync(join(root, name)).isDirectory() && existsSync(join(root, name, "world.yaml")))
         .map((name) => {
-          let title = name;
           try {
-            title = parseYaml(readFileSync(join(root, name, "world.yaml"), "utf8"))?.name ?? name;
+            const file = parseYaml(readFileSync(join(root, name, "world.yaml"), "utf8"));
+            return { dir: name, name: String(file?.name ?? name), summary: file?.summary ? String(file.summary) : undefined };
           } catch {
-            /* an unreadable world.yaml still lists the world, under its directory name */
+            // An unreadable world.yaml still lists the world, under its directory name.
+            return { dir: name, name, summary: undefined };
           }
-          return { dir: name, name: title };
         }),
     }),
 

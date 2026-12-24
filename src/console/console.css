@@ -272,3 +272,27 @@ table.facts th { width: 200px; white-space: nowrap; padding-right: 16px; font-we
 .pill.bad { color: var(--warning); }
 h3 .small { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 4px; }
 .fields input, .fields select { height: 30px; }
+
+/* The header: the brand leads to the list of worlds. */
+.brand { font-weight: 700; font-size: 15px; color: var(--text); letter-spacing: 0.01em; }
+.brand:hover { color: var(--accent); text-decoration: none; }
+header #world { max-width: 220px; }
+header #world-stats { margin-left: auto; }
+/* The Worlds page. */
+.home { max-width: 980px; margin: 0 auto; }
+.home h1 { font-size: 22px; margin: 8px 0; }
+.home > p { max-width: 760px; }
+.home .lead { font-size: 15px; }
+.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+.wcard { display: flex; flex-direction: column; gap: 6px; }
+.wcard h2 a { color: var(--text); }
+.wcard .grow { flex: 1; min-height: 36px; }
+.wcard .wacts { margin: 6px 0 0; }
+a.button { display: inline-block; border: 1px solid var(--line); border-radius: 4px; padding: 3px 12px; }
+a.button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+a.button:hover { text-decoration: none; }
+/* Something rare or destructive: there when looked for, never in the way. */
+.quiet, button.quiet { color: var(--muted); font-size: 12px; margin-left: auto; background: none; border: 0; padding: 0; cursor: pointer; }
+.quiet:hover, button.quiet:hover { color: var(--error); background: none; }
+[hidden] { display: none !important; }
+.nowrap { white-space: nowrap; }

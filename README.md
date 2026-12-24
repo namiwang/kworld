@@ -122,7 +122,7 @@ Code finds the questions, so a source that raises none costs no model call. The 
 - **Run**: start, pause, step and stop a run; a map of who holds what, a chart over time, and every actor's decision with what it saw, weighed and rolled.
 - **Settings**: the model of each role, and your providers.
 
-**New world** makes an empty world, or a copy of another one to experiment on: the copy has its sources, facts, rules and build history, and the original stays as it is.
+The **Worlds** page (the name `kworld` in the top bar, or the last line of the world picker) lists the worlds and makes a new one: empty, or a copy of another one to experiment on. The copy has its sources, facts, rules and build history, and the original stays as it is.
 
 On the Build page a source is a text or wiki pages of your own, or one **taken from another world**: the chapters and pages the other worlds were built from are listed ready to pick, and each is watched through its stages as it is added. Sources of different worlds can be mixed in one world; what a world uses to read its sources (its packs, calendars, wiki mapping and naming notes) comes along the first time (`kworld adopt`).
 
@@ -131,7 +131,7 @@ On the Build page a source is a text or wiki pages of your own, or one **taken f
 The same console is published as a page with no server behind it. `bun scripts/build-web.ts` builds it into `dist/` as static files (the console, the engine as one script, the example worlds as data), and every push to `main` puts it on GitHub Pages.
 
 - The operations run in the page. A world is the same set of files, kept in memory.
-- The two example worlds come with the page. What you add or change, your own worlds, and your providers and keys are saved in that browser and nowhere else. **Reset** forgets the changes to an example world; **Delete world** removes one of yours.
+- The two example worlds come with the page. What you add or change, your own worlds, and your providers and keys are saved in that browser and nowhere else. The page opens on the list of worlds; there, **Reset** forgets the changes to an example world and **Delete** removes one of yours.
 - A model call goes from your browser straight to the provider's address, so the host must accept calls from a web page. The APIs of most vendors do; a host that does not shows as unreachable.
 - A pack is code. The page runs the packs of the two example worlds and no others: a world gets a copy of one when it takes a source from that example, and the copy runs because it is the published code to the letter.
 

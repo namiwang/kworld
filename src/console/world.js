@@ -47,7 +47,7 @@ views.timeline = async function () {
       "<tr><th>#</th><th>Date</th><th>Event</th><th>Who</th><th>Where</th><th>Source</th></tr>" +
       events
         .filter((e) => !q || `${e.title} ${e.participants.map((p) => p.name).join(" ")} ${e.place?.name ?? ""}`.toLowerCase().includes(q))
-        .map((e) => `<tr><td><a data-moment="${e.order + 1}" title="Show the world just after this event">${e.order + 1}</a></td><td>${esc(e.date)}${e.inferred ? ' <span class="muted small">about</span>' : ""}</td>
+        .map((e) => `<tr><td><a data-moment="${e.order + 1}" title="Show the world just after this event">${e.order + 1}</a></td><td class="nowrap">${esc(e.date)}${e.inferred ? ' <span class="muted small">about</span>' : ""}</td>
           <td>${esc(e.title)} <span class="tag">${esc(e.type)}</span></td>
           <td>${e.participants.map((p) => entityLink(p.id, p.name)).join(", ")}</td><td>${e.place ? entityLink(e.place.id, e.place.name) : ""}</td><td>${sourceLink(e.source)}</td></tr>`)
         .join("");
