@@ -83,7 +83,8 @@ function drawRun() {
 
 views.run = async function runView(savedId) {
   const [o, saved, models] = await Promise.all([op("overview"), op("runs"), op("models")]);
-  const ref = (role) => models.roles.find((r) => r.role === role).ref;
+  const ref = (role) => models.roles.find((r) => r.role === role).ref ?? "none chosen yet";
+  const unready = models.roles.filter((r) => r.role !== "ingest" && !r.ready).map((r) => r.role);
   main.innerHTML = h`<div class="panel"><h2>Run the world <span class="muted small">watch only: the loaded world is not changed</span></h2>
       <div class="row">Steps <input id="steps" type="number" value="6" style="width:70px" />
         Seed <input id="seed" type="number" value="1" style="width:70px" />
@@ -93,7 +94,7 @@ views.run = async function runView(savedId) {
         <span id="status" class="muted small"></span></div>
       <div class="row small">Saved runs <select id="saved"><option value="">(pick one to look at it again)</option>${saved.map((r) => `<option value="${esc(r.id)}">${esc(r.id)} · seed ${r.seed}, ${r.steps} steps</option>`)}</select>
         <span class="muted">Each main character is decided by the agent model (${esc(ref("agent"))}) once a step, and the referee (${esc(ref("judge"))}) settles what comes of it by what the world learned from its sources: two model calls per character and step, up to ${models.budget.maxModelCalls ?? 200} calls a run. What a run plays by is under <a data-tab="rules">Rules</a>.</span></div>
-      <div id="rerror"></div>
+      <div id="rerror">${unready.length ? `<div class="small warning">A new run needs a model that answers for ${unready.join(" and ")}. <a data-tab="${models.providers.some((p) => p.ready) ? "models" : "providers"}">Set it up</a></div>` : ""}</div>
       <div class="split">
         <div><h3>The cast <span id="rwhen" class="small"></span></h3>
           <div class="row" id="rslide" hidden><input id="rstep" type="range" min="0" max="0" value="0" style="flex:1" aria-label="Step" /></div>

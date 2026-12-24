@@ -1,32 +1,25 @@
 // Language-model access. Code that needs a model takes an `LlmClient`, so a
 // program that embeds kworld can pass its own. `createLlm` returns the real one, which
-// sends each request to the provider named in the model reference:
-//   claude-sonnet-5-5         the provider `anthropic`
-//   <provider>/<model>        any provider the user has set up (see config.ts)
-// A provider speaks one of two wire formats, the Anthropic Messages API or
-// OpenAI chat completions, at whatever address it is given. Both go through
-// xsai, a small library with one interface over several wire formats and no
-// vendor SDK underneath; `modelForProvider` and `ask` below are the only places
-// that know the wire. kworld records the tokens each call used and nothing about money:
-// a gateway or tracing service in front of the provider does that better.
+// sends each request to the provider named in the model reference, "<provider>/<model>"
+// (see config.ts). A provider speaks one of two wire formats, the Anthropic Messages API
+// or OpenAI chat completions, at whatever address it is given. Both go through xsai, a
+// small library with one interface over several wire formats and no vendor SDK
+// underneath; `modelForProvider`, `ask` and `listModels` below are the only places that
+// know the wire. kworld records the tokens each call used and nothing about money: a
+// gateway or tracing service in front of the provider does that better.
 
 import { HttpError, XSAIError, generateText, type LanguageModel, type Message, type StreamTextOptions } from "@xsai/text";
 import { chat } from "@xsai/text-chat";
 import { messages } from "@xsai/text-messages";
 import { KworldError } from "../core/types.ts";
 import type { World } from "../core/world.ts";
-import { BUILT_IN, parseModelRef, providerReady, resolveProvider, userProviders, type ModelRef, type Provider, type ProviderMap, type Usage } from "./config.ts";
+import { KNOWN, parseModelRef, providerReady, readUserConfig, resolveProvider, userProviders, type Effort, type ModelRef, type Provider, type ProviderMap, type Role, type Usage } from "./config.ts";
 
-export type Role = "ingest" | "agent" | "judge";
-export const ROLES: Role[] = ["ingest", "agent", "judge"];
-
-/** How much the model thinks before it answers. More thinking reads a text more closely and writes many more tokens. */
-export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
-export const EFFORTS: Effort[] = ["low", "medium", "high", "xhigh", "max"];
+export { EFFORTS, ROLES, type Effort, type Role } from "./config.ts";
 
 export interface LlmRequest {
   role: Role;
-  /** Model reference: a bare Anthropic model id, or "<provider>/<model>". */
+  /** Model reference: "<provider>/<model>". */
   model: string;
   system?: string;
   prompt: string;
@@ -49,22 +42,17 @@ export interface LlmClient {
   complete(req: LlmRequest): Promise<LlmReply>;
 }
 
-export const DEFAULT_MODELS: Record<Role, string> = {
-  ingest: "claude-sonnet-5-5",
-  agent: "claude-haiku-5-5",
-  judge: "claude-haiku-5-5",
-};
-
-export const modelFor = (world: World, role: Role): string => world.config.models?.[role] ?? DEFAULT_MODELS[role];
-/** The thinking effort the world sets for a role, if it sets one. */
-export const effortFor = (world: World, role: Role): Effort | undefined => world.config.models?.effort?.[role];
+/** The model a job uses in a world: the world's own choice, else the user's. */
+export function modelFor(world: World, role: Role): string {
+  const ref = world.config.models?.[role] ?? readUserConfig().models?.[role];
+  if (!ref) throw new KworldError("llm.no_model", `no model is chosen for ${role}`, `Choose one in the console (Settings, Models) or with \`kworld setmodel ${role} <provider>/<model>\`.`);
+  return ref;
+}
+/** The thinking effort of a job in a world, if the world or the user set one. */
+export const effortFor = (world: World, role: Role): Effort | undefined => world.config.models?.effort?.[role] ?? readUserConfig().models?.effort?.[role];
 
 const noKey = (p: Provider) =>
-  new KworldError(
-    "llm.no_key",
-    `no API key for the provider "${p.id}"`,
-    `Set one in the console (Settings, Providers) or with \`kworld setprovider ${p.id} --key -\` (reads the key from standard input)${p.id === p.protocol ? `, or in ${BUILT_IN[p.protocol].keyEnv}` : ""}.`,
-  );
+  new KworldError("llm.no_key", `no API key for the provider "${p.id}"`, `Set one in the console (Settings, Providers) or with \`kworld setprovider ${p.id} --key -\` (reads the key from standard input)${KNOWN[p.id]?.keyEnv ? `, or in ${KNOWN[p.id]!.keyEnv}` : ""}.`);
 
 const MAX_TOKENS: Record<Role, number> = { ingest: 64000, agent: 8000, judge: 4000 };
 // A whole chapter's claims file can take many minutes to write.
@@ -106,20 +94,51 @@ function serverMessage(body: string): string {
 
 const RETRYABLE = (e: unknown) => (e instanceof HttpError && (e.status === 408 || e.status === 409 || e.status === 429 || e.status >= 500)) || (e instanceof XSAIError && e.code === "network-error");
 
-function asKworldError(e: unknown, p: Provider): unknown {
+/** What a refusal by status means, in the server's own words. */
+function statusError(status: number, body: string, p: Provider): KworldError {
   const name = `the provider "${p.id}"`;
-  if (e instanceof HttpError) {
-    const said = serverMessage(e.body);
-    if (e.status === 401 || e.status === 403) return new KworldError("llm.bad_key", `${name} rejected the API key: ${said}`, "Check the key in the console (Settings, Providers).");
-    if (e.status === 429) return new KworldError("llm.rate_limited", `${name} is rate limiting this key: ${said}`, "Wait and try again.");
-    return new KworldError("llm.api_error", `${name} answered ${e.status}: ${said}`, e.status === 404 ? `Check the base URL (${p.baseUrl}) and the model name.` : undefined);
-  }
+  const said = serverMessage(body);
+  if (status === 401 || status === 403) return new KworldError("llm.bad_key", `${name} rejected the API key: ${said}`, "Check the key in the console (Settings, Providers).");
+  if (status === 429) return new KworldError("llm.rate_limited", `${name} is rate limiting this key: ${said}`, "Wait and try again.");
+  return new KworldError("llm.api_error", `${name} answered ${status}: ${said}`, status === 404 ? `Check the base URL (${p.baseUrl}) and the model name.` : undefined);
+}
+
+// The published page calls the host straight from the browser, which only works when the host allows it.
+const unreachable = (p: Provider, why: string) =>
+  new KworldError("llm.unreachable", `cannot reach ${p.baseUrl}: ${why}`, typeof document === "undefined" ? "Check the network and the base URL." : `Check the base URL. This page calls the host straight from your browser, so the host must accept calls from a web page.${KNOWN[p.id]?.web ? ` ${KNOWN[p.id]!.web}` : ""}`);
+
+function asKworldError(e: unknown, p: Provider): unknown {
+  if (e instanceof HttpError) return statusError(e.status, e.body, p);
   if (e instanceof XSAIError) {
-    if (e.code === "network-error") return new KworldError("llm.unreachable", `cannot reach ${p.baseUrl}: ${(e.cause as Error | undefined)?.message ?? e.message}`, "Check the network and the base URL.");
-    return new KworldError("llm.api_error", `${name}: ${e.message}`);
+    if (e.code === "network-error") return unreachable(p, (e.cause as Error | undefined)?.message ?? e.message);
+    return new KworldError("llm.api_error", `the provider "${p.id}": ${e.message}`);
   }
-  if (e instanceof DOMException && e.name === "TimeoutError") return new KworldError("llm.timeout", `${name} did not finish within ${TIMEOUT_MS / 60000} minutes`, "Send less text at a time.");
+  if (e instanceof DOMException && e.name === "TimeoutError") return new KworldError("llm.timeout", `the provider "${p.id}" did not finish within ${TIMEOUT_MS / 60000} minutes`, "Send less text at a time.");
   return e;
+}
+
+/** The model ids a provider offers, as its own list says. */
+export async function listModels(p: Provider): Promise<string[]> {
+  if (!providerReady(p)) throw noKey(p);
+  const anthropic = p.protocol === "anthropic";
+  const url = anthropic ? `${trimSlash(p.baseUrl).replace(/\/v1$/, "")}/v1/models?limit=1000` : `${trimSlash(p.baseUrl)}/models`;
+  const auth: Record<string, string> = anthropic ? { "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true", ...(p.apiKey ? { "x-api-key": p.apiKey } : {}) } : p.apiKey ? { authorization: `Bearer ${p.apiKey}` } : {};
+  let res: Response;
+  try {
+    res = await fetch(url, { headers: { ...auth, ...p.headers }, signal: AbortSignal.timeout(30000) });
+  } catch (e) {
+    throw unreachable(p, (e as Error).message);
+  }
+  const body = await res.text();
+  if (!res.ok) throw statusError(res.status, body, p);
+  try {
+    // Most hosts answer { data: [{ id }] }; some answer the list itself.
+    const parsed = JSON.parse(body);
+    const list: unknown[] = Array.isArray(parsed) ? parsed : (parsed.data ?? parsed.models ?? []);
+    return list.map((m) => String((m as { id?: unknown })?.id ?? "").replace(/^models\//, "")).filter(Boolean).sort();
+  } catch {
+    throw new KworldError("llm.api_error", `the provider "${p.id}" did not answer ${url} with a list of models`, "Type the model's id by hand.");
+  }
 }
 
 /** What a call used. It stays on the error when a call fails after the model has already answered. */

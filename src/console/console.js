@@ -48,7 +48,9 @@ const op = (name, input = {}) => backend.op(name, WORLD, input);
 /** Runs an operation that reports progress as it goes. `on` maps event names to handlers. */
 const stream = (name, params, on) => backend.stream(name, WORLD, params, on);
 
-const showError = (e) => h`<div class="panel error"><b>${esc(e.code ?? "error")}</b>: ${esc(e.message)}${e.hint ? `<div class="muted">${esc(e.hint)}</div>` : ""}</div>`;
+// A failure for want of a provider, a key or a model leads to where that is set up.
+const setupLink = (e) => (/^llm\.(no_model|bad_model|unknown_provider)$/.test(e.code ?? "") ? ' <a data-tab="models">Choose a model</a>' : /^llm\.(no_key|bad_key)$/.test(e.code) ? ' <a data-tab="providers">Set up the provider</a>' : "");
+const showError = (e) => h`<div class="panel error"><b>${esc(e.code ?? "error")}</b>: ${esc(e.message)}${e.hint ? `<div class="muted">${esc(e.hint)}${setupLink(e)}</div>` : ""}</div>`;
 const diag = (d) => h`<div class="diag"><span class="${d.severity}">${d.severity}</span> <span class="mono">${esc(d.code)}</span>
   ${d.file ? `<span class="mono muted">${esc(d.file)}${d.line ? `:${d.line}` : ""}</span>` : ""}
   <div>${esc(d.message)}</div>
@@ -77,7 +79,7 @@ const groupBy = (items, key) => {
 const views = {};
 
 // What the World pages remember while the console is open, and the Build stage that stays open.
-const ui = { view: "wiki", depth: 1, together: false, hidden: new Set(), linkify: (text) => esc(text), at: null, events: [], runs: [], marks: new Set(), entity: null, entityName: "", seq: 0, timer: null, stage: null };
+const ui = { provider: null, view: "wiki", depth: 1, together: false, hidden: new Set(), linkify: (text) => esc(text), at: null, events: [], runs: [], marks: new Set(), entity: null, entityName: "", seq: 0, timer: null, stage: null };
 
 // The address keeps the tab, the picked entity or source, and the entity view, so a page can be linked to and reloaded.
 const setAddress = (...parts) => history.replaceState(null, "", `#${parts.filter(Boolean).map(encodeURIComponent).join("/")}`);
@@ -88,7 +90,7 @@ const GROUPS = [
   { name: "Build", hint: "How the world was made from its sources, step by step", pages: [["build", "Steps"], ["activity", "Activity"]] },
   { name: "Rules", hint: "What the world is held to, layer by layer", pages: [["rules", "Rules"]] },
   { name: "Run", hint: "Let the world run and watch every decision", pages: [["run", "Simulate"]] },
-  { name: "Settings", hint: "Models and providers", pages: [["models", "Models"], ["providers", "Providers"]] },
+  { name: "Settings", hint: "Models and providers", pages: [["providers", "Providers"], ["models", "Models"]] },
 ];
 
 function drawNav(tab) {

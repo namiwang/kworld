@@ -318,7 +318,7 @@ views.build = async function build(selected, tryId) {
 
   const progress = byId("progress");
   const report = (r) =>
-    r.pages.map((p) => (p.error ? `<div class="error">${esc(p.title)}: ${esc(p.error)}${p.model ? ` Used: ${spendLine(p.model)}.` : ""}</div>` : `<div><b>${esc(p.title)}</b>: ${p.claims} claims, ${p.events} events${p.resolved?.length ? `, ${p.resolved.length} open question(s) settled` : ""}${p.model ? `, ${p.model.calls} model call(s), ${spendLine(p.model)}` : ""}</div>`)).join("") + r.diagnostics.map(diag).join("");
+    r.pages.map((p) => (p.error ? `<div class="error">${esc(p.title)}: ${esc(p.error)}${setupLink(p)}${p.model ? ` Used: ${spendLine(p.model)}.` : ""}</div>` : `<div><b>${esc(p.title)}</b>: ${p.claims} claims, ${p.events} events${p.resolved?.length ? `, ${p.resolved.length} open question(s) settled` : ""}${p.model ? `, ${p.model.calls} model call(s), ${spendLine(p.model)}` : ""}</div>`)).join("") + r.diagnostics.map(diag).join("");
   // After an ingest: draw the page again on the new step, and keep what was reported.
   const finish = (r) => {
     const html = report(r);

@@ -148,7 +148,7 @@ export const buildOps: Op[] = [
         } catch (e) {
           // What the failed attempt used is still reported: a cut-off reply was paid for.
           const used = (e as { model?: Spend }).model;
-          pages.push({ title: target, error: e instanceof KworldError ? `${e.message}.${e.hint ? ` ${e.hint}` : ""}` : String(e), ...(used?.calls ? { model: used } : {}) });
+          pages.push({ title: target, error: e instanceof KworldError ? `${e.message}.${e.hint ? ` ${e.hint}` : ""}` : String(e), ...(e instanceof KworldError ? { code: e.code } : {}), ...(used?.calls ? { model: used } : {}) });
           // A missing or rejected key fails every remaining text the same way.
           if (e instanceof KworldError && /^llm\.(no_key|bad_key)|^budget\./.test(e.code)) break;
         }

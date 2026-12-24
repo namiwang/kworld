@@ -186,7 +186,7 @@ export const worldFileSchema = z.strictObject({
         .describe("Thinking effort per role. Without it: low for agent and judge, the model's own default for ingest. More effort reads a text more closely and writes many more tokens."),
     })
     .optional()
-    .describe('Model per role (ingest, agent, judge): a Claude model id, or "<provider>/<model>" where the provider is anthropic, openai or one the user has set up. Keys and hosts are never written here.'),
+    .describe('The world\'s own model for a job (ingest, agent, judge), as "<provider>/<model>". A job without one uses the model of whoever opens the world. Keys and hosts are never written here.'),
   run: z
     .strictObject({
       start: z.string().optional(),

@@ -22,7 +22,7 @@ Start an empty world, or fork an example. Add a text or wiki pages of your own, 
 
 Nothing about a world is written beforehand. A new world knows only a few general words and learns the rest from what it reads: new kinds of things and facts, its calendar, how it works, what its characters can do, and how to read the infoboxes of a wiki. The Rules page shows what each source taught it.
 
-Reading a source needs a language model: enter your own host and key under Settings. A wiki page is read by code once the world has met its kind of infobox.
+Reading a source needs a language model: pick your provider and paste your key under Settings. A wiki page is read by code once the world has met its kind of infobox.
 
 ### Let it run
 

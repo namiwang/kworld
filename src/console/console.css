@@ -288,3 +288,7 @@ a.button:hover { text-decoration: none; }
 .quiet:hover, button.quiet:hover { color: var(--error); background: none; }
 [hidden] { display: none !important; }
 .nowrap { white-space: nowrap; }
+
+/* The hosts to pick a provider from. */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.tiles button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 8px 10px; height: auto; white-space: normal; }

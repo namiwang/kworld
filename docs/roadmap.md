@@ -98,7 +98,7 @@ Looked at and not adopted for v1: Markdown files with front matter and `[[links]
   - the rules of a world are shown in layers: kworld itself, the few words every world starts with, what the sources taught, the world's own settings;
   - start from an empty world and add sources one at a time; each source is shown as five stages (source, extract, check, resolve, update) with every model call, every try, every question that was settled, and what the source changed in the world;
   - a journal in the world records these steps; full model input and output stay out of git;
-  - bring your own model host and key: any number of providers (name, protocol, base URL, key, headers) live outside worlds; models and thinking effort are chosen per role;
+  - bring your own model host and key: the common hosts are known by name and need only a key, any other host is a name, a protocol and a base URL; providers and the user's model for each job live outside worlds, and a world can choose its own model for a job;
   - run the checker and read diagnostics;
   - browse entities, claims and their sources, with several views of one entity: a wiki-style page, a relation graph and the raw data;
   - start, pause and step a run; watch the state of everyone the run touches, with each change marked; open any decision.
