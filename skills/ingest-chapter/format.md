@@ -37,7 +37,7 @@ rules:
   calendars:
     - { id: han, kind: regnal, eras: [{ name: 中平, start: 184 }] }
   ways:
-    - { id: single-combat, text: A battle often opens with a duel between two champions, and the side whose champion falls usually breaks. }
+    - { id: single-combat, text: 两军对阵，常由主将出马单挑；主将阵亡，其军多溃。 }
 ```
 
 - Use a word of the vocabulary when one fits. Declare a new one when the text states a kind of fact, thing or happening that no word covers and that is likely to come up again. Every type, property and event type your file uses must be in the vocabulary or declared here.
@@ -45,7 +45,7 @@ rules:
 - A property says what its value is: `string`, `number`, `boolean`, `ref` (another entity) or `ref:<Type>`. `on` lists the entity types it is for; leave it out when any type can have it. Give `many: true` when one entity can have several values at the same time (friends, titles), and leave it out when a new value takes the place of the old one (a location, a rank).
 - Write new words the way the vocabulary writes its own: types `LikeThis`, properties and event types `likeThis`, in English. The term in the text's own language goes into `summary`.
 - `calendars`: when the text dates things in a calendar that is not among the calendars of this world, declare it. `kind: regnal` is for years counted from named eras (年号): list each era the text uses with the year of the common era in which its first year falls. This is the one place where you may use what you know from outside the text. `kind: declared` is for an invented calendar: `months: [{ name, days }]` and, when years are counted from eras, `eras: [{ name, start }]`. To add eras to a calendar the world has, declare it again with the same `id` and only the new eras.
-- `ways`: statements about how this world works that the text shows and that hold beyond this text: what is possible and what is not, what decides who wins, how rank, power, magic, technology or money work, what custom demands. They are not a summary of the plot. One or two sentences each, in English, at most five per file. To sharpen a statement the world already has, give the new wording with the same `id`.
+- `ways`: statements about how this world works that the text shows and that hold beyond this text: what is possible and what is not, what decides who wins, how rank, power, magic, technology or money work, what custom demands. They are not a summary of the plot. One or two sentences each, in the language of the text, at most five per file. To sharpen a statement the world already has, give the new wording with the same `id`.
 
 ### Entities
 
