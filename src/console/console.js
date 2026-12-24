@@ -137,19 +137,13 @@ document.addEventListener("click", (ev) => {
   } else if (el.dataset.source) show("build", el.dataset.source);
 });
 
-/** The form that creates a world: empty, or with the setup of another one and its sources waiting to be added. */
+/** The form that creates an empty world. Sources are added on its Build page, its own or those of the other worlds. */
 views.newworld = async function newWorld() {
-  const w = await backend.worlds();
   const field = (label, body, hint) => `<div class="field"><div class="field-name">${label}</div>${body}${hint ? `<div class="small muted">${hint}</div>` : ""}</div>`;
   main.innerHTML = h`<div class="panel form"><h2>New world</h2>
-    <p class="small muted">A world grows one source at a time: each source is extracted, checked, its open questions are settled, and the world is updated. The Build page shows every stage.</p>
-    ${field("Name", '<input id="n-name" placeholder="e.g. My three kingdoms" />')}
-    ${field("Short name", '<input id="n-dir" placeholder="e.g. my3k" />', "Letters, digits and dashes. It names the world's directory and goes into the page address.")}
-    ${field(
-      "Start with",
-      `<select id="n-like"><option value="">Nothing: an empty world</option>${w.worlds.map((x) => `<option value="${esc(x.dir)}">The setup of ${esc(x.name)}, with its sources ready to add</option>`).join("")}</select>`,
-      "With the setup of another world you get its rules, calendars and ingest settings and none of its facts. Its sources wait on the Build page: pick one and watch what it adds. A text is read by a model, so that needs a provider with a key (Settings); a wiki page is read by code and needs none.",
-    )}
+    <p class="small muted">A world starts empty and grows one source at a time: each source is extracted, checked, its open questions are settled, and the world is updated. On the Build page you add a text or wiki pages of your own, or pick from the sources the other worlds were built from, in any mix.</p>
+    ${field("Name", '<input id="n-name" placeholder="e.g. My world" />')}
+    ${field("Short name", '<input id="n-dir" placeholder="e.g. my-world" />', "Letters, digits and dashes. It names the world's directory and goes into the page address.")}
     <div class="row"><button class="primary" id="n-create">Create</button><span id="n-out" class="small"></span></div></div>`;
   // The short name follows the name until it is typed by hand.
   byId("n-name").oninput = () => {
@@ -158,9 +152,8 @@ views.newworld = async function newWorld() {
   byId("n-dir").oninput = () => (byId("n-dir").dataset.typed = "1");
   byId("n-create").onclick = async () => {
     const dir = byId("n-dir").value.trim();
-    const like = byId("n-like").value;
     try {
-      await op("new", { dir, name: byId("n-name").value.trim() || dir, ...(like ? { like } : { blank: true }) });
+      await op("new", { dir, name: byId("n-name").value.trim() || dir, blank: true });
       location.href = `?world=${encodeURIComponent(dir)}#build`;
     } catch (e) {
       byId("n-out").innerHTML = `<span class="error">${esc(e.message)}</span>${e.hint ? ` <span class="muted">${esc(e.hint)}</span>` : ""}`;

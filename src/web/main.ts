@@ -103,8 +103,9 @@ async function start() {
     worlds: () => answer(() => ({ ...host.worlds(), published: Object.keys(index) })),
     op: (name: string, world: string | null, input: Record<string, unknown> = {}) =>
       answer(async () => {
-        // A new world that starts like a published one needs that one's files.
-        if (name === "new" && input.like) await load(String(input.like));
+        // An operation on a published world, or one that takes from it, needs that world's files.
+        if (world) await load(world);
+        if (name === "adopt") await load(String(input.from));
         return (await host.op(name, world, input)).result;
       }),
     control: (id: string, action: string) => answer(() => host.control(id, action)),

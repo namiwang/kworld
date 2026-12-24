@@ -38,7 +38,7 @@ bun src/cli.ts serve --world worlds/sanguo      # then open http://127.0.0.1:417
 
 # Start your own world
 bun src/cli.ts new my-world --name "My world"
-bun src/cli.ts new worlds/my3k --like worlds/sanguo   # the setup of an example and none of its facts; its sources wait to be added
+bun src/cli.ts adopt worlds/sanguo --world my-world    # take on what that world uses to read its sources, so they can be added here too
 
 # Use a language model (bring your own host and key)
 bun src/cli.ts setprovider mine --protocol openai --url https://example.com/v1 --key -   # reads the key from standard input
@@ -121,7 +121,7 @@ Code finds the questions, so a source that raises none costs no model call. The 
 - **Run**: start, pause, step and stop a run; a map of who holds what, a chart over time, and every actor's decision with what it saw, weighed and rolled.
 - **Settings**: the model of each role, and your providers.
 
-**New world** makes an empty world, or one with the setup of another: its rules, calendars and ingest settings, none of its facts, and its sources ready to pick on the Build page (for the examples: the ten chapters, and the 53 wiki pages). Pick one and watch it go through the stages.
+On the Build page a source is a text or wiki pages of your own, or one **taken from another world**: the chapters and pages the other worlds were built from are listed ready to pick, and each is watched through its stages as it is added. Sources of different worlds can be mixed in one world; what a world uses to read its sources (its packs, calendars, wiki mapping and naming notes) comes along the first time (`kworld adopt`).
 
 ### In a browser
 
@@ -130,7 +130,7 @@ The same console is published as a page with no server behind it. `bun scripts/b
 - The operations run in the page. A world is the same set of files, kept in memory.
 - The two example worlds come with the page. What you add or change, your own worlds, and your providers and keys are saved in that browser and nowhere else. **Reset** forgets the changes to an example world; **Delete world** removes one of yours.
 - A model call goes from your browser straight to the provider's address, so the host must accept calls from a web page. The APIs of most vendors do; a host that does not shows as unreachable.
-- A pack is code. The page runs the packs of the two example worlds and no others. A world started with the setup of an example has a copy of its pack, which runs; any other world made there uses the common pack only.
+- A pack is code. The page runs the packs of the two example worlds and no others: a world gets a copy of one when it takes a source from that example, and the copy runs because it is the published code to the letter.
 
 ## Language models
 

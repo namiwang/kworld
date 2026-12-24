@@ -34,7 +34,6 @@ const wikiConfigSchema = z.strictObject({
   infoboxes: z.record(z.string(), z.strictObject({ type: z.string(), event: z.string().optional(), date: z.string().optional() })),
   fields: z.record(z.string(), fieldSpec).describe("Keyed by field name, or by `<infobox kind>.<field>` when a field means different things in different infoboxes."),
   ignore: z.array(z.string()).optional(),
-  start: z.array(z.string()).optional().describe("Page titles to begin with. The console offers them until they are in the world."),
 });
 type WikiConfig = z.infer<typeof wikiConfigSchema>;
 
@@ -44,13 +43,6 @@ function loadWikiConfig(worldDir: string): WikiConfig {
   const parsed = wikiConfigSchema.safeParse(parseYamlText(readFileSync(path, "utf8"))?.wiki);
   if (!parsed.success) throw new KworldError("ingest.bad_config", `ingest.yaml: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`);
   return parsed.data;
-}
-
-/** The pages the mapping names to begin with that are not in the world yet. None when the world has no mapping. */
-export function pagesToStart(world: World): string[] {
-  if (!existsSync(join(world.dir, "ingest.yaml"))) return [];
-  const cfg = loadWikiConfig(world.dir);
-  return (cfg.start ?? []).filter((title) => !world.sources.has(`${cfg.site.id}/${slug(title)}`));
 }
 
 interface WikiPage {
@@ -372,14 +364,20 @@ export async function ingestWiki(worldDir: string, titles: string[], client: Llm
   if (!titles.length) throw new KworldError("ingest.no_targets", "give at least one page title");
 
   const failed: { title: string; error: string }[] = [];
-  const written: { title: string; source: string; type: string; files: [string, string]; settled: ResolveResult; spend: Spend }[] = [];
+  const written: { title: string; source: string; type: string; files: [string, string]; begun: JournalStep[]; settled: ResolveResult; spend: Spend }[] = [];
   for (const title of titles) {
     try {
       const page = opts.offline ? savedPage(worldDir, cfg, title) : await fetchWikiPage(cfg, title);
       const w = writeWikiPage(worldDir, cfg, page);
+      const type = w.file.entities?.[0]?.type ?? "";
+      const begun: JournalStep[] = [
+        { step: opts.offline ? "read" : "fetch", ok: true, note: opts.offline ? `saved page ${w.text}` : `page "${page.title}" from ${cfg.site.id}` },
+        { step: "extract", ok: true, note: `infobox and links by the mapping in ingest.yaml: ${type}, ${w.file.claims?.length ?? 0} claims, ${w.file.events?.length ?? 0} events` },
+      ];
+      for (const step of begun) opts.onStep?.(page.title, step);
       const llm = withBudget(client);
       const settled = await resolveSources(worldDir, [w.file.source.id], llm, { fresh: true, onStep: (step) => opts.onStep?.(page.title, step) });
-      written.push({ title: page.title, source: w.file.source.id, type: w.file.entities?.[0]?.type ?? "", files: [w.text, w.claims], settled, spend: { ...llm.spend } });
+      written.push({ title: page.title, source: w.file.source.id, type, files: [w.text, w.claims], begun, settled, spend: { ...llm.spend } });
     } catch (e) {
       failed.push({ title, error: e instanceof KworldError ? e.message : String(e) });
     }
@@ -400,12 +398,7 @@ export async function ingestWiki(worldDir: string, titles: string[], client: Llm
         source: p.source,
         file: p.files[1],
         by: "code",
-        steps: [
-          { step: opts.offline ? "read" : "fetch", ok: true, note: opts.offline ? `saved page ${p.files[0]}` : `page "${p.title}" from ${cfg.site.id}` },
-          { step: "extract", ok: true, note: `infobox and links by the mapping in ingest.yaml: ${p.type}, ${report.counts.claims} claims, ${report.counts.events} events` },
-          { step: "check", ok: !report.errors, note: report.note },
-          ...p.settled.steps,
-        ],
+        steps: [...p.begun, { step: "check", ok: !report.errors, note: report.note }, ...p.settled.steps],
         result: { ...report.counts, errors: report.errors, warnings: report.warnings },
         ...(p.spend.calls ? { model: p.spend } : {}),
         ...(decisions.length ? { resolved: decisions } : {}),

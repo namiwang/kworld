@@ -285,7 +285,7 @@ views.build = async function build(selected, tryId) {
       <div class="row between"><h2>Steps <span class="muted small">${b.steps.length}</span></h2><button class="primary" id="add-open">Add a source</button></div>
       <div class="small muted" style="margin-bottom:6px">One step per source, in the order they were added.${bad ? ` <label><input type="checkbox" id="only-bad" /> Only the ${bad} with errors or warnings</label>` : ""}</div>
       <div class="list steps" id="steps"></div>
-      ${b.pending.length ? `<h3>Saved, not in the world yet</h3><div class="small muted">Extract one and watch each stage.</div>${b.pending.map((p) => `<div class="row small" style="margin:4px 0"><span class="mono">${esc(p.id)}</span> <span class="muted">${p.chars} bytes</span> <button data-extract="${esc(p.id)}">Extract</button>${p.failed.length ? `<a class="error" data-failed="${esc(p.failed.at(-1))}">${p.failed.length} failed ${p.failed.length > 1 ? "tries" : "try"}</a>` : ""}</div>`).join("")}` : ""}
+      ${b.pending.length ? `<h3>Saved, not in the world yet</h3>${b.pending.map((p) => `<div class="row small" style="margin:4px 0"><span class="mono">${esc(p.id)}</span> <span class="muted">${p.chars} bytes</span> <button data-extract="${esc(p.id)}">Extract</button>${p.failed.length ? `<a class="error" data-failed="${esc(p.failed.at(-1))}">${p.failed.length} failed ${p.failed.length > 1 ? "tries" : "try"}</a>` : ""}</div>`).join("")}` : ""}
       <div id="progress" class="small"></div>
     </div>
     <div id="detail"></div></div>`;
@@ -313,28 +313,40 @@ views.build = async function build(selected, tryId) {
     views.build(done?.source).then(() => (byId("progress").innerHTML = html));
     drawStats();
   };
-  // A text ingest is watched live: the same five stages, filled in as the steps come.
-  const extract = (targets) => {
+  // An ingest is watched live: the same five stages, filled in as the steps come. `kind` is text or wiki.
+  const ingestLive = (kind, targets) => {
     progress.innerHTML = "";
     const live = { target: targets[0], steps: [] };
     const draw = () => {
       const detail = byId("detail");
       detail.className = "";
-      detail.innerHTML = `<div class="panel"><div class="small muted">Being added now</div><h2>${esc(live.target)}</h2>${pipelineHtml({ j: { kind: "text", steps: live.steps }, s: null, kept: false, live: true })}</div>`;
+      detail.innerHTML = `<div class="panel"><div class="small muted">Being added now</div><h2>${esc(live.target)}</h2>${pipelineHtml({ j: { kind, steps: live.steps, ...(kind === "wiki" ? { by: "code" } : {}) }, s: null, kept: false, live: true })}</div>`;
     };
     draw();
-    stream("ingest", { kind: "text", targets: targets.join(";") }, {
-      source: (d) => {
-        Object.assign(live, { target: d.target, steps: [] });
-        draw();
-      },
+    stream("ingest", { kind, targets: targets.join(";") }, {
       step: (d) => {
+        // The steps of the next source start a new picture.
+        if (d.target !== live.target) Object.assign(live, { target: d.target, steps: [] });
         live.steps.push(d);
         draw();
       },
       done: finish,
       failed: (e) => (progress.innerHTML = showError(e)),
     });
+  };
+  const extract = (targets) => ingestLive("text", targets);
+  /** Adds a source of another world to this one: what reads it comes along, then it is ingested like any other. */
+  const take = async (from, id, kind, title) => {
+    progress.innerHTML = "";
+    try {
+      await op("adopt", { from });
+      if (kind === "wiki") return ingestLive("wiki", [title]);
+      const [work, name] = id.split("/");
+      await op("addsource", { work, name, text: (await backend.op("source", from, { id })).text });
+      ingestLive("text", [id]);
+    } catch (e) {
+      progress.innerHTML = showError(e);
+    }
   };
   const guard = (f) => async () => {
     try {
@@ -353,6 +365,10 @@ views.build = async function build(selected, tryId) {
     detail.className = "";
     detail.innerHTML = h`<div class="panel"><div class="small muted">It becomes step ${b.steps.length + 1}</div><h2>Add a source</h2>
       <p class="small muted">A source is saved, extracted into a claims file, checked, its open questions are settled, and the world is updated. Each of these is shown as it happens.</p>
+      <div class="card" id="take" hidden><b>Take a source from another world</b>
+        <div class="small muted">The chapters and wiki pages another world was built from, ready to add here. Pick one and watch what it does to this world. Sources of different worlds can be mixed: what a world uses to read its sources (its packs, calendars, wiki mapping and naming notes) comes along the first time. A text is read by the ingest model; a wiki page is fetched and read by code.</div>
+        <div class="fields"><label>World <select id="take-from"></select></label></div>
+        <div id="take-list" class="chips"></div></div>
       <div class="split">
         <div class="card"><b>Add a text</b>
           <div class="small muted">A chapter, a story, any prose. The ingest model reads it and the judge model settles what it leaves open (Settings, Models); both use tokens.</div>
@@ -373,13 +389,31 @@ views.build = async function build(selected, tryId) {
         progress.innerHTML = "Working…";
         finish(await op("ingest", input));
       })();
-    byId("ingest").onclick = () => wiki({ kind: "wiki", targets: byId("titles").value.split(";").map((x) => x.trim()).filter(Boolean) });
+    byId("ingest").onclick = guard(async () => ingestLive("wiki", byId("titles").value.split(";").map((x) => x.trim()).filter(Boolean)));
     byId("reextract").onclick = () => wiki({ kind: "wiki", offline: true });
+    // The sources of the other worlds. One already in this world is shown struck through.
+    const offer = async () => {
+      const from = byId("take-from").value;
+      byId("take-list").innerHTML = '<span class="muted small">Loading…</span>';
+      try {
+        const have = new Set(b.steps.map((s) => s.source));
+        const theirs = (await backend.op("steps", from, {})).steps.filter((s) => s.source && s.kind !== "authored");
+        byId("take-list").innerHTML = theirs.map((s) => (have.has(s.source) ? `<span class="tag gone" title="Already in this world">${esc(s.title)}</span>` : `<a class="tag" data-take="${esc(s.source)}" data-kind="${s.kind === "wiki" ? "wiki" : "text"}" data-title="${esc(s.title)}">${esc(s.title)}</a>`)).join("") || '<span class="muted small">That world has no sources.</span>';
+      } catch (e) {
+        byId("take-list").innerHTML = showError(e);
+      }
+    };
+    backend.worlds().then((w) => {
+      const others = w.worlds.filter((x) => x.dir !== (WORLD ?? w.default));
+      if (!others.length || !byId("take")) return;
+      byId("take").hidden = false;
+      byId("take-from").innerHTML = others.map((x) => `<option value="${esc(x.dir)}">${esc(x.name)}</option>`).join("");
+      byId("take-from").onchange = offer;
+      offer();
+    });
     try {
-      const all = (await op("review")).notIngested;
-      // Every page the world was set up to begin with, then the most linked of the others.
-      const wanted = [...all.filter((w) => w.start), ...all.filter((w) => !w.start).slice(0, 40)];
-      if (wanted.length) byId("wanted").innerHTML = `<div class="small muted" style="margin-top:8px">${all.some((w) => w.start) ? "Pages this world was set up to begin with, then pages it links to but does not have." : "Linked from this world but not in it yet."} Click one to put it on the list:</div><div class="chips">${wanted.map((w) => `<a class="tag" data-want="${esc(w.target)}">${w.links ? `${w.links}× ` : ""}${esc(w.target)}</a>`).join("")}</div>`;
+      const wanted = (await op("review")).notIngested;
+      if (wanted.length) byId("wanted").innerHTML = `<div class="small muted" style="margin-top:8px">Linked from this world but not in it yet. Click one to put it on the list:</div><div class="chips">${wanted.slice(0, 40).map((w) => `<a class="tag" data-want="${esc(w.target)}">${w.links}× ${esc(w.target)}</a>`).join("")}</div>`;
     } catch {
       /* the list of wanted pages is a convenience; the form works without it */
     }
@@ -393,7 +427,7 @@ views.build = async function build(selected, tryId) {
   }
 
   main.onclick = (ev) => {
-    const el = ev.target.closest("[data-step],[data-extract],[data-failed],[data-stage],[data-want]");
+    const el = ev.target.closest("[data-step],[data-extract],[data-failed],[data-stage],[data-want],[data-take]");
     if (!el) return;
     if (el.dataset.stage) {
       // The picked stage stays open while moving from step to step.
@@ -403,7 +437,8 @@ views.build = async function build(selected, tryId) {
     } else if (el.dataset.want) {
       const box = byId("titles");
       box.value = [...box.value.split(";").map((x) => x.trim()).filter(Boolean), el.dataset.want].join("; ");
-    } else if (el.dataset.extract) extract([el.dataset.extract]);
+    } else if (el.dataset.take) take(byId("take-from").value, el.dataset.take, el.dataset.kind, el.dataset.title);
+    else if (el.dataset.extract) extract([el.dataset.extract]);
     else if (el.dataset.failed) tryDetail(el.dataset.failed);
     else {
       list.picked = Number(el.dataset.step);
