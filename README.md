@@ -10,7 +10,7 @@ A toolkit for AI agents working with open worlds. It gives you:
 
 kworld is meant as a base for other projects (games, simulations, teaching tools). It is not tied to games. This is a first working version; the plan is in [docs/roadmap.md](docs/roadmap.md).
 
-**Try it without installing anything: <https://namiwang.github.io/kworld/>.** The console runs there in your browser: look at the two example worlds, or start a world of your own and add texts with your own model host and key. See [In a browser](#in-a-browser).
+**Try it without installing anything: <https://nami.land/kworld/>.** The console runs there in your browser: look at the two example worlds, or start a world of your own and add texts with your own model host and key. See [In a browser](#in-a-browser).
 
 ## Quick start
 
@@ -169,7 +169,7 @@ Not there yet:
 - Settling has been tried on a few dozen questions and never scored. How often the judge model is wrong over a long novel is not known, and nothing catches two records of one event, a contradiction across different properties, or a name that matched the wrong entity.
 - The story world covers 10 of 120 chapters, and the novel gives almost no dates after chapter 4, so later events are placed by story order only.
 - A run cannot be continued after the server stops.
-- A world made in the browser version cannot be taken out of that browser yet. A key saved there can be read by any page at the same address, which on GitHub Pages means every project site of the same account.
+- A world made in the browser version cannot be taken out of that browser yet. A key saved there can be read by any other page served from the same domain.
 - Everything in the "Later" part of the roadmap.
 
 ## Licence
