@@ -9,7 +9,21 @@ source:
   license: CC BY-SA 3.0
   revision: "4761115"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    languages:
+      on:
+        - Person
+      value: string
+      many: true
+      summary: A language the character speaks.
+  wiki:
+    fields:
+      character.languages:
+        prop: languages
+        kind: text
+        many: true
 entities:
   - key: Curie
     id: curie
@@ -17,15 +31,7 @@ entities:
     summary: The Contagions Vulnerability Robotic Infirmary Engineer (CVRIE), typically shortened to Curie, is a robot residing within a secret wing of Vault 81 in the Commonwealth. By 2287, she is the sole working physician in the secret wing, trying to develop a universal cure long after her human colleagues have died. She is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        name: Curie
-        languages: English; French; Japanese
-        quests: Hole in the Wall; Emergent Behavior
-        level: 10→
-        special: "Miss Nanny:; Synth:"
-        derived: "{{derived stats|hp=440 (Miss Nanny); 670 (Synth)|dr=0|er=0}}"
-        aggression: Unaggressive (Miss Nanny); Aggressive (Synth)
-        confidence: Average (Miss Nanny); Brave (Synth)
-        assistance: Helps Allies
+        label: Miss Nanny
         hair color: Deep Brown (Synth)
         eye color: Hazel Blue (Synth)
         hairstyle: HairFemale03 (Synth)
@@ -41,8 +47,20 @@ entities:
         infobox: character
 claims:
   - subject: Curie
-    prop: race
+    prop: description
+    value: Curie
+    quote: Curie
+  - subject: Curie
+    prop: description
     value: Miss Nanny
+    quote: "[[Miss Nanny (Fallout 4)|Miss Nanny]]<hr />'''''Complete Emergent Behavior:'''''<br />[[Synth]]"
+  - subject: Curie
+    prop: description
+    value: "Complete Emergent Behavior:"
+    quote: "[[Miss Nanny (Fallout 4)|Miss Nanny]]<hr />'''''Complete Emergent Behavior:'''''<br />[[Synth]]"
+  - subject: Curie
+    prop: description
+    value: Synth
     quote: "[[Miss Nanny (Fallout 4)|Miss Nanny]]<hr />'''''Complete Emergent Behavior:'''''<br />[[Synth]]"
   - subject: Curie
     prop: gender
@@ -78,22 +96,34 @@ claims:
     value: Companion
     quote: "[[Fallout 4 scientists|Scientist]]<br />Physician<br />[[Fallout 4 companions|Companion]]"
   - subject: Curie
-    prop: relative
+    prop: parent
     ref: Kenneth Collins
     soft: true
     quote: "[[Kenneth Collins]] - AI creator<br />Sole Survivor - companion, potential [[Fallout 4 companions#Romance|romantic partn"
   - subject: Curie
-    prop: relative
+    prop: parent
     ref: Fallout 4 companions
     soft: true
     quote: "[[Kenneth Collins]] - AI creator<br />Sole Survivor - companion, potential [[Fallout 4 companions#Romance|romantic partn"
   - subject: Curie
-    prop: foundAt
+    prop: languages
+    value: English
+    quote: English<br />French<br />Japanese
+  - subject: Curie
+    prop: languages
+    value: French
+    quote: English<br />French<br />Japanese
+  - subject: Curie
+    prop: languages
+    value: Japanese
+    quote: English<br />French<br />Japanese
+  - subject: Curie
+    prop: location
     ref: Vault 81
     soft: true
     quote: "[[Vault 81]]"
   - subject: Curie
-    prop: foundAt
+    prop: location
     ref: Vault 81
     soft: true
     quote: "[[Vault 81]]"

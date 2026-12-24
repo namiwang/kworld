@@ -9,32 +9,149 @@ source:
   license: CC BY-SA 3.0
   revision: "4731130"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    infoboxes:
+      character:
+        type: Person
+    fields:
+      character.displayname:
+        kind: names
+        many: true
+      character.name:
+        prop: description
+        kind: text
+      character.shortname:
+        kind: names
+        many: true
+      character.games:
+        kind: skip
+      character.mentions:
+        kind: skip
+      character.label: {}
+      character.image:
+        kind: skip
+      character.image desc:
+        kind: skip
+      character.label2:
+        kind: skip
+      character.image2:
+        kind: skip
+      character.image desc2:
+        kind: skip
+      character.label3:
+        kind: skip
+      character.image3:
+        kind: skip
+      character.image desc3:
+        kind: skip
+      character.label4:
+        kind: skip
+      character.image4:
+        kind: skip
+      character.image desc4:
+        kind: skip
+      character.race:
+        prop: description
+        kind: text
+        many: true
+      character.gender:
+        prop: gender
+        kind: text
+      character.nicknames:
+        kind: names
+        many: true
+      character.affiliation:
+        prop: memberOf
+        kind: refs
+      character.role:
+        prop: occupation
+        kind: text
+        many: true
+      character.rank:
+        prop: description
+        kind: text
+        many: true
+      character.location:
+        prop: location
+        kind: refs
+        many: true
+      character.family:
+        prop: parent
+        kind: refs
+        many: true
+      character.dob:
+        event: birth
+        title: "{name} is born"
+        effect:
+          prop: alive
+          value: true
+      character.dob verified:
+        kind: skip
+      character.age: {}
+      character.age verified:
+        kind: skip
+      character.hair color: {}
+      character.eye color: {}
+      character.facial hair: {}
+      character.hairstyle: {}
+      character.height: {}
+      character.quests:
+        kind: skip
+      character.level:
+        kind: skip
+      character.special:
+        kind: skip
+      character.derived:
+        kind: skip
+      character.karma:
+        kind: skip
+      character.aggression:
+        kind: skip
+      character.confidence:
+        kind: skip
+      character.assistance:
+        kind: skip
+      character.factions:
+        kind: skip
+      character.class:
+        kind: skip
+      character.combat style:
+        kind: skip
+      character.geck race:
+        kind: skip
+      character.actor:
+        kind: skip
+      character.dialogue:
+        kind: skip
+      character.voice type:
+        kind: skip
+      character.edid:
+        kind: skip
+      character.formid:
+        kind: skip
+      character.refid:
+        kind: skip
 entities:
   - key: Arthur Maxson
     id: arthur-maxson
     type: Person
     names:
       - Maxie
+      - Squire Maxson
+      - Elder Maxson
+      - Maxson
     summary: Elder Arthur Maxson (registration MX-001E) is a prominent member of the Brotherhood of Steel in being the furthest known descendant of the bloodline of Roger Maxson, the Brotherhood's founder. Raised within the Capital Wasteland chapter and serving as a squire in 2277, the subsequent decade saw the young Maxson rise to the position of elder in the reformed East Coast division of the Brotherhood, later leading as its supreme commander on an expedition to oppose the Institute in the war of the ...
     payload:
       falloutwiki:
-        name: Elder Arthur Maxson
-        dob verified: yes
+        label: "2287"
         age: 10; 20; 29
-        age verified: yes
         hair color: Dark gray; Cool brown
         eye color: Blue
         facial hair: Doomsday Prepped
         hairstyle: HairChildMShort03; Urban Ranger
         height: 0.80; 1.00
-        quests: Shadow of Steel; Tour of Duty; Show No Mercy; The Molecular Level; From Within; The Battle of Bunker Hill; Blind Betrayal; Ad Victoriam; The Nuclear Option; A New Dawn; Rockets' Red Glare; Airship Down
-        level: 2; 33
-        karma: Good
-        aggression: Unaggressive
-        confidence: Cowardly
-        assistance: Helps friends and allies
-        class: BrotherhoodSoldier; CourserClass
         categories:
           - Fallout 3 human characters
           - Fallout 3 Brotherhood of Steel characters
@@ -51,7 +168,11 @@ entities:
         infobox: character
 claims:
   - subject: Arthur Maxson
-    prop: race
+    prop: description
+    value: Elder Arthur Maxson
+    quote: Elder Arthur Maxson
+  - subject: Arthur Maxson
+    prop: description
     value: Human
     quote: "[[Human]]{{Ref|(Note)}}"
   - subject: Arthur Maxson
@@ -72,56 +193,62 @@ claims:
     value: Supreme commander
     quote: Trainee {{Icon|FO3|link=Fallout 3}}<br />Supreme commander {{Icon|FO4|link=Fallout 4}}
   - subject: Arthur Maxson
-    prop: office
+    prop: description
     value: Squire
     quote: "[[Brotherhood of Steel ranks#Squire|Squire]] {{Icon|FO3|link=Fallout 3}}<br />[[Brotherhood of Steel ranks#Elder|Elder]]"
   - subject: Arthur Maxson
-    prop: foundAt
+    prop: description
+    value: Elder
+    quote: "[[Brotherhood of Steel ranks#Squire|Squire]] {{Icon|FO3|link=Fallout 3}}<br />[[Brotherhood of Steel ranks#Elder|Elder]]"
+  - subject: Arthur Maxson
+    prop: location
     ref: the Citadel
     soft: true
     quote: "[[the Citadel|Citadel]]'s [[Citadel B ring|B ring]] {{Icon|FO3|link=Fallout 3}}<br />[[The Prydwen|The ''Prydwen'']] {{I"
+    rank: deprecated
   - subject: Arthur Maxson
-    prop: foundAt
+    prop: location
     ref: Citadel B ring
     soft: true
     quote: "[[the Citadel|Citadel]]'s [[Citadel B ring|B ring]] {{Icon|FO3|link=Fallout 3}}<br />[[The Prydwen|The ''Prydwen'']] {{I"
+    rank: deprecated
   - subject: Arthur Maxson
-    prop: foundAt
+    prop: location
     ref: The Prydwen
     soft: true
     quote: "[[the Citadel|Citadel]]'s [[Citadel B ring|B ring]] {{Icon|FO3|link=Fallout 3}}<br />[[The Prydwen|The ''Prydwen'']] {{I"
   - subject: Arthur Maxson
-    prop: relative
+    prop: parent
     ref: Jonathan Maxson
     soft: true
     quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
   - subject: Arthur Maxson
-    prop: relative
+    prop: parent
     ref: Jessica Maxson
     soft: true
     quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
   - subject: Arthur Maxson
-    prop: relative
+    prop: parent
     ref: Roger Maxson
     soft: true
     quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
   - subject: Arthur Maxson
-    prop: relative
+    prop: parent
     ref: Maxson II
     soft: true
     quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
   - subject: Arthur Maxson
-    prop: relative
+    prop: parent
     ref: John Maxson
     soft: true
     quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
   - subject: Arthur Maxson
-    prop: relative
+    prop: parent
     ref: Owyn Lyons
     soft: true
     quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"
   - subject: Arthur Maxson
-    prop: relative
+    prop: parent
     ref: Sarah Lyons
     soft: true
     quote: "[[Jonathan Maxson]] - father {{Icon|dead}}<br />[[Jessica Maxson]] - mother {{Icon|dead}}<br />[[Roger Maxson]] - ancest"

@@ -1,0 +1,122 @@
+{
+  "system": "You teach kworld how to read the infoboxes of a wiki.\nkworld reads wiki pages by code. The kind of a page's infobox says what type of entity the page is about, and each field of the infobox becomes a property of that entity, another name for it, an event on the timeline, or nothing. You are shown the fields of one page that the world has not met yet. Say what each one means. Every later page with the same fields is then read without you, so describe the field, not this one page.\n\n## Your reply\nOne ```yaml block and nothing else:\n```yaml\nrules:\n  wiki:\n    infoboxes:  # only when asked for the infobox kind\n      character: { type: Person }                         # pages with this infobox are about an entity of this type\n      battle: { type: Event, event: battle, date: date }  # the page itself is something that happened: it goes on the timeline as an event of this type, dated by the field named in `date`\n    fields:     # one entry for every field you are shown; the key is <infobox kind>.<field>, written as one key\n      character.affiliation: { prop: memberOf, kind: refs }           # one fact per page the field links to\n      character.headquarters: { prop: location, kind: refs, many: false }  # only the first link counts\n      character.role: { prop: occupation, kind: text, many: true }    # one fact per line of text; without `many`, only the first line\n      character.aliases: { kind: names }                              # each line is another name of the entity\n      character.born: { event: birth, title: \"{name} is born\", effect: { prop: alive, value: true } }   # an event at the first date in the field\n      character.died: { event: death, title: \"{name} dies\", effect: { prop: alive, value: false } }\n      character.height: {}                                            # kept as a note on the entity, not as a fact\n      character.image: { kind: skip }                                 # nothing about the world\n  # Words the vocabulary below lacks. Leave a section out when it has nothing.\n  types:\n    Sect: { is: Organization, summary: A school that trains its members in one art. }\n  eventTypes:\n    dissolution: { summary: A group ceases to exist. }\n  props:\n    founder: { on: [Organization], value: \"ref:Person\", many: true, summary: Who founded it. }\n```\n- The world is the fiction itself. A field about the work as a product says nothing about the world: which games, books or episodes something appears in, actors, designers, pictures, captions, ids of a game engine or a database. Skip those.\n- Use a word the vocabulary has when it fits. Declare a new type, event type or property only when none fits. Write new words the way the vocabulary writes its own: types `LikeThis`, properties and event types `likeThis`.\n- A property says what its value is: `string`, `number`, `boolean`, `ref` (another entity) or `ref:<Type>`. A `refs` field needs a property whose value is `ref` or `ref:<Type>`; a `text` field one whose value is `string`.\n- `on` lists the entity types a property is for; leave it out when any type can have it. A property the vocabulary has can be given to one more type by declaring it again with that type in `on`.\n- `many: true` on a property when one entity can have several values at the same time.\n- A field that says the same thing in another infobox kind becomes the same property.\n\n## Vocabulary of this world\nEntity types:\n- Person: A person or person-like character.\n- Organization: A faction, state, company, school or other group.\n- Place: A location of any size.\n- Thing: An object.\n- Creature: A kind of animal or monster.\n- Event: A named happening that sources refer to.\n- Concept: An idea, technology, title or anything else that has a name.\nEvent types:\n- event: Anything that happened.\n- birth\n- death\n- move\n- meeting\n- founding\nProperties (on which types; what value; `many` when several values can hold at once):\n- alive (Person, Creature; boolean): False from the moment of death.\n- gender (Person; string)\n- location (Person, Thing, Organization, Creature; ref:Place): Where it is now.\n- memberOf (Person; ref:Organization; many)\n- leader (Organization, Place; ref:Person)\n- containedIn (Place; ref:Place)\n- parent (Person; ref:Person; many)\n- spouse (Person; ref:Person; many)\n- sibling (Person; ref:Person; many)\n- occupation (Person; string; many)\n- owner (Thing; ref)\n- description (any type; string; many)\n- sameAs (any type; string; many): Id of the same thing elsewhere, e.g. a Wikidata id.\n- placeType (Place; string): What kind of place this is (airfield, city, cave, and so on).\n- hasPart (Place; ref:Place; many): A smaller place that is a section or component of this place.\n- connectsTo (Place; ref; many): A place or thing directly connected to this place.\n- craftingStation (Place; ref:Thing; many): A crafting station available at this place.\n- faction (Place; ref:Organization; many): An organization present or in control at this place.\n- creature (Place; ref:Creature; many): A kind of creature found at this place.\n- robot (Place; ref:Creature; many): A robot found at this place.\n- quest (Place; ref:Concept; many): A quest associated with this place.\n- terminal (Place; ref:Thing; many): A computer terminal located at this place.",
+  "exchanges": [
+    {
+      "step": "extract",
+      "model": "kimi-for-coding",
+      "prompt": "# Wiki: falloutwiki (https://fallout.fandom.com/wiki/)\n## Page: Broken Mask incident\nThe Broken Mask incident is a mentioned-only event .\n\n## Infobox kind: event\nThe world has not met this kind of infobox: say under `infoboxes` what such a page is about.\n\n## Fields to explain (11), each with its raw value on this page\n- event.image = DiamondCityMain.png\n- event.image desc = [[Diamond City market]], where the event took place.\n- event.location = [[Diamond City]], [[The Commonwealth|Commonwealth]]\n- event.date = [[Timeline (2200-2249)#2229|May 2229]]\n- event.result = * Deaths of Diamond City denizens * [[Synth]] infiltration paranoia begins\n- event.party1 = [[File:Fo4-institute-logo-orange.png|x14px]] [[The Institute]]\n- event.party2 = [[File:Diamond City icon Recreated.png|x14px]] [[Diamond City security|Diamond City]]\n- event.casualties1 = * [[Carter (Fallout 4)|Mr. Carter]]\n- event.casualties2 = * [[Henry (Fallout 4)|Henry]] * Parents of [[Roslyn Chambers]] * Seven other individuals\n- event.next = [[CPG Massacre]]<br/>[[Anti-ghoul decree of 2282]]\n- event.previous = [[Battle of Diamond City]]",
+      "reply": "```yaml\nrules:\n  wiki:\n    infoboxes:\n      event: { type: Event, event: event, date: date }\n    fields:\n      event.image: { kind: skip }\n      event.image desc: { kind: skip }\n      event.location: { prop: location, kind: refs }\n      event.date: { kind: date }\n      event.result: { prop: description, kind: text, many: true }\n      event.party1: { prop: faction, kind: refs }\n      event.party2: { prop: faction, kind: refs }\n      event.casualties1: { prop: casualty, kind: refs, many: true }\n      event.casualties2: { prop: casualty, kind: refs, many: true }\n      event.next: { kind: skip }\n      event.previous: { kind: skip }\n  props:\n    casualty: { on: [Event], value: \"ref:Person\", many: true, summary: A person killed in this event. }\n```",
+      "usage": {
+        "input": 1689,
+        "output": 274,
+        "cached": 1024,
+        "reasoning": 47
+      },
+      "ms": 6542
+    },
+    {
+      "step": "repair",
+      "model": "kimi-for-coding",
+      "prompt": "# Wiki: falloutwiki (https://fallout.fandom.com/wiki/)\n## Page: Broken Mask incident\nThe Broken Mask incident is a mentioned-only event .\n\n## Infobox kind: event\nThe world has not met this kind of infobox: say under `infoboxes` what such a page is about.\n\n## Fields to explain (11), each with its raw value on this page\n- event.image = DiamondCityMain.png\n- event.image desc = [[Diamond City market]], where the event took place.\n- event.location = [[Diamond City]], [[The Commonwealth|Commonwealth]]\n- event.date = [[Timeline (2200-2249)#2229|May 2229]]\n- event.result = * Deaths of Diamond City denizens * [[Synth]] infiltration paranoia begins\n- event.party1 = [[File:Fo4-institute-logo-orange.png|x14px]] [[The Institute]]\n- event.party2 = [[File:Diamond City icon Recreated.png|x14px]] [[Diamond City security|Diamond City]]\n- event.casualties1 = * [[Carter (Fallout 4)|Mr. Carter]]\n- event.casualties2 = * [[Henry (Fallout 4)|Henry]] * Parents of [[Roslyn Chambers]] * Seven other individuals\n- event.next = [[CPG Massacre]]<br/>[[Anti-ghoul decree of 2282]]\n- event.previous = [[Battle of Diamond City]]\n\n## Your previous reply\n```yaml\nrules:\n  wiki:\n    infoboxes:\n      event: { type: Event, event: event, date: date }\n    fields:\n      event.image: { kind: skip }\n      event.image desc: { kind: skip }\n      event.location: { prop: location, kind: refs }\n      event.date: { kind: date }\n      event.result: { prop: description, kind: text, many: true }\n      event.party1: { prop: faction, kind: refs }\n      event.party2: { prop: faction, kind: refs }\n      event.casualties1: { prop: casualty, kind: refs, many: true }\n      event.casualties2: { prop: casualty, kind: refs, many: true }\n      event.next: { kind: skip }\n      event.previous: { kind: skip }\n  props:\n    casualty: { on: [Event], value: \"ref:Person\", many: true, summary: A person killed in this event. }\n```\n\n## What is wrong with it\nThe file kworld made from the page by your reply was checked.\n- rules.wiki.fields.event.date.kind: Invalid option: expected one of \"text\"|\"refs\"|\"names\"|\"skip\"\n\nReply with the complete corrected `rules:` block in one ```yaml block.",
+      "reply": "```yaml\nrules:\n  wiki:\n    infoboxes:\n      event: { type: Event, event: event, date: date }\n    fields:\n      event.image: { kind: skip }\n      event.image desc: { kind: skip }\n      event.location: { prop: location, kind: refs }\n      event.date: {}\n      event.result: { prop: description, kind: text, many: true }\n      event.party1: { prop: faction, kind: refs }\n      event.party2: { prop: faction, kind: refs }\n      event.casualties1: { prop: casualty, kind: refs, many: true }\n      event.casualties2: { prop: casualty, kind: refs, many: true }\n      event.next: { kind: skip }\n      event.previous: { kind: skip }\n  props:\n    casualty: { on: [Event], value: \"ref:Person\", many: true, summary: A person killed in this event. }\n```",
+      "usage": {
+        "input": 1969,
+        "output": 311,
+        "cached": 1536,
+        "reasoning": 88
+      },
+      "ms": 4887,
+      "check": {
+        "errors": 0,
+        "warnings": 5,
+        "counts": {
+          "entities": 1,
+          "claims": 9,
+          "events": 1
+        },
+        "findings": [
+          {
+            "code": "schema.prop_domain",
+            "severity": "warning",
+            "message": "\"location\" is for Person, Thing, Organization, Creature, but broken-mask-incident is a Event",
+            "file": "claims/falloutwiki/broken-mask-incident.yaml",
+            "line": 74,
+            "subject": "broken-mask-incident",
+            "evidence": [
+              "falloutwiki/broken-mask-incident#c1"
+            ]
+          },
+          {
+            "code": "conflict.values",
+            "severity": "warning",
+            "message": "broken-mask-incident has 2 values for \"location\": Diamond City (falloutwiki/broken-mask-incident); The Commonwealth (falloutwiki/broken-mask-incident). Reads return Diamond City.",
+            "subject": "broken-mask-incident",
+            "file": "claims/falloutwiki/broken-mask-incident.yaml",
+            "line": 74,
+            "evidence": [
+              "falloutwiki/broken-mask-incident#c1",
+              "falloutwiki/broken-mask-incident#c2"
+            ],
+            "fix": "Run `kworld resolve` to have the judge model settle it. By hand: mark the current value `rank: preferred` or a former one `rank: deprecated`, give the claims dates, or rank the sources under `sources.ranking` in world.yaml."
+          },
+          {
+            "code": "schema.prop_domain",
+            "severity": "warning",
+            "message": "\"location\" is for Person, Thing, Organization, Creature, but broken-mask-incident is a Event",
+            "file": "claims/falloutwiki/broken-mask-incident.yaml",
+            "line": 79,
+            "subject": "broken-mask-incident",
+            "evidence": [
+              "falloutwiki/broken-mask-incident#c2"
+            ]
+          },
+          {
+            "code": "schema.prop_domain",
+            "severity": "warning",
+            "message": "\"faction\" is for Place, but broken-mask-incident is a Event",
+            "file": "claims/falloutwiki/broken-mask-incident.yaml",
+            "line": 92,
+            "subject": "broken-mask-incident",
+            "evidence": [
+              "falloutwiki/broken-mask-incident#c5"
+            ]
+          },
+          {
+            "code": "schema.prop_domain",
+            "severity": "warning",
+            "message": "\"faction\" is for Place, but broken-mask-incident is a Event",
+            "file": "claims/falloutwiki/broken-mask-incident.yaml",
+            "line": 97,
+            "subject": "broken-mask-incident",
+            "evidence": [
+              "falloutwiki/broken-mask-incident#c6"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "repair",
+      "model": "kimi-for-coding",
+      "prompt": "# Wiki: falloutwiki (https://fallout.fandom.com/wiki/)\n## Page: Broken Mask incident\nThe Broken Mask incident is a mentioned-only event .\n\n## Infobox kind: event\nThe world has not met this kind of infobox: say under `infoboxes` what such a page is about.\n\n## Fields to explain (11), each with its raw value on this page\n- event.image = DiamondCityMain.png\n- event.image desc = [[Diamond City market]], where the event took place.\n- event.location = [[Diamond City]], [[The Commonwealth|Commonwealth]]\n- event.date = [[Timeline (2200-2249)#2229|May 2229]]\n- event.result = * Deaths of Diamond City denizens * [[Synth]] infiltration paranoia begins\n- event.party1 = [[File:Fo4-institute-logo-orange.png|x14px]] [[The Institute]]\n- event.party2 = [[File:Diamond City icon Recreated.png|x14px]] [[Diamond City security|Diamond City]]\n- event.casualties1 = * [[Carter (Fallout 4)|Mr. Carter]]\n- event.casualties2 = * [[Henry (Fallout 4)|Henry]] * Parents of [[Roslyn Chambers]] * Seven other individuals\n- event.next = [[CPG Massacre]]<br/>[[Anti-ghoul decree of 2282]]\n- event.previous = [[Battle of Diamond City]]\n\n## Your previous reply\n```yaml\nrules:\n  wiki:\n    infoboxes:\n      event: { type: Event, event: event, date: date }\n    fields:\n      event.image: { kind: skip }\n      event.image desc: { kind: skip }\n      event.location: { prop: location, kind: refs }\n      event.date: {}\n      event.result: { prop: description, kind: text, many: true }\n      event.party1: { prop: faction, kind: refs }\n      event.party2: { prop: faction, kind: refs }\n      event.casualties1: { prop: casualty, kind: refs, many: true }\n      event.casualties2: { prop: casualty, kind: refs, many: true }\n      event.next: { kind: skip }\n      event.previous: { kind: skip }\n  props:\n    casualty: { on: [Event], value: \"ref:Person\", many: true, summary: A person killed in this event. }\n```\n\n## What is wrong with it\nThe file kworld made from the page by your reply was checked.\n- warning schema.prop_domain: \"location\" is for Person, Thing, Organization, Creature, but broken-mask-incident is a Event\n- warning schema.prop_domain: \"location\" is for Person, Thing, Organization, Creature, but broken-mask-incident is a Event\n- warning schema.prop_domain: \"faction\" is for Place, but broken-mask-incident is a Event\n- warning schema.prop_domain: \"faction\" is for Place, but broken-mask-incident is a Event\n\nReply with the complete corrected `rules:` block in one ```yaml block.",
+      "reply": "```yaml\nrules:\n  wiki:\n    infoboxes:\n      event: { type: Event, event: event, date: date }\n    fields:\n      event.image: { kind: skip }\n      event.image desc: { kind: skip }\n      event.location: { prop: place, kind: refs }\n      event.date: {}\n      event.result: { prop: description, kind: text, many: true }\n      event.party1: { prop: participant, kind: refs }\n      event.party2: { prop: participant, kind: refs }\n      event.casualties1: { prop: casualty, kind: refs, many: true }\n      event.casualties2: { prop: casualty, kind: refs, many: true }\n      event.next: { kind: skip }\n      event.previous: { kind: skip }\n  props:\n    place: { on: [Event], value: \"ref:Place\", many: true, summary: Where the event happened. }\n    participant: { on: [Event], value: \"ref\", many: true, summary: A group or person taking part in this event. }\n    casualty: { on: [Event], value: \"ref:Person\", many: true, summary: A person killed in this event. }\n```",
+      "usage": {
+        "input": 2038,
+        "output": 324,
+        "cached": 1536,
+        "reasoning": 42
+      },
+      "ms": 7516,
+      "check": {
+        "errors": 0,
+        "warnings": 0,
+        "counts": {
+          "entities": 1,
+          "claims": 9,
+          "events": 1
+        },
+        "findings": []
+      }
+    }
+  ]
+}

@@ -9,7 +9,43 @@ source:
   license: CC BY-SA 3.0
   revision: "4763172"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    leader:
+      on:
+        - Organization
+        - Place
+        - Event
+      value: ref:Person
+      many: true
+      summary: "Who leads it: the subject is the group or the place, the value its leader."
+  wiki:
+    fields:
+      event.party3:
+        prop: participant
+        kind: refs
+      event.forces1:
+        prop: participant
+        kind: refs
+      event.forces2:
+        prop: participant
+        kind: refs
+      event.forces3:
+        prop: participant
+        kind: refs
+      event.leader1:
+        prop: leader
+        kind: refs
+        many: false
+      event.leader2:
+        prop: leader
+        kind: refs
+        many: false
+      event.leader3:
+        prop: leader
+        kind: refs
+        many: false
 entities:
   - key: Great War
     id: great-war
@@ -18,14 +54,6 @@ entities:
     payload:
       falloutwiki:
         date: Saturday, October 23, 2077; 9:17 AM
-        forces1: United States Armed Forces
-        forces2: People's Liberation Army
-        forces3: Vault-Tec Corporation; RobCo Industries; Big MT; West Tek; REPCONN Aerospace
-        leader1: Last President of the United States
-        leader2: Chairman Cheng
-        leader3: U.S. corporate leaders:; Barb Howard; Robert House; Frederick Sinclair; Bud Askins; Julia Masters; Leon Von Felden
-        previous: Resource Wars; Battle of Anchorage; European Civil War; Sino-American War; [[United States annexation of Canada|United States; annexation of Canada]]
-        next: Scorched Plague
         categories:
           - Events
           - United States Armed Forces conflicts
@@ -33,24 +61,24 @@ entities:
         infobox: event
 claims:
   - subject: Great War
-    prop: foundAt
+    prop: place
     ref: Fallout world
     soft: true
     quote: "[[Fallout world|Earth]]"
   - subject: Great War
-    prop: result
+    prop: description
     value: Global societal disruption, including the collapse of existing nation states
     quote: "* Global societal disruption, including the collapse of existing nation states"
   - subject: Great War
-    prop: result
+    prop: description
     value: Severe damage to the environment and accelerated global warming
     quote: "* Global societal disruption, including the collapse of existing nation states"
   - subject: Great War
-    prop: result
+    prop: description
     value: Widespread radioactive pollution leads to the emergence of mutations
     quote: "* Global societal disruption, including the collapse of existing nation states"
   - subject: Great War
-    prop: result
+    prop: description
     value: Activation of United States continuity of government plans, subverted by the U.S. shadow government
     quote: "* Global societal disruption, including the collapse of existing nation states"
   - subject: Great War
@@ -73,8 +101,54 @@ claims:
     ref: Enclave
     soft: true
     quote: "[[Pre-War companies|U.S. corporations]]"
+  - subject: Great War
+    prop: participant
+    ref: United States Armed Forces
+    soft: true
+    quote: "[[United States Armed Forces]]"
+  - subject: Great War
+    prop: participant
+    ref: People's Liberation Army
+    soft: true
+    quote: "[[People's Liberation Army]]"
+  - subject: Great War
+    prop: participant
+    ref: Vault-Tec Corporation
+    soft: true
+    quote: "*[[Vault-Tec Corporation]]<br>"
+  - subject: Great War
+    prop: participant
+    ref: RobCo Industries
+    soft: true
+    quote: "*[[Vault-Tec Corporation]]<br>"
+  - subject: Great War
+    prop: participant
+    ref: Big MT (company)
+    soft: true
+    quote: "*[[Vault-Tec Corporation]]<br>"
+  - subject: Great War
+    prop: participant
+    ref: West Tek
+    soft: true
+    quote: "*[[Vault-Tec Corporation]]<br>"
+  - subject: Great War
+    prop: participant
+    ref: REPCONN Aerospace
+    soft: true
+    quote: "*[[Vault-Tec Corporation]]<br>"
+  - subject: Great War
+    prop: leader
+    ref: Last President of the United States
+    soft: true
+    quote: "[[File:US Flag.svg|x14px]]<br />[[Last President of the United States]]"
+    rank: preferred
+  - subject: Great War
+    prop: leader
+    ref: Cheng (Chairman)
+    soft: true
+    quote: "[[File:Flag of the People's Republic of China.svg|x14px]] [[Cheng (Chairman)|Chairman Cheng]]"
 events:
-  - type: historical
+  - type: event
     title: Great War
     time: 2077-10-23
     about: Great War

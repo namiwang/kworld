@@ -51,14 +51,12 @@ export const modelOps: Op[] = [
             return { ...base, provider: ref.split("/")[0], model: ref, ready: false, problem: (e as Error).message };
           }
         }),
-        agents: world.config.run?.agents?.provider ?? "scripted",
         budget: world.config.run?.budget ?? {},
       };
     },
     text: (r) =>
       [
         ...r.roles.map((x: any) => `${x.role.padEnd(7)} ${x.ref}${x.fromWorld ? "" : "  (default)"}${x.effort ? `  effort ${x.effort}` : ""}  ${x.ready ? "ready" : (x.problem ?? "provider has no key")}`),
-        `agents  ${r.agents}`,
         "Providers:",
         ...r.providers.map(
           (p: any) =>

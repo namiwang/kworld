@@ -57,8 +57,8 @@ export function makeHost(root: string, first: string) {
         input = { ...input, dir: join(root, made), ...(input.fork ? { fork: dirOf(String(input.fork)) } : {}) };
         dir = root;
       } else dir = dirOf(world);
-      // The world to adopt from is one of the others here, named like them.
-      if (op.name === "adopt") input = { ...input, from: dirOf(String(input.from ?? "")) };
+      // The world a source is taken from is one of the others here, named like them.
+      if (input.from) input = { ...input, from: dirOf(String(input.from)) };
       // "-" means "read the key from standard input", which only the command line has.
       if (input.key === "-") throw new KworldError("models.no_stdin", "a key cannot be read from standard input here", "Send the key itself.");
       const result = await op.run(makeContext(dir), input);
@@ -78,11 +78,11 @@ export function makeHost(root: string, first: string) {
             onRun(handle) {
               started = handle;
               runs.set(handle.id, handle);
-              send("run", { id: handle.id, agents: handle.agents, state: handle.control.state });
+              send("run", { id: handle.id, state: handle.control.state });
             },
           });
           // The log and the frames were already sent; the closing message carries the rest.
-          const { log: _log, ...rest } = (await need(name).run(ctx, input)) ?? {};
+          const { log: _log, ...rest } = (await need(name).run(ctx, input.from ? { ...input, from: dirOf(String(input.from)) } : input)) ?? {};
           send("done", rest);
         } catch (e) {
           send("failed", failure(e));

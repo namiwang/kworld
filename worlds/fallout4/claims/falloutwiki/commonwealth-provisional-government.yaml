@@ -9,7 +9,18 @@ source:
   license: CC BY-SA 3.0
   revision: "4748777"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  eventTypes:
+    dissolution:
+      summary: A group ceases to exist.
+  wiki:
+    fields:
+      faction.mentions:
+        kind: skip
+      faction.dissolved:
+        event: dissolution
+        title: "{name} dissolves"
 entities:
   - key: Commonwealth Provisional Government
     id: commonwealth-provisional-government
@@ -17,20 +28,47 @@ entities:
     summary: The Commonwealth Provisional Government (CPG) was a proposed post-War provisional government planned for the Commonwealth.
     payload:
       falloutwiki:
-        type: Provisional government
-        members: Commonwealth Minutemen; The Institute; Diamond City; Local settlements
-        government: Representative council made up of settlement delegates
-        ideology: Federal republicanism
-        structure: Citizens elect delegates to represent their needs and are protected by local minutemen
         categories:
           - Fallout 4 mentioned-only associations
         infobox: faction
 claims:
   - subject: Commonwealth Provisional Government
-    prop: presentIn
+    prop: description
+    value: Provisional government
+    quote: Provisional government
+  - subject: Commonwealth Provisional Government
+    prop: operatesIn
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
+  - subject: Commonwealth Provisional Government
+    prop: description
+    value: Commonwealth Minutemen
+    quote: "[[Commonwealth Minutemen]]<br/>[[The Institute]]<br/>[[Diamond City]]<br/>[[Fallout 4 settlements#Locations|Local settle"
+  - subject: Commonwealth Provisional Government
+    prop: description
+    value: The Institute
+    quote: "[[Commonwealth Minutemen]]<br/>[[The Institute]]<br/>[[Diamond City]]<br/>[[Fallout 4 settlements#Locations|Local settle"
+  - subject: Commonwealth Provisional Government
+    prop: description
+    value: Diamond City
+    quote: "[[Commonwealth Minutemen]]<br/>[[The Institute]]<br/>[[Diamond City]]<br/>[[Fallout 4 settlements#Locations|Local settle"
+  - subject: Commonwealth Provisional Government
+    prop: description
+    value: Local settlements
+    quote: "[[Commonwealth Minutemen]]<br/>[[The Institute]]<br/>[[Diamond City]]<br/>[[Fallout 4 settlements#Locations|Local settle"
+  - subject: Commonwealth Provisional Government
+    prop: description
+    value: Representative council made up of settlement delegates
+    quote: Representative council made up of settlement delegates
+  - subject: Commonwealth Provisional Government
+    prop: description
+    value: Federal republicanism
+    quote: Federal republicanism
+  - subject: Commonwealth Provisional Government
+    prop: description
+    value: Citizens elect delegates to represent their needs and are protected by local minutemen
+    quote: Citizens elect delegates to represent their needs and are protected by local minutemen
 events:
   - type: founding
     title: Commonwealth Provisional Government is founded
@@ -38,7 +76,7 @@ events:
     about: Commonwealth Provisional Government
     quote: Pre-[[Timeline (2150-2199)#2187|2187]]
   - type: dissolution
-    title: Commonwealth Provisional Government is dissolved
+    title: Commonwealth Provisional Government dissolves
     time: "2229"
     about: Commonwealth Provisional Government
     quote: "[[Timeline (2200-2249)#2229|2229]] - [[Timeline (2200-2249)#2240|2240]]"

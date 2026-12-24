@@ -1,5 +1,5 @@
-// What a language model does in a run: decide for a character, and settle what comes of an action or a process
-// that has no code. What each is told and how its reply is read.
+// What language models do in a run: one decides for a character, one, the referee, settles what comes of an
+// action or of a process. What each is told and how its reply is read.
 
 import { contextText } from "../core/context.ts";
 import type { Outcome, Proposal, StateView } from "../core/pack.ts";
@@ -20,7 +20,7 @@ const AGENT_SYSTEM = "You decide the next action of one character in a simulated
 
 /** An agent that asks a model what the actor does. The reply must hold one JSON object. */
 export async function modelDecide(llm: LlmClient, world: World, state: StateView, actor: string): Promise<ModelDecision> {
-  const actions = [...world.registry.actions.values()].map((a) => ({ action: a.id, summary: a.summary, params: a.params ?? {}, ...(a.how ? { outcome: a.how } : {}) }));
+  const actions = [...world.registry.actions.values()].map((a) => ({ action: a.id, summary: a.summary, params: a.params ?? {}, outcome: a.how }));
   const prompt = [
     contextText(world, actor, 3000, state),
     "",
@@ -51,12 +51,17 @@ export async function modelDecide(llm: LlmClient, world: World, state: StateView
   }
 }
 
-// ---- the referee: a model that settles what code does not ----
+// ---- the referee ----
 
-/** The living entities that took part in the most events so far, most active first. `type` keeps those of that type. */
+/**
+ * The living entities the world has most to say about, first the one it says most about: the events they take
+ * part in or are about, and the facts that point at them. `type` keeps those of that type.
+ */
 export function cast(world: World, state: StateView, most: number, type?: string): string[] {
   const count = new Map<string, number>();
-  for (const e of world.events) for (const p of e.participants) count.set(p.id, (count.get(p.id) ?? 0) + 1);
+  const add = (id?: string) => id && count.set(id, (count.get(id) ?? 0) + 1);
+  for (const e of world.events) for (const id of new Set([...e.participants.map((p) => p.id), e.about])) add(id);
+  for (const c of world.claims) if (isRef(c.value)) add(c.value.ref);
   return [...count]
     .filter(([id]) => world.entities.has(id) && state.value(id, "alive") !== false && (!type || world.registry.isA(world.entities.get(id)!.type, type)))
     .sort((a, b) => b[1] - a[1])
@@ -81,7 +86,7 @@ const REFEREE_SYSTEM =
 export interface Matter {
   id: string;
   summary: string;
-  how?: string;
+  how: string;
   actor?: string;
   params?: Record<string, Value>;
   reason?: string;
@@ -103,7 +108,7 @@ export async function modelRule(llm: LlmClient, world: World, state: StateView, 
     ...(reg.ways.size ? ["## How this world works", ...[...reg.ways.values()].map((w) => `- ${w.text}`), ""] : []),
     "## What you decide",
     matter.actor ? `${name(matter.actor)} acts: ${matter.id}: ${matter.summary}` : `Time has passed: ${matter.id}: ${matter.summary}`,
-    `How it is decided: ${matter.how ?? "From how this world works and the state it is in."}`,
+    `How it is decided: ${matter.how}`,
     ...(matter.params && Object.keys(matter.params).length ? [`With: ${JSON.stringify(matter.params)}`] : []),
     ...(matter.reason ? [`The reason given: ${matter.reason}`] : []),
     `Date: ${world.formatTime({ from: matter.now, to: matter.now })}`,

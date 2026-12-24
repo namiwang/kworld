@@ -2,327 +2,188 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/009
   kind: chapter
-  title: 第九回 除暴凶吕布助司徒 犯长安李傕听贾诩
+  title: 除暴凶吕布助司徒　犯长安李傕听贾诩
   work: sanguoyanyi
   position: 9
   text: sources/sanguoyanyi/009.txt
-  wasAttributedTo: kimi-for-coding (model), skill ingest-chapter
+  wasAttributedTo: "kimi-for-coding (model), skill ingest-chapter"
+  generatedAt: "2026-12-24"
   wasGeneratedBy: kworld ingest text
-  generatedAt: 2026-12-20
+rules:
+  types:
+    Organization: { summary: 一军之号，如飞熊军，随主将所向。 }
+  ways:
+    - { id: beauty-sows-strife, text: 好色的父子若共惑于一人，则恩义可间，反颜成仇；主公可以其姬赐将结其心，将感其恩，必以死报。 }
+    - { id: prodigies-ignored, text: 暴君之兆屡见——车折轮、马断辔、狂风昏雾、童谣道谶——而佞臣以吉言解之，主公信而不疑，祸乃不可逃。 }
+  actions:
+    - id: induce-to-court
+      summary: 遣使称天子有诏，诳权臣入朝议事，伏兵朝门诛之。
+      params: { target: "ref:Person", envoy: "ref:Person" }
+      how: 使者须得主信任，言必中其所欲（如禅位），则权臣不疑而来；武士伏于朝门，引入则杀。事泄则祸及主谋。
+    - id: harass-retreat
+      summary: 以轻兵挠敌：诱其厮杀，鸣金退，擂鼓进，使敌首尾不能相救。
+      params: { enemy: "ref:Person" }
+      how: 敌勇而无谋者最宜；数日后敌师疲而别路已取其所守，敌必败走。
 entities:
-  - { key: 李儒, type: Person, summary: 董卓的谋士，曾劝董卓将貂蝉赐给吕布，后被吕布称为助卓为虐的主谋。 }
-  - { key: 董卓, type: Person, names: [ 仲颖 ], summary: 专权的太师，后入朝接受禅让时遭到吕布等人诛杀。 }
-  - { key: 貂蝉, type: Person, summary: 王允施连环计所用的女子，随董卓迁往郿坞，董卓死后被吕布取回。 }
-  - { key: 吕布, type: Person, names: [ 奉先 ], summary: 骁勇善战的将领，因貂蝉之事与王允合谋诛杀董卓，后败于李傕等军并投奔袁术。 }
-  - { key: 王允, type: Person, summary: 汉朝司徒，设计离间董卓与吕布，董卓死后又因拒绝赦免其旧部而遭李傕、郭汜杀害。 }
-  - { key: 士孙瑞, type: Person, summary: 与王允、黄琬共同商议以密诏和伏兵诛杀董卓之计的仆射。 }
-  - { key: 黄琬, type: Person, summary: 与王允、士孙瑞商议诛董之计的司隶校尉。 }
-  - { key: 李肃, type: Person, summary: 吕布同郡的骑都尉，参与诛董密谋，奉假诏诱董卓入京，后被吕布所斩。 }
-  - { key: 李傕, type: Person, summary: 董卓旧部，率飞熊军守郿坞，后依贾诩之计聚众进攻长安。 }
-  - { key: 郭汜, type: Person, summary: 董卓旧部，与李傕等守郿坞，后在进攻长安时以抄击、收兵的战法困扰吕布。 }
-  - { key: 张济, type: Person, summary: 董卓旧部，与李傕、郭汜、樊稠守郿坞，后分兵进攻长安。 }
-  - { key: 樊稠, type: Person, summary: 董卓旧部，与张济等守郿坞，后分兵进攻长安。 }
-  - { key: 皇甫嵩, type: Person, summary: 与吕布、李肃领兵抄籍郿坞董卓家产，并命释放坞中良家子女的将领。 }
-  - { key: 董旻, type: Person, summary: 董卓之弟，郿坞被抄籍时遭斩首。 }
-  - { key: 董璜, type: Person, summary: 董卓之侄，郿坞被抄籍时遭斩首。 }
-  - { key: 董卓母, type: Person, names: [ 卓母 ], summary: 董卓的母亲，年过九十，曾担忧董卓赴京受禅非吉兆，后被吕布军所杀。, id: 董卓母 }
-  - { key: 蔡邕, type: Person, names: [ 伯喈 ], summary: 汉侍中、博学善文的史才，因伏哭董卓尸首被王允下狱缢死。 }
-  - { key: 马日䃅, type: Person, summary: 汉太傅，曾劝王允保全蔡邕以续成汉史，未果。 }
-  - { key: 贾诩, type: Person, summary: 李傕的谋士，劝李傕等召集西凉兵马进攻长安，以免散军后束手就擒。 }
-  - { key: 牛辅, type: Person, summary: 董卓女婿、中郎将，率五千军与李傕合兵，后被胡赤儿谋财杀害。 }
-  - { key: 胡赤儿, type: Person, summary: 牛辅的心腹，因贪牛辅金珠而杀主献头，继而被吕布诛杀。 }
-  - { key: 李蒙, type: Person, summary: 董卓馀党，在长安城中为李傕等作内应，偷开城门。 }
-  - { key: 王方, type: Person, summary: 董卓馀党，在长安城中为李傕等作内应，偷开城门。 }
-  - { key: 种拂, type: Person, summary: 汉太常卿，长安陷落时死于国难。 }
-  - { key: 鲁馗, type: Person, summary: 汉太仆，长安陷落时死于国难。 }
-  - { key: 周奂, type: Person, summary: 汉大鸿胪，长安陷落时死于国难。 }
-  - { key: 崔烈, type: Person, summary: 汉城门校尉，长安陷落时死于国难。 }
-  - { key: 王颀, type: Person, summary: 汉越骑校尉，长安陷落时死于国难。 }
-  - { key: 汉献帝, type: Person, names: [ 皇子协, 陈留王 ], summary: 汉朝皇帝，长安被李傕等攻破后登上宣平门与贼军对话。 }
-  - { key: 袁术, type: Person, summary: 驻南阳的将领，吕布兵败出长安后前去投奔。 }
-  - { key: 飞熊军, type: Organization, summary: 由李傕、郭汜、张济、樊稠率领的董卓部曲。 }
-  - { key: 汉室, type: Organization, summary: 汉朝皇室政权，王允、吕布等人以恢复汉室为诛董号召。 }
-  - { key: 相府, type: Place, summary: 董卓在京中的府邸，也是貂蝉原先居住之处。 }
-  - { key: 郿坞, type: Place, summary: 董卓的屯聚之所，董卓携貂蝉迁居于此，后由李傕等留守并遭吕布抄籍。 }
-  - { key: 长安, type: Place, summary: 汉朝京城，董卓在此被诛，后遭李傕、郭汜等攻破。 }
-  - { key: 陕西, type: Place, summary: 李傕、郭汜、张济、樊稠逃出长安外围后屯居之地。 }
-  - { key: 西凉, type: Place, summary: 李傕等散播王允将洗荡当地之流言并聚众起兵的西部州郡。 }
-  - { key: 南阳, type: Place, summary: 袁术所在之地，吕布投奔袁术。 }
-  - { key: 任谷口, type: Place, summary: 李傕据守并诱战吕布的山口。 }
+  - { key: 李儒, type: Person, summary: 董卓女婿、谋士，号曰助卓为虐者，后被家奴绑献处死。 }
+  - { key: 董卓, type: Person, names: [ 仲颖, 董仲颖 ], summary: 太师，废立由己，专权暴虐，本章被吕布奉诏诛杀。 }
+  - { key: 吕布, type: Person, names: [ 奉先, 吕奉先 ], summary: 温侯，董卓义子，受王允之激与王允合谋诛卓，长安陷后投袁术。 }
+  - { key: 貂蝉, type: Person, summary: 王允所献之歌伎，离间董卓父子。 }
+  - { key: 王允, type: Person, summary: 司徒，设连环计诛董卓，长安陷时跳楼被杀。 }
+  - { key: 李傕, type: Person, summary: 董卓心腹将领，卓死后据凉州众反，攻破长安。 }
+  - { key: 郭汜, type: Person, summary: 董卓心腹将领，与李傕合兵反。 }
+  - { key: 张济, type: Person, summary: 董卓心腹将领，分兵直取长安。 }
+  - { key: 樊稠, type: Person, summary: 董卓心腹将领，分兵直取长安。 }
+  - { key: 李肃, type: Person, summary: 骑都尉，曾说吕布杀丁原投卓；本章奉王允命诳卓入朝，后被吕布所杀。 }
+  - { key: 牛辅, type: Person, summary: 董卓女婿、中郎将，被胡赤儿所杀。 }
+  - { key: 胡赤儿, type: Person, summary: 牛辅心腹人，贪金宝谋杀牛辅，旋被吕布诛杀。 }
+  - { key: 贾诩, type: Person, summary: 李傕谋士，劝其聚众杀入长安为卓报仇。 }
+  - { key: 董旻, type: Person, summary: 董卓之弟，卓死后被斩首号令。 }
+  - { key: 董璜, type: Person, summary: 董卓之侄，卓死后被斩首号令。 }
+  - { key: 蔡邕, type: Person, summary: 侍中，哭董卓尸，被王允下狱缢死。 }
+  - { key: 马日䃅, type: Person, summary: 太傅，谏王允赦蔡邕，不从。 }
+  - { key: 皇甫嵩, type: Person, summary: 老将，奉王允命至郿坞抄籍董卓家产人口。 }
+  - { key: 士孙瑞, type: Person, summary: 仆射，与王允、黄琬共定伏兵诛卓之策。 }
+  - { key: 黄琬, type: Person, summary: 司隶校尉，参与诛卓之谋。 }
+  - { key: 李蒙, type: Person, summary: 董卓馀党，在长安城中为李傕内应，偷开城门。 }
+  - { key: 王方, type: Person, summary: 董卓馀党，在长安城中为李傕内应，偷开城门。 }
+  - { key: 种拂, type: Person, summary: 太常卿，死于长安之乱。 }
+  - { key: 鲁馗, type: Person, summary: 太仆，死于长安之乱。 }
+  - { key: 周奂, type: Person, summary: 大鸿胪，死于长安之乱。 }
+  - { key: 王颀, type: Person, summary: 越骑校尉，死于长安之乱。 }
+  - { key: 刘协, type: Person, names: [ 献帝, 伯和 ], summary: 汉献帝，被李傕等围于内庭，宣平门止乱。 }
+  - { key: 长安, type: Place, summary: 汉朝京城，本章被李傕等攻破。 }
+  - { key: 郿坞, type: Place, summary: 董卓所筑坞堡，藏金帛子女，卓死后被抄籍。 }
+  - { key: 相府, type: Place, summary: 董卓府邸。 }
+  - { key: 凤仪亭, type: Place, summary: 相府后园之亭。 }
+  - { key: 未央殿, type: Place, summary: 长安宫殿，李肃诳董卓于此受禅。 }
+  - { key: 北掖门, type: Place, summary: 宫殿侧门，伏兵诛卓之所。 }
+  - { key: 宣平门, type: Place, summary: 长安城门，王允于此跳楼被杀。 }
+  - { key: 青琐门, type: Place, summary: 宫门，吕布自此出走。 }
+  - { key: 洛阳, type: Place, summary: 旧京。 }
+  - { key: 陕西, type: Place, summary: 李傕等败逃所居之地，旋聚众反。 }
+  - { key: 凉州, type: Place, summary: 西凉之地，李傕流言所起之乡。 }
+  - { key: 飞熊军, type: Organization, summary: 董卓精锐之军三千，卓死后随李傕等奔凉州。 }
+  - { key: 汉朝, type: Organization, names: [ 汉, 汉室 ], summary: 汉室，董卓死后王允执政，旋遭李傕之乱。 }
+  - { key: 方天画戟, type: Thing, summary: 吕布之兵刃。 }
 claims:
-  - { subject: 蔡邕, prop: courtesyName, value: 伯喈, quote: 伯喈旷世逸才 }
+  - { subject: 牛辅, prop: description, value: 董卓女婿、中郎将, quote: 董卓女婿中郎将牛辅 }
   - { subject: 贾诩, prop: occupation, value: 谋士, quote: 谋士贾诩曰 }
-  - { subject: 牛辅, prop: relative, ref: 董卓, quote: 董卓女婿中郎将牛辅 }
+  - { subject: 李儒, prop: spouse, ref: 董卓 }
+  - { subject: 董旻, prop: sibling, ref: 董卓 }
+  - { subject: 飞熊军, prop: leader, ref: 李傕, quote: 李傕，郭汜，张济，樊稠，四人领飞熊军三千 }
 events:
   - id: e1
-    type: plot
-    title: 李儒劝赐貂蝉，貂蝉以死挽留董卓
-    participants:
-      - { who: 李儒, role: adviser }
-      - { who: 董卓, role: decision-maker }
-      - { who: 貂蝉, role: target }
+    type: meeting
+    title: 李儒劝董卓以貂蝉赐吕布，卓不听
+    participants: [ 李儒, 董卓, 吕布 ]
     place: 相府
-    effects:
-      - { subject: 董卓, prop: location, ref: 相府 }
-      - { subject: 貂蝉, prop: location, ref: 相府 }
     quote: 太师若就此机会，以蝉赐布
   - id: e2
+    type: meeting
+    title: 董卓欲以貂蝉赐吕布，貂蝉泣拒，卓携归郿坞
+    participants: [ 董卓, 貂蝉 ]
+    place: 相府
+    quote: 吾明日和你归郿坞去
+  - id: e3
     type: move
-    title: 董卓拒赐貂蝉，携其归郿坞
-    participants:
-      - { who: 董卓, role: leader }
-      - { who: 貂蝉, role: companion }
-      - { who: 李儒, role: persuaded-away }
+    title: 董卓携貂蝉归郿坞，百官拜送
+    participants: [ 董卓, 貂蝉 ]
     place: 郿坞
     effects:
       - { subject: 董卓, prop: location, ref: 郿坞 }
       - { subject: 貂蝉, prop: location, ref: 郿坞 }
-    quote: 吾明日和你归郿坞去
-  - id: e3
-    type: oath
-    title: 王允激吕布，吕布刺臂立誓诛董
-    participants:
-      - { who: 王允, role: instigator }
-      - { who: 吕布, role: oath-taker }
-      - { who: 貂蝉, role: mentioned }
-      - { who: 董卓, role: target }
-    place: 长安
-    effects:
-      - { subject: 王允, prop: office, value: 司徒 }
-      - { subject: 王允, prop: location, ref: 长安 }
-      - { subject: 吕布, prop: title, value: 温侯 }
-      - { subject: 吕布, prop: allegiance, ref: 汉室 }
-    quote: 布意已决，司徒勿疑
+    quote: 董卓即日下令还郿坞，百官俱拜送
   - id: e4
-    type: plot
-    title: 士孙瑞定伏兵之计，吕布折箭结盟李肃
-    participants:
-      - { who: 王允, role: organizer }
-      - { who: 士孙瑞, role: planner }
-      - { who: 黄琬, role: planner }
-      - { who: 吕布, role: co-conspirator }
-      - { who: 李肃, role: recruit }
+    type: meeting
+    title: 王允激吕布，布誓杀董卓
+    participants: [ 王允, 吕布 ]
     place: 长安
-    effects:
-      - { subject: 士孙瑞, prop: office, value: 仆射 }
-      - { subject: 黄琬, prop: office, value: 司隶校尉 }
-      - { subject: 李肃, prop: office, value: 骑都尉 }
-      - { subject: 李肃, prop: allegiance, ref: 汉室 }
-    quote: 遂折箭为誓
+    quote: 誓当杀此老贼，以雪吾耻
   - id: e5
-    type: plot
-    title: 李肃以受禅伪诏诱董卓回京
-    participants:
-      - { who: 李肃, role: envoy }
-      - { who: 董卓, role: deceived }
-      - { who: 李傕, role: defender }
-      - { who: 郭汜, role: defender }
-      - { who: 张济, role: defender }
-      - { who: 樊稠, role: defender }
-      - { who: 貂蝉, role: deceived }
-    place: 郿坞
+    type: meeting
+    title: 王允定计，说李肃同谋
+    participants: [ 王允, 吕布, 李肃, 士孙瑞, 黄琬 ]
+    place: 长安
+    quote: 公可传天子诏往郿坞，宣卓入朝
+  - id: e6
+    type: move
+    title: 李肃诳卓受禅，董卓自郿坞回京
+    participants: [ 李肃, 董卓, 李傕, 郭汜, 张济, 樊稠 ]
+    place: 长安
     effects:
       - { subject: 董卓, prop: location, ref: 长安 }
-      - { subject: 李傕, prop: location, ref: 郿坞 }
-      - { subject: 郭汜, prop: location, ref: 郿坞 }
-      - { subject: 张济, prop: location, ref: 郿坞 }
-      - { subject: 樊稠, prop: location, ref: 郿坞 }
-    quote: 自己即日排驾回京
-  - id: e6
-    type: murder
-    title: 吕布奉诏诛董卓
-    participants:
-      - { who: 董卓, role: victim }
-      - { who: 吕布, role: killer }
-      - { who: 王允, role: commander }
-      - { who: 李肃, role: beheader }
-    place: 长安
+    quote: 天子病体新痊，欲会文武于未央殿
+  - id: e7
+    type: death
+    title: 吕布奉诏诛董卓于北掖门
+    participants: [ 吕布, 李肃, 董卓, 王允 ]
+    place: 北掖门
     effects:
       - { subject: 董卓, prop: alive, value: false }
-      - { subject: 董卓, prop: location, ref: 长安 }
-      - { subject: 吕布, prop: location, ref: 长安 }
-    quote: 一戟直刺咽喉
-  - id: e7
-    type: execution
-    title: 李儒被斩，董卓尸体暴露通衢
-    participants:
-      - { who: 李儒, role: victim }
-      - { who: 王允, role: executioner }
-      - { who: 李肃, role: capturer }
+    quote: 一戟直刺咽喉，李肃早割头在手
+  - id: e8
+    type: death
+    title: 李儒被家奴绑献，斩于市曹
+    participants: [ 李儒, 王允 ]
     place: 长安
     effects:
       - { subject: 李儒, prop: alive, value: false }
-      - { subject: 李儒, prop: location, ref: 长安 }
-    quote: 李儒绑䌸来献
-  - id: e8
-    type: attack
-    title: 吕布等抄籍郿坞，尽诛董卓亲属
-    participants:
-      - { who: 吕布, role: attacker }
-      - { who: 皇甫嵩, role: attacker }
-      - { who: 李肃, role: attacker }
-      - { who: 董旻, role: victim }
-      - { who: 董璜, role: victim }
-      - { who: 董卓母, role: victim }
-      - { who: 貂蝉, role: rescued }
+    quote: 李儒家奴已将李儒绑䌸来献
+  - id: e9
+    type: battle
+    title: 吕布等抄郿坞，尽诛董卓亲属
+    participants: [ 吕布, 皇甫嵩, 李肃, 貂蝉 ]
     place: 郿坞
     effects:
       - { subject: 董旻, prop: alive, value: false }
       - { subject: 董璜, prop: alive, value: false }
-      - { subject: 董卓母, prop: alive, value: false }
-      - { subject: 吕布, prop: location, ref: 郿坞 }
-      - { subject: 皇甫嵩, prop: location, ref: 郿坞 }
-      - { subject: 李肃, prop: location, ref: 郿坞 }
-      - { subject: 郿坞, prop: holder, ref: 吕布 }
-    quote: 卓弟董旻、侄董璜皆斩首号令
-  - id: e9
+    quote: 不分老幼，悉皆诛戮
+  - id: e10
     type: death
-    title: 蔡邕伏尸而哭，被王允下狱缢死
-    participants:
-      - { who: 蔡邕, role: victim }
-      - { who: 王允, role: executioner }
-      - { who: 马日䃅, role: intercessor }
-      - { who: 董卓, role: mourned }
+    title: 王允杀蔡邕
+    participants: [ 王允, 蔡邕, 马日䃅 ]
     place: 长安
     effects:
-      - { subject: 蔡邕, prop: office, value: 侍中 }
-      - { subject: 蔡邕, prop: location, ref: 长安 }
       - { subject: 蔡邕, prop: alive, value: false }
-      - { subject: 马日䃅, prop: office, value: 太傅 }
     quote: 命将蔡邕下狱中缢死
-  - id: e10
-    type: plot
-    title: 贾诩劝李傕等聚众西凉，杀奔长安
-    participants:
-      - { who: 贾诩, role: adviser }
-      - { who: 李傕, role: leader }
-      - { who: 郭汜, role: leader }
-      - { who: 张济, role: leader }
-      - { who: 樊稠, role: leader }
-      - { who: 王允, role: mentioned }
-    place: 陕西
-    effects:
-      - { subject: 贾诩, prop: allegiance, ref: 李傕 }
-      - { subject: 李傕, prop: location, ref: 陕西 }
-      - { subject: 郭汜, prop: location, ref: 陕西 }
-      - { subject: 张济, prop: location, ref: 陕西 }
-      - { subject: 樊稠, prop: location, ref: 陕西 }
-    quote: 不若诱集陕人
   - id: e11
-    type: alliance
-    title: 牛辅引五千军与报李傕合兵，充当马前驱
-    participants:
-      - { who: 牛辅, role: ally }
-      - { who: 李傕, role: ally }
+    type: battle
+    title: 李傕等聚众十余万反，杀奔长安
+    participants: [ 李傕, 郭汜, 张济, 樊稠, 贾诩, 牛辅 ]
     place: 陕西
-    effects:
-      - { subject: 牛辅, prop: location, ref: 陕西 }
-      - { subject: 牛辅, prop: office, value: 中郎将 }
-    quote: 李傕便与合兵，使为前驱
+    quote: 聚众十馀万，分作四路，杀奔长安来
   - id: e12
     type: battle
-    title: 牛辅夜袭破李肃，吕布斩李肃立威
-    participants:
-      - { who: 牛辅, role: attacker }
-      - { who: 李肃, role: defeated }
-      - { who: 吕布, role: executioner }
-    place: 陕西
+    title: 李肃迎战牛辅先胜后败，吕布斩李肃
+    participants: [ 吕布, 李肃, 牛辅 ]
     effects:
       - { subject: 李肃, prop: alive, value: false }
-      - { subject: 李肃, prop: location, ref: 陕西 }
     quote: 遂斩李肃，悬头军门
   - id: e13
-    type: murder
-    title: 胡赤儿杀牛辅献头，随即被吕布诛杀
-    participants:
-      - { who: 胡赤儿, role: killer }
-      - { who: 牛辅, role: victim }
-      - { who: 吕布, role: executioner }
-    place: 陕西
+    type: death
+    title: 胡赤儿杀牛辅夺金宝，旋被吕布诛
+    participants: [ 胡赤儿, 牛辅, 吕布 ]
     effects:
       - { subject: 牛辅, prop: alive, value: false }
       - { subject: 胡赤儿, prop: alive, value: false }
     quote: 竟杀死牛辅，将头来献吕布
   - id: e14
     type: battle
-    title: 吕布击败李傕，四将设连环扰战之计
-    participants:
-      - { who: 吕布, role: attacker }
-      - { who: 李傕, role: defeated }
-      - { who: 郭汜, role: planner }
-      - { who: 张济, role: planner }
-      - { who: 樊稠, role: planner }
-    place: 任谷口
-    effects:
-      - { subject: 吕布, prop: location, ref: 陕西 }
-    quote: 彼首尾不能救应，必然大败
+    title: 贾诩之计生效，张济樊稠直取长安
+    participants: [ 吕布, 李傕, 郭汜, 张济, 樊稠, 贾诩 ]
+    quote: 张济、樊稠两路军马，竟犯长安
   - id: e15
     type: battle
-    title: 李傕、郭汜轮战困吕布，张济、樊稠进犯长安
-    participants:
-      - { who: 吕布, role: defender }
-      - { who: 李傕, role: attacker }
-      - { who: 郭汜, role: attacker }
-      - { who: 张济, role: attacker }
-      - { who: 樊稠, role: attacker }
-    place: 陕西
-    effects: []
-    quote: 欲战不得，欲止不得
-  - id: e16
-    type: battle
-    title: 内应开门，李傕等攻破长安，吕布投奔袁术
-    participants:
-      - { who: 李傕, role: attacker }
-      - { who: 郭汜, role: attacker }
-      - { who: 张济, role: attacker }
-      - { who: 樊稠, role: attacker }
-      - { who: 李蒙, role: collaborator }
-      - { who: 王方, role: collaborator }
-      - { who: 吕布, role: defender }
-      - { who: 王允, role: defender }
-    place: 长安
-    effects:
-      - { subject: 长安, prop: holder, ref: 李傕 }
-      - { subject: 吕布, prop: location, ref: 南阳 }
-      - { subject: 吕布, prop: allegiance, ref: 袁术 }
-    quote: 引百馀骑飞奔出关，投袁术去了
-  - id: e17
-    type: death
-    title: 长安陷落，种拂等五位朝官死于国难
-    participants:
-      - { who: 种拂, role: victim }
-      - { who: 鲁馗, role: victim }
-      - { who: 周奂, role: victim }
-      - { who: 崔烈, role: victim }
-      - { who: 王颀, role: victim }
-    place: 长安
-    effects:
-      - { subject: 种拂, prop: alive, value: false }
-      - { subject: 鲁馗, prop: alive, value: false }
-      - { subject: 周奂, prop: alive, value: false }
-      - { subject: 崔烈, prop: alive, value: false }
-      - { subject: 王颀, prop: alive, value: false }
-    quote: 太常卿种拂
-  - id: e18
-    type: death
-    title: 王允跳楼下拒逃，被李傕、郭汜杀死
-    participants:
-      - { who: 王允, role: victim }
-      - { who: 李傕, role: killer }
-      - { who: 郭汜, role: killer }
-      - { who: 汉献帝, role: witness }
+    title: 长安陷，王允死，吕布弃家投袁术
+    participants: [ 吕布, 王允, 李傕, 郭汜, 李蒙, 王方, 种拂, 鲁馗, 周奂, 崔烈, 王颀 ]
     place: 长安
     effects:
       - { subject: 王允, prop: alive, value: false }
-      - { subject: 王允, prop: location, ref: 长安 }
-    quote: 二贼手起，把王允杀于楼下
-  - id: e19
-    type: attack
-    title: 李傕、郭汜杀王允后持剑闯入内庭
-    participants:
-      - { who: 李傕, role: attacker }
-      - { who: 郭汜, role: attacker }
-      - { who: 汉献帝, role: target }
-    place: 长安
-    effects: []
+    quote: 把王允杀于楼下
+  - id: e16
+    type: battle
+    title: 李傕郭汜杀王允宗族，围逼献帝
+    participants: [ 李傕, 郭汜, 刘协 ]
+    place: 宣平门
     quote: 便持剑大呼，杀入内来

@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4748678"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: The Railroad
     id: the-railroad
@@ -17,22 +17,31 @@ entities:
     summary: The Railroad is a secretive resistance organization based in the Commonwealth, where they carry out a shadow war against the Institute with the aim of liberating synthkind. Their core belief is that the artificial synth race deserves the right to freedom and free will. Due to a recent series of retaliatory raids on several of their safehouses and their former headquarters, the Railroad presently occupies a new base beneath the Old North Church in Boston in 2287.
     payload:
       falloutwiki:
-        type: Abolitionist movement
-        related: Abolitionists
-        members: See list
-        ideology: Synth liberation
         categories:
           - The Railroad
         infobox: faction
 claims:
   - subject: The Railroad
-    prop: headquarters
+    prop: description
+    value: Abolitionist movement
+    quote: Abolitionist movement
+  - subject: The Railroad
+    prop: location
     ref: The Switchboard
     soft: true
     qualifiers:
       note: formerly
     rank: deprecated
     quote: "[[The Switchboard]] (formerly)<br />[[Old North Church]] {{Icon|FO4}}"
+  - subject: The Railroad
+    prop: location
+    ref: Old North Church
+    soft: true
+    quote: "[[The Switchboard]] (formerly)<br />[[Old North Church]] {{Icon|FO4}}"
+  - subject: The Railroad
+    prop: description
+    value: Abolitionists
+    quote: "[[Abolitionists]]"
   - subject: The Railroad
     prop: leader
     ref: Agamemnon
@@ -62,3 +71,11 @@ claims:
     qualifiers:
       note: 2277 - present
     quote: "[[Agamemnon]] (?-2266)<br />[[Wyatt]] (2266 - 2273)<br />[[Pinky Thompson]] (2273 - 2277)<br />[[Desdemona]] {{Icon|FO4}"
+  - subject: The Railroad
+    prop: description
+    value: See list
+    quote: "[[List of Railroad characters|See list]]"
+  - subject: The Railroad
+    prop: description
+    value: Synth liberation
+    quote: Synth liberation

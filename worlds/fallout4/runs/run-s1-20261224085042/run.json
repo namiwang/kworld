@@ -1,0 +1,26 @@
+{
+  "id": "run-s1-20261224085042",
+  "world": "fallout4",
+  "startedAt": "2026-12-24T08:50:42.398Z",
+  "seed": 1,
+  "steps": 1,
+  "models": {
+    "ingest": "openai/kimi-for-coding",
+    "agent": "openai/kimi-for-coding",
+    "judge": "openai/kimi-for-coding",
+    "effort": {
+      "ingest": "low",
+      "agent": "low",
+      "judge": "low"
+    }
+  },
+  "model": {
+    "calls": 10,
+    "input": 10214,
+    "output": 2057,
+    "cached": 0,
+    "reasoning": 552
+  },
+  "events": 4,
+  "rejected": 1
+}

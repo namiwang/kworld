@@ -77,7 +77,27 @@ const sourceMeta = z.strictObject({
 const valueKind = z.string().regex(/^(string|number|boolean|ref(:.+)?)$/).describe("string, number, boolean, ref, or ref:<Type>.");
 // A word may be declared with nothing after it (`duel:`).
 const word = z.strictObject({ summary: z.string().optional() }).nullable();
-const rulesDraft = z
+const wikiRules = z.strictObject({
+  infoboxes: z
+    .record(z.string(), z.strictObject({ type: z.string(), event: z.string().optional(), date: z.string().optional() }))
+    .optional()
+    .describe("Infobox kind -> the type of entity such a page is about. With `event`, the page itself goes on the timeline, dated by the field `date`."),
+  fields: z
+    .record(
+      z.string(),
+      z.strictObject({
+        prop: z.string().optional().describe("Property the field becomes."),
+        kind: z.enum(["text", "refs", "names", "skip"]).optional().describe("refs: one claim per link; text: one claim per line; names: each line is another name; skip: nothing about the world."),
+        many: z.boolean().optional(),
+        event: z.string().optional().describe("Make a timeline event of this type from the first date in the field."),
+        title: z.string().optional().describe("Title of that event; {name} is the page title."),
+        effect: z.strictObject({ prop: z.string(), value: z.union([z.string(), z.number(), z.boolean()]) }).optional().describe("What that event changes on the page's entity."),
+      }),
+    )
+    .optional()
+    .describe("`<infobox kind>.<field>` -> what the field means."),
+});
+export const rulesDraft = z
   .strictObject({
     types: z
       .record(z.string(), z.strictObject({ summary: z.string().optional(), is: z.string().optional().describe("The type this one is a kind of.") }).nullable())
@@ -106,6 +126,7 @@ const rulesDraft = z
       .array(z.strictObject({ id: z.string(), summary: z.string(), every: z.number().positive().describe("Happens once every this many days."), how: z.string().describe("What it brings about.") }))
       .optional()
       .describe("What happens in this world by itself as time passes."),
+    wiki: wikiRules.optional().describe("How the infoboxes of wiki pages are read."),
   })
   .describe("What this source teaches about the world itself.");
 
@@ -135,8 +156,12 @@ export const worldFileSchema = z.strictObject({
   summary: z.string().optional(),
   language: z.string().optional(),
   license: z.string().optional(),
-  packs: z.array(z.string()).describe("Pack ids (built in) or paths to pack directories, in load order."),
-  trust: z.array(z.string()).optional().describe("Local packs whose code this world allows to run."),
+  packs: z.array(z.string()).optional().describe("No longer used: a world learns its rules from its sources. Kept so that older world files still load."),
+  trust: z.array(z.string()).optional().describe("No longer used."),
+  wikis: z
+    .record(z.string(), z.strictObject({ api: z.string(), page: z.string().describe("Base URL of a page; the title is appended."), license: z.string().optional() }))
+    .optional()
+    .describe("The wikis this world takes pages from, by work id (also the folder name under sources/ and claims/)."),
   time: z
     .strictObject({
       calendars: z.array(z.string()).describe("Calendars tried, in order, when a date names none."),
@@ -166,18 +191,12 @@ export const worldFileSchema = z.strictObject({
     .strictObject({
       start: z.string().optional(),
       step: z.number().optional(),
-      policy: z.string().optional(),
-      actors: z.number().optional().describe("How many characters act in a run that has no scripted policy: the living ones that took part in the most events (default 5)."),
-      agents: z.strictObject({ provider: z.string().describe("scripted (pack code decides) or model (a language model decides).") }).optional(),
+      policy: z.string().optional().describe("No longer used."),
+      agents: z.unknown().optional().describe("No longer used."),
+      view: z.unknown().optional().describe("No longer used."),
+      actors: z.number().optional().describe("How many characters act in a run: the living ones that took part in the most events so far (default 5)."),
       budget: z
         .strictObject({ maxSteps: z.number().optional(), maxModelCalls: z.number().optional().describe("Most model calls in one run (default 200).") })
-        .optional(),
-      view: z
-        .strictObject({
-          map: z.string().optional().describe("Property that links neighbouring places (default adjacentTo)."),
-          owner: z.string().optional().describe("Property that says who holds a place (default holder)."),
-          measure: z.string().optional().describe("Numeric property charted over a run (default strength)."),
-        })
         .optional(),
     })
     .optional(),

@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4656747"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Mama Murphy
     id: mama-murphy
@@ -17,11 +17,10 @@ entities:
     summary: Mama Murphy is a chem-addicted fortune teller who allegedly wields a precognitive power called "the Sight". Formerly residing in the town of Quincy in the Commonwealth until it was attacked by the Gunners during the Quincy Massacre, Murphy escaped along with Preston Garvey and her fellow settlers and eventually sheltered in the Museum of Freedom within Concord. She appears .
     payload:
       falloutwiki:
+        label: Scarf
         hair color: White
         eye color: Hazy blue
         hairstyle: Public Defender
-        quests: Jewel of the Commonwealth; The Sight
-        level: "6"
         categories:
           - Fallout 4 human characters
           - Concord characters
@@ -32,7 +31,7 @@ entities:
         infobox: character
 claims:
   - subject: Mama Murphy
-    prop: race
+    prop: description
     value: Human
     qualifiers:
       note: psychic
@@ -63,7 +62,7 @@ claims:
     value: Settler
     quote: Fortune teller<br />[[Settler (Fallout 4)|Settler]]
   - subject: Mama Murphy
-    prop: foundAt
+    prop: location
     ref: Quincy ruins
     soft: true
     qualifiers:
@@ -71,7 +70,7 @@ claims:
     rank: deprecated
     quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Museum of Freedom]]<br />[[Sanctuary Hills]] (optional)"
   - subject: Mama Murphy
-    prop: foundAt
+    prop: location
     ref: Lexington
     soft: true
     qualifiers:
@@ -79,12 +78,12 @@ claims:
     rank: deprecated
     quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Museum of Freedom]]<br />[[Sanctuary Hills]] (optional)"
   - subject: Mama Murphy
-    prop: foundAt
+    prop: location
     ref: Museum of Freedom
     soft: true
     quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Museum of Freedom]]<br />[[Sanctuary Hills]] (optional)"
   - subject: Mama Murphy
-    prop: foundAt
+    prop: location
     ref: Sanctuary Hills
     soft: true
     qualifiers:

@@ -9,7 +9,49 @@ source:
   license: CC BY-SA 3.0
   revision: "4738757"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    occupation:
+      on:
+        - Person
+        - Organization
+        - Place
+      value: ref:Person
+      many: true
+    owner:
+      on:
+        - Thing
+        - Place
+      value: ref
+      many: true
+  wiki:
+    fields:
+      location.local map:
+        kind: skip
+      location.local map desc:
+        kind: skip
+      location.local map2:
+        kind: skip
+      location.local map desc2:
+        kind: skip
+      location.other names:
+        kind: names
+      location.doctors:
+        prop: occupation
+        kind: refs
+        many: true
+      location.population: {}
+      location.merchants:
+        prop: occupation
+        kind: refs
+        many: true
+      location.owners:
+        prop: owner
+        kind: refs
+        many: true
+      location.designer:
+        kind: skip
 entities:
   - key: Bunker Hill
     id: bunker-hill
@@ -19,24 +61,35 @@ entities:
     summary: Bunker Hill is a town and trading hub in the Charlestown neighborhood of Boston in the Commonwealth, built around the Bunker Hill Monument on Breed's Hill. It serves as a potential player-owned settlement.
     payload:
       falloutwiki:
-        type: bunker hill
-        sections: Utility basement
-        crafting: Armor workbench (southeast); Workshop
         population: "11"
-        creatures: Brahmin; Periodically:; Idiot; Ol' Girl; Spot; Pack brahmin
-        quests: Boston After Dark; Special Delivery; The Battle of Bunker Hill; Fallen Hero; Traffic Jam; Prep School; Way Back Home
         categories:
           - Bunker Hill
           - Charlestown
         infobox: location
 claims:
   - subject: Bunker Hill
+    prop: placeType
+    value: bunker hill
+    quote: bunker hill
+  - subject: Bunker Hill
     prop: containedIn
     ref: Charlestown
     soft: true
     quote: "[[Charlestown]]"
   - subject: Bunker Hill
-    prop: resident
+    prop: craftingStation
+    ref: Armor workbench (Fallout 4)
+    soft: true
+    qualifiers:
+      note: southeast
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]] (southeast)<br />[[Workshop (Fallout 4)|Workshop]]"
+  - subject: Bunker Hill
+    prop: craftingStation
+    ref: Workshop (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]] (southeast)<br />[[Workshop (Fallout 4)|Workshop]]"
+  - subject: Bunker Hill
+    prop: occupation
     ref: Kay
     soft: true
     quote: "[[Kay]]"
@@ -46,21 +99,21 @@ claims:
     soft: true
     quote: "[[Kessler]]"
   - subject: Bunker Hill
-    prop: resident
+    prop: occupation
     ref: Deb
     soft: true
     qualifiers:
       note: general
     quote: "[[Deb]] (general)<br />[[Joe Savoldi]] (drinks)<br />Kay (chems)<br />[[Tony Savoldi]] (beds/rooms)"
   - subject: Bunker Hill
-    prop: resident
+    prop: occupation
     ref: Joe Savoldi
     soft: true
     qualifiers:
       note: drinks
     quote: "[[Deb]] (general)<br />[[Joe Savoldi]] (drinks)<br />Kay (chems)<br />[[Tony Savoldi]] (beds/rooms)"
   - subject: Bunker Hill
-    prop: resident
+    prop: occupation
     ref: Tony Savoldi
     soft: true
     qualifiers:
@@ -71,14 +124,10 @@ claims:
     ref: National Park Service
     soft: true
     quote: "''Pre-War'':<br/>[[National Park Service]]"
+    rank: deprecated
   - subject: Bunker Hill
     prop: owner
     ref: Stockton's caravan company
-    soft: true
-    quote: "''Pre-War'':<br/>[[National Park Service]]"
-  - subject: Bunker Hill
-    prop: owner
-    ref: Fallout 4 merchants
     soft: true
     quote: "''Pre-War'':<br/>[[National Park Service]]"
   - subject: Bunker Hill
@@ -111,3 +160,68 @@ claims:
     ref: Nuka-World raiders
     soft: true
     quote: "[[Stockton's caravan company]]<br/>[[The Railroad]]<br/>[[Raiders (Fallout 4)#Wire's gang|Raiders]]"
+  - subject: Bunker Hill
+    prop: creature
+    ref: Brahmin (Fallout 4)
+    soft: true
+    quote: "[[Brahmin (Fallout 4)|Brahmin]]<br/>''Periodically'':<br/>[[Idiot]]<br/>[[Ol' Girl]]<br/>[[Spot]]<br/>[[Brahmin (Fallout"
+  - subject: Bunker Hill
+    prop: creature
+    ref: Idiot
+    soft: true
+    quote: "[[Brahmin (Fallout 4)|Brahmin]]<br/>''Periodically'':<br/>[[Idiot]]<br/>[[Ol' Girl]]<br/>[[Spot]]<br/>[[Brahmin (Fallout"
+  - subject: Bunker Hill
+    prop: creature
+    ref: Ol' Girl
+    soft: true
+    quote: "[[Brahmin (Fallout 4)|Brahmin]]<br/>''Periodically'':<br/>[[Idiot]]<br/>[[Ol' Girl]]<br/>[[Spot]]<br/>[[Brahmin (Fallout"
+  - subject: Bunker Hill
+    prop: creature
+    ref: Spot
+    soft: true
+    quote: "[[Brahmin (Fallout 4)|Brahmin]]<br/>''Periodically'':<br/>[[Idiot]]<br/>[[Ol' Girl]]<br/>[[Spot]]<br/>[[Brahmin (Fallout"
+  - subject: Bunker Hill
+    prop: creature
+    ref: Brahmin (Fallout 4)
+    soft: true
+    quote: "[[Brahmin (Fallout 4)|Brahmin]]<br/>''Periodically'':<br/>[[Idiot]]<br/>[[Ol' Girl]]<br/>[[Spot]]<br/>[[Brahmin (Fallout"
+  - subject: Bunker Hill
+    prop: quest
+    ref: Boston After Dark
+    soft: true
+    quote: "[[Boston After Dark]]<br />[[Special Delivery]]<br />[[The Battle of Bunker Hill]]<br />''[[Fallen Hero]]''<br />''[[Tra"
+  - subject: Bunker Hill
+    prop: quest
+    ref: Special Delivery
+    soft: true
+    quote: "[[Boston After Dark]]<br />[[Special Delivery]]<br />[[The Battle of Bunker Hill]]<br />''[[Fallen Hero]]''<br />''[[Tra"
+  - subject: Bunker Hill
+    prop: quest
+    ref: The Battle of Bunker Hill
+    soft: true
+    quote: "[[Boston After Dark]]<br />[[Special Delivery]]<br />[[The Battle of Bunker Hill]]<br />''[[Fallen Hero]]''<br />''[[Tra"
+  - subject: Bunker Hill
+    prop: quest
+    ref: Fallen Hero
+    soft: true
+    quote: "[[Boston After Dark]]<br />[[Special Delivery]]<br />[[The Battle of Bunker Hill]]<br />''[[Fallen Hero]]''<br />''[[Tra"
+  - subject: Bunker Hill
+    prop: quest
+    ref: Traffic Jam
+    soft: true
+    quote: "[[Boston After Dark]]<br />[[Special Delivery]]<br />[[The Battle of Bunker Hill]]<br />''[[Fallen Hero]]''<br />''[[Tra"
+  - subject: Bunker Hill
+    prop: quest
+    ref: Prep School
+    soft: true
+    quote: "[[Boston After Dark]]<br />[[Special Delivery]]<br />[[The Battle of Bunker Hill]]<br />''[[Fallen Hero]]''<br />''[[Tra"
+  - subject: Bunker Hill
+    prop: quest
+    ref: Way Back Home (quest)
+    soft: true
+    quote: "[[Boston After Dark]]<br />[[Special Delivery]]<br />[[The Battle of Bunker Hill]]<br />''[[Fallen Hero]]''<br />''[[Tra"
+  - subject: Bunker Hill
+    prop: terminal
+    ref: Bunker Hill terminal entries
+    soft: true
+    quote: "[[Bunker Hill terminal entries#Kessler's terminal|Kessler's terminal]]"

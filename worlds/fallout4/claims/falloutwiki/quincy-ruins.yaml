@@ -9,25 +9,24 @@ source:
   license: CC BY-SA 3.0
   revision: "4758838"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Quincy ruins
     id: quincy-ruins
     type: Place
+    names:
+      - Quincy Ruins
     summary: The Quincy ruins are the remains of the pre-War city of the same name and are a location in the Commonwealth .
     payload:
       falloutwiki:
-        type: settlement medium
-        sections: Quincy Quarries; Vault 88
-        buildings: Fentons Food Stuffs; Guns Guns Guns; Peabody house; Pinelli's Bakery; Quincy apartments; Quincy church; Quincy diner; Quincy pharmacy; Quincy police station; Red Rocket; The Hole in the Wall
-        crafting: Cooking stove
-        creatures: Radscorpions
-        robots: Assaultron; Automated turrets
-        quests: Cleansing the Commonwealth; Randolph Safehouse; War Paint
         categories:
           - Quincy (Fallout 4)
         infobox: location
 claims:
+  - subject: Quincy ruins
+    prop: placeType
+    value: settlement medium
+    quote: settlement medium
   - subject: Quincy ruins
     prop: faction
     ref: Commonwealth Minutemen
@@ -46,6 +45,76 @@ claims:
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Quincy Quarries
+    soft: true
+    quote: "[[Quincy Quarries]]<br />[[Vault 88]]"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Vault 88
+    soft: true
+    quote: "[[Quincy Quarries]]<br />[[Vault 88]]"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Fentons Food Stuffs
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Guns Guns Guns
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Peabody house
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Pinelli's Bakery (Quincy)
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Quincy apartments
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Quincy church
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Quincy diner
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Quincy pharmacy
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Quincy police station
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: Red Rocket (Quincy)
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: hasPart
+    ref: The Hole in the Wall
+    soft: true
+    quote: "''[[Fentons Food Stuffs]]''<br />''[[Guns Guns Guns]]''<br />[[Peabody house]]<br />''[[Pinelli's Bakery (Quincy)|Pinell"
+  - subject: Quincy ruins
+    prop: craftingStation
+    ref: Cooking stove
+    soft: true
+    quote: "[[Cooking stove]]"
   - subject: Quincy ruins
     prop: leader
     ref: Jackson (Fallout 4)
@@ -80,3 +149,38 @@ claims:
       note: optional
     rank: deprecated
     quote: "[[Gunners]]<br />[[Commonwealth Minutemen]] (optional) {{icon|FO4CC}}"
+  - subject: Quincy ruins
+    prop: creature
+    ref: Radscorpion (Fallout 4)
+    soft: true
+    quote: "[[Radscorpion (Fallout 4)|Radscorpions]]"
+  - subject: Quincy ruins
+    prop: robot
+    ref: Assaultron (Fallout 4)
+    soft: true
+    quote: "[[Assaultron (Fallout 4)|Assaultron]]<br />[[Automated turret (Fallout 4)|Automated turrets]]"
+  - subject: Quincy ruins
+    prop: robot
+    ref: Automated turret (Fallout 4)
+    soft: true
+    quote: "[[Assaultron (Fallout 4)|Assaultron]]<br />[[Automated turret (Fallout 4)|Automated turrets]]"
+  - subject: Quincy ruins
+    prop: quest
+    ref: Cleansing the Commonwealth
+    soft: true
+    quote: "[[Cleansing the Commonwealth]]<br />[[Randolph Safehouse]]<br />[[War Paint]] {{icon|FO4CC}}"
+  - subject: Quincy ruins
+    prop: quest
+    ref: Randolph Safehouse
+    soft: true
+    quote: "[[Cleansing the Commonwealth]]<br />[[Randolph Safehouse]]<br />[[War Paint]] {{icon|FO4CC}}"
+  - subject: Quincy ruins
+    prop: quest
+    ref: War Paint
+    soft: true
+    quote: "[[Cleansing the Commonwealth]]<br />[[Randolph Safehouse]]<br />[[War Paint]] {{icon|FO4CC}}"
+  - subject: Quincy ruins
+    prop: terminal
+    ref: Quincy ruins terminal entries
+    soft: true
+    quote: "[[Quincy ruins terminal entries]]"

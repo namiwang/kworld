@@ -9,7 +9,29 @@ source:
   license: CC BY-SA 3.0
   revision: "4748892"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  eventTypes:
+    death:
+      summary: A person or creature dies.
+  props:
+    alive:
+      on:
+        - Person
+        - Creature
+      value: boolean
+      summary: False from the moment of death.
+  wiki:
+    fields:
+      character.status: {}
+      character.dod:
+        event: death
+        title: "{name} dies"
+        effect:
+          prop: alive
+          value: false
+      character.dod verified:
+        kind: skip
 entities:
   - key: Conrad Kellogg
     id: conrad-kellogg
@@ -19,13 +41,9 @@ entities:
     summary: Conrad Kellogg is a ruthless, highly skilled, and cybernetically-enhanced mercenary acting as the main surface operative for the Institute in the Commonwealth in 2287. He serves as the secondary antagonist .
     payload:
       falloutwiki:
+        label: FO4
         status: Deceased
         age: "108"
-        age verified: yes
-        dob verified: yes
-        dod verified: yes
-        quests: War Never Changes; Reunions; Dangerous Minds
-        level: 15 → Infinite (Player Level x 1.5)
         categories:
           - Antagonists
           - Fallout 4 human characters
@@ -36,7 +54,7 @@ entities:
         infobox: character
 claims:
   - subject: Conrad Kellogg
-    prop: race
+    prop: description
     value: Human
     qualifiers:
       note: cyborg
@@ -75,27 +93,27 @@ claims:
     value: Field operative
     quote: Mercenary<br />Field operative
   - subject: Conrad Kellogg
-    prop: foundAt
+    prop: location
     ref: Fort Hagen
     soft: true
     quote: "[[Fort Hagen]]"
   - subject: Conrad Kellogg
-    prop: relative
+    prop: parent
     ref: Kellogg's father
     soft: true
     quote: "[[Kellogg's father]] {{Icon|dead}}<br />[[Kellogg's mother]] {{Icon|dead}}<br />[[Sarah (Fallout 4)|Sarah]] - wife {{Ico"
   - subject: Conrad Kellogg
-    prop: relative
+    prop: parent
     ref: Kellogg's mother
     soft: true
     quote: "[[Kellogg's father]] {{Icon|dead}}<br />[[Kellogg's mother]] {{Icon|dead}}<br />[[Sarah (Fallout 4)|Sarah]] - wife {{Ico"
   - subject: Conrad Kellogg
-    prop: relative
+    prop: parent
     ref: Sarah (Fallout 4)
     soft: true
     quote: "[[Kellogg's father]] {{Icon|dead}}<br />[[Kellogg's mother]] {{Icon|dead}}<br />[[Sarah (Fallout 4)|Sarah]] - wife {{Ico"
   - subject: Conrad Kellogg
-    prop: relative
+    prop: parent
     ref: Mary (Fallout 4)
     soft: true
     quote: "[[Kellogg's father]] {{Icon|dead}}<br />[[Kellogg's mother]] {{Icon|dead}}<br />[[Sarah (Fallout 4)|Sarah]] - wife {{Ico"

@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4761105"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: John Hancock
     id: john-hancock
@@ -20,12 +20,7 @@ entities:
     summary: John Hancock is a ghoul residing in the Commonwealth in 2287, where he leads the independent drifter community of Goodneighbor as its mayor. He is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        quests: The Big Dig; The Silver Shroud; Art Appreciation; Recruiting Hancock
-        level: 10→
-        derived: "Hit Points: 185 + ([Player Level - 10] x 5)"
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
+        label: FO4
         eye color: Dark
         hairstyle: None
         height: "1.00"
@@ -41,11 +36,15 @@ entities:
         infobox: character
 claims:
   - subject: John Hancock
-    prop: race
+    prop: description
     value: Human
     qualifiers:
       note: formerly
     rank: deprecated
+    quote: "[[Human]] (formerly)<br />[[Ghoul]]"
+  - subject: John Hancock
+    prop: description
+    value: Ghoul
     quote: "[[Human]] (formerly)<br />[[Ghoul]]"
   - subject: John Hancock
     prop: gender
@@ -73,22 +72,22 @@ claims:
     rank: deprecated
     quote: "[[Diamond City]] (formerly)<br />[[Goodneighbor]]<br />[[Sole Survivor]] (optional)"
   - subject: John Hancock
-    prop: relative
+    prop: parent
     ref: McDonough
     soft: true
     quote: "[[McDonough]] - brother {{Icon|dead}}<br />[[Martha McDonough]] - mother<br />[[Patrick McDonough]] - father<br />[[Fahr"
   - subject: John Hancock
-    prop: relative
+    prop: parent
     ref: Martha McDonough
     soft: true
     quote: "[[McDonough]] - brother {{Icon|dead}}<br />[[Martha McDonough]] - mother<br />[[Patrick McDonough]] - father<br />[[Fahr"
   - subject: John Hancock
-    prop: relative
+    prop: parent
     ref: Patrick McDonough
     soft: true
     quote: "[[McDonough]] - brother {{Icon|dead}}<br />[[Martha McDonough]] - mother<br />[[Patrick McDonough]] - father<br />[[Fahr"
   - subject: John Hancock
-    prop: relative
+    prop: parent
     ref: Fahrenheit
     soft: true
     quote: "[[McDonough]] - brother {{Icon|dead}}<br />[[Martha McDonough]] - mother<br />[[Patrick McDonough]] - father<br />[[Fahr"
@@ -105,7 +104,7 @@ claims:
     value: Companion
     quote: Leader<br />Town mayor<br />[[Fallout 4 companions|Companion]]
   - subject: John Hancock
-    prop: foundAt
+    prop: location
     ref: Old State House
     soft: true
     quote: Goodneighbor

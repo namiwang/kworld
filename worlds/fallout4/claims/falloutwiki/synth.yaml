@@ -9,17 +9,78 @@ source:
   license: CC BY-SA 3.0
   revision: "4727522"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  types:
+    Creature:
+      summary: A kind of animal, robot or monster.
+      is: Thing
+  props:
+    creatureType:
+      on:
+        - Creature
+      value: string
+      many: true
+      summary: What kind of creature this is, e.g. robot.
+    variant:
+      on:
+        - Creature
+      value: ref:Creature
+      many: true
+      summary: A variant or sub-type of this creature.
+    memberOf:
+      on:
+        - Person
+        - Creature
+      value: ref:Organization
+      many: true
+      summary: A group the subject belongs to.
+  wiki:
+    infoboxes:
+      creature:
+        type: Creature
+    fields:
+      creature.games:
+        kind: skip
+      creature.type:
+        prop: creatureType
+        kind: text
+      creature.label:
+        kind: names
+      creature.image:
+        kind: skip
+      creature.label2:
+        kind: names
+      creature.image2:
+        kind: skip
+      creature.label3:
+        kind: names
+      creature.image3:
+        kind: skip
+      creature.variants:
+        prop: variant
+        kind: refs
+      creature.location:
+        prop: location
+        kind: refs
+      creature.affiliation:
+        prop: memberOf
+        kind: refs
+      creature.actor:
+        kind: skip
+      creature.dialogue:
+        kind: skip
 entities:
   - key: Synth
     id: synth
     type: Creature
+    names:
+      - Gen 1
+      - Gen 2
+      - Gen 3
     summary: Synth (short for synthetic humanoids, also called androids or artificial humans) is a common term used to refer to the robotic and biomechanical beings manufactured by the Institute. While Generation (Gen) 1 and 2 synths are entirely mechanical designs using simplistic artificial intelligence, Generation 3 synths produced from the late 2220s onward are biological constructs near-indistinguishable from humans, and are frequently sent to abduct and replace residents of the Commonwealth for espi...
     payload:
       falloutwiki:
-        type: robot
-        variants: Synth; Synth strider; Synth leader; Synth patroller; Synth seeker; Synth trooper; Synth assaulter; Synth stormer; Synth eradicator; Courser
-        location: Capital Wasteland; The Commonwealth; The Island; East Coast
         categories:
           - Fallout 3 robots and computers
           - Fallout 4 robots and computers
@@ -27,6 +88,36 @@ entities:
           - Technology
         infobox: creature
 claims:
+  - subject: Synth
+    prop: creatureType
+    value: robot
+    quote: robot
+  - subject: Synth
+    prop: variant
+    ref: Courser
+    soft: true
+    quote: "[[#Synth|Synth]]<br />[[#Synth strider|Synth strider]]<br />[[#Synth leader|Synth leader]]<br />[[#Synth patroller|Synth"
+  - subject: Synth
+    prop: location
+    ref: Capital Wasteland
+    soft: true
+    quote: "[[Capital Wasteland]]<br />[[The Commonwealth]]<br />[[The Island]]<br />[[East Coast]]"
+  - subject: Synth
+    prop: location
+    ref: The Commonwealth
+    soft: true
+    quote: "[[Capital Wasteland]]<br />[[The Commonwealth]]<br />[[The Island]]<br />[[East Coast]]"
+    rank: preferred
+  - subject: Synth
+    prop: location
+    ref: The Island
+    soft: true
+    quote: "[[Capital Wasteland]]<br />[[The Commonwealth]]<br />[[The Island]]<br />[[East Coast]]"
+  - subject: Synth
+    prop: location
+    ref: East Coast
+    soft: true
+    quote: "[[Capital Wasteland]]<br />[[The Commonwealth]]<br />[[The Island]]<br />[[East Coast]]"
   - subject: Synth
     prop: memberOf
     ref: The Institute

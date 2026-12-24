@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4756245"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: The Castle
     id: the-castle
@@ -21,13 +21,6 @@ entities:
     summary: The Castle, also known as Fort Independence, Fort Adams, or Castle William, is a location and potential settlement in South Boston in 2287.
     payload:
       falloutwiki:
-        subtitle: Fort Independence
-        type: castle
-        sections: The Castle tunnels
-        crafting: Armor workbench; Chemistry station; Cooking stove; Weapons workbench
-        creatures: Mirelurks
-        robots: Sarge; Machinegun turret; Laser turrets
-        quests: Defend the Castle; Taking Independence; Old Guns; With Our Powers Combined
         categories:
           - Fallout 4 settlements
           - Commonwealth Minutemen
@@ -37,14 +30,42 @@ entities:
         infobox: location
 claims:
   - subject: The Castle
+    prop: placeType
+    value: castle
+    quote: castle
+  - subject: The Castle
     prop: containedIn
     ref: South Boston
     soft: true
     quote: "[[South Boston]]"
   - subject: The Castle
-    prop: resident
-    ref: Minuteman
+    prop: hasPart
+    ref: The Castle tunnels
     soft: true
+    quote: "[[The Castle tunnels]]"
+  - subject: The Castle
+    prop: craftingStation
+    ref: Armor workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Castle
+    prop: craftingStation
+    ref: Chemistry station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Castle
+    prop: craftingStation
+    ref: Cooking stove
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Castle
+    prop: craftingStation
+    ref: Weapons workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Castle
+    prop: occupation
+    value: Minuteman
     qualifiers:
       note: optional
     rank: deprecated
@@ -66,9 +87,8 @@ claims:
     rank: deprecated
     quote: "[[McGann|General McGann]] (until [[Timeline (2200-2249)#2240|2240]])<br />[[Sole Survivor]] (optional)"
   - subject: The Castle
-    prop: resident
-    ref: Ronnie Shaw
-    soft: true
+    prop: occupation
+    value: Ronnie Shaw
     qualifiers:
       note: optional
     rank: deprecated
@@ -89,3 +109,48 @@ claims:
       note: formerly, optional
     rank: deprecated
     quote: "[[Commonwealth Minutemen]] (formerly, optional)"
+  - subject: The Castle
+    prop: creature
+    ref: Mirelurk (Fallout 4)
+    soft: true
+    quote: "[[Mirelurk (Fallout 4)|Mirelurks]]"
+  - subject: The Castle
+    prop: robot
+    ref: Sarge (Fallout 4)
+    soft: true
+    quote: "[[Sarge (Fallout 4)|Sarge]]<br/>[[Automated turret (Fallout 4)#Machinegun turret Mk I|Machinegun turret]]<br/>[[Automate"
+  - subject: The Castle
+    prop: robot
+    ref: Automated turret (Fallout 4)
+    soft: true
+    quote: "[[Sarge (Fallout 4)|Sarge]]<br/>[[Automated turret (Fallout 4)#Machinegun turret Mk I|Machinegun turret]]<br/>[[Automate"
+  - subject: The Castle
+    prop: robot
+    ref: Automated turret (Fallout 4)
+    soft: true
+    quote: "[[Sarge (Fallout 4)|Sarge]]<br/>[[Automated turret (Fallout 4)#Machinegun turret Mk I|Machinegun turret]]<br/>[[Automate"
+  - subject: The Castle
+    prop: quest
+    ref: Defend the Castle
+    soft: true
+    quote: "[[Defend the Castle]]<br />[[Taking Independence]]<br />[[Old Guns]]<br />[[With Our Powers Combined]]"
+  - subject: The Castle
+    prop: quest
+    ref: Taking Independence
+    soft: true
+    quote: "[[Defend the Castle]]<br />[[Taking Independence]]<br />[[Old Guns]]<br />[[With Our Powers Combined]]"
+  - subject: The Castle
+    prop: quest
+    ref: Old Guns
+    soft: true
+    quote: "[[Defend the Castle]]<br />[[Taking Independence]]<br />[[Old Guns]]<br />[[With Our Powers Combined]]"
+  - subject: The Castle
+    prop: quest
+    ref: With Our Powers Combined
+    soft: true
+    quote: "[[Defend the Castle]]<br />[[Taking Independence]]<br />[[Old Guns]]<br />[[With Our Powers Combined]]"
+  - subject: The Castle
+    prop: terminal
+    ref: The Castle terminal entries
+    soft: true
+    quote: "[[The Castle terminal entries]]"

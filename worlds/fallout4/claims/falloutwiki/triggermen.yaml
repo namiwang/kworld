@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4717819"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Triggermen
     id: triggermen
@@ -17,16 +17,23 @@ entities:
     summary: The Triggermen are a faction operating in the Commonwealth in 2287.
     payload:
       falloutwiki:
-        type: Independent criminal syndicates
-        members: See list
-        structure: Loosely connected gangs each led by a boss
         categories:
           - Triggermen
         infobox: faction
 claims:
   - subject: Triggermen
-    prop: headquarters
+    prop: description
+    value: Independent criminal syndicates
+    quote: Independent criminal syndicates
+  - subject: Triggermen
+    prop: location
     ref: Vault 114
+    soft: true
+    quote: "[[Vault 114]]<br />[[Goodneighbor]]"
+    rank: preferred
+  - subject: Triggermen
+    prop: location
+    ref: Goodneighbor
     soft: true
     quote: "[[Vault 114]]<br />[[Goodneighbor]]"
   - subject: Triggermen
@@ -45,3 +52,11 @@ claims:
     ref: Marowski
     soft: true
     quote: "[[Skinny Malone]]<br />[[Eager Ernie]]<br />[[Marowski]]"
+  - subject: Triggermen
+    prop: description
+    value: See list
+    quote: "[[#Members|See list]]"
+  - subject: Triggermen
+    prop: description
+    value: Loosely connected gangs each led by a boss
+    quote: Loosely connected gangs each led by a boss

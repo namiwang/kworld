@@ -2,166 +2,137 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/008
   kind: chapter
-  title: 第八回 王司徒巧使连环计 董太师大闹凤仪亭
+  title: 王司徒巧使连环计 董太师大闹凤仪亭
   work: sanguoyanyi
   position: 8
   text: sources/sanguoyanyi/008.txt
   wasAttributedTo: kimi-for-coding (model), skill ingest-chapter
   wasGeneratedBy: kworld ingest text
-  generatedAt: 2026-12-20
+  generatedAt: 2026-12-24
+rules:
+  ways:
+    - { id: beauty-sows-strife, text: 好色的父子若共惑于一人，则恩义可间，反颜成仇。 }
+  actions:
+    - id: sow-discord-by-woman
+      summary: 以一女先许、后献于好色之父子二人，使互疑相图。
+      params: { first: "ref:Person", second: "ref:Person", woman: "ref:Person" }
+      how: 女于二人之间两相送情，各诉被夺之恨；长者惭妒，壮者羞怒，久而父子反颜。事若泄漏，谋主灭门。
 entities:
-  - { key: 蒯良, type: Person, names: [ 子柔 ], summary: 刘表谋士，劝其乘孙坚新死进攻江东。 }
-  - { key: 刘表, type: Person, names: [ 景升 ], summary: 荆州刺史，与黄祖交厚，以孙坚灵柩换回黄祖。 }
-  - { key: 黄祖, type: Person, names: [], summary: 刘表心腹将领，被孙坚军俘获后换还。 }
-  - { key: 孙策, type: Person, names: [ 伯符 ], summary: 孙坚之子，迎回父亲灵柩，居江都招贤纳士。 }
-  - { key: 孙坚, type: Person, names: [ 文台 ], summary: 孙策之父，死后灵柩由孙策接回安葬。 }
-  - { key: 桓楷, type: Person, names: [], summary: 刘表遣回孙坚营中商议交换黄祖之人。 }
-  - { key: 曲阿, type: Place, summary: 孙策安葬孙坚之地。 }
-  - { key: 江都, type: Place, summary: 孙策丧事后驻军并招揽人才之地。 }
-  - { key: 董卓, type: Person, names: [ 仲颖 ], summary: 据长安专权的太师，自号尚父，筑郿坞并欲谋图天下。 }
-  - { key: 长安, type: Place, summary: 董卓所在的京师。 }
-  - { key: 董旻, type: Person, names: [], summary: 董卓之弟，被封为左将军、鄠侯。 }
-  - { key: 董璜, type: Person, names: [], summary: 董卓之侄，被封为侍中，总领禁军。 }
-  - { key: 郿坞, type: Place, summary: 董卓役民夫二十五万人修筑的堡垒，内储粮食物资并安置家属。 }
-  - { key: 横门, type: Place, summary: 董卓宴送百官并虐杀北地降卒之处。 }
-  - { key: 吕布, type: Person, names: [ 奉先 ], summary: 董卓义子，骁勇善战，因貂蝉而与董卓渐生嫌隙。 }
-  - { key: 张温, type: Person, names: [], summary: 朝廷司空，被董卓诬陷结连袁术而遇害。 }
-  - { key: 省台, type: Place, summary: 董卓大会百官并命人献上张温首级之处。 }
-  - { key: 王允, type: Person, names: [], summary: 司徒，因忧国而设连环计，欲使吕布与董卓反目。 }
-  - { key: 貂蝉, type: Person, names: [], summary: 王允府中歌伎，色伎俱佳，允以亲女相待，参与连环计。 }
-  - { key: 相府, type: Place, summary: 董卓府邸，貂蝉被送入后成为董卓与吕布冲突之所。 }
-  - { key: 袁术, type: Person, names: [], summary: 被董卓指为与张温勾结之人。 }
-  - { key: 李儒, type: Person, names: [], summary: 董卓谋士，劝其不可因小过使吕布离心。 }
-  - { key: 金冠, type: Thing, summary: 王允以家藏明珠制成、密赠吕布的金冠。 }
-  - { key: 凤仪亭, type: Place, summary: 相府后园之亭，吕布与貂蝉在此相会并遭董卓撞见。 }
+  - { key: 貂蝉, type: Person, names: [ 歌伎貂蝉 ], summary: 王允府中歌伎，色伎俱佳，允以亲女待之；允献连环计之刃。 }
+  - { key: 张温, type: Person, summary: 司空，被董卓以结连袁术之罪斩于筵上。 }
+  - { key: 董璜, type: Person, summary: 董卓之侄，封侍中，总领禁军。 }
+  - { key: 郿坞, type: Place, summary: 董卓离长安二百五十里所筑城堡，一如长安，积二十年粮与金玉美女。 }
+  - { key: 曲阿, type: Place, summary: 江东之地，孙坚葬于此原。 }
+  - { key: 江都, type: Place, summary: 孙策葬父后引军所居之地。 }
+  - { key: 凤仪亭, type: Place, summary: 相府后园中亭，吕布与貂蝉相会之处。 }
+  - { key: 横门, type: Place, summary: 长安城门，公卿候送董卓于此。 }
+  - { key: 相府, type: Place, summary: 董卓之府邸，貂蝉被献居于此。 }
 claims:
-  - { subject: 孙策, prop: parent, ref: 孙坚, quote: 葬父于曲阿之原 }
+  - { subject: 貂蝉, prop: description, value: 王允府中歌伎，年方二八，色伎俱佳, quote: 教以歌舞，年方二八，色伎俱佳 }
   - { subject: 吕布, prop: adoptiveParent, ref: 董卓, quote: 董卓有一义儿，姓吕，名布 }
-  - { subject: 董旻, prop: sibling, ref: 董卓, quote: 封弟董旻为左将军鄠侯 }
-  - { subject: 董璜, prop: relative, ref: 董卓, quote: 侄董璜为侍中 }
-  - { subject: 刘表, prop: friend, ref: 黄祖, quote: 吾与黄祖心腹之交 }
-  - { subject: 貂蝉, prop: description, value: 王允府中歌伎，年方二八，色伎俱佳, quote: 乃府中歌伎貂蝉也 }
+  - { subject: 貂蝉, prop: location, value: 王允府, quote: 乃府中歌伎貂蝉也 }
+  - { subject: 孙坚, prop: location, ref: 曲阿 }
+  - { subject: 张温, prop: occupation, value: 司空, quote: 命吕布于筵上揪司空张温下堂 }
 events:
   - id: e1
-    type: event
-    title: 刘表以孙坚灵柩换回黄祖
-    participants: [ { who: 蒯良, role: 献策 }, 刘表, { who: 黄祖, role: 被换回 }, 孙策, { who: 桓楷, role: 使者 } ]
+    type: meeting
+    title: 刘表以孙坚尸换黄祖，罢战回江东
+    participants: [ 刘表, 蒯良, 孙策, { who: 黄祖, role: exchanged }, { who: 桓楷, role: envoy } ]
+    place: 樊城
     effects:
-      - { subject: 黄祖, prop: allegiance, ref: 刘表 }
+      - { subject: 黄祖, prop: location, ref: 襄阳 }
+      - { subject: 孙坚, prop: location, ref: 曲阿 }
     quote: 相约以孙坚尸换黄祖
   - id: e2
     type: move
-    title: 孙策罢战回江东，葬父后居江都
-    participants: [ 孙策, { who: 孙坚, role: deceased } ]
-    place: 曲阿
+    title: 孙策葬父曲阿，引军居江都
+    participants: [ 孙策 ]
+    place: 江都
     effects:
       - { subject: 孙策, prop: location, ref: 江都 }
-    quote: 罢战回江东，葬父于曲阿之原
+      - { subject: 孙策, prop: description, value: 招贤纳士，四方豪杰渐渐投之 }
+    quote: 葬父于曲阿之原
   - id: e3
-    type: appointment
-    title: 董卓自号尚父并封赏董氏宗族
+    type: event
+    title: 董卓自号尚父，宗族封侯，筑郿坞
     participants: [ 董卓, 董旻, 董璜 ]
     place: 长安
     effects:
-      - { subject: 董卓, prop: location, ref: 长安 }
-      - { subject: 董卓, prop: title, value: 尚父 }
-      - { subject: 董旻, prop: office, value: 左将军 }
-      - { subject: 董旻, prop: title, value: 鄠侯 }
-      - { subject: 董旻, prop: allegiance, ref: 董卓 }
-      - { subject: 董璜, prop: office, value: 侍中 }
-      - { subject: 董璜, prop: allegiance, ref: 董卓 }
+      - { subject: 董旻, prop: description, value: 左将军鄠侯 }
+      - { subject: 董璜, prop: occupation, value: 侍中，总领禁军 }
+      - { subject: 董卓, prop: description, value: 自号尚父，僭天子仪仗 }
     quote: 自号为“尚父”
   - id: e4
-    type: founding
-    title: 董卓役民夫修筑郿坞
-    participants: [ { who: 董卓, role: 修筑者 } ]
-    place: 郿坞
-    effects:
-      - { subject: 郿坞, prop: holder, ref: 董卓 }
-    quote: 别筑郿坞
-  - id: e5
-    type: execution
-    title: 董卓在横门宴百官并虐杀北地降卒
-    participants: [ { who: 董卓, role: 行刑者 } ]
+    type: death
+    title: 董卓筵前残杀北地降卒数百人
+    participants: [ 董卓 ]
     place: 横门
-    quote: 哀号之声震天
-  - id: e6
-    type: execution
-    title: 董卓命斩张温，以其首级震慑百官
-    participants: [ { who: 董卓, role: 下令者 }, { who: 吕布, role: 执行者 }, { who: 张温, role: victim }, { who: 袁术, role: 被指控勾结 } ]
-    place: 省台
-    effects:
-      - { subject: 张温, prop: alive, value: false }
-      - { subject: 吕布, prop: allegiance, ref: 董卓 }
-    quote: 托张温头入献
-  - id: e7
-    type: meeting
-    title: 王允在后园闻貂蝉长叹
-    participants: [ 王允, 貂蝉 ]
+    quote: 适北地招安降卒数百人到
+  - id: e5
+    type: death
+    title: 董卓筵上斩司空张温
+    participants: [ 董卓, 吕布, { who: 张温, role: victim } ]
     place: 长安
     effects:
-      - { subject: 王允, prop: location, ref: 长安 }
-    quote: 乃府中歌伎貂蝉也
-  - id: e8
-    type: plot
-    title: 王允与貂蝉定计离间董卓吕布
-    participants: [ { who: 王允, role: 设计者 }, { who: 貂蝉, role: 应允赴计 } ]
-    quote: 今欲用连环计
-  - id: e9
-    type: gift
-    title: 王允密赠金冠于吕布
-    participants: [ { who: 王允, role: 赠予者 }, { who: 吕布, role: 受赠者 } ]
+      - { subject: 张温, prop: alive, value: false }
+    quote: 侍从将一红盘，托张温头入献
+  - id: e6
+    type: meeting
+    title: 王允拜请貂蝉行连环计
+    participants: [ 王允, 貂蝉 ]
+    place: 长安
+    quote: 先将汝许嫁吕布，后献与董卓
+  - id: e7
+    type: meeting
+    title: 王允设宴请吕布，以貂蝉许之
+    participants: [ 王允, 吕布, 貂蝉 ]
+    place: 长安
     effects:
-      - { subject: 金冠, prop: owner, ref: 吕布 }
-    quote: 使人密送吕布
-  - id: e10
-    type: plot
-    title: 王允设宴许貂蝉为吕布妾
-    participants: [ 王允, 吕布, { who: 貂蝉, role: 被许配 } ]
-    effects:
-      - { subject: 吕布, prop: location, ref: 相府 }
+      - { subject: 吕布, prop: description, value: 王允以金冠结纳，许嫁貂蝉 }
     quote: 吾欲将此女送与将军为妾
-  - id: e11
-    type: plot
-    title: 王允宴董卓并献貂蝉入相府
-    participants: [ 王允, 董卓, { who: 貂蝉, role: 被献 } ]
-    place: 相府
+  - id: e8
+    type: meeting
+    title: 王允设宴董卓，献貂蝉于相府
+    participants: [ 王允, 董卓, 貂蝉 ]
+    place: 长安
     effects:
       - { subject: 貂蝉, prop: location, ref: 相府 }
     quote: 先将貂蝉送到相府
+  - id: e9
+    type: meeting
+    title: 王允巧言释吕布之疑
+    participants: [ 王允, 吕布 ]
+    place: 长安
+    quote: 今日良辰，吾即当取此女回去，配与奉先
+  - id: e10
+    type: event
+    title: 吕布窥见貂蝉拭泪，董卓疑而逐之
+    participants: [ 吕布, 董卓, 貂蝉 ]
+    place: 相府
+    quote: 汝敢戏吾爱姬耶
+  - id: e11
+    type: meeting
+    title: 李儒谏董卓赐金帛慰吕布
+    participants: [ 董卓, 吕布, 李儒 ]
+    place: 相府
+    effects:
+      - { subject: 吕布, prop: description, value: 身虽在卓左右，心实系念貂蝉 }
+    quote: 赐金十斤，锦二十匹
   - id: e12
     type: meeting
-    title: 吕布质问王允，王允以谎言安抚
-    participants: [ { who: 吕布, role: 质问者 }, { who: 王允, role: 诡辩安抚 } ]
-    place: 相府
-    quote: 司徒既以貂蝉许我
-  - id: e13
-    type: event
-    title: 吕布潜入相府窥探，貂蝉以忧愁之态相激
-    participants: [ 吕布, 貂蝉, 董卓 ]
-    place: 相府
-    quote: 夜来太师与新人共寝
-  - id: e14
-    type: event
-    title: 董卓察觉床后眉目传情，怒斥并逐出吕布
-    participants: [ { who: 董卓, role: 斥责者 }, { who: 吕布, role: 被逐者 }, 貂蝉 ]
-    place: 相府
-    quote: 今后不许入堂
-  - id: e15
-    type: speech
-    title: 李儒劝董卓赐金帛安抚吕布
-    participants: [ { who: 李儒, role: 进谏者 }, 董卓, { who: 吕布, role: mentioned } ]
-    place: 相府
-    quote: 来朝唤入，赐以金帛
-  - id: e16
-    type: meeting
-    title: 吕布与貂蝉相会凤仪亭
+    title: 吕布貂蝉凤仪亭相会
     participants: [ 吕布, 貂蝉 ]
     place: 凤仪亭
     quote: 汝可去后园中凤仪亭边等我
-  - id: e17
-    type: attack
-    title: 董卓撞见吕布貂蝉，抢戟追赶吕布
-    participants: [ { who: 董卓, role: 追赶者 }, { who: 吕布, role: 被追赶者 }, 貂蝉 ]
+  - id: e13
+    type: event
+    title: 董卓撞见凤仪亭之事，掷戟刺布
+    participants: [ 董卓, 吕布, 貂蝉 ]
     place: 凤仪亭
     quote: 卓抢了画戟，挺著赶来
+  - id: e14
+    type: event
+    title: 董卓追出园门与人相撞仆地
+    participants: [ 董卓 ]
+    place: 相府
+    quote: 一人飞奔前来，与卓胸膛相撞，卓倒于地

@@ -3,7 +3,7 @@
 import { DIAGNOSTIC_DOCS, checkWorld, hasErrors, ruleSetting } from "../core/check.ts";
 import { contextText, entityCard, viewEvent } from "../core/context.ts";
 import { relationGraph } from "../core/graph.ts";
-import { LEARNED } from "../core/pack.ts";
+import { LEARNED, type PropDef, type WikiField, type WikiRules } from "../core/pack.ts";
 import { jsonSchemas } from "../core/files.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
@@ -47,62 +47,61 @@ const CORE_PRINCIPLES = [
   "Among several stated values the preferred one wins, then the source that ranks higher in this world.",
   "Events are ordered by their dates; inside one work the order of telling wins over loose dates.",
   "A source can teach the world about itself: words its vocabulary lacks, a calendar, how the world works, what its characters do and what happens by itself. A word belongs to the first source that declares it; a statement, an action or a process is replaced by a later one with the same id.",
-  "In a run, code settles what has code. An action or a process that a source taught has only words: a model, the referee, settles it by them, and its outcome is checked like any other change.",
-  "Code of a pack runs only when world.yaml lists the pack under trust. Ingest never writes code.",
+  "A world runs by models: its most active living characters each choose an action, and a referee settles what comes of it by the action's words, with a seeded roll. Ingest and runs never write or run code of their own.",
 ];
 
 /**
- * The rules of a world, layer by layer: what kworld itself always does, what each pack adds in load order,
- * and what the world's own world.yaml sets. A definition replaced by a later layer says so.
+ * The rules of a world, layer by layer: what kworld itself always does, the few things every world starts
+ * with, what this world's sources taught it, and what its own world.yaml sets. What the sources taught names
+ * the sources it came from.
  */
+/** What the world knows of reading a wiki, one line per infobox kind and field. */
+export function wikiLines(wiki: WikiRules): { id: string; text: string }[] {
+  const field = (f: WikiField) =>
+    f.kind === "skip"
+      ? "says nothing about the world"
+      : [f.kind === "names" ? "other names of the entity" : "", f.prop ? `property ${f.prop}, ${f.kind === "refs" ? "one fact per linked page" : "as text"}${f.many === false ? ", first only" : ""}` : "", f.event ? `a ${f.event} event at its date${f.effect ? `, which sets ${f.effect.prop} to ${f.effect.value}` : ""}` : ""].filter(Boolean).join("; ") || "kept as a note";
+  return [
+    ...Object.entries(wiki.infoboxes ?? {}).map(([id, b]) => ({ id, text: `a page with this infobox is about an entity of type ${b.type}${b.event ? `, and goes on the timeline as an event of type ${b.event}` : ""}` })),
+    ...Object.entries(wiki.fields ?? {}).map(([id, f]) => ({ id, text: field(f) })),
+  ];
+}
+
 function ruleLayers(world: World) {
   const r = world.registry;
-  const last = new Map<string, string>();
-  const packLayers = r.packs.map((p) => {
-    // `taught` is the name of the kind in a `rules:` section: for what the sources taught, the sources that declare it.
-    const tag = <T extends { id: string }>(kind: string, items: T[], taught?: string) =>
-      items.map((x) => {
-        const replaces = last.get(`${kind}:${x.id}`);
-        last.set(`${kind}:${x.id}`, p.id);
-        const from = p.id === LEARNED && taught ? r.taughtBy.get(`${taught}:${x.id}`) : undefined;
-        return { ...x, kind, ...(replaces ? { replaces } : {}), ...(from ? { from } : {}) } as T & { kind: string; replaces?: string; replacedBy?: string; from?: string[] };
-      });
-    const named = (o: Record<string, object> | undefined) => Object.entries(o ?? {}).map(([id, v]) => ({ id, ...v }));
+  const layers = r.packs.map((p) => {
+    // `taught` is the name of the kind in a `rules:` section.
+    const tag = <T extends { id: string }>(items: T[], taught: string) => items.map((x) => ({ ...x, ...(p.id === LEARNED ? { from: r.taughtBy.get(`${taught}:${x.id}`) ?? [] } : {}) }));
+    const named = (o: Record<string, object | null> | undefined) => Object.entries(o ?? {}).map(([id, v]) => ({ id, ...v }));
     return {
       id: p.id,
       kind: "pack" as const,
-      builtIn: p.id.startsWith("kworld."),
       learned: p.id === LEARNED,
       summary: p.summary ?? "",
-      types: tag("type", named(p.schema?.types), "types"),
-      eventTypes: tag("eventType", named(p.schema?.eventTypes), "eventTypes"),
-      props: tag("prop", named(p.schema?.props), "props"),
+      types: tag(named(p.schema?.types) as { id: string; summary?: string; is?: string }[], "types"),
+      eventTypes: tag(named(p.schema?.eventTypes) as { id: string; summary?: string }[], "eventTypes"),
+      // The types a property is for are those in effect: a source can add to them.
+      props: tag((named(p.schema?.props) as ({ id: string } & PropDef)[]).map((x) => ({ ...x, on: r.props.get(x.id)?.on ?? x.on })), "props"),
       calendarKinds: Object.keys(p.calendarKinds ?? {}),
-      calendars: tag("calendar", (p.calendars ?? []).map((c) => ({ id: c.id, kindOf: c.kind })), "calendars"),
-      ways: tag("way", p.ways ?? [], "ways"),
-      constraints: tag("rule", (p.constraints ?? []).map((c) => ({ id: c.id, summary: c.summary, on: c.on, ...ruleSetting(world, c) }))),
-      actions: tag("action", (p.actions ?? []).map((a) => ({ id: a.id, summary: a.summary, params: a.params ?? {}, ...(a.how ? { how: a.how } : {}), code: !!a.resolve })), "actions"),
-      resolvers: tag("resolver", (p.resolvers ?? []).map((x) => ({ id: x.action, name: x.id }))),
-      processes: tag("process", (p.processes ?? []).map((x) => ({ id: x.id, summary: x.summary, every: x.every, ...(x.how ? { how: x.how } : {}) })), "processes"),
-      policies: tag("policy", (p.policies ?? []).map((x) => ({ id: x.id, summary: x.summary }))),
+      calendars: tag((p.calendars ?? []).map((c) => ({ id: c.id, kindOf: c.kind, eras: Array.isArray(c.eras) ? (c.eras as { name: string }[]).map((e) => e.name) : [] })), "calendars"),
+      ways: tag(p.ways ?? [], "ways"),
+      constraints: (p.constraints ?? []).map((c) => ({ id: c.id, summary: c.summary, on: c.on, ...ruleSetting(world, c) })),
+      actions: tag((p.actions ?? []).map((a) => ({ ...a, params: a.params ?? {} })), "actions"),
+      processes: tag(p.processes ?? [], "processes"),
+      wiki: wikiLines(p.wiki ?? {}).map((x) => ({ ...x, from: r.taughtBy.get(`${x.id.includes(".") ? "fields" : "infoboxes"}:${x.id}`) ?? [] })),
     };
   });
-  for (const layer of packLayers) {
-    for (const list of [layer.types, layer.eventTypes, layer.props, layer.calendars, layer.ways, layer.constraints, layer.actions, layer.resolvers, layer.processes, layer.policies]) {
-      for (const x of list) if (last.get(`${x.kind}:${x.id}`) !== layer.id) x.replacedBy = last.get(`${x.kind}:${x.id}`);
-    }
-  }
-  // `rules:` in world.yaml switches rules and processes.
+  // `rules:` in world.yaml switches checks and processes.
   const known = new Set([...r.constraints.keys(), ...r.processes.keys()]);
   return [
     {
       id: "kworld",
       kind: "core" as const,
-      summary: "Built into kworld. Holds for every world; no pack and no world can change it.",
+      summary: "Built into kworld. Holds for every world; no world can change it.",
       principles: CORE_PRINCIPLES,
       checks: Object.entries(DIAGNOSTIC_DOCS).map(([id, summary]) => ({ id, summary })),
     },
-    ...packLayers,
+    ...layers,
     {
       id: world.config.id,
       kind: "world" as const,
@@ -110,8 +109,6 @@ function ruleLayers(world: World) {
       summary: "This world's own settings, in its world.yaml.",
       language: world.config.language ?? null,
       license: world.config.license ?? null,
-      packs: world.config.packs ?? [],
-      trust: world.config.trust ?? [],
       ranking: world.config.sources?.ranking ?? [],
       calendars: [...world.calendars.values()].map((c) => ({ id: c.id, kindOf: c.kind })),
       calendarOrder: world.config.time?.calendars ?? [],
@@ -125,7 +122,7 @@ function ruleLayers(world: World) {
 export const worldOps: Op[] = [
   {
     name: "overview",
-    summary: "Summarise the world: what it holds, its packs, calendars and run settings.",
+    summary: "Summarise the world: what it holds, its calendars and run settings.",
     args: [],
     async run(ctx) {
       const world = await ctx.world();
@@ -143,7 +140,6 @@ export const worldOps: Op[] = [
         entitiesByType: byType,
         timeline: first ? { from: world.formatTime(first.time.span), to: world.formatTime(last.time.span) } : null,
         counts: count(checkWorld(world)),
-        packs: world.registry.packs.map((p) => p.id).filter((id) => id !== LEARNED),
         calendars: [...world.calendars.keys()],
         run: world.config.run ?? {},
       };
@@ -156,7 +152,6 @@ export const worldOps: Op[] = [
         `Entities: ${Object.entries(r.entitiesByType).map(([k, v]) => `${v} ${k}`).join(", ")}`,
         r.timeline ? `Timeline: ${r.timeline.from} to ${r.timeline.to}` : "Timeline: empty",
         `Checks: ${r.counts.error} errors, ${r.counts.warning} warnings, ${r.counts.info} notes`,
-        `Packs: ${r.packs.join(", ")}`,
         `Calendars: ${r.calendars.join(", ")}`,
       ]
         .filter(Boolean)
@@ -189,7 +184,7 @@ export const worldOps: Op[] = [
   },
   {
     name: "schema",
-    summary: "Show the types, properties and calendars the loaded packs declare. --formats adds the file formats as JSON Schema.",
+    summary: "Show the world's vocabulary: its types, properties, event types and calendars. --formats adds the file formats as JSON Schema.",
     args: [{ name: "formats", summary: "Include the JSON Schema of world.yaml and claims files.", type: "boolean" }],
     async run(ctx, { formats }) {
       const world = await ctx.world();
@@ -217,31 +212,28 @@ export const worldOps: Op[] = [
   },
   {
     name: "rules",
-    summary: "Show what the world is held to, layer by layer: what kworld always does, what each pack adds (vocabulary, rules, actions, processes, policies), what the sources taught, and what world.yaml sets.",
+    summary: "Show what the world is held to, layer by layer: what kworld always does, what every world starts with, what this world's sources taught it (words, calendars, how it works, actions, processes), and what world.yaml sets.",
     args: [],
     async run(ctx) {
       return { layers: ruleLayers(await ctx.world()) };
     },
     text: (r) => {
       const packs = r.layers.filter((l: any) => l.kind === "pack");
-      // What holds once every pack is loaded: a definition that a later pack replaced is left out.
-      const live = (key: string) => packs.flatMap((l: any) => l[key].filter((x: any) => !x.replacedBy));
-      const outcome = new Map<string, string>(live("resolvers").map((x: any) => [x.id, x.name]));
+      const all = (key: string) => packs.flatMap((l: any) => l[key]);
+      const from = (x: any) => (x.from?.length ? `  [${x.from.join(", ")}]` : "");
       const learned = packs.find((l: any) => l.learned);
       const words = learned ? [...learned.types, ...learned.eventTypes, ...learned.props, ...learned.calendars] : [];
       return [
-        `Packs: ${packs.filter((p: any) => !p.learned).map((p: any) => p.id).join(", ")}`,
         `Learned from sources: ${words.length} words${words.length ? ` (${words.map((x: any) => x.id).join(", ")})` : ""}`,
         "How this world works:",
-        ...live("ways").map((w: any) => `  ${w.id}: ${w.text}${w.from ? `  [${w.from.join(", ")}]` : ""}`),
-        "Rules:",
-        ...live("constraints").map((c: any) => `  ${c.enabled ? "on " : "off"} ${c.severity.padEnd(7)} ${c.id}: ${c.summary}`),
+        ...all("ways").map((w: any) => `  ${w.id}: ${w.text}${from(w)}`),
+        "Checks:",
+        ...all("constraints").map((c: any) => `  ${c.enabled ? "on " : "off"} ${c.severity.padEnd(7)} ${c.id}: ${c.summary}`),
         "Actions:",
-        ...live("actions").map((a: any) => `  ${a.id}(${Object.keys(a.params).join(", ")}): ${a.summary}${outcome.has(a.id) ? `  outcome by ${outcome.get(a.id)}` : a.code ? "" : `  outcome by the referee model: ${a.how ?? ""}`}`),
+        ...all("actions").map((a: any) => `  ${a.id}(${Object.keys(a.params).join(", ")}): ${a.summary}  Outcome: ${a.how}${from(a)}`),
         "Processes:",
-        ...live("processes").map((x: any) => `  ${x.id} every ${x.every}: ${x.summary}${x.how ? `  by the referee model: ${x.how}` : ""}`),
-        "Policies:",
-        ...live("policies").map((x: any) => `  ${x.id}: ${x.summary}`),
+        ...all("processes").map((x: any) => `  ${x.id} every ${x.every}: ${x.summary}  Brings about: ${x.how}${from(x)}`),
+        ...(all("wiki").length ? ["Reading wiki pages:", ...all("wiki").map((x: any) => `  ${x.id}: ${x.text}${from(x)}`)] : []),
       ].join("\n");
     },
   },
@@ -255,7 +247,7 @@ export const worldOps: Op[] = [
       const c = world.registry.constraints.get(code);
       if (c) return { code, kind: "rule", pack: c.pack, text: c.summary, on: c.on, setting: ruleSetting(world, c), howToChange: `In world.yaml: rules: { "${code}": false } switches it off; { severity: warning } or { params: {...} } tune it.` };
       const a = world.registry.actions.get(code);
-      if (a) return { code, kind: "action", pack: a.pack, text: a.summary, params: a.params ?? {} };
+      if (a) return { code, kind: "action", pack: a.pack, text: `${a.summary} Outcome: ${a.how}`, params: a.params ?? {} };
       throw new KworldError("explain.unknown", `nothing is known about "${code}"`, "`kworld rules` lists rules and actions.");
     },
     text: (r) => `${r.code} (${r.kind})\n${r.text}${r.howToChange ? `\n${r.howToChange}` : ""}`,

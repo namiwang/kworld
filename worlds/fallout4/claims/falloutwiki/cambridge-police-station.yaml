@@ -9,7 +9,21 @@ source:
   license: CC BY-SA 3.0
   revision: "4741943"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    resident:
+      on:
+        - Place
+      value: ref:Person
+      many: true
+      summary: A person who lives or stays at this place.
+  wiki:
+    fields:
+      location.residents:
+        prop: resident
+        kind: refs
+        many: true
 entities:
   - key: Cambridge Police Station
     id: cambridge-police-station
@@ -17,9 +31,6 @@ entities:
     summary: The Cambridge Police Station is a location within Cambridge in the Commonwealth .
     payload:
       falloutwiki:
-        type: police station
-        crafting: Power armor station (outside)
-        quests: See below
         categories:
           - Cambridge
           - Brotherhood of Steel locations‎ (Fallout 4)
@@ -28,10 +39,21 @@ entities:
         infobox: location
 claims:
   - subject: Cambridge Police Station
+    prop: placeType
+    value: police station
+    quote: police station
+  - subject: Cambridge Police Station
     prop: containedIn
     ref: Cambridge
     soft: true
     quote: "[[Cambridge]]"
+  - subject: Cambridge Police Station
+    prop: craftingStation
+    ref: Power armor station (Fallout 4)
+    soft: true
+    qualifiers:
+      note: outside
+    quote: "[[Power armor station (Fallout 4)|Power armor station]] (outside)"
   - subject: Cambridge Police Station
     prop: leader
     ref: Danse
@@ -57,3 +79,8 @@ claims:
     ref: Rhys
     soft: true
     quote: "[[Haylen|Scribe Haylen]]<br />[[Rhys|Knight L. Rhys]]"
+  - subject: Cambridge Police Station
+    prop: terminal
+    ref: Cambridge Police Station terminal entries
+    soft: true
+    quote: "[[Cambridge Police Station terminal entries]]"

@@ -9,7 +9,14 @@ source:
   license: CC BY-SA 3.0
   revision: "4758842"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    fields:
+      faction.label:
+        kind: skip
+      faction.dialogue:
+        kind: skip
 entities:
   - key: Gunners
     id: gunners
@@ -17,14 +24,14 @@ entities:
     summary: The Gunners are a mercenary organization that operates in the Commonwealth and Nuka-World in 2287. They are most known for their "no prisoners" mindset and have been known to act like common raiders and even wipe out entire settlements. Their lack of scruples, combined with organizational capability and equipment, makes them one of the largest and most dangerous groups in the region.
     payload:
       falloutwiki:
-        type: Mercenary group
-        divisions: Sgt. Lanier's recon team
-        structure: Strict, hierarchical military organization
-        members: See list
         categories:
           - Gunners
         infobox: faction
 claims:
+  - subject: Gunners
+    prop: description
+    value: Mercenary group
+    quote: Mercenary group
   - subject: Gunners
     prop: leader
     ref: Cypress (Nuka-World)
@@ -47,7 +54,20 @@ claims:
     soft: true
     quote: "[[Cypress (Nuka-World)|Col. Cypress]]"
   - subject: Gunners
-    prop: headquarters
+    prop: location
     ref: Gunners plaza
     soft: true
     quote: "[[Gunners plaza]]"
+  - subject: Gunners
+    prop: division
+    ref: Lanier
+    soft: true
+    quote: "[[Lanier|Sgt. Lanier's recon team]] {{Icon|FO4NW}}"
+  - subject: Gunners
+    prop: description
+    value: Strict, hierarchical military organization
+    quote: Strict, hierarchical military organization
+  - subject: Gunners
+    prop: description
+    value: See list
+    quote: "[[#Members|See list]]"

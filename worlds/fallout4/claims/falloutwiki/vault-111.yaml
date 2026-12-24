@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4763196"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Vault 111
     id: vault-111
@@ -17,15 +17,16 @@ entities:
     summary: Vault 111 is a Vault-Tec Vault in the Commonwealth in 2287, and a location in Fallout 4.
     payload:
       falloutwiki:
-        type: Vault
-        creatures: Radroaches
-        quests: War Never Changes; Out of Time; Dangerous Minds
         categories:
           - Vault 111
           - Fallout 4 locations
           - "Fallout: The Roleplaying Game locations"
         infobox: location
 claims:
+  - subject: Vault 111
+    prop: placeType
+    value: Vault
+    quote: Vault
   - subject: Vault 111
     prop: containedIn
     ref: The Commonwealth
@@ -46,3 +47,28 @@ claims:
     qualifiers:
       note: pre-War
     quote: "[[Vault-Tec Corporation|Vault-Tec]] (pre-War)"
+  - subject: Vault 111
+    prop: creature
+    ref: Radroach (Fallout 4)
+    soft: true
+    quote: "[[Radroach (Fallout 4)|Radroaches]]"
+  - subject: Vault 111
+    prop: quest
+    ref: War Never Changes
+    soft: true
+    quote: "'''[[War Never Changes]]<br />[[Out of Time]]<br />[[Dangerous Minds]]'''"
+  - subject: Vault 111
+    prop: quest
+    ref: Out of Time
+    soft: true
+    quote: "'''[[War Never Changes]]<br />[[Out of Time]]<br />[[Dangerous Minds]]'''"
+  - subject: Vault 111
+    prop: quest
+    ref: Dangerous Minds
+    soft: true
+    quote: "'''[[War Never Changes]]<br />[[Out of Time]]<br />[[Dangerous Minds]]'''"
+  - subject: Vault 111
+    prop: terminal
+    ref: Vault 111 terminal entries
+    soft: true
+    quote: "[[Vault 111 terminal entries]]"

@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4738737"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Vault 81
     id: vault-81
@@ -17,12 +17,6 @@ entities:
     summary: Vault 81 is a Vault-Tec Vault in the Commonwealth in 2287.
     payload:
       falloutwiki:
-        type: Vault
-        sections: Entrance; Vault 81; Secret Vault 81; Vault 81 room
-        crafting: Cooking station (outside)
-        creatures: Ashes; Vault 81 lab mole rats
-        robots: Curie; Old Rusty; Laser turrets
-        quests: See all
         categories:
           - Vault 81
           - Fallout 4 locations
@@ -30,12 +24,28 @@ entities:
         infobox: location
 claims:
   - subject: Vault 81
+    prop: placeType
+    value: Vault
+    quote: Vault
+  - subject: Vault 81
     prop: containedIn
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
   - subject: Vault 81
-    prop: resident
+    prop: hasPart
+    ref: Vault 81 room
+    soft: true
+    quote: Entrance<br />Vault 81<br />Secret Vault 81<br />[[Vault 81 room]]
+  - subject: Vault 81
+    prop: craftingStation
+    ref: Cooking station (Fallout 4)
+    soft: true
+    qualifiers:
+      note: outside
+    quote: "[[Cooking station (Fallout 4)|Cooking station]] (outside)"
+  - subject: Vault 81
+    prop: occupation
     ref: Rachel (Fallout 4)
     soft: true
     quote: "[[Rachel (Fallout 4)|Rachel]]"
@@ -61,12 +71,12 @@ claims:
     soft: true
     quote: "[[O. Olivette|Dr. Olivette]] (formerly)<br />[[Baht|Overseer Baht]] (formerly)<br />[[Gwen McNamara]]"
   - subject: Vault 81
-    prop: resident
+    prop: occupation
     ref: Alexis Combes
     soft: true
     quote: "[[Alexis Combes]]<br />[[Maria Summerset]]"
   - subject: Vault 81
-    prop: resident
+    prop: occupation
     ref: Maria Summerset
     soft: true
     quote: "[[Alexis Combes]]<br />[[Maria Summerset]]"
@@ -77,3 +87,33 @@ claims:
     qualifiers:
       note: pre-War
     quote: "[[Vault-Tec Corporation|Vault-Tec]] (pre-War)"
+  - subject: Vault 81
+    prop: creature
+    ref: Ashes
+    soft: true
+    quote: "[[Ashes]]<br />[[Mole rat (Fallout 4)#Vault 81 lab mole rat|Vault 81 lab mole rats]]"
+  - subject: Vault 81
+    prop: creature
+    ref: Mole rat (Fallout 4)
+    soft: true
+    quote: "[[Ashes]]<br />[[Mole rat (Fallout 4)#Vault 81 lab mole rat|Vault 81 lab mole rats]]"
+  - subject: Vault 81
+    prop: robot
+    ref: Curie
+    soft: true
+    quote: "[[Curie]]<br />[[Old Rusty]]<br />[[Automated turret (Fallout 4)#Laser turret|Laser turrets]]"
+  - subject: Vault 81
+    prop: robot
+    ref: Old Rusty
+    soft: true
+    quote: "[[Curie]]<br />[[Old Rusty]]<br />[[Automated turret (Fallout 4)#Laser turret|Laser turrets]]"
+  - subject: Vault 81
+    prop: robot
+    ref: Automated turret (Fallout 4)
+    soft: true
+    quote: "[[Curie]]<br />[[Old Rusty]]<br />[[Automated turret (Fallout 4)#Laser turret|Laser turrets]]"
+  - subject: Vault 81
+    prop: terminal
+    ref: Vault 81 terminal entries
+    soft: true
+    quote: "[[Vault 81 terminal entries]]"

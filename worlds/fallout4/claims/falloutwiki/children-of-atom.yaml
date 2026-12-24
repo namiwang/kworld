@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4633841"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Children of Atom
     id: children-of-atom
@@ -17,12 +17,14 @@ entities:
     summary: Children of Atom is a building in Megaton and the home to the Church of the Children of Atom in 2277.
     payload:
       falloutwiki:
-        type: section
-        quests: Church Donations
         categories:
           - Megaton buildings
         infobox: location
 claims:
+  - subject: Children of Atom
+    prop: placeType
+    value: section
+    quote: section
   - subject: Children of Atom
     prop: containedIn
     ref: Megaton
@@ -33,3 +35,13 @@ claims:
     ref: Church of the Children of Atom
     soft: true
     quote: "[[Church of the Children of Atom]]"
+  - subject: Children of Atom
+    prop: quest
+    ref: Church Donations
+    soft: true
+    quote: "''[[Church Donations]]''"
+  - subject: Children of Atom
+    prop: terminal
+    ref: Megaton terminal entries
+    soft: true
+    quote: "[[Megaton terminal entries#Confessor Cromwell's terminal|Confessor Cromwell's terminal]]"

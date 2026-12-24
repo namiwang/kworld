@@ -20,15 +20,15 @@ Start an empty world, or a copy of an example. Add a text or wiki pages of your 
 
 ![A world that holds a Fallout wiki page, offered the chapters of 三国演义](docs/img/mix.png)
 
-A new world knows only a few general words. It learns the rest from what it reads: new kinds of things and facts, its calendar, and how it works. The Rules page shows what each source taught it.
+Nothing about a world is written beforehand. A new world knows only a few general words and learns the rest from what it reads: new kinds of things and facts, its calendar, how it works, what its characters can do, and how to read the infoboxes of a wiki. The Rules page shows what each source taught it.
 
-Reading a text needs a language model: enter your own host and key under Settings. Wiki pages are read by code and need none.
+Reading a source needs a language model: enter your own host and key under Settings. A wiki page is read by code once the world has met its kind of infobox.
 
 ### Let it run
 
-The world moves forward by itself, with characters decided by scripts or by a model. Every decision shows what the character saw, weighed and rolled.
+The world moves forward by itself. A model decides for each main character, and another, as referee, settles what comes of it by what the world learned from its sources. Every decision shows what the character saw and chose, the roll, and what the referee made of it. Each example comes with a saved run to look at; a run of your own needs your model.
 
-[![A run: who holds what, and every decision](docs/img/run.png)](https://nami.land/kworld/?world=sanguo#run)
+[![A run: the cast after each step, and every decision](docs/img/run.png)](https://nami.land/kworld/?world=sanguo#run/run-s1-20261224084701)
 
 ### Good to know
 

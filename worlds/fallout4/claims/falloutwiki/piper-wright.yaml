@@ -9,28 +9,23 @@ source:
   license: CC BY-SA 3.0
   revision: "4761106"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Piper Wright
     id: piper-wright
     type: Person
     names:
       - Miss/Ms. Wright
+      - Piper
       - The reporter
     summary: Piper Wright is a resident of Diamond City in the Commonwealth in 2287, delivering the news of current events as the owner, publisher, and sole journalist of the Publick Occurrences newspaper. She is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        quests: Jewel of the Commonwealth; Getting a Clue; Reunions; Story of the Century; In Sheep's Clothing
+        label: FO4
         hair color: Warm black
         eye color: Hazel green
         hairstyle: Elegant
         height: "1.00"
-        level: 10→
-        derived: "Hit Points: 185+ ([Player Level - 10] x 5); Carry Weight: 216.5 lbs (no clothes and without Inspirational perk)"
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
-        class: ZeroSPECIALclass
         categories:
           - Fallout 4 human characters
           - Fallout 4 companions
@@ -42,7 +37,7 @@ entities:
         infobox: character
 claims:
   - subject: Piper Wright
-    prop: race
+    prop: description
     value: Human
     quote: "[[Human]]"
   - subject: Piper Wright
@@ -78,22 +73,23 @@ claims:
     value: Companion
     quote: Reporter<br />[[Fallout 4 companions|Companion]]
   - subject: Piper Wright
-    prop: foundAt
+    prop: location
     ref: Publick Occurrences (location)
     soft: true
     quote: "[[Publick Occurrences (location)|Publick Occurrences]]<br />[[Diamond City]]"
+    rank: preferred
   - subject: Piper Wright
-    prop: foundAt
+    prop: location
     ref: Diamond City
     soft: true
     quote: "[[Publick Occurrences (location)|Publick Occurrences]]<br />[[Diamond City]]"
   - subject: Piper Wright
-    prop: relative
+    prop: parent
     ref: Nat Wright
     soft: true
     quote: "[[Nat Wright]] - sister<br />[[Sole Survivor]] - significant other (optional)<br />Unnamed father {{Icon|dead}}<br />Unn"
   - subject: Piper Wright
-    prop: relative
+    prop: parent
     ref: Sole Survivor
     soft: true
     qualifiers:

@@ -25,9 +25,6 @@ import {
   type WorldEvent,
 } from "./types.ts";
 
-const BUILT_IN: Record<string, Pack> = { "kworld.common": common };
-/** Where the code of a world's own pack comes from: its file. A page that carries its packs with it (src/web) replaces this. */
-export const packCode = { load: (worldDir: string, entry: string): Promise<{ default: Pack }> => import(join(worldDir, entry, "pack.ts")) };
 const norm = (s: string) => s.trim().toLowerCase();
 const sameValue = (a: Value | undefined, b: Value | undefined) => (isRef(a) && isRef(b) ? a.ref === b.ref : a === b);
 
@@ -47,7 +44,7 @@ export interface Staged {
 }
 
 export class World {
-  config: WorldConfig = { kworld: FORMAT_VERSION, id: "unloaded", name: "unloaded", packs: [] };
+  config: WorldConfig = { kworld: FORMAT_VERSION, id: "unloaded", name: "unloaded" };
   registry = new Registry();
   calendars = new Map<string, Calendar>();
   sources = new Map<string, Source>();
@@ -76,6 +73,7 @@ export class World {
   // ---------------------------------------------------------------- loading
 
   /** `files` loads only these claims files, in this order: the world as it stood when only they had been added. */
+  // Loading is async so that a caller never depends on files being read at once.
   static async load(dir: string, opts: { files?: string[] } = {}): Promise<World> {
     const world = new World(resolve(dir));
     const path = join(world.dir, "world.yaml");
@@ -86,7 +84,7 @@ export class World {
     world.loadDiagnostics.push(...parsed.diagnostics);
     if (!parsed.data) return world;
     world.config = parsed.data;
-    await world.loadPacks();
+    world.registry.add(common);
 
     const sets: Changeset[] = [];
     for (const file of opts.files ?? listFiles(join(world.dir, "claims"), ".yaml")) {
@@ -102,15 +100,15 @@ export class World {
 
   /**
    * Gathers what the sources teach about the world itself (the `rules:` section of each claims file) into one
-   * more layer, loaded after the packs. Sources are read in their order in the world. A word belongs to
-   * the first that declares it: a pack's definition stands, and a later source that declares the word again
+   * layer on top of what every world starts with. Sources are read in their order in the world. A word belongs
+   * to the first that declares it: a built-in definition stands, and a source that declares the word again
    * only widens the types a property is for. A calendar's eras add up over sources. A statement of how the
    * world works, an action or a process is replaced by a later one with the same id: that is how the world's
    * picture of itself gets sharper.
    */
   private learn(sets: Changeset[]) {
     const r = this.registry;
-    const learned = { id: LEARNED, summary: "What the sources of this world have taught about it.", schema: { types: {}, eventTypes: {}, props: {} }, calendars: [], ways: [], actions: [], processes: [] } as Required<Pick<Pack, "id" | "summary" | "calendars" | "ways" | "actions" | "processes">> & { schema: Required<NonNullable<Pack["schema"]>> };
+    const learned = { id: LEARNED, summary: "What the sources of this world have taught about it.", schema: { types: {}, eventTypes: {}, props: {} }, calendars: [], ways: [], actions: [], processes: [], wiki: { infoboxes: {}, fields: {} } } as Required<Pick<Pack, "id" | "summary" | "calendars" | "ways" | "actions" | "processes">> & { wiki: Required<NonNullable<Pack["wiki"]>> } & { schema: Required<NonNullable<Pack["schema"]>> };
     const by = (kind: string, id: string, source: string) => r.taughtBy.set(`${kind}:${id}`, [...(r.taughtBy.get(`${kind}:${id}`) ?? []), source]);
     for (const cs of [...sets].sort((a, b) => this.bySource(a.source, b.source) || a.source.id.localeCompare(b.source.id))) {
       const rules = cs.rules;
@@ -124,10 +122,12 @@ export class World {
         }
       }
       for (const [id, def] of Object.entries(rules.props ?? {})) {
-        if (r.props.has(id)) continue;
-        const have = learned.schema.props[id];
+        // A property the world has keeps its meaning; a source can only add types it is for.
+        const have = r.props.get(id) ?? learned.schema.props[id];
         if (!have) learned.schema.props[id] = { ...def };
-        else if (have.on !== "*") have.on = def.on === "*" ? "*" : [...new Set([...have.on, ...def.on])];
+        else if (have.on === "*" || (def.on !== "*" && def.on.every((t) => have.on.includes(t)))) {
+          if (r.props.has(id)) continue;
+        } else have.on = def.on === "*" ? "*" : [...new Set([...have.on, ...def.on])];
         by("props", id, src);
       }
       for (const def of rules.calendars ?? []) {
@@ -142,6 +142,14 @@ export class World {
         }
         by("calendars", def.id, src);
       }
+      // How a wiki's infoboxes are read: the first page that shows a kind or a field says what it means.
+      for (const kind of ["infoboxes", "fields"] as const) {
+        for (const [id, def] of Object.entries(rules.wiki?.[kind] ?? {})) {
+          if (id in learned.wiki[kind]) continue;
+          (learned.wiki[kind] as Record<string, unknown>)[id] = def;
+          by(kind, id, src);
+        }
+      }
       // Statements, actions and processes: the later wording takes the place of the earlier one.
       for (const kind of ["ways", "actions", "processes"] as const) {
         const list = learned[kind] as { id: string }[];
@@ -155,36 +163,6 @@ export class World {
       }
     }
     if (r.taughtBy.size) r.add(learned);
-  }
-
-  private async loadPacks() {
-    for (const entry of this.config.packs) {
-      if (BUILT_IN[entry]) {
-        this.registry.add(BUILT_IN[entry]);
-        continue;
-      }
-      // A local pack is code. It runs only when the world lists it under `trust`.
-      if (!(this.config.trust ?? []).includes(entry)) {
-        this.loadDiagnostics.push({
-          code: "pack.untrusted",
-          severity: "error",
-          message: `pack "${entry}" is not trusted, so its code was not loaded`,
-          file: "world.yaml",
-          fix: `Review the pack's code, then add "${entry}" to trust: in world.yaml.`,
-        });
-        continue;
-      }
-      try {
-        this.registry.add((await packCode.load(this.dir, entry)).default);
-      } catch (e) {
-        this.loadDiagnostics.push({
-          code: "pack.load_failed",
-          severity: "error",
-          message: `pack "${entry}" failed to load: ${(e as Error).message}`,
-          file: "world.yaml",
-        });
-      }
-    }
   }
 
   private buildCalendars() {

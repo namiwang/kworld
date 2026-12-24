@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4737717"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Sturges
     id: sturges
@@ -17,10 +17,7 @@ entities:
     summary: Sturges is a handyman and former resident of Quincy in the Commonwealth before being forced to flee with Preston Garvey's Minutemen group after the town was destroyed by the Gunners during the Quincy Massacre in 2287, becoming one of the few surviving group members by the time they were forced to shelter from a raider attack in the Museum of Freedom at Concord. He appears .
     payload:
       falloutwiki:
-        quests: When Freedom Calls; Sanctuary; The Molecular Level (optional); Inside Job (optional); The Nuclear Option (Minutemen) (optional)
-        level: "6"
-        derived: "Hit Points: 190"
-        class: Citizen
+        label: FO4
         categories:
           - Fallout 4 synth characters
           - "Fallout: Wasteland Warfare characters"
@@ -30,7 +27,7 @@ entities:
         infobox: character
 claims:
   - subject: Sturges
-    prop: race
+    prop: description
     value: Synth
     quote: "[[Synth]]{{Ref|Note}}<!--Don't change the race, confirmed dropping a synth component in the CK.-->"
   - subject: Sturges
@@ -62,7 +59,7 @@ claims:
     rank: deprecated
     quote: Handyman<br />[[Settler (Fallout 4)|Settler]] (optional)
   - subject: Sturges
-    prop: foundAt
+    prop: location
     ref: Quincy ruins
     soft: true
     qualifiers:
@@ -70,7 +67,7 @@ claims:
     rank: deprecated
     quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"
   - subject: Sturges
-    prop: foundAt
+    prop: location
     ref: Lexington
     soft: true
     qualifiers:
@@ -78,20 +75,14 @@ claims:
     rank: deprecated
     quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"
   - subject: Sturges
-    prop: foundAt
+    prop: location
     ref: Concord
     soft: true
     qualifiers: &a1
       note: Museum of Freedom
     quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"
   - subject: Sturges
-    prop: foundAt
-    ref: Museum of Freedom
-    soft: true
-    qualifiers: *a1
-    quote: "[[Quincy ruins]] (formerly)<br />[[Lexington]] (formerly)<br />[[Concord]] ([[Museum of Freedom]])<br />[[Sanctuary Hill"
-  - subject: Sturges
-    prop: foundAt
+    prop: location
     ref: Sanctuary Hills
     soft: true
     qualifiers:

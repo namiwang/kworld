@@ -9,7 +9,64 @@ source:
   license: CC BY-SA 3.0
   revision: "4661287"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    casualty:
+      on:
+        - Event
+      value: ref:Person
+      many: true
+      summary: A person killed in this event.
+    place:
+      on:
+        - Event
+      value: ref:Place
+      many: true
+      summary: Where the event happened.
+    participant:
+      on:
+        - Event
+      value: ref
+      many: true
+      summary: A group or person taking part in this event.
+  wiki:
+    infoboxes:
+      event:
+        type: Event
+        event: event
+        date: date
+    fields:
+      event.image:
+        kind: skip
+      event.image desc:
+        kind: skip
+      event.location:
+        prop: place
+        kind: refs
+      event.date: {}
+      event.result:
+        prop: description
+        kind: text
+        many: true
+      event.party1:
+        prop: participant
+        kind: refs
+      event.party2:
+        prop: participant
+        kind: refs
+      event.casualties1:
+        prop: casualty
+        kind: refs
+        many: true
+      event.casualties2:
+        prop: casualty
+        kind: refs
+        many: true
+      event.next:
+        kind: skip
+      event.previous:
+        kind: skip
 entities:
   - key: Broken Mask incident
     id: broken-mask-incident
@@ -20,10 +77,6 @@ entities:
     payload:
       falloutwiki:
         date: May 2229
-        casualties1: Mr. Carter
-        casualties2: Henry; Parents of Roslyn Chambers; Seven other individuals
-        next: CPG Massacre; Anti-ghoul decree of 2282
-        previous: Battle of Diamond City
         categories:
           - Diamond City
           - Institute conflicts
@@ -31,21 +84,21 @@ entities:
         infobox: event
 claims:
   - subject: Broken Mask incident
-    prop: foundAt
+    prop: place
     ref: Diamond City
     soft: true
     quote: "[[Diamond City]], [[The Commonwealth|Commonwealth]]"
   - subject: Broken Mask incident
-    prop: foundAt
+    prop: place
     ref: The Commonwealth
     soft: true
     quote: "[[Diamond City]], [[The Commonwealth|Commonwealth]]"
   - subject: Broken Mask incident
-    prop: result
+    prop: description
     value: Deaths of Diamond City denizens
     quote: "* Deaths of Diamond City denizens"
   - subject: Broken Mask incident
-    prop: result
+    prop: description
     value: Synth infiltration paranoia begins
     quote: "* Deaths of Diamond City denizens"
   - subject: Broken Mask incident
@@ -58,8 +111,23 @@ claims:
     ref: Diamond City security
     soft: true
     quote: "[[File:Diamond City icon Recreated.png|x14px]] [[Diamond City security|Diamond City]]"
+  - subject: Broken Mask incident
+    prop: casualty
+    ref: Carter (Fallout 4)
+    soft: true
+    quote: "* [[Carter (Fallout 4)|Mr. Carter]]"
+  - subject: Broken Mask incident
+    prop: casualty
+    ref: Henry (Fallout 4)
+    soft: true
+    quote: "* [[Henry (Fallout 4)|Henry]]"
+  - subject: Broken Mask incident
+    prop: casualty
+    ref: Roslyn Chambers
+    soft: true
+    quote: "* [[Henry (Fallout 4)|Henry]]"
 events:
-  - type: historical
+  - type: event
     title: Broken Mask incident
     time: "2229"
     about: Broken Mask incident

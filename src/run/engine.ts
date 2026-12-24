@@ -1,40 +1,31 @@
-// The run time. It copies the world at a start time, then moves time forward step
-// by step: processes run, each actor proposes an action, and every outcome goes
-// through the same check-then-commit path as any other change. Code settles what has
-// code (a pack's actions, resolvers and processes); what a world learned from its
-// sources has only words, and a model, the referee, settles it by them. With the same
-// seed a run on code alone gives the same log.
+// The run time. It copies the world at a start time, then moves time forward step by step: what
+// happens by itself happens, each of the world's main characters chooses an action, and a referee
+// settles what comes of it. Characters and referee are language models (agent.ts) that go by what the
+// world learned from its sources. Every outcome goes through the same check-then-commit path as any
+// other change. The seed fixes the rolls the referee is given; the models' own choices are not repeatable.
 
 import { applyChangeset } from "../core/check.ts";
 import { entityCard } from "../core/context.ts";
 import type { Outcome, Proposal, StateView } from "../core/pack.ts";
-import { modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
+import { modelFor, spendText, withBudget, type LlmClient, type LlmReply, type Spend } from "../llm/index.ts";
 import { cast, modelDecide, modelRule, type Matter, type Ruling } from "./agent.ts";
-import { makeRng, type Rng } from "../core/rng.ts";
+import { makeRng } from "../core/rng.ts";
 import { KworldError, type Changeset, type Diagnostic, type Source, type Value } from "../core/types.ts";
 import type { World } from "../core/world.ts";
 
 export interface RunOptions {
   steps?: number;
   seed?: number;
-  /** Date text read by the world's calendars. Defaults to `run.start` in world.yaml. */
+  /** Date text read by the world's calendars. Defaults to `run.start` in world.yaml, then to the end of the timeline. */
   start?: string;
-  policy?: string;
-  /** "scripted" (pack code decides) or "model" (a language model decides). Defaults to `run.agents.provider`. */
-  agents?: string;
-  /** The model client for model-backed agents. */
+  /** Days a step takes. Defaults to `run.step` in world.yaml, then to the usual gap between the events the sources tell. */
+  step?: number;
+  /** The model client: characters and referee are models. */
   llm?: LlmClient;
   /** Start paused: nothing happens until `control.step()` or `control.resume()`. */
   paused?: boolean;
-  /** Called after each step, with the state the world is then in. */
-  onStep?: (step: number, state: StateView, now: number) => void;
-}
-
-/** One call to the random source while an action was resolved. */
-export interface Roll {
-  fn: string;
-  args: string;
-  result: unknown;
+  /** Called after each step, with the state the world is then in and who acted. */
+  onStep?: (step: number, state: StateView, now: number, actors: string[]) => void;
 }
 
 /** One exchange with a model: what it was sent and what it answered. */
@@ -51,23 +42,17 @@ export interface Exchange {
   problem?: string;
 }
 
-/** Everything behind one actor's turn: what it saw, what it weighed, what it chose and what came of it. */
+/** Everything behind one actor's turn: what it saw, what it chose and what came of it. */
 export interface Decision {
-  by: "scripted" | "model";
-  policy: string;
   /** The actor's own facts at that moment, as "property: value" lines. */
   saw: string[];
-  /** What a scripted policy weighed, in its own words. */
-  notes: string[];
   proposal: Proposal | null;
-  /** The exchange with the model, for model-backed agents. */
-  model?: Exchange;
-  /** The exchange with the referee model, when it settled the outcome. */
+  /** The exchange with the model that decided for the character. */
+  model: Exchange;
+  /** The roll the referee was given, 0 to 1. */
+  roll?: number;
+  /** The exchange with the referee. */
   ruling?: Exchange;
-  /** The action's precondition: passed, or why it refused. */
-  pre?: { ok: boolean; message?: string };
-  resolver?: string;
-  rolls: Roll[];
   outcomes: { title: string; ok: boolean; effects: string[]; diagnostics: Diagnostic[] }[];
 }
 
@@ -89,7 +74,7 @@ export interface LogEntry {
   message?: string;
   /** For `decision` entries. */
   decision?: Decision;
-  /** For what a process brought about when the referee model settled it. */
+  /** For what a process brought about: the exchange with the referee. */
   ruling?: Exchange;
 }
 
@@ -112,19 +97,6 @@ export interface RunHandle {
   spend: Spend;
   /** The state as it was after a step that has already run (0 = the start). */
   stateAfter(step: number): StateView | undefined;
-  agents: "scripted" | "model";
-}
-
-/** Wraps the random source so every draw made through it is written down. The draws themselves are unchanged. */
-function recording(rng: Rng, rolls: Roll[]): Rng {
-  const show = (v: unknown) => (Array.isArray(v) ? `${v.length} options` : String(v));
-  const wrap = <F extends (...args: any[]) => any>(fn: string, f: F) =>
-    ((...args: any[]) => {
-      const result = f(...args);
-      rolls.push({ fn, args: args.map(show).join(", "), result });
-      return result;
-    }) as F;
-  return { next: wrap("next", rng.next), between: wrap("between", rng.between), int: wrap("int", rng.int), pick: wrap("pick", rng.pick), chance: wrap("chance", rng.chance) };
 }
 
 export function startRun(base: World, opts: RunOptions = {}): RunHandle {
@@ -132,7 +104,7 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
   const seed = opts.seed ?? 1;
   // Without a setting, a step is as long as the world's sources usually let pass between two events.
   const told = base.events;
-  const stepSize = cfg.step ?? Math.max(1, Math.round(told.length > 1 ? (told[told.length - 1]!.key - told[0]!.key) / (told.length - 1) : 1));
+  const stepSize = opts.step ?? cfg.step ?? Math.max(1, Math.round(told.length > 1 ? (told[told.length - 1]!.key - told[0]!.key) / (told.length - 1) : 1));
   const steps = Math.min(opts.steps ?? 12, cfg.budget?.maxSteps ?? Number.POSITIVE_INFINITY);
   const startText = opts.start ?? cfg.start;
 
@@ -145,30 +117,15 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
     now = base.events.length ? base.events[base.events.length - 1].key : 0;
   }
   const world = base.snapshotAt(now);
-
-  const policyId = opts.policy ?? cfg.policy;
-  const script = policyId ? world.registry.policies.get(policyId) : [...world.registry.policies.values()][0];
-  if (policyId && !script) throw new KworldError("run.no_policy", `no agent policy "${policyId}"`, "`kworld rules` lists the policies.");
-  const asked = opts.agents ?? cfg.agents?.provider ?? (script ? "scripted" : "model");
-  if (asked !== "scripted" && asked !== "model") {
-    throw new KworldError("run.bad_agents", `unknown agent provider "${asked}"`, "Use scripted or model.");
-  }
-  const provider: "scripted" | "model" = asked;
-  if (provider === "scripted" && !script) {
-    throw new KworldError("run.no_policy", "this world has no scripted policy: its characters are decided by a model", "Run with --agents model.");
-  }
-  // Who acts: the ones a scripted policy names, or else the world's main characters at that moment.
-  const policy = { id: script?.id ?? "main characters", actors: (state: StateView) => script?.actors({ world, state }) ?? cast(world, state, cfg.actors ?? 5, "Person") };
-  if (provider === "model" && !opts.llm) {
-    throw new KworldError("llm.not_configured", "model-backed agents need a model client", "Pass `llm`, or set `run.agents.provider: scripted`.");
-  }
-  const llm = withBudget(opts.llm ?? { complete: () => Promise.reject(new KworldError("llm.not_configured", "no model client")) }, cfg.budget?.maxModelCalls ?? 200);
+  if (!opts.llm) throw new KworldError("llm.not_configured", "a run needs a model: its characters and its referee are models", "Set up a provider and a key: `kworld models`.");
+  const llm = withBudget(opts.llm, cfg.budget?.maxModelCalls ?? 200);
 
   const id = `run-s${seed}-${new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14)}`;
-  const source: Source = { id: `run/${id}`, kind: "run", title: `Run ${id}`, wasGeneratedBy: `kworld run, ${policy.id}, seed ${seed}`, generatedAt: new Date().toISOString() };
+  const source: Source = { id: `run/${id}`, kind: "run", title: `Run ${id}`, wasGeneratedBy: `kworld run, seed ${seed}`, generatedAt: new Date().toISOString() };
   const rng = makeRng(seed);
   const name = (eid: string) => world.entities.get(eid)?.names[0] ?? eid;
   const date = () => world.formatTime({ from: now, to: now });
+  const stateNow = () => world.state(Number.POSITIVE_INFINITY, now);
   let n = 0;
   let eventCount = 0;
 
@@ -206,29 +163,31 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
     };
     return applyChangeset(world, cs, now);
   };
+  const exchange = (r: { prompt: string; reply: LlmReply; problem?: string }, role: "agent" | "judge"): Exchange => ({ ref: modelFor(world, role), answeredBy: r.reply.model, prompt: r.prompt, reply: r.reply.text, input: r.reply.usage.input, output: r.reply.usage.output, cached: r.reply.usage.cached, reasoning: r.reply.usage.reasoning, ms: r.reply.ms, problem: r.problem });
 
   async function* entries(): AsyncGenerator<LogEntry> {
     const entry = (step: number, e: Omit<LogEntry, "n" | "step" | "now" | "date">): LogEntry => ({ n: ++n, step, now, date: date(), ...e });
-    yield entry(0, { kind: "start", message: `seed ${seed}, ${script ? "policy " : ""}${policy.id}, ${steps} steps of ${stepSize}, starting at ${date()}` });
-    const exchange = (r: { prompt: string; reply: Ruling["reply"]; problem?: string }, role: "agent" | "judge"): Exchange => ({ ref: modelFor(world, role), answeredBy: r.reply.model, prompt: r.prompt, reply: r.reply.text, input: r.reply.usage.input, output: r.reply.usage.output, cached: r.reply.usage.cached, reasoning: r.reply.usage.reasoning, ms: r.reply.ms, problem: r.problem });
-    /** Has the referee settle something that has no code. Null when no model can be reached: the run ends, and `ended` says why. */
-    const rule = async (matter: Matter): Promise<Ruling | null> => {
+    yield entry(0, { kind: "start", message: `seed ${seed}, ${steps} steps of ${stepSize}, starting at ${date()}` });
+    const lastRun = new Map<string, number>();
+    let committed = 0;
+    let rejected = 0;
+    let ended = "";
+    let lastStep = 0;
+    /** No key, a rejected key or a used-up budget will not get better on the next call: the run ends and says why. */
+    const orEnd = async <T>(call: Promise<T>): Promise<T | null> => {
       try {
-        return await modelRule(llm, world, world.state(Number.POSITIVE_INFINITY, now), matter);
+        return await call;
       } catch (e) {
         if (!(e instanceof KworldError)) throw e;
         ended = `stopped: ${e.message}${e.hint ? `. ${e.hint}` : ""}`;
         return null;
       }
     };
-    const lastRun = new Map<string, number>();
-    let committed = 0;
-    let rejected = 0;
-    let ended = "";
+    const rule = (matter: Matter): Promise<Ruling | null> => orEnd(modelRule(llm, world, stateNow(), matter));
+    const effectsOf = (r: ReturnType<typeof commit>) => (r.events[0]?.effects ?? []).map((fx) => `${name(fx.subject)}.${fx.prop} = ${fx.value === undefined ? "(ended)" : typeof fx.value === "object" ? name(fx.value.ref) : fx.value}`);
 
     mark();
-    opts.onStep?.(0, world.state(Number.POSITIVE_INFINITY, now), now);
-    let lastStep = 0;
+    opts.onStep?.(0, stateNow(), now, []);
 
     steps: for (let step = 1; step <= steps; step++) {
       await gate();
@@ -239,115 +198,63 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
       lastStep = step;
       now += stepSize;
 
+      // What happens by itself.
       for (const proc of world.registry.processes.values()) {
         if (world.config.rules?.[proc.id] === false) continue;
         if (now - (lastRun.get(proc.id) ?? now - stepSize * step) < proc.every) continue;
-        // A process in words is the referee's to settle; a run on scripts alone leaves it out.
-        if (!proc.run && provider !== "model") continue;
         lastRun.set(proc.id, now);
-        let ruling: Exchange | undefined;
-        let outcomes: Outcome[];
-        if (proc.run) outcomes = proc.run({ world, state: world.state(Number.POSITIVE_INFINITY, now), rng, now });
-        else {
-          const r = await rule({ id: proc.id, summary: proc.summary, how: proc.how, roll: rng.next(), now });
-          if (!r) break steps;
-          ruling = exchange(r, "judge");
-          outcomes = r.outcomes;
-        }
-        for (const outcome of outcomes) {
-          const r = commit(outcome);
-          if (r.ok) committed++;
+        const r = await rule({ id: proc.id, summary: proc.summary, how: proc.how, roll: rng.next(), now });
+        if (!r) break steps;
+        for (const outcome of r.outcomes) {
+          const c = commit(outcome);
+          if (c.ok) committed++;
           else rejected++;
-          yield entry(step, { ...(r.ok ? { kind: "event", action: proc.id, title: outcome.title, eventId: r.events[0]?.id } : { kind: "rejected", action: proc.id, title: outcome.title, diagnostics: r.diagnostics }), ...(ruling ? { ruling } : {}) });
+          yield entry(step, { ...(c.ok ? { kind: "event", effects: effectsOf(c), eventId: c.events[0]?.id } : { kind: "rejected", diagnostics: c.diagnostics }), action: proc.id, title: outcome.title, ruling: exchange(r, "judge") });
         }
       }
 
-      for (const actor of policy.actors(world.state(Number.POSITIVE_INFINITY, now))) {
-        const state = world.state(Number.POSITIVE_INFINITY, now);
-        const decision: Decision = {
-          by: provider,
-          policy: policy.id,
-          saw: entityCard(world, actor, state).state.map((c) => `${c.prop}: ${c.text}`),
-          notes: [],
-          proposal: null,
-          rolls: [],
-          outcomes: [],
-        };
-        const who = { actor, actorName: name(actor) };
+      // The world's main characters at this moment, each in turn.
+      const actors = cast(world, stateNow(), cfg.actors ?? 5, "Person");
+      for (const actor of actors) {
+        const state = stateNow();
+        const d = await orEnd(modelDecide(llm, world, state, actor));
+        if (!d) break steps;
+        const decision: Decision = { saw: entityCard(world, actor, state).state.map((c) => `${c.prop}: ${c.text}`), proposal: d.proposal, model: exchange(d, "agent"), outcomes: [] };
+        const proposal = d.proposal;
+        const base = { actor, actorName: name(actor), action: proposal?.action, params: proposal?.params, reason: proposal?.reason };
         const out: LogEntry[] = [];
-
-        if (provider === "model") {
-          try {
-            const d = await modelDecide(llm, world, state, actor);
-            decision.proposal = d.proposal;
-            decision.model = exchange(d, "agent");
-          } catch (e) {
-            // No key, a rejected key or a used-up budget will not get better on the next actor: end the run and say why.
-            if (!(e instanceof KworldError)) throw e;
-            ended = `stopped: ${e.message}${e.hint ? `. ${e.hint}` : ""}`;
-            break steps;
-          }
-        } else {
-          decision.proposal = script!.decide({ world, state, actor, rng: recording(rng, decision.rolls), now, note: (text) => decision.notes.push(text) });
-        }
-
-        const proposal = decision.proposal;
-        const base = { ...who, action: proposal?.action, params: proposal?.params, reason: proposal?.reason };
-        const refuse = (d: Diagnostic) => {
+        const refuse = (diag: Diagnostic) => {
           rejected++;
-          decision.outcomes.push({ title: proposal?.action ?? "", ok: false, effects: [], diagnostics: [d] });
-          out.push(entry(step, { kind: "rejected", ...base, diagnostics: [d] }));
+          decision.outcomes.push({ title: proposal?.action ?? "", ok: false, effects: [], diagnostics: [diag] });
+          out.push(entry(step, { kind: "rejected", ...base, diagnostics: [diag] }));
         };
         const action = proposal ? world.registry.actions.get(proposal.action) : undefined;
-        if (proposal && !action) {
-          refuse({ code: "action.unknown", severity: "error", message: `no action "${proposal.action}"`, fix: "`kworld rules` lists the actions." });
-        } else if (proposal && action) {
-          const params = proposal.params ?? {};
-          const refused = action.pre?.({ world, state, actor, params, now });
-          decision.pre = refused ? { ok: false, message: refused.message } : { ok: true };
-          const resolver = world.registry.resolvers.get(action.id);
-          const resolve = resolver?.resolve ?? action.resolve;
-          if (refused) refuse({ code: `action.${action.id}.pre`, severity: "error", message: refused.message, fix: refused.fix });
-          else if (!resolve && provider !== "model") refuse({ code: "action.no_resolver", severity: "error", message: `action "${action.id}" has no code: a model settles it`, fix: "Run with --agents model." });
-          else {
-            let result: Outcome | Outcome[];
-            if (resolve) {
-              decision.resolver = resolver?.id ?? action.id;
-              result = resolve({ world, state, actor, params, rng: recording(rng, decision.rolls), now });
-            } else {
-              // No code: the referee settles it by the action's own words, with one draw of luck.
-              decision.resolver = "the referee model";
-              const r = await rule({ id: action.id, summary: action.summary, how: action.how, actor, params, reason: proposal.reason, roll: recording(rng, decision.rolls).next(), now });
-              if (!r) break steps;
-              decision.ruling = exchange(r, "judge");
-              if (r.refused) refuse({ code: `action.${action.id}.refused`, severity: "error", message: r.refused });
-              result = r.outcomes;
-            }
-            for (const outcome of Array.isArray(result) ? result : [result]) {
-              const r = commit(outcome, proposal.reason);
-              const effects = r.ok ? (r.events[0]?.effects ?? []).map((fx) => `${name(fx.subject)}.${fx.prop} = ${fx.value === undefined ? "(ended)" : typeof fx.value === "object" ? name(fx.value.ref) : fx.value}`) : [];
-              decision.outcomes.push({ title: outcome.title, ok: r.ok, effects, diagnostics: r.ok ? [] : r.diagnostics });
-              if (r.ok) {
-                committed++;
-                out.push(entry(step, { kind: "event", ...base, title: outcome.title, eventId: r.events[0]?.id, effects }));
-              } else {
-                rejected++;
-                out.push(entry(step, { kind: "rejected", ...base, title: outcome.title, diagnostics: r.diagnostics }));
-              }
-            }
+        if (proposal && !action) refuse({ code: "action.unknown", severity: "error", message: `no action "${proposal.action}"`, fix: "`kworld rules` lists the actions." });
+        else if (proposal && action) {
+          decision.roll = rng.next();
+          const r = await rule({ id: action.id, summary: action.summary, how: action.how, actor, params: proposal.params ?? {}, reason: proposal.reason, roll: decision.roll, now });
+          if (!r) break steps;
+          decision.ruling = exchange(r, "judge");
+          if (r.refused) refuse({ code: `action.${action.id}.refused`, severity: "error", message: r.refused });
+          for (const outcome of r.outcomes) {
+            const c = commit(outcome, proposal.reason);
+            const effects = c.ok ? effectsOf(c) : [];
+            decision.outcomes.push({ title: outcome.title, ok: c.ok, effects, diagnostics: c.ok ? [] : c.diagnostics });
+            if (c.ok) committed++;
+            else rejected++;
+            out.push(entry(step, c.ok ? { kind: "event", ...base, title: outcome.title, eventId: c.events[0]?.id, effects } : { kind: "rejected", ...base, title: outcome.title, diagnostics: c.diagnostics }));
           }
         }
         yield entry(step, { kind: "decision", ...base, decision });
         yield* out;
       }
       mark();
-      opts.onStep?.(step, world.state(Number.POSITIVE_INFINITY, now), now);
+      opts.onStep?.(step, stateNow(), now, actors);
     }
     done = true;
-    const calls = llm.spend.calls ? `, ${llm.spend.calls} model calls (${spendText(llm.spend)})` : "";
-    yield entry(lastStep, { kind: "stop", message: `${ended ? `${ended}; ` : ""}${committed} events committed, ${rejected} proposals rejected${calls}, ended at ${date()}` });
+    yield entry(lastStep, { kind: "stop", message: `${ended ? `${ended}; ` : ""}${committed} events committed, ${rejected} proposals rejected, ${llm.spend.calls} model calls (${spendText(llm.spend)}), ended at ${date()}` });
   }
 
   const stateAfter = (step: number) => (marks[step] ? world.state(marks[step].order, marks[step].now) : undefined);
-  return { id, world, entries, control, spend: llm.spend, stateAfter, agents: provider };
+  return { id, world, entries, control, spend: llm.spend, stateAfter };
 }

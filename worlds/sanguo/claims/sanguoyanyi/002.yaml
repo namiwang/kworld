@@ -2,376 +2,266 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/002
   kind: chapter
-  title: 第二回 张翼德怒鞭督邮 何国舅谋诛宦竖
+  title: 张翼德怒鞭督邮 何国舅谋诛宦竖
   work: sanguoyanyi
   position: 2
   text: sources/sanguoyanyi/002.txt
   wasAttributedTo: "kimi-for-coding (model), skill ingest-chapter"
-  generatedAt: "2026-12-20"
+  generatedAt: "2026-12-24"
   wasGeneratedBy: kworld ingest text
-
+rules:
+  ways:
+    - { id: summon-troops-to-court, text: 欲诛权阉而太后不允，则召四方英雄勒兵来京以胁之；然英雄各怀一心，倒持干戈，授人以柄，反生大乱。 }
 entities:
-  - { key: 董卓, type: Person, names: [ 仲颖 ], summary: 陇西临洮人，官河东太守，因屡次败绩被皇甫嵩取代。 }
-  - { key: 刘备, type: Person, names: [ 玄德 ], summary: 汉室宗亲，本章中随朱儁征讨黄巾军，后历任安喜县尉、都尉及平原县令。 }
-  - { key: 关羽, type: Person, names: [ 云长 ], summary: 刘备的结义兄弟，随刘备转战并协助其弃官出走。 }
-  - { key: 张飞, type: Person, names: [ 翼德 ], summary: 刘备的结义兄弟，性烈勇猛，曾怒鞭督邮。 }
-  - { key: 朱儁, type: Person, names: [ 朱隽 ], summary: 朝廷将领，率刘备、孙坚等平定张宝及南阳黄巾军，后被罢官。 }
-  - { key: 张宝, type: Person, names: [ 地公将军 ], summary: 黄巾军领袖，能施妖法，后镇守阳城并被严政刺杀。 }
-  - { key: 高升, type: Person, summary: 张宝副将，出战时被张飞刺落马下。 }
-  - { key: 皇甫嵩, type: Person, summary: 朝廷将领，取代董卓，破张梁于曲阳，后被罢官。 }
-  - { key: 张梁, type: Person, names: [ 人公将军 ], summary: 张角之弟，在曲阳与皇甫嵩相拒，被斩。 }
-  - { key: 张角, type: Person, names: [ 太平道人, 大贤良师, 天公将军 ], summary: 黄巾军领袖，本章中皇甫嵩到达前已经死亡。 }
-  - { key: 卢植, type: Person, summary: 朝廷将领，被皇甫嵩表奏有功无罪而官复原职。 }
-  - { key: 曹操, type: Person, names: [ 孟德 ], summary: 朝廷将领，平黄巾有功，出任济南相，后又参与何进谋诛宦官之议。 }
-  - { key: 严政, type: Person, summary: 张宝部将，刺杀张宝后向朱儁献首投降。 }
-  - { key: 赵弘, type: Person, summary: 黄巾余党首领之一，曾据宛城，后被孙坚所杀。 }
-  - { key: 韩忠, type: Person, summary: 赵弘部将，守卫宛城，突围时被射死。 }
-  - { key: 孙仲, type: Person, summary: 黄巾余党首领之一，突围北门时被刘备射中落马。 }
-  - { key: 孙坚, type: Person, names: [ 文台 ], summary: 吴郡富春人，孙武子之后，率兵支援朱儁，后任长沙太守并平区星。 }
-  - { key: 孙武子, type: Person, summary: 孙坚自称为其后裔。 }
-  - { key: 张钧, type: Person, summary: 朝廷郎中，因进谏请求诛杀十常侍而被逐出。 }
-  - { key: 督邮, type: Person, summary: 巡视安喜县、勒索刘备并意图加害的朝廷使者。 }
-  - { key: 刘恢, type: Person, summary: 代州人士，收匿弃官后的刘备兄弟，后又荐刘备见刘虞。 }
-  - { key: 区星, type: Person, summary: 在长沙作乱的贼首，后由孙坚征讨。 }
-  - { key: 张举, type: Person, summary: 渔阳反贼，自称天子，败势已现时自缢。 }
-  - { key: 张纯, type: Person, summary: 渔阳反贼，自称大将军，后被帐下头目刺杀。 }
-  - { key: 刘陶, type: Person, summary: 谏议大夫，因谏阻汉灵帝宠信十常侍而被下狱谋杀。 }
-  - { key: 陈耽, type: Person, summary: 司徒，谏救刘陶后与刘陶一同下狱，被十常侍谋杀。 }
-  - { key: 刘虞, type: Person, summary: 朝廷宗室大臣，任幽州牧，率刘备平渔阳，后封太尉。 }
-  - { key: 公孙瓒, type: Person, summary: 上表陈述刘备前功，荐其守平原县令。 }
-  - { key: 汉灵帝, type: Person, summary: 东汉皇帝，宠信十常侍，病危时犹豫立皇子协，后驾崩。 }
-  - { key: 何进, type: Person, summary: 何太后之兄、汉少帝舅父，官大将军，谋诛宦官却受其妹劝阻。 }
-  - { key: 蹇硕, type: Person, summary: 中常侍，主张拥立皇子协并诛何进，后被郭胜所杀。 }
-  - { key: 王美人, type: Person, summary: 汉灵帝宠妃，生皇子协，被何后鸩杀。 }
-  - { key: 董太后, type: Person, summary: 汉灵帝养母、解渎亭侯刘苌之妻，临朝争权，后被迁河间并遭鸩杀。 }
-  - { key: 刘苌, type: Person, names: [ 解渎亭侯 ], summary: 汉灵帝之父、董太后之夫。 }
-  - { key: 潘隐, type: Person, summary: 司马，向何进透露蹇硕欲加害他的消息。 }
-  - { key: 袁绍, type: Person, names: [ 本初 ], summary: 司隶校尉，支持拥立新君并诛除宦官，建议何进召外兵入京。 }
-  - { key: 袁逢, type: Person, summary: 司徒，袁绍之父。 }
-  - { key: 袁隗, type: Person, summary: 袁绍之叔。 }
-  - { key: 汉少帝, type: Person, names: [ 皇子辩 ], summary: 汉灵帝与何太后所生皇子，在灵帝柩前即皇帝位。 }
-  - { key: 汉献帝, type: Person, names: [ 皇子协, 陈留王 ], summary: 汉灵帝与王美人所生皇子，后被董太后封为陈留王。 }
-  - { key: 郭胜, type: Person, summary: 中常侍，在御花园杀死蹇硕。 }
-  - { key: 董重, type: Person, summary: 董太后之弟，封骠骑将军，府宅被围时自刎。 }
-  - { key: 何太后, type: Person, names: [ 何后 ], summary: 汉灵帝皇后、汉少帝之母、何进之妹，庇护张让等宦官。 }
-  - { key: 赵忠, type: Person, summary: 十常侍之一，向破黄巾将士索贿并罢黜不顺从者，后封车骑将军。 }
-  - { key: 张让, type: Person, summary: 十常侍之一，向何太后求助，并参与结好何苗、舞阳君。 }
-  - { key: 段圭, type: Person, names: [ 段珪 ], summary: 十常侍之一，与张让结好何进亲属以复近幸。 }
-  - { key: 封谞, type: Person, summary: 十常侍之一，陈耽进谏时提及他与黄巾勾结。 }
-  - { key: 陈琳, type: Person, summary: 何进主簿，谏阻召集外兵入京诛宦官。 }
-  - { key: 荀攸, type: Person, summary: 朝廷大臣，随何进等大臣入宫。 }
-  - { key: 郑泰, type: Person, summary: 朝廷大臣，随何进等大臣入宫。 }
-  - { key: 临洮, type: Place, summary: 董卓籍贯，属陇西。 }
-  - { key: 河东, type: Place, summary: 董卓出任太守之地。, id: 河东 }
-  - { key: 曲阳, type: Place, summary: 皇甫嵩与张梁大战并斩张梁之地。 }
-  - { key: 阳城, type: Place, summary: 张宝败退后坚守之地，后被朱儁攻克。 }
-  - { key: 宛城, type: Place, summary: 赵弘、韩忠、孙仲等据守的城池。 }
-  - { key: 南阳, type: Place, summary: 朱儁平定黄巾余党所涉及的一路。 }
-  - { key: 富春, type: Place, summary: 孙坚籍贯，属吴郡。 }
-  - { key: 钱塘, type: Place, summary: 孙坚十七岁时随父至此，擒获海贼。 }
-  - { key: 会稽, type: Place, summary: 许昌曾在此造反，孙坚参与讨平。 }
-  - { key: 盐渎, type: Place, summary: 孙坚曾任县丞之地。 }
-  - { key: 盱眙, type: Place, summary: 孙坚曾任县丞之地。 }
-  - { key: 下邳, type: Place, summary: 孙坚曾任县丞之地。 }
-  - { key: 江夏, type: Place, summary: 孙坚受命讨区星后报捷平定之地。, id: 江夏 }
-  - { key: 长沙, type: Place, summary: 区星作乱之地，后由孙坚出任太守。 }
-  - { key: 安喜县, type: Place, summary: 刘备曾任县尉并鞭督邮事件发生之地。 }
-  - { key: 中山, type: Place, summary: 安喜县所属府地。 }
-  - { key: 代州, type: Place, summary: 刘备弃官后投奔刘恢之地。 }
-  - { key: 冀州, type: Place, summary: 皇甫嵩平黄巾后领冀州牧。 }
-  - { key: 幽州, type: Place, summary: 刘虞出任州牧之地。 }
-  - { key: 渔阳, type: Place, summary: 张举、张纯反叛之地，后被刘虞、刘备平定。 }
-  - { key: 下密, type: Place, summary: 刘备曾任县丞之地。 }
-  - { key: 高堂, type: Place, summary: 刘备曾任县尉之地。 }
-  - { key: 平原, type: Place, summary: 刘备出任县令、重整旧日气象之地。 }
-  - { key: 河间, type: Place, summary: 董太后被迁安置并最终遭鸩杀之地。 }
-  - { key: 文陵, type: Place, summary: 董太后葬地。 }
-  - { key: 洛阳, type: Place, summary: 汉廷所在及宫廷斗争中心。 }
-  - { key: 黄巾军, type: Organization, summary: 本章中张宝、张梁及南阳余党所属的起事军。 }
-  - { key: 十常侍, type: Organization, summary: 操纵朝政、卖官鬻爵并谋杀刘陶、陈耽的宦官集团。 }
-  - { key: 汉室, type: Organization, summary: 刘陶、刘备等人所维护的汉朝宗室与朝廷。 }
-
+  - { key: 董卓, type: Person, names: [ 仲颖, 董仲颖 ], summary: 陇西临洮人，官拜河东太守，性骄傲。 }
+  - { key: 高升, type: Person, summary: 张宝副将，出马搦战，被张飞刺落马下。 }
+  - { key: 严政, type: Person, summary: 黄巾贼将，刺杀张宝献首投降。 }
+  - { key: 赵弘, type: Person, summary: 黄巾馀党首领，聚众数万据宛城，被孙坚刺死。 }
+  - { key: 韩忠, type: Person, summary: 黄巾馀党，赵弘部将，守宛城，被射死。 }
+  - { key: 孙仲, type: Person, summary: 黄巾馀党首领，中刘备箭落马而死。 }
+  - { key: 孙坚, type: Person, names: [ 文台, 孙文台 ], summary: 吴郡富春人，字文台，孙武之后，以平黄巾功封乌程侯。 }
+  - { key: 许韶, type: Person, summary: 会稽妖贼许昌之子，同被孙坚所斩。 }
+  - { key: 许昌, type: Person, summary: 会稽妖贼，自称阳明皇帝，聚众数万，为孙坚所破斩杀。 }
+  - { key: 臧旻, type: Person, summary: 刺史，上表奏孙坚破许昌之功。 }
+  - { key: 张钧, type: Person, summary: 郎中，入朝奏请斩十常侍，被武士逐出。 }
+  - { key: 督邮, type: Person, summary: 朝廷督邮，至安喜县羞辱刘备，被张飞鞭打。 }
+  - { key: 刘恢, type: Person, summary: 代州人，汉室宗亲，匿留刘备，又荐之于刘虞。 }
+  - { key: 区星, type: Person, summary: 长沙贼，聚众作乱，为孙坚所平。 }
+  - { key: 张举, type: Person, summary: 渔阳反贼，自称天子，兵败自缢死。 }
+  - { key: 张纯, type: Person, summary: 渔阳反贼，自称大将军，凶暴失众，为帐下头目刺杀。 }
+  - { key: 刘虞, type: Person, summary: 幽州牧，平渔阳有功，封太尉。 }
+  - { key: 刘辩, type: Person, summary: 灵帝长子，何后所生，灵帝崩后即位为帝。 }
+  - { key: 刘协, type: Person, names: [ 陈留王 ], summary: 灵帝次子，王美人所生，养于董太后宫中，封陈留王。 }
+  - { key: 王美人, type: Person, summary: 灵帝宠妃，生皇子协，为何后鸩杀。 }
+  - { key: 董太后, type: Person, summary: 灵帝之母，解渎亭侯刘苌之妻，曾劝立刘协，后被何进鸩杀于河间。 }
+  - { key: 刘苌, type: Person, summary: 解渎亭侯，董太后之夫。 }
+  - { key: 潘隐, type: Person, summary: 何进部下司马，告蹇硕谋杀何进之谋。 }
+  - { key: 袁绍, type: Person, names: [ 本初, 袁本初 ], summary: 袁逢之子、袁隗之侄，字本初，时为司隶校尉。 }
+  - { key: 刘陶, type: Person, summary: 谏议大夫，哭谏灵帝远十常侍，下狱被杀。 }
+  - { key: 陈耽, type: Person, summary: 司徒，以头撞阶谏帝救刘陶，同下狱被杀。 }
+  - { key: 董重, type: Person, summary: 国舅，骠骑将军，董太后之亲，被围索印绶，自刎。 }
+  - { key: 何苗, type: Person, names: [ 何曲 ], summary: 何进之弟，受十常侍贿赂，入宫为何后言阻诛宦。 }
+  - { key: 舞阳君, type: Person, summary: 何进之母，受十常侍金珠，遮蔽其过。 }
+  - { key: 何后, type: Person, summary: 何进之妹，灵帝皇后，生皇子辩，庇护十常侍。 }
+  - { key: 陈琳, type: Person, summary: 何进主簿，谏阻发檄召外兵入京。 }
+  - { key: 阳城, type: Place, summary: 张宝败守之城，朱儁围而攻之。 }
+  - { key: 宛城, type: Place, summary: 黄巾馀党赵弘等据守之城。 }
+  - { key: 曲阳, type: Place, summary: 皇甫嵩斩张梁之处。 }
+  - { key: 山后, type: Place, summary: 张宝屯兵、刘备设伏之地。 }
+  - { key: 安喜县, type: Place, summary: 定州中山府属县，刘备为县尉之地。 }
+  - { key: 代州, type: Place, summary: 刘备鞭督邮后投奔刘恢之地。 }
+  - { key: 长沙, type: Place, summary: 孙坚为太守，讨平区星。 }
+  - { key: 渔阳, type: Place, summary: 张举、张纯反乱之地。 }
+  - { key: 平原, type: Place, summary: 刘备为别部司马守平原县令之地。 }
+  - { key: 河间, type: Place, summary: 董太后被迁安置、鸩杀之地。 }
+  - { key: 朱儁军, type: Organization, summary: 朱儁统率之军，刘备等投之。 }
 claims:
-  - { subject: 董卓, prop: courtesyName, value: 仲颖, quote: "董卓字仲颖" }
-  - { subject: 董卓, prop: nativePlace, ref: 临洮, quote: "陇西临洮人也" }
-  - { subject: 孙坚, prop: courtesyName, value: 文台, quote: "姓孙，名坚，字文台" }
-  - { subject: 孙坚, prop: nativePlace, ref: 富春, quote: "吴郡富春人也" }
-  - { subject: 孙坚, prop: description, value: "孙武子之后，曾擒海贼、破会稽许昌，历任盐渎丞、盱眙丞、下邳丞", quote: "乃孙武子之后" }
-  - { subject: 袁绍, prop: courtesyName, value: 本初, quote: "名绍，字本初" }
-  - { subject: 袁绍, prop: parent, ref: 袁逢, quote: "司徒袁逢之子" }
-  - { subject: 袁绍, prop: description, value: "袁隗之侄", quote: "袁隗之侄" }
-  - { subject: 何太后, prop: sibling, ref: 何进, quote: "因妹入宫为贵人" }
-  - { subject: 汉少帝, prop: parent, ref: 何太后, quote: "因妹入宫为贵人，生皇子辩" }
-  - { subject: 汉献帝, prop: parent, ref: 王美人, quote: "帝又宠幸王美人，生皇子协" }
-  - { subject: 董太后, prop: spouse, ref: 刘苌, quote: "解渎亭侯刘苌之妻也" }
-  - { subject: 汉灵帝, prop: adoptiveParent, ref: 董太后, quote: "遂迎养母氏于宫中" }
-  - { subject: 安喜县, prop: containedIn, ref: 中山, quote: "定州中山府安喜县" }
-
+  - { subject: 董卓, prop: courtesyName, value: 仲颖, quote: 且说董卓字仲颖 }
+  - { subject: 董卓, prop: occupation, value: 河东太守, quote: 官拜河东太守 }
+  - { subject: 孙坚, prop: courtesyName, value: 文台, quote: 姓孙，名坚，字文台 }
+  - { subject: 孙坚, prop: description, value: 孙武子之后, quote: 乃孙武子之后 }
+  - { subject: 孙坚, prop: description, value: 吴郡富春人, quote: 吴郡富春人也 }
+  - { subject: 袁绍, prop: courtesyName, value: 本初, quote: 名绍，字本初 }
+  - { subject: 刘协, prop: parent, ref: 王美人, quote: 宠幸王美人，生皇子协 }
+  - { subject: 刘辩, prop: parent, ref: 何后, quote: 生皇子辩 }
+  - { subject: 董太后, prop: spouse, ref: 刘苌, quote: 解渎亭侯刘苌之妻也 }
+  - { subject: 刘恢, prop: description, value: 汉室宗亲, quote: 恢见玄德乃汉室宗亲 }
+  - { subject: 刘备, prop: description, value: 中山靖王之后, quote: 备乃中山靖王之后 }
+  - { subject: 何进, prop: sibling, ref: 何后, quote: 因妹入宫为贵人 }
 events:
   - id: e1
     type: move
-    title: 三人不满董卓，连夜引军投朱儁
-    participants: [ 董卓, 刘备, 关羽, 张飞 ]
+    title: 刘备三人弃董卓投朱儁
+    participants: [ 刘备, 关羽, 张飞, { who: 董卓, role: 弃之主 } ]
+    quote: 于是三人连夜引军来投朱儁
     effects:
-      - { subject: 董卓, prop: office, value: 河东太守 }
-      - { subject: 刘备, prop: allegiance, ref: 朱儁 }
-      - { subject: 关羽, prop: allegiance, ref: 朱儁 }
-      - { subject: 张飞, prop: allegiance, ref: 朱儁 }
-    quote: "于是三人连夜引军来投朱儁"
-
+      - { subject: 刘备, prop: memberOf, ref: 朱儁军 }
   - id: e2
     type: battle
-    title: 刘备军初讨张宝，遭妖法败退
-    participants: [ 朱儁, 刘备, 张飞, { who: 张宝, role: enemy }, { who: 高升, role: defeated } ]
+    title: 张飞刺高升落马，张宝妖法败玄德
+    participants: [ 张飞, { who: 高升, role: defeated }, 张宝, 刘备 ]
+    place: 山后
+    quote: 飞纵马挺矛，与升交战，不数合，刺升落马
     effects:
       - { subject: 高升, prop: alive, value: false }
-    quote: "飞纵马挺矛，与升交战，不数合，刺升落马"
-
   - id: e3
     type: battle
-    title: 以秽物破张宝妖法，刘备射伤张宝
-    participants: [ 朱儁, 刘备, 关羽, 张飞, { who: 张宝, role: defeated } ]
+    title: 秽物破妖法，张宝败走阳城
+    participants: [ 刘备, 关羽, 张飞, { who: 张宝, role: defeated }, 朱儁 ]
+    place: 山后
+    quote: 但见空中纸人草马，纷纷坠地
     effects:
       - { subject: 张宝, prop: location, ref: 阳城 }
-    quote: "张宝带箭逃脱，走入阳城，坚守不出"
-
   - id: e4
     type: battle
-    title: 皇甫嵩代董卓破曲阳，张梁被斩
+    title: 皇甫嵩破曲阳，张梁被斩，张角戮尸
+    participants: [ 皇甫嵩, { who: 张梁, role: defeated }, { who: 张角, role: deceased }, 曹操 ]
     place: 曲阳
-    participants: [ 皇甫嵩, 张梁, { who: 张角, role: deceased }, 董卓, 卢植, 曹操 ]
+    quote: 被皇甫嵩连胜七阵，斩张梁于曲阳
     effects:
-      - { subject: 董卓, prop: office, op: end }
-      - { subject: 皇甫嵩, prop: office, value: 车骑将军、冀州牧 }
-      - { subject: 冀州, prop: holder, ref: 皇甫嵩 }
       - { subject: 张梁, prop: alive, value: false }
       - { subject: 张角, prop: alive, value: false }
-      - { subject: 卢植, prop: captiveOf, op: end }
-      - { subject: 曹操, prop: office, value: 济南相 }
-    quote: "被皇甫嵩连胜七阵，斩张梁于曲阳"
-
+      - { subject: 曹操, prop: occupation, value: 济南相 }
   - id: e5
-    type: surrender
-    title: 严政刺杀张宝，献首降朱儁
+    type: battle
+    title: 严政刺杀张宝，献首投降
+    participants: [ { who: 严政, role: 叛将 }, { who: 张宝, role: victim } ]
     place: 阳城
-    participants: [ 严政, { who: 张宝, role: victim }, 朱儁 ]
+    quote: 贼将严政，刺杀张宝，献首投降
     effects:
       - { subject: 张宝, prop: alive, value: false }
-      - { subject: 严政, prop: allegiance, ref: 朱儁 }
-      - { subject: 阳城, prop: holder, ref: 朱儁 }
-    quote: "贼将严政，刺杀张宝，献首投降"
-
   - id: e6
-    type: uprising
-    title: 赵弘、韩忠、孙仲聚众据宛城
-    place: 宛城
-    participants: [ 赵弘, 韩忠, 孙仲 ]
-    effects:
-      - { subject: 宛城, prop: holder, ref: 赵弘 }
-    quote: "时贼据宛城"
-
-  - id: e7
     type: battle
-    title: 朱儁围攻宛城，射死突围的韩忠
+    title: 朱儁用玄德计，射死韩忠
+    participants: [ 朱儁, 刘备, 关羽, 张飞, { who: 韩忠, role: defeated }, { who: 赵弘, role: defender } ]
     place: 宛城
-    participants: [ 朱儁, 刘备, 关羽, 张飞, { who: 韩忠, role: defeated }, 赵弘, 孙仲 ]
+    quote: 射死韩忠，馀皆四散奔走
     effects:
       - { subject: 韩忠, prop: alive, value: false }
-      - { subject: 宛城, prop: holder, op: end }
-    quote: "儁与玄德、关、张率三军掩杀，射死韩忠"
-
-  - id: e8
-    type: attack
-    title: 赵弘、孙仲来援并复夺宛城
-    place: 宛城
-    participants: [ 赵弘, 孙仲, 朱儁 ]
-    effects:
-      - { subject: 宛城, prop: holder, ref: 赵弘 }
-    quote: "弘乘势复夺宛城"
-
-  - id: e9
-    type: recruit
-    title: 孙坚率兵来援朱儁
-    place: 宛城
-    participants: [ 孙坚, 朱儁 ]
-    effects:
-      - { subject: 孙坚, prop: allegiance, ref: 朱儁 }
-      - { subject: 孙坚, prop: location, ref: 宛城 }
-    quote: "并淮泗精兵一千五百馀人，前来接应"
-
-  - id: e10
+  - id: e7
     type: battle
-    title: 孙坚、刘备等攻克宛城，南阳十数郡皆平
+    title: 赵弘孙仲反夺宛城
+    participants: [ { who: 赵弘, role: attacker }, { who: 孙仲, role: attacker }, { who: 朱儁, role: defender } ]
     place: 宛城
-    participants: [ 朱儁, 孙坚, 刘备, 关羽, 张飞, { who: 赵弘, role: defeated }, { who: 孙仲, role: defeated } ]
+    quote: 弘乘势复夺宛城
+  - id: e8
+    type: meeting
+    title: 孙坚引兵来助朱儁
+    participants: [ 孙坚, 朱儁 ]
+    quote: 聚集乡中少年及诸商旅，并淮泗精兵一千五百馀人，前来接应
+  - id: e9
+    type: battle
+    title: 孙坚刺赵弘下马，玄德射死孙仲，宛城平
+    participants: [ 孙坚, { who: 赵弘, role: defeated }, 刘备, { who: 孙仲, role: defeated }, 朱儁 ]
+    place: 宛城
+    quote: 坚从城上飞身夺弘槊，刺弘下马
     effects:
       - { subject: 赵弘, prop: alive, value: false }
       - { subject: 孙仲, prop: alive, value: false }
-      - { subject: 宛城, prop: holder, ref: 朱儁 }
-      - { subject: 南阳, prop: holder, ref: 朱儁 }
-    quote: "南阳一路，十数郡皆平"
-
-  - id: e11
-    type: appointment
-    title: 朱儁受封车骑将军，孙坚出任别郡司马
+  - id: e10
+    type: event
+    title: 朱儁封车骑将军，表奏孙坚刘备
     participants: [ 朱儁, 孙坚, 刘备 ]
+    quote: 诏封为车骑将军，河南尹
     effects:
-      - { subject: 朱儁, prop: office, value: 车骑将军、河南尹 }
-      - { subject: 朱儁, prop: location, ref: 洛阳 }
-      - { subject: 孙坚, prop: office, value: 别郡司马 }
-    quote: "坚有人情，除别郡司马上任去了"
-
+      - { subject: 朱儁, prop: occupation, value: 车骑将军兼河南尹 }
+  - id: e11
+    type: event
+    title: 赵忠张让奏罢皇甫嵩朱儁，又拜将封侯
+    participants: [ 赵忠, 张让, 皇甫嵩, 朱儁, 汉灵帝 ]
+    quote: 帝又封赵忠等为车骑将军，张让等十三人皆封列侯
+    effects:
+      - { subject: 皇甫嵩, prop: occupation, op: end }
+      - { subject: 朱儁, prop: occupation, op: end }
   - id: e12
-    type: appointment
-    title: 张钧进谏被逐，刘备除安喜县尉
-    participants: [ 张钧, 汉灵帝, 刘备, 关羽, 张飞 ]
+    type: event
+    title: 张钧谏斩十常侍被逐，刘备授安喜县尉
+    participants: [ 张钧, 刘备, 十常侍 ]
+    quote: 因此玄德除授定州中山府安喜县尉
     effects:
-      - { subject: 张钧, prop: office, op: end }
-      - { subject: 刘备, prop: office, value: 安喜县尉 }
+      - { subject: 刘备, prop: occupation, value: 安喜县尉 }
       - { subject: 刘备, prop: location, ref: 安喜县 }
-    quote: "因此玄德除授定州中山府安喜县尉"
-
   - id: e13
-    type: attack
-    title: 张飞怒鞭督邮
+    type: event
+    title: 督邮辱刘备，索贿害民
+    participants: [ 督邮, 刘备 ]
     place: 安喜县
-    participants: [ 张飞, { who: 督邮, role: victim }, 刘备, 关羽 ]
-    quote: "一连打折柳条十数枝"
-
+    quote: 督邮逼勒县吏，欲害刘公
   - id: e14
-    type: move
-    title: 刘备缴还印绶，与关、张投刘恢
-    place: 代州
-    participants: [ 刘备, 关羽, 张飞, 刘恢 ]
+    type: battle
+    title: 张飞怒鞭督邮，刘备弃官挂印
+    participants: [ 张飞, { who: 督邮, role: victim }, 刘备, 关羽 ]
+    place: 安喜县
+    quote: 扳下柳条，去督邮两腿上著力鞭打
     effects:
-      - { subject: 刘备, prop: office, op: end }
+      - { subject: 刘备, prop: occupation, op: end, value: 安喜县尉 }
       - { subject: 刘备, prop: location, ref: 代州 }
-      - { subject: 刘备, prop: allegiance, ref: 刘恢 }
-      - { subject: 关羽, prop: location, ref: 代州 }
-      - { subject: 张飞, prop: location, ref: 代州 }
-    quote: "玄德、关、张三人往代州投刘恢"
-
   - id: e15
     type: event
-    title: 十常侍索贿罢将，赵忠、张让等自受封赏
-    participants: [ 赵忠, 张让, 皇甫嵩, 朱儁 ]
-    effects:
-      - { subject: 皇甫嵩, prop: office, op: end }
-      - { subject: 朱儁, prop: office, op: end }
-      - { subject: 赵忠, prop: office, value: 车骑将军 }
-      - { subject: 张让, prop: title, value: 列侯 }
-    quote: "皇甫嵩、朱儁皆不肯与，赵忠等俱奏罢其官"
-
+    title: 刘恢匿留刘备并荐于刘虞
+    participants: [ 刘恢, 刘备, 刘虞 ]
+    place: 代州
+    quote: 恢见玄德乃汉室宗亲，留匿在家不题
   - id: e16
-    type: uprising
-    title: 区星作乱长沙，张举、张纯反叛渔阳
-    participants: [ 区星, 张举, 张纯 ]
+    type: death
+    title: 十常侍狱杀刘陶、陈耽
+    participants: [ { who: 刘陶, role: victim }, { who: 陈耽, role: victim }, 十常侍 ]
+    quote: 十常侍即于狱中谋杀之
     effects:
-      - { subject: 区星, prop: location, ref: 长沙 }
-      - { subject: 张举, prop: title, value: 天子 }
-      - { subject: 张纯, prop: title, value: 大将军 }
-      - { subject: 渔阳, prop: holder, ref: 张举 }
-    quote: "长沙贼区星作乱；渔阳张举、张纯反"
-
-  - id: e17
-    type: murder
-    title: 刘陶、陈耽进谏下狱，被十常侍谋杀
-    participants: [ 刘陶, 陈耽, 汉灵帝, 十常侍, 封谞 ]
-    effects:
-      - { subject: 刘陶, prop: office, value: 谏议大夫 }
       - { subject: 刘陶, prop: alive, value: false }
-      - { subject: 陈耽, prop: office, value: 司徒 }
       - { subject: 陈耽, prop: alive, value: false }
-    quote: "是夜，十常侍即于狱中谋杀之"
-
+  - id: e17
+    type: battle
+    title: 孙坚为长沙太守，平区星之乱
+    participants: [ 孙坚, { who: 区星, role: defeated } ]
+    place: 长沙
+    quote: 不五十日，报捷，江夏平
+    effects:
+      - { subject: 孙坚, prop: occupation, value: 长沙太守 }
+      - { subject: 孙坚, prop: location, ref: 长沙 }
   - id: e18
     type: battle
-    title: 孙坚讨区星报捷，江夏平
-    place: 江夏
-    participants: [ 孙坚, 区星 ]
-    effects:
-      - { subject: 孙坚, prop: office, value: 长沙太守 }
-      - { subject: 孙坚, prop: location, ref: 江夏 }
-      - { subject: 孙坚, prop: title, value: 乌程侯 }
-      - { subject: 江夏, prop: holder, ref: 孙坚 }
-    quote: "不五十日，报捷，江夏平"
-
-  - id: e19
-    type: battle
-    title: 刘虞、刘备平渔阳，张纯、张举身死
+    title: 刘备从刘虞平渔阳，张纯被杀张举自缢
+    participants: [ 刘虞, 刘备, { who: 张纯, role: defeated }, { who: 张举, role: defeated } ]
     place: 渔阳
-    participants: [ 刘虞, 刘备, { who: 张纯, role: defeated }, { who: 张举, role: defeated }, 刘恢 ]
+    quote: 张举见势败，亦自缢死
     effects:
-      - { subject: 刘虞, prop: office, value: 幽州牧 }
-      - { subject: 刘虞, prop: location, ref: 渔阳 }
-      - { subject: 幽州, prop: holder, ref: 刘虞 }
-      - { subject: 刘备, prop: office, value: 都尉 }
-      - { subject: 刘备, prop: allegiance, ref: 刘虞 }
-      - { subject: 刘备, prop: location, ref: 渔阳 }
       - { subject: 张纯, prop: alive, value: false }
       - { subject: 张举, prop: alive, value: false }
-      - { subject: 渔阳, prop: holder, ref: 刘虞 }
-    quote: "张举见势败，亦自缢死。渔阳尽平"
-
-  - id: e20
-    type: appointment
-    title: 公孙瓒荐刘备守平原，刘虞封太尉
+      - { subject: 刘备, prop: occupation, value: 高堂尉 }
+      - { subject: 刘虞, prop: occupation, value: 太尉 }
+  - id: e19
+    type: event
+    title: 刘备荐为别部司马守平原县令
+    participants: [ 公孙瓒, 刘备 ]
     place: 平原
-    participants: [ 公孙瓒, 刘备, 刘虞 ]
+    quote: 荐为别部司马，守平原县令
     effects:
-      - { subject: 刘备, prop: office, value: 平原县令 }
+      - { subject: 刘备, prop: occupation, value: 别部司马兼平原县令 }
       - { subject: 刘备, prop: location, ref: 平原 }
-      - { subject: 刘虞, prop: office, value: 太尉 }
-    quote: "荐为别部司马，守平原县令"
-
-  - id: e21
-    type: plot
-    title: 灵帝病危，蹇硕谋先诛何进再立皇子协
-    time: 中平六年夏四月
-    place: 洛阳
-    participants: [ 汉灵帝, 何进, 蹇硕, 汉献帝, 董太后, 潘隐, 曹操 ]
-    quote: "若欲立协，必先诛何进，以绝后患"
-
-  - id: e22
-    type: enthronement
-    title: 灵帝驾崩，太子辩于灵柩前即位
-    place: 洛阳
-    participants: [ 汉灵帝, 汉少帝, 何进, 袁绍, 何颙, 荀攸, 郑泰 ]
+  - id: e20
+    type: death
+    title: 中平六年灵帝崩
+    participants: [ 汉灵帝 ]
+    time: 中平六年
+    quote: 帝已崩
     effects:
       - { subject: 汉灵帝, prop: alive, value: false }
-      - { subject: 汉少帝, prop: office, value: 皇帝 }
-      - { subject: 汉少帝, prop: location, ref: 洛阳 }
-    quote: "就灵帝柩前，扶立太子辩即皇帝位"
-
-  - id: e23
-    type: execution
-    title: 袁绍入宫收蹇硕，郭胜杀之
+  - id: e21
+    type: event
+    title: 郭胜杀蹇硕，太子辩即位
+    participants: [ 袁绍, { who: 蹇硕, role: victim }, 郭胜, 何进, 刘辩 ]
     place: 洛阳
-    participants: [ 袁绍, 蹇硕, 郭胜 ]
+    quote: 为中常侍郭胜所杀
     effects:
       - { subject: 蹇硕, prop: alive, value: false }
-    quote: "硕慌走入御花园花阴下，为中常侍郭胜所杀"
-
-  - id: e24
-    type: appointment
-    title: 何进参录尚书事，董太后封皇子协与董重
-    place: 洛阳
-    participants: [ 何进, 董太后, 汉献帝, 董重, 张让 ]
-    effects:
-      - { subject: 何进, prop: office, value: 参录尚书事 }
-      - { subject: 汉献帝, prop: title, value: 陈留王 }
-      - { subject: 董重, prop: office, value: 骠骑将军 }
-    quote: "封皇子协为陈留王，董重为骠骑将军"
-
-  - id: e25
-    type: plot
-    title: 董重自刎、董后被鸩杀，何进采纳召外兵之计
-    time: 六月
-    place: 洛阳
-    participants: [ 何进, 董太后, 董重, 何太后, 袁绍, 张让, 段圭, 陈琳, 曹操 ]
+      - { subject: 刘辩, prop: occupation, value: 皇帝 }
+      - { subject: 刘协, prop: occupation, value: 陈留王 }
+  - id: e22
+    type: death
+    title: 董重自刎
+    participants: [ { who: 董重, role: victim }, 何进 ]
+    quote: 董重知事急，自刎于后堂
     effects:
       - { subject: 董重, prop: alive, value: false }
-      - { subject: 董太后, prop: location, ref: 河间 }
+  - id: e23
+    type: death
+    title: 何进鸩杀董太后于河间
+    participants: [ 何进, { who: 董太后, role: victim } ]
+    place: 河间
+    quote: 何进暗使人鸩杀董后于河间驿庭
+    effects:
       - { subject: 董太后, prop: alive, value: false }
-      - { subject: 董太后, prop: location, ref: 文陵 }
-    quote: "六月，何进暗使人鸩杀董后于河间驿庭"
+  - id: e24
+    type: event
+    title: 何太后不允诛宦，何进发檄召外兵
+    participants: [ 何进, 何后, 袁绍, 陈琳, 曹操 ]
+    place: 洛阳
+    quote: 便发檄至各镇，召赴京师
+  - id: e25
+    type: event
+    title: 皇甫嵩破贼加封，卢植复官
+    participants: [ 皇甫嵩, 卢植 ]
+    quote: 朝廷加皇甫嵩为车骑将军，领冀州牧
+    effects:
+      - { subject: 卢植, prop: occupation, value: 原官 }

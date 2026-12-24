@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4761829"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: X6-88
     id: x6-88
@@ -20,11 +20,7 @@ entities:
     summary: X6-88 is a Generation 3 synth and member of the Coursers in service to the Institute in 2287, operating in the Commonwealth to hunt down other synths trying to escape their creators. He is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        quests: Dangerous Minds (cameo); The Nuclear Option; Synth Retention
-        level: 10 → Player character level
-        aggression: Aggressive
-        confidence: Average
-        assistance: Helps Allies
+        label: FO4
         hair color: Jet Black
         eye color: None
         hairstyle: Dishonorable discharge
@@ -39,7 +35,7 @@ entities:
         infobox: character
 claims:
   - subject: X6-88
-    prop: race
+    prop: description
     value: Synth
     quote: "[[Synth]]"
   - subject: X6-88
@@ -76,7 +72,7 @@ claims:
     rank: deprecated
     quote: "[[Courser]]<br />[[Fallout 4 companions|Companion]] (optional)"
   - subject: X6-88
-    prop: foundAt
+    prop: location
     ref: The Institute (location)
     soft: true
     quote: "[[The Institute (location)|The Institute]]"

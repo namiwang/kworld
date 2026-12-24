@@ -1,0 +1,26 @@
+{
+  "id": "run-s1-20261224084701",
+  "world": "sanguo",
+  "startedAt": "2026-12-24T08:47:01.025Z",
+  "seed": 1,
+  "steps": 2,
+  "models": {
+    "ingest": "openai/kimi-for-coding",
+    "agent": "openai/kimi-for-coding",
+    "judge": "openai/kimi-for-coding",
+    "effort": {
+      "ingest": "low",
+      "agent": "low",
+      "judge": "low"
+    }
+  },
+  "model": {
+    "calls": 20,
+    "input": 44918,
+    "output": 6388,
+    "cached": 2816,
+    "reasoning": 2835
+  },
+  "events": 10,
+  "rejected": 0
+}

@@ -9,7 +9,12 @@ source:
   license: CC BY-SA 3.0
   revision: "4761103"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    fields:
+      character.ck race:
+        kind: skip
 entities:
   - key: Codsworth
     id: codsworth
@@ -20,12 +25,6 @@ entities:
     payload:
       falloutwiki:
         height: "1.00"
-        quests: War Never Changes; Out of Time
-        level: 10→
-        aggression: Aggressive
-        confidence: Brave
-        assistance: Helps Allies
-        class: ZeroSPECIALclass
         categories:
           - Fallout 4 robots and computers
           - Fallout 4 companions
@@ -35,7 +34,7 @@ entities:
         infobox: character
 claims:
   - subject: Codsworth
-    prop: race
+    prop: description
     value: Mister Handy
     quote: "[[Mister Handy]]"
   - subject: Codsworth
@@ -71,7 +70,7 @@ claims:
     value: Companion
     quote: Robotic butler<br />[[Fallout 4 companions|Companion]]
   - subject: Codsworth
-    prop: foundAt
+    prop: location
     ref: Sanctuary Hills
     soft: true
     quote: "[[Sanctuary Hills]]"

@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4761492"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Preston Garvey
     id: preston-garvey
@@ -20,11 +20,7 @@ entities:
     summary: Preston Garvey is a member and officer of the Commonwealth Minutemen operating in the Commonwealth in 2287, defending refugees under his protection from an attack by raiders in Concord. He is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        quests: The Molecular Level (optional); Defend the Castle; The Nuclear Option; When Freedom Calls; The First Step; Taking Independence; Old Guns; Ghoul Problem; Greenskins; Kidnapping; Raider Troubles; Clearing the Way; Taking Point; Resettle Refugees; Open Season
-        level: 10→
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
+        label: FO4
         hair color: Jet black
         eye color: Brown
         hairstyle: Heavyweight
@@ -43,7 +39,7 @@ entities:
         infobox: character
 claims:
   - subject: Preston Garvey
-    prop: race
+    prop: description
     value: Human
     quote: "[[Human]]"
   - subject: Preston Garvey
@@ -81,17 +77,18 @@ claims:
     value: Companion
     quote: Senior officer
   - subject: Preston Garvey
-    prop: foundAt
+    prop: location
     ref: Concord
     soft: true
     quote: "[[Concord]]"
   - subject: Preston Garvey
-    prop: foundAt
+    prop: location
     ref: Museum of Freedom
     soft: true
     quote: "[[Concord]]"
   - subject: Preston Garvey
-    prop: foundAt
+    prop: location
     ref: Sanctuary Hills
     soft: true
     quote: "[[Concord]]"
+    rank: preferred

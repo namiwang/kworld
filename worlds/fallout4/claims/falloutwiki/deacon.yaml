@@ -9,20 +9,19 @@ source:
   license: CC BY-SA 3.0
   revision: "4761114"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Deacon
     id: deacon
     type: Person
+    names:
+      - Drifter
+      - Caravan Worker
+      - Diamond City Security
     summary: Deacon is a member of the Railroad and master of disguise, acting as a spy while performing field reconnaissance for their war against the Institute in the Commonwealth in 2287. He is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        name: '"Deacon"'
-        quests: Road to Freedom; Tradecraft; Precipice of War; Rockets' Red Glare; The Nuclear Option; Tactical Thinking; End of the Line
-        level: 10→
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
+        label: FO4
         hair color: Default
         eye color: Blue
         hairstyle: Boot camp
@@ -38,7 +37,11 @@ entities:
         infobox: character
 claims:
   - subject: Deacon
-    prop: race
+    prop: description
+    value: '"Deacon"'
+    quote: '"Deacon"'
+  - subject: Deacon
+    prop: description
     value: Human
     quote: "[[Human]]<!-- CK HumanRace -->"
   - subject: Deacon
@@ -79,38 +82,40 @@ claims:
     value: Companion
     quote: Spy<br />Field operative<br />[[Fallout 4 companions|Companion]]
   - subject: Deacon
-    prop: foundAt
+    prop: location
     ref: Diamond City
     soft: true
     qualifiers:
       note: disguised
     quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
   - subject: Deacon
-    prop: foundAt
+    prop: location
     ref: Goodneighbor
     soft: true
     qualifiers:
       note: disguised
     quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
   - subject: Deacon
-    prop: foundAt
+    prop: location
     ref: Bunker Hill
     soft: true
     qualifiers:
       note: disguised
     quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
   - subject: Deacon
-    prop: foundAt
+    prop: location
     ref: Old North Church
     soft: true
     quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
+    rank: deprecated
   - subject: Deacon
-    prop: foundAt
+    prop: location
     ref: Railroad HQ
     soft: true
     quote: "[[Diamond City]] ([[#Other interactions|disguised]])<br>[[Goodneighbor]] (disguised)<br>[[Bunker Hill]] (disguised)<hr>'"
+    rank: preferred
   - subject: Deacon
-    prop: relative
+    prop: parent
     ref: Barbara
     soft: true
     quote: "[[Barbara]] - wife {{Icon|dead}}"

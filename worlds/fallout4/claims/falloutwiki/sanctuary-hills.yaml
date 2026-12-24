@@ -9,7 +9,52 @@ source:
   license: CC BY-SA 3.0
   revision: "4760801"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    founder:
+      on:
+        - Organization
+        - Place
+      value: ref
+      many: true
+      summary: Who founded it.
+    creature:
+      on:
+        - Place
+      value: ref
+      many: true
+      summary: A creature found at this place.
+    robot:
+      on:
+        - Place
+      value: ref
+      many: true
+      summary: A robot found at this place.
+    quest:
+      on:
+        - Place
+      value: ref
+      many: true
+      summary: A quest associated with this place.
+  wiki:
+    fields:
+      location.founded by:
+        prop: founder
+        kind: refs
+        many: true
+      location.creatures:
+        prop: creature
+        kind: refs
+        many: true
+      location.robots:
+        prop: robot
+        kind: refs
+        many: true
+      location.quests:
+        prop: quest
+        kind: refs
+        many: true
 entities:
   - key: Sanctuary Hills
     id: sanctuary-hills
@@ -19,22 +64,79 @@ entities:
     summary: Sanctuary Hills, also simply known as Sanctuary, is a location and possible settlement in the Commonwealth.
     payload:
       falloutwiki:
-        type: sanctuary hills
-        sections: Minutemen Monument; Misty Lake; Old North Bridge
-        buildings: Root cellar; Sole Survivor's house; Rosa residence
-        crafting: Armor workbench; Chemistry station; Cooking station; Power armor station; Weapons workbench; Workshop
-        creatures: Radroaches; Bloatflies; Brahmin (optional, periodically)
-        robots: Codsworth
-        quests: War Never Changes; Out of Time; When Freedom Calls; The First Step; Sanctuary; The Molecular Level (optional); The Sight; Familiar Faces; Way Back Home
         categories:
           - Sanctuary Hills
         infobox: location
 claims:
   - subject: Sanctuary Hills
+    prop: placeType
+    value: sanctuary hills
+    quote: sanctuary hills
+  - subject: Sanctuary Hills
     prop: containedIn
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
+  - subject: Sanctuary Hills
+    prop: hasPart
+    ref: Minutemen Monument
+    soft: true
+    quote: "[[Minutemen Monument]]<br />[[Misty Lake]]<br />[[Old North Bridge]]"
+  - subject: Sanctuary Hills
+    prop: hasPart
+    ref: Misty Lake
+    soft: true
+    quote: "[[Minutemen Monument]]<br />[[Misty Lake]]<br />[[Old North Bridge]]"
+  - subject: Sanctuary Hills
+    prop: hasPart
+    ref: Old North Bridge
+    soft: true
+    quote: "[[Minutemen Monument]]<br />[[Misty Lake]]<br />[[Old North Bridge]]"
+  - subject: Sanctuary Hills
+    prop: hasPart
+    ref: Root cellar
+    soft: true
+    quote: "[[Root cellar]]<br />[[Sole Survivor's house]]<br />[[Rosa residence]] {{cut}}"
+  - subject: Sanctuary Hills
+    prop: hasPart
+    ref: Sole Survivor's house
+    soft: true
+    quote: "[[Root cellar]]<br />[[Sole Survivor's house]]<br />[[Rosa residence]] {{cut}}"
+  - subject: Sanctuary Hills
+    prop: hasPart
+    ref: Rosa residence
+    soft: true
+    quote: "[[Root cellar]]<br />[[Sole Survivor's house]]<br />[[Rosa residence]] {{cut}}"
+  - subject: Sanctuary Hills
+    prop: craftingStation
+    ref: Armor workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Sanctuary Hills
+    prop: craftingStation
+    ref: Chemistry station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Sanctuary Hills
+    prop: craftingStation
+    ref: Cooking station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Sanctuary Hills
+    prop: craftingStation
+    ref: Power armor station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Sanctuary Hills
+    prop: craftingStation
+    ref: Weapons workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Sanctuary Hills
+    prop: craftingStation
+    ref: Workshop (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
   - subject: Sanctuary Hills
     prop: leader
     ref: Sole Survivor
@@ -44,7 +146,7 @@ claims:
     rank: deprecated
     quote: "[[Sole Survivor]] (optional)"
   - subject: Sanctuary Hills
-    prop: resident
+    prop: occupation
     ref: Trashcan Carla
     soft: true
     qualifiers:
@@ -80,3 +182,89 @@ claims:
       note: optional
     rank: deprecated
     quote: "''Pre-War'':<br/>[[United States Army]]<br />''Post-War'':<br/>[[Commonwealth Minutemen]] (optional)<br />[[Nuka-World r"
+  - subject: Sanctuary Hills
+    prop: creature
+    ref: Radroach (Fallout 4)
+    soft: true
+    quote: "[[Radroach (Fallout 4)|Radroaches]]<br />[[Bloatfly (Fallout 4)|Bloatflies]]<br/>[[Brahmin (Fallout 4)#Pack brahmin|Brah"
+  - subject: Sanctuary Hills
+    prop: creature
+    ref: Bloatfly (Fallout 4)
+    soft: true
+    quote: "[[Radroach (Fallout 4)|Radroaches]]<br />[[Bloatfly (Fallout 4)|Bloatflies]]<br/>[[Brahmin (Fallout 4)#Pack brahmin|Brah"
+  - subject: Sanctuary Hills
+    prop: creature
+    ref: Brahmin (Fallout 4)
+    soft: true
+    qualifiers:
+      note: optional, periodically
+    rank: deprecated
+    quote: "[[Radroach (Fallout 4)|Radroaches]]<br />[[Bloatfly (Fallout 4)|Bloatflies]]<br/>[[Brahmin (Fallout 4)#Pack brahmin|Brah"
+  - subject: Sanctuary Hills
+    prop: robot
+    ref: Codsworth
+    soft: true
+    quote: "[[Codsworth]]"
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: War Never Changes
+    soft: true
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: Out of Time
+    soft: true
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: When Freedom Calls
+    soft: true
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: The First Step
+    soft: true
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: Sanctuary
+    soft: true
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: The Molecular Level
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: The Sight
+    soft: true
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: Familiar Faces
+    soft: true
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: quest
+    ref: Way Back Home (quest)
+    soft: true
+    quote: "[[War Never Changes]]<br/>[[Out of Time]]<br/>[[When Freedom Calls]]<br/>[[The First Step]]<br/>[[Sanctuary]]<br/>[[The "
+  - subject: Sanctuary Hills
+    prop: terminal
+    ref: Sanctuary Hills terminal entries
+    soft: true
+    quote: "[[Sanctuary Hills terminal entries#Ledger terminal|Ledger terminal]]<br/>[[Sanctuary Hills terminal entries#Family termi"
+  - subject: Sanctuary Hills
+    prop: terminal
+    ref: Sanctuary Hills terminal entries
+    soft: true
+    quote: "[[Sanctuary Hills terminal entries#Ledger terminal|Ledger terminal]]<br/>[[Sanctuary Hills terminal entries#Family termi"
+  - subject: Sanctuary Hills
+    prop: terminal
+    ref: Sanctuary Hills terminal entries
+    soft: true
+    quote: "[[Sanctuary Hills terminal entries#Ledger terminal|Ledger terminal]]<br/>[[Sanctuary Hills terminal entries#Family termi"

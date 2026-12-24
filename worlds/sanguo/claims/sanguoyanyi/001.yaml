@@ -2,341 +2,279 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/001
   kind: chapter
-  title: 第一回 宴桃园豪杰三结义 斩黄巾英雄首立功
+  title: 宴桃园豪杰三结义　斩黄巾英雄首立功
   work: sanguoyanyi
   position: 1
   text: sources/sanguoyanyi/001.txt
   wasAttributedTo: "kimi-for-coding (model), skill ingest-chapter"
-  generatedAt: "2026-12-20"
+  generatedAt: "2026-12-24"
   wasGeneratedBy: kworld ingest text
-
+rules:
+  calendars:
+    - { id: han, kind: regnal, eras: [ { name: 建宁, start: 168 }, { name: 光和, start: 178 }, { name: 中平, start: 184 } ] }
+  props:
+    courtesyName: { on: [ Person ], value: string, summary: 字。 }
+    swornSibling: { on: [ Person ], value: "ref:Person", many: true, summary: 结义兄弟。 }
+    grandparent: { on: [ Person ], value: "ref:Person", many: true, summary: 祖。 }
+  eventTypes:
+    battle: { summary: 两军交战。 }
+  ways:
+    - { id: rise-fall, text: 天下大势，分久必合，合久必分。 }
+    - { id: eunuch-power, text: 宦官弄权，朝政日非，则天下人心思乱，盗贼蜂起。 }
+    - { id: popular-support, text: 至难得者，民心也；民心已顺，可以取天下。 }
+  actions:
+    - id: duel
+      summary: 向敌将挑战，阵前单挑。
+      params: { opponent: "ref:Person" }
+      how: 武艺高者多胜，数合之内分出胜负；败者或被斩落马，其军多随之溃走。
+    - id: fire-attack
+      summary: 以火攻敌营。
+      params: { target: "ref:Person" }
+      how: 敌依草木结营、且起大风时纵火，贼众惊慌四散，可乘势掩杀。
 entities:
-  - { key: 汉桓帝, type: Person, names: [], summary: 东汉皇帝，宠信宦官、禁锢善类，死后由汉灵帝即位。 }
-  - { key: 汉灵帝, type: Person, names: [], summary: 东汉皇帝，宠信张让等宦官，十常侍借此把持朝政。 }
-  - { key: 窦武, type: Person, names: [], summary: 汉灵帝初辅政的大将军，与陈蕃谋诛宦官不成而遇害。 }
-  - { key: 陈蕃, type: Person, names: [], summary: 汉灵帝初辅政的太傅，与窦武一同谋诛宦官而失败。 }
-  - { key: 曹节, type: Person, names: [], summary: 十常侍之一，曾参与杀害窦武、陈蕃并陷害蔡邕。 }
-  - { key: 蔡邕, type: Person, names: [], summary: 汉末议郎，上疏指陈灾异源于妇寺干政，后被曹节陷害。 }
-  - { key: 张让, type: Person, names: [], summary: 十常侍之一，深受汉灵帝信任，被灵帝称为阿父。 }
-  - { key: 赵忠, type: Person, names: [], summary: 十常侍之一，与诸宦官朋比为奸。 }
-  - { key: 封谞, type: Person, names: [ 封胥 ], summary: 宦官，张角试图结交为内应，事泄后被下狱。 }
-  - { key: 段圭, type: Person, names: [], summary: 十常侍之一。 }
-  - { key: 侯览, type: Person, names: [], summary: 十常侍之一。 }
-  - { key: 蹇硕, type: Person, names: [], summary: 十常侍之一，其叔夜行犯禁，被曹操以五色棒责打。 }
-  - { key: 程旷, type: Person, names: [], summary: 十常侍之一。 }
-  - { key: 夏恽, type: Person, names: [], summary: 十常侍之一。 }
-  - { key: 郭胜, type: Person, names: [], summary: 十常侍之一。 }
-  - { key: 张角, type: Person, names: [ 太平道人, 大贤良师, 天公将军 ], summary: 钜鹿人，得南华老仙授太平要术，创立教团并发动黄巾起义。 }
-  - { key: 张宝, type: Person, names: [ 地公将军 ], summary: 张角之弟，黄巾军地公将军，曾与张梁在颍川作战。 }
-  - { key: 张梁, type: Person, names: [ 人公将军 ], summary: 张角之弟，黄巾军人公将军，曾与张宝在颍川作战。 }
-  - { key: 南华老仙, type: Person, names: [], summary: 碧眼童颜的仙人，入洞将太平要术三卷授予张角。 }
-  - { key: 马元义, type: Person, names: [], summary: 张角党羽，携带金帛结交封谞为内应，事泄后被何进擒斩。 }
-  - { key: 唐周, type: Person, names: [], summary: 张角弟子，受命持书联络封谞，却直接赴省告变。 }
-  - { key: 何进, type: Person, names: [], summary: 汉灵帝朝大将军，主持擒斩马元义并调兵讨伐黄巾军。 }
-  - { key: 卢植, type: Person, names: [], summary: 中郎将，刘备旧师，奉命讨黄巾，后遭左丰诬陷而被押回京问罪。 }
-  - { key: 皇甫嵩, type: Person, names: [], summary: 中郎将，与朱儁在颍川讨伐黄巾军，并以火攻破长社敌营。 }
-  - { key: 朱儁, type: Person, names: [ 朱隽 ], summary: 中郎将，与皇甫嵩在颍川讨伐黄巾军。 }
-  - { key: 刘焉, type: Person, names: [], summary: 幽州太守，江夏竟陵人，发布招军榜文并招刘备等应敌。 }
-  - { key: 邹靖, type: Person, names: [], summary: 幽州校尉，建议刘焉招募义兵，并随刘备等出征战。 }
-  - { key: 龚景, type: Person, names: [], summary: 青州太守，黄巾围城时求援，后率民兵助刘备等破敌。 }
-  - { key: 刘备, type: Person, names: [ 玄德 ], summary: 汉室宗亲，字玄德，与关羽、张飞桃园结义，起兵讨黄巾。 }
-  - { key: 关羽, type: Person, names: [ 长生, 云长 ], summary: 字云长，河东解良人，与刘备、张飞结义，善用青龙偃月刀。 }
-  - { key: 张飞, type: Person, names: [ 翼德 ], summary: 字翼德，世居涿郡，与刘备、关羽结义，善用丈八点钢矛。 }
-  - { key: 刘胜, type: Person, names: [ 中山靖王 ], summary: 汉景帝之子、中山靖王，刘备的远祖。 }
-  - { key: 刘贞, type: Person, names: [], summary: 刘胜之子，汉武帝时封涿鹿亭侯，后因酌金失侯。 }
-  - { key: 刘雄, type: Person, names: [], summary: 刘备之祖。 }
-  - { key: 刘弘, type: Person, names: [], summary: 刘备之父，曾举孝廉、作吏，早丧。 }
-  - { key: 刘元起, type: Person, names: [], summary: 刘备叔父，赏识幼年刘备，并常资助贫寒的刘家。 }
-  - { key: 郑玄, type: Person, names: [], summary: 刘备十五岁游学时的老师。 }
-  - { key: 公孙瓒, type: Person, names: [], summary: 刘备游学时结交的朋友。 }
-  - { key: 鲁恭王, type: Person, names: [], summary: 汉宗室王，刘焉为其后裔。 }
-  - { key: 程远志, type: Person, names: [], summary: 黄巾军将领，率五万兵犯涿郡，被关羽斩为两段。 }
-  - { key: 邓茂, type: Person, names: [], summary: 程远志副将，在大兴山之战中被张飞刺死。 }
-  - { key: 张世平, type: Person, names: [], summary: 中山大商，与苏双赠刘备良马、金银和镔铁以助军。 }
-  - { key: 苏双, type: Person, names: [], summary: 中山大商，与张世平共同资助刘备起军。 }
-  - { key: 曹操, type: Person, names: [ 孟德, 阿瞒, 吉利 ], summary: 字孟德，沛国谯郡人，黄巾起时拜骑都尉，在颍川截击张梁、张宝。 }
-  - { key: 曹嵩, type: Person, names: [], summary: 曹操之父，本姓夏侯氏，因曹腾养子而冒姓曹。 }
-  - { key: 曹腾, type: Person, names: [], summary: 中常侍，曹嵩的养父。 }
-  - { key: 桥玄, type: Person, names: [], summary: 汉末名士，认为曹操是能安乱世的命世之才。 }
-  - { key: 何颙, type: Person, names: [], summary: 南阳人，认为曹操是汉室将亡时能够安天下之人。 }
-  - { key: 许劭, type: Person, names: [], summary: 汝南人，以知人闻名，称曹操为治世能臣、乱世奸雄。 }
-  - { key: 董卓, type: Person, names: [], summary: 中郎将，奉命取代卢植领兵，被张角击败后由刘备等救出。 }
-  - { key: 左丰, type: Person, names: [], summary: 朝廷黄门，向卢植索贿不成，回奏诬陷卢植，致其被逮。 }
-
-  - { key: 黄巾军, type: Organization, names: [], summary: 张角发动的起义武装，以黄巾抹额，四方部众多达四五十万。 }
-  - { key: 十常侍, type: Organization, names: [], summary: 张让、赵忠、曹节等十名朋比为奸的宦官集团。 }
-  - { key: 汉室, type: Organization, names: [], summary: 刘氏汉朝宗室与朝廷，刘备自称汉室宗亲。 }
-
-  - { key: 洛阳, type: Place, names: [], summary: 东汉都城，本章多次发生地震、宫殿异象等灾异。 }
-  - { key: 温德殿, type: Place, names: [], summary: 汉灵帝升座时青蛇出现、黑气飞入的宫殿。 }
-  - { key: 玉堂, type: Place, names: [], summary: 光和元年秋七月出现虹霓之处。 }
-  - { key: 五原山, type: Place, names: [], summary: 山岸在灾异中尽皆崩裂。 }
-  - { key: 钜鹿郡, type: Place, names: [], summary: 张角、张宝、张梁兄弟所在之郡。 }
-  - { key: 幽州, type: Place, names: [], summary: 刘焉任太守之州，黄巾军首先进犯其界。 }
-  - { key: 涿县, type: Place, names: [], summary: 刘备家居之地，刘焉招军榜文传到这里。 }
-  - { key: 楼桑村, type: Place, names: [], summary: 刘备在本县的居村，村东南有形似车盖的大桑树。 }
-  - { key: 涿郡, type: Place, names: [], summary: 张飞世居之地，也是程远志率军进犯的地区。 }
-  - { key: 竟陵, type: Place, names: [ 江夏竟陵 ], summary: 刘焉籍贯。 }
-  - { key: 解良, type: Place, names: [ 河东解良 ], summary: 关羽籍贯。 }
-  - { key: 大兴山, type: Place, names: [], summary: 刘备等与程远志、邓茂交战并获胜之处。 }
-  - { key: 青州, type: Place, names: [], summary: 黄巾军围攻青州城，刘备等驰援并解其围。 }
-  - { key: 广宗, type: Place, names: [], summary: 卢植率军与张角相拒之处，刘备一度前往助阵。 }
-  - { key: 颍川, type: Place, names: [], summary: 皇甫嵩、朱儁与张梁、张宝对垒，刘备曾奉命前往打探。 }
-  - { key: 长社, type: Place, names: [], summary: 黄巾败军依草结营，被皇甫嵩、朱儁以火攻大破。 }
-  - { key: 谯郡, type: Place, names: [ 沛国谯郡 ], summary: 曹操籍贯。 }
-  - { key: 顿丘, type: Place, names: [], summary: 曹操曾任顿丘令之地。 }
-  - { key: 南阳, type: Place, names: [], summary: 何颙籍贯。 }
-  - { key: 汝南, type: Place, names: [], summary: 许劭籍贯。 }
-  - { key: 中山, type: Place, names: [], summary: 张世平、苏双的故乡，也是刘备宗系所出的中山靖王封地。 }
-
-  - { key: 太平要术, type: Thing, names: [], summary: 南华老仙授予张角的三卷天书，张角研习后能呼风唤雨。 }
-  - { key: 双股剑, type: Thing, names: [], summary: 刘备命良匠为自己打造的兵器。 }
-  - { key: 青龙偃月刀, type: Thing, names: [ 冷艳锯 ], summary: 关羽所用大刀，重八十二斤。 }
-  - { key: 丈八点钢矛, type: Thing, names: [], summary: 张飞所用长矛，又称丈八蛇矛。 }
-  - { key: 五色棒, type: Thing, names: [], summary: 曹操任洛阳北都尉时设于四门、用于责打犯禁者的刑具。 }
-
+  - { key: 汉桓帝, type: Person, summary: 东汉桓帝，禁锢善类，崇信宦官。 }
+  - { key: 汉灵帝, type: Person, summary: 东汉灵帝，桓帝崩后即位。 }
+  - { key: 窦武, type: Person, summary: 大将军，与太傅陈蕃同辅灵帝，谋诛宦官被害。 }
+  - { key: 陈蕃, type: Person, summary: 太傅，与窦武谋诛宦官被害。 }
+  - { key: 曹节, type: Person, summary: 宦官，弄权害蔡邕，后为十常侍之一。 }
+  - { key: 蔡邕, type: Person, summary: 议郎，因上疏直谏宦官干政，被陷罪放归田里。 }
+  - { key: 张让, type: Person, names: [ 阿父 ], summary: 宦官，灵帝最尊信之，呼为阿父，十常侍之首。 }
+  - { key: 赵忠, type: Person, summary: 宦官，十常侍之一。 }
+  - { key: 封谞, type: Person, summary: 宦官，张角内应，事泄下狱。 }
+  - { key: 段圭, type: Person, summary: 宦官，十常侍之一。 }
+  - { key: 侯览, type: Person, summary: 宦官，十常侍之一。 }
+  - { key: 蹇硕, type: Person, summary: 宦官，十常侍之一。 }
+  - { key: 程旷, type: Person, summary: 宦官，十常侍之一。 }
+  - { key: 夏恽, type: Person, summary: 宦官，十常侍之一。 }
+  - { key: 郭胜, type: Person, summary: 宦官，十常侍之一。 }
+  - { key: 十常侍, type: Organization, summary: 张让等十宦官朋比为奸之号。 }
+  - { key: 张角, type: Person, names: [ 太平道人, 大贤良师, 天公将军 ], summary: 钜鹿不第秀才，得太平要术，号太平道人，倡黄巾之乱，自称天公将军。 }
+  - { key: 张宝, type: Person, names: [ 地公将军 ], summary: 张角之弟，称地公将军。 }
+  - { key: 张梁, type: Person, names: [ 人公将军 ], summary: 张角之弟，称人公将军。 }
+  - { key: 南华老仙, type: Person, summary: 碧眼童颜之老人，授张角天书三卷。 }
+  - { key: 太平要术, type: Thing, summary: 南华老仙授张角之三卷天书，能呼风唤雨。 }
+  - { key: 马元义, type: Person, summary: 张角之党，暗结交宦官为内应，事泄被斩。 }
+  - { key: 唐周, type: Person, summary: 张角弟子，径赴省中告变。 }
+  - { key: 何进, type: Person, summary: 大将军，奉诏调兵讨黄巾。 }
+  - { key: 卢植, type: Person, summary: 中郎将，奉命讨张角，围广宗，被左丰构陷槛车征京。 }
+  - { key: 皇甫嵩, type: Person, summary: 中郎将，引兵讨黄巾，火攻长社。 }
+  - { key: 朱儁, type: Person, names: [ 朱隽 ], summary: 中郎将，与皇甫嵩合兵讨黄巾。 }
+  - { key: 刘焉, type: Person, summary: 幽州太守，江夏竟陵人，汉鲁恭王之后，出榜招军，认刘备为侄。 }
+  - { key: 邹靖, type: Person, summary: 校尉，刘焉部下，引刘备等破敌。 }
+  - { key: 刘备, type: Person, names: [ 玄德, 刘玄德 ], summary: 字玄德，中山靖王刘胜之后，汉景帝玄孙，涿县楼桑村人，贩屦织席为业。 }
+  - { key: 刘胜, type: Person, summary: 中山靖王，刘备先祖。 }
+  - { key: 刘贞, type: Person, summary: 刘胜之子，汉武时封涿鹿亭侯，坐酌金失侯。 }
+  - { key: 刘雄, type: Person, summary: 刘备之祖。 }
+  - { key: 刘弘, type: Person, summary: 刘备之父，曾举孝廉，早丧。 }
+  - { key: 刘元起, type: Person, summary: 刘备叔父，奇刘备之言，常资给之。 }
+  - { key: 郑玄, type: Person, summary: 刘备曾师事之。 }
+  - { key: 公孙瓒, type: Person, summary: 刘备之友。 }
+  - { key: 关羽, type: Person, names: [ 云长, 关云长, 长生 ], summary: 字云长（本字长生），河东解良人，因杀势豪逃难江湖，后改字云长。 }
+  - { key: 张飞, type: Person, names: [ 翼德, 张翼德 ], summary: 字翼德，世居涿郡，卖酒屠猪，家颇富。 }
+  - { key: 张世平, type: Person, summary: 中山大商，贩马，赠刘备良马金银。 }
+  - { key: 苏双, type: Person, summary: 中山大商，贩马，赠刘备良马金银。 }
+  - { key: 程远志, type: Person, summary: 黄巾贼将，统兵五万犯涿郡，被关羽斩。 }
+  - { key: 邓茂, type: Person, summary: 程远志副将，被张飞刺死。 }
+  - { key: 龚景, type: Person, summary: 青州太守，被黄巾围城，得刘备解。 }
+  - { key: 曹操, type: Person, names: [ 孟德, 曹孟德, 阿瞒, 吉利 ], summary: 字孟德，沛国谯郡人，曹嵩之子，官骑都尉，引兵讨黄巾。 }
+  - { key: 曹嵩, type: Person, summary: 曹操之父，本姓夏侯氏，为中常侍曹腾养子，冒姓曹。 }
+  - { key: 曹腾, type: Person, summary: 中常侍，曹嵩养父。 }
+  - { key: 桥玄, type: Person, summary: 时人，谓曹操能安天下。 }
+  - { key: 何颙, type: Person, summary: 南阳人，谓安天下者必曹操。 }
+  - { key: 许劭, type: Person, summary: 汝南人，有知人之名，评曹操为治世能臣、乱世奸雄。 }
+  - { key: 左丰, type: Person, summary: 黄门，奉差体探卢植军，索贿不得而构陷之。 }
+  - { key: 董卓, type: Person, summary: 中郎将，朝廷遣以代卢植之兵，为人势利。 }
+  - { key: 洛阳, type: Place, summary: 东汉都城。 }
+  - { key: 温德殿, type: Place, summary: 洛阳宫中宫殿。 }
+  - { key: 玉堂, type: Place, summary: 洛阳宫中殿阁。 }
+  - { key: 钜鹿郡, type: Place, summary: 张角兄弟所在之郡。 }
+  - { key: 涿县, type: Place, summary: 幽州涿郡属县，刘备乡里。 }
+  - { key: 楼桑村, type: Place, summary: 涿县刘备所居之村。 }
+  - { key: 幽州, type: Place, summary: 北方州郡，刘焉为太守。 }
+  - { key: 青州, type: Place, summary: 龚景为太守，曾被黄巾围城。 }
+  - { key: 广宗, type: Place, summary: 卢植与张角相拒之地。 }
+  - { key: 颍川, type: Place, summary: 皇甫嵩、朱儁与张梁、张宝对垒之地。 }
+  - { key: 长社, type: Place, summary: 颍川属县，黄巾依草结营处。 }
+  - { key: 大兴山, type: Place, summary: 涿郡山下，刘关张初战黄巾处。 }
+  - { key: 河东解良, type: Place, summary: 关羽本籍。 }
+  - { key: 沛国谯郡, type: Place, summary: 曹操籍贯。 }
+  - { key: 桃园, type: Place, summary: 张飞庄后之园，刘关张结义处。 }
+  - { key: 双股剑, type: Thing, summary: 刘备所造兵器。 }
+  - { key: 青龙偃月刀, type: Thing, names: [ 冷艳锯 ], summary: 关羽所造大刀，重八十二斤。 }
+  - { key: 丈八点钢矛, type: Thing, names: [ 丈八蛇矛 ], summary: 张飞所造之矛。 }
 claims:
-  - { subject: 张角, prop: nativePlace, ref: 钜鹿郡, quote: 时钜鹿郡有兄弟三人 }
-  - { subject: 张宝, prop: nativePlace, ref: 钜鹿郡, quote: 时钜鹿郡有兄弟三人 }
-  - { subject: 张梁, prop: nativePlace, ref: 钜鹿郡, quote: 时钜鹿郡有兄弟三人 }
-  - { subject: 张角, prop: sibling, ref: 张宝, quote: 一名张角，一名张宝，一名张梁 }
-  - { subject: 张角, prop: sibling, ref: 张梁, quote: 一名张角，一名张宝，一名张梁 }
-  - { subject: 张角, prop: title, value: 太平道人, quote: 能呼风唤雨，号为“太平道人” }
-  - { subject: 刘焉, prop: nativePlace, ref: 竟陵, quote: 乃江夏竟陵人氏 }
-  - { subject: 刘焉, prop: relative, ref: 鲁恭王, quote: 汉鲁恭王之后也 }
   - { subject: 刘备, prop: courtesyName, value: 玄德, quote: 姓刘，名备，字玄德 }
-  - { subject: 刘备, prop: nativePlace, ref: 涿县, quote: 家住本县楼桑村 }
+  - { subject: 刘备, prop: description, value: 中山靖王刘胜之后，汉景帝阁下玄孙, quote: 中山靖王刘胜之后，汉景帝阁下玄孙 }
   - { subject: 刘备, prop: parent, ref: 刘弘, quote: 玄德祖刘雄，父刘弘 }
-  - { subject: 刘备, prop: relative, ref: 刘雄, quote: 玄德祖刘雄，父刘弘 }
-  - { subject: 刘备, prop: relative, ref: 刘胜, quote: 中山靖王刘胜之后 }
-  - { subject: 刘备, prop: teacher, ref: 郑玄, quote: 尝师事郑玄、卢植 }
-  - { subject: 刘备, prop: teacher, ref: 卢植, quote: 尝师事郑玄、卢植 }
-  - { subject: 刘备, prop: friend, ref: 公孙瓒, quote: 与公孙瓒等为友 }
+  - { subject: 刘备, prop: grandparent, ref: 刘雄, quote: 玄德祖刘雄，父刘弘 }
+  - { subject: 刘弘, prop: occupation, value: 孝廉, quote: 弘曾举孝廉，亦尝作吏，早丧 }
   - { subject: 刘备, prop: occupation, value: 贩屦织席, quote: 家贫，贩屦织席为业 }
-  - { subject: 张飞, prop: courtesyName, value: 翼德, quote: 姓张，名飞，字翼德 }
-  - { subject: 张飞, prop: nativePlace, ref: 涿郡, quote: 世居涿郡 }
-  - { subject: 张飞, prop: occupation, value: 卖酒屠猪, quote: 颇有庄田，卖酒屠猪 }
+  - { subject: 刘备, prop: location, ref: 楼桑村, quote: 家住本县楼桑村 }
+  - { subject: 刘备, prop: description, value: 身长七尺五寸，两耳垂肩，双手过膝，目能自顾其耳，面如冠玉，唇如涂脂, quote: 身长七尺五寸，两耳垂肩，双手过膝 }
   - { subject: 关羽, prop: courtesyName, value: 云长, quote: 字长生，后改云长 }
-  - { subject: 关羽, prop: nativePlace, ref: 解良, quote: 河东解良人也 }
+  - { subject: 关羽, prop: location, ref: 河东解良, quote: 河东解良人也 }
+  - { subject: 关羽, prop: description, value: 身长九尺，髯长二尺；面如重枣，丹凤眼，卧蚕眉, quote: 身长九尺，髯长二尺；面如重枣 }
+  - { subject: 张飞, prop: courtesyName, value: 翼德, quote: 某姓张，名飞，字翼德 }
+  - { subject: 张飞, prop: description, value: 身长八尺，豹头环眼，燕颔虎须，声若巨雷，势如奔马, quote: 身长八尺，豹头环眼，燕颔虎须 }
+  - { subject: 张飞, prop: occupation, value: 卖酒屠猪, quote: 世居涿郡，颇有庄田，卖酒屠猪 }
   - { subject: 曹操, prop: courtesyName, value: 孟德, quote: 姓曹，名操，字孟德 }
-  - { subject: 曹操, prop: nativePlace, ref: 谯郡, quote: 沛国谯郡人也 }
   - { subject: 曹操, prop: parent, ref: 曹嵩, quote: 曹嵩生操 }
-  - { subject: 曹嵩, prop: adoptiveParent, ref: 曹腾, quote: 因为中常侍曹腾之养子 }
-  - { subject: 曹嵩, prop: description, value: 本姓夏侯氏，因过继曹腾而冒姓曹, quote: 本姓夏侯氏 }
-
+  - { subject: 曹操, prop: description, value: 身长七尺，细眼长髯, quote: 身长七尺，细眼长髯 }
+  - { subject: 曹嵩, prop: description, value: 本姓夏侯氏，为中常侍曹腾之养子，故冒姓曹, quote: 本姓夏侯氏；因为中常侍曹腾之养子，故冒姓曹 }
+  - { subject: 刘焉, prop: description, value: 江夏竟陵人氏，汉鲁恭王之后, quote: 江夏竟陵人氏，汉鲁恭王之后也 }
+  - { subject: 张角, prop: description, value: 本是个不第秀才, quote: 那张角本是个不第秀才 }
+  - { subject: 张角, prop: occupation, value: 太平道人, quote: 能呼风唤雨，号为“太平道人” }
+  - { subject: 许劭, prop: description, value: 汝南许劭，有知人之名, quote: 汝南许劭，有知人之名 }
+  - { subject: 曹操, prop: description, value: 治世之能臣，乱世之奸雄, quote: 子治世之能臣，乱世之奸雄也 }
+  - { subject: 张让, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 赵忠, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 封谞, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 段圭, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 曹节, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 侯览, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 蹇硕, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 程旷, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 夏恽, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
+  - { subject: 郭胜, prop: memberOf, ref: 十常侍, quote: 号为“十常侍” }
 events:
   - id: e1
     type: event
-    title: 汉灵帝即位，窦武、陈蕃谋诛宦官遇害
-    participants:
-      - { who: 汉桓帝, role: 去世 }
-      - { who: 汉灵帝, role: 即位 }
-      - { who: 窦武, role: 辅政 }
-      - { who: 陈蕃, role: 辅政 }
-      - { who: 曹节, role: 反击者 }
-    effects:
-      - { subject: 汉灵帝, prop: office, value: 皇帝 }
-      - { subject: 窦武, prop: alive, value: false }
-      - { subject: 陈蕃, prop: alive, value: false }
-    quote: 反为所害，中涓自此愈横
-
-  - id: e2
-    type: omen
-    title: 温德殿青蛇出现，随后雷雹坏屋
-    time: 建宁二年四月望日
+    title: 温德殿大青蛇惊帝及种种灾异
+    time: 建宁二年
     participants: [ 汉灵帝 ]
     place: 温德殿
-    quote: 一条大青蛇，从梁上飞将下来，蟠于椅上
-
-  - id: e3
-    type: omen
-    title: 各地灾异连续发生
+    quote: 只见一条大青蛇，从梁上飞将下来，蟠于椅上
+  - id: e2
+    type: event
+    title: 地震、鸡化、黑气、虹现诸灾异频仍
+    time: 建宁四年
     participants: [ 汉灵帝 ]
-    quote: 种种不祥，非止一端
-
+    place: 洛阳
+    quote: 洛阳地震；又海水泛滥，沿海居民，尽被大浪卷入海中
+  - id: e3
+    type: event
+    title: 蔡邕上疏被曹节陷罪放归田里
+    participants: [ 蔡邕, 曹节 ]
+    place: 洛阳
+    effects:
+      - { subject: 蔡邕, prop: location, value: 田里 }
+    quote: 遂以他事陷邕于罪，放归田里
   - id: e4
     type: event
-    title: 蔡邕上疏论灾异，遭曹节陷害放归田里
-    participants: [ 蔡邕, 汉灵帝, 曹节 ]
-    effects:
-      - { subject: 蔡邕, prop: office, op: end }
-    quote: 遂以他事陷邕于罪，放归田里
-
-  - id: e5
-    type: event
-    title: 十常侍朋比为奸，朝政日非
-    participants: [ 张让, 赵忠, 封谞, 段圭, 曹节, 侯览, 蹇硕, 程旷, 夏恽, 郭胜, 汉灵帝 ]
-    quote: 号为“十常侍”
-
-  - id: e6
-    type: gift
-    title: 南华老仙授张角太平要术
+    title: 张角入山得南华老仙授太平要术
     participants: [ 张角, 南华老仙 ]
+    place: 钜鹿郡
     effects:
       - { subject: 太平要术, prop: owner, ref: 张角 }
     quote: 以天书三卷授之
-
-  - id: e7
-    type: founding
-    title: 张角施符水治病，收徒传教
-    time: 中平元年正月内
-    participants: [ 张角 ]
-    effects:
-      - { subject: 张角, prop: title, value: 大贤良师 }
-    quote: 散施符水，为人治病，自称“大贤良师”
-
-  - id: e8
-    type: plot
-    title: 张角立三十六方，遣马元义结交封谞
+  - id: e5
+    type: event
+    title: 张角立三十六方，散布讹言，约期举事
+    time: 中平元年
     participants: [ 张角, 张宝, 张梁, 马元义, 封谞 ]
     effects:
-      - { subject: 封谞, prop: alliedWith, ref: 张角 }
-    quote: 暗赍金帛，结交中涓封胥，以为内应
-
-  - id: e9
-    type: execution
-    title: 唐周告变，马元义被斩，封谞等下狱
-    participants: [ 唐周, 马元义, 何进, 封谞, 汉灵帝 ]
+      - { subject: 张角, prop: occupation, value: 大贤良师 }
+      - { subject: 马元义, prop: alive, value: true }
+    quote: 角乃立三十六方，大方万馀人，小方六七千
+  - id: e6
+    type: death
+    title: 唐周告变，马元义被斩，封谞下狱
+    time: 中平元年
+    participants: [ 唐周, 何进, 马元义, 封谞 ]
+    place: 洛阳
     effects:
       - { subject: 马元义, prop: alive, value: false }
-      - { subject: 封谞, prop: captiveOf, ref: 汉灵帝 }
-      - { subject: 何进, prop: office, value: 大将军 }
     quote: 调兵擒马元义，斩之；次收封谞等一干人下狱
-
-  - id: e10
-    type: uprising
-    title: 张角三兄弟称将军，黄巾起义
-    participants: [ 张角, 张宝, 张梁, 黄巾军 ]
-    effects:
-      - { subject: 张角, prop: title, value: 天公将军 }
-      - { subject: 张宝, prop: title, value: 地公将军 }
-      - { subject: 张梁, prop: title, value: 人公将军 }
-    quote: 自称“天公将军”
-
-  - id: e11
-    type: campaign
-    title: 何进遣卢植、皇甫嵩、朱儁分三路讨贼
-    participants: [ 何进, 卢植, 皇甫嵩, 朱儁 ]
-    effects:
-      - { subject: 卢植, prop: office, value: 中郎将 }
-      - { subject: 皇甫嵩, prop: office, value: 中郎将 }
-      - { subject: 朱儁, prop: office, value: 中郎将 }
-    quote: 中郎将卢植、皇甫嵩、朱隽，各引精兵，分三路讨之
-
-  - id: e12
+  - id: e7
     type: event
-    title: 刘焉招军应敌，榜文传到涿县
-    participants: [ 刘焉, 邹靖, 刘备 ]
-    place: 涿县
-    effects:
-      - { subject: 刘焉, prop: office, value: 幽州太守 }
-      - { subject: 邹靖, prop: office, value: 校尉 }
-    quote: 刘焉然其说，随即出榜招募义兵
-
-  - id: e13
+    title: 张角星夜举兵，自称天公将军，天下响应
+    time: 中平元年
+    participants: [ 张角, 张宝, 张梁 ]
+    quote: 张角闻知事露，星夜举兵，自称“天公将军”
+  - id: e8
+    type: event
+    title: 刘焉出榜招募义兵
+    participants: [ 刘焉, 邹靖 ]
+    place: 幽州
+    quote: 随即出榜招募义兵
+  - id: e9
     type: meeting
-    title: 刘备结识张飞、关羽，共议破贼安民
+    title: 刘备遇张飞，同邀关羽，共议大事
     participants: [ 刘备, 张飞, 关羽 ]
     place: 涿县
-    effects:
-      - { subject: 刘备, prop: alliedWith, ref: 张飞 }
-      - { subject: 刘备, prop: alliedWith, ref: 关羽 }
-      - { subject: 张飞, prop: alliedWith, ref: 关羽 }
-    quote: 玄德遂以己志告之。云长大喜
-
-  - id: e14
-    type: oath
-    title: 刘备、关羽、张飞桃园三结义
+    quote: 同到张飞庄上，共议大事
+  - id: e10
+    type: event
+    title: 桃园三结义
+    time: 中平元年
     participants: [ 刘备, 关羽, 张飞 ]
-    place: 涿县
+    place: 桃园
     effects:
       - { subject: 刘备, prop: swornSibling, ref: 关羽 }
       - { subject: 刘备, prop: swornSibling, ref: 张飞 }
-      - { subject: 关羽, prop: swornSibling, ref: 刘备 }
       - { subject: 关羽, prop: swornSibling, ref: 张飞 }
-      - { subject: 张飞, prop: swornSibling, ref: 刘备 }
-      - { subject: 张飞, prop: swornSibling, ref: 关羽 }
-    quote: 不求同年同月同日生，只愿同年同月同日死
-
-  - id: e15
-    type: gift
-    title: 张世平、苏双资助刘备军资，三人打造兵器
-    participants: [ 张世平, 苏双, 刘备, 关羽, 张飞 ]
+    quote: 三人焚香再拜而说誓
+  - id: e11
+    type: event
+    title: 张世平、苏双赠良马金银镔铁
+    participants: [ 刘备, 张世平, 苏双 ]
+    place: 桃园
+    quote: 愿将良马五十匹相送；又赠金银五百两，镔铁一千斤
+  - id: e12
+    type: event
+    title: 打造兵器铠甲，聚乡勇见刘焉，认玄德为侄
+    participants: [ 刘备, 关羽, 张飞, 邹靖, 刘焉 ]
+    place: 幽州
     effects:
       - { subject: 双股剑, prop: owner, ref: 刘备 }
       - { subject: 青龙偃月刀, prop: owner, ref: 关羽 }
       - { subject: 丈八点钢矛, prop: owner, ref: 张飞 }
-    quote: 愿将良马五十匹相送；又赠金银五百两，镔铁一千斤
-
-  - id: e16
-    type: meeting
-    title: 刘备率乡勇见刘焉，被认作侄儿
-    participants: [ 刘备, 关羽, 张飞, 邹靖, 刘焉 ]
-    effects:
-      - { subject: 刘备, prop: relative, ref: 刘焉 }
     quote: 刘焉大喜，遂认玄德为侄
-
-  - id: e17
+  - id: e13
     type: battle
     title: 大兴山破黄巾，斩邓茂、程远志
-    participants: [ 刘备, 关羽, 张飞, 邹靖, 程远志, 邓茂, 黄巾军 ]
+    participants: [ 刘备, 关羽, 张飞, 邹靖, 邓茂, 程远志 ]
     place: 大兴山
     effects:
       - { subject: 邓茂, prop: alive, value: false }
       - { subject: 程远志, prop: alive, value: false }
     quote: 被云长刀起处，挥为两段
-
-  - id: e18
+  - id: e14
     type: battle
-    title: 三路夹攻解青州之围
-    participants: [ 刘备, 关羽, 张飞, 邹靖, 龚景, 黄巾军 ]
+    title: 三路夹攻，解青州之围
+    participants: [ 刘备, 关羽, 张飞, 邹靖, 龚景 ]
     place: 青州
-    effects:
-      - { subject: 龚景, prop: office, value: 青州太守 }
-      - { subject: 青州, prop: holder, ref: 龚景 }
-      - { subject: 刘备, prop: location, ref: 青州 }
-      - { subject: 关羽, prop: location, ref: 青州 }
-      - { subject: 张飞, prop: location, ref: 青州 }
-    quote: 遂解青州之围
-
-  - id: e19
-    type: move
-    title: 刘备等投广宗，在卢植帐前听调
-    participants: [ 刘备, 关羽, 张飞, 卢植, 邹靖 ]
+    quote: 贼势大败，剿戮极多，遂解青州之围
+  - id: e15
+    type: meeting
+    title: 玄德投卢植，受命往颍川打探
+    participants: [ 刘备, 关羽, 张飞, 卢植 ]
     place: 广宗
-    effects:
-      - { subject: 刘备, prop: location, ref: 广宗 }
-      - { subject: 关羽, prop: location, ref: 广宗 }
-      - { subject: 张飞, prop: location, ref: 广宗 }
-      - { subject: 刘备, prop: allegiance, ref: 卢植 }
-      - { subject: 关羽, prop: allegiance, ref: 卢植 }
-      - { subject: 张飞, prop: allegiance, ref: 卢植 }
     quote: 卢植大喜，留在帐前听调
-
-  - id: e20
+  - id: e16
     type: battle
-    title: 长社火攻破敌，曹操截杀张梁、张宝败军
-    participants: [ 皇甫嵩, 朱儁, 张梁, 张宝, 曹操, 黄巾军 ]
+    title: 皇甫嵩、朱儁火攻长社
+    participants: [ 皇甫嵩, 朱儁, 张梁, 张宝 ]
     place: 长社
-    effects:
-      - { subject: 曹操, prop: office, value: 骑都尉 }
-    quote: 斩首万馀级，夺得旗旌、金鼓、马匹极多
-
-  - id: e21
-    type: arrest
-    title: 卢植被左丰诬陷，董卓代将领兵
-    participants: [ 卢植, 左丰, 董卓, 汉灵帝, 刘备 ]
-    effects:
-      - { subject: 卢植, prop: office, op: end }
-      - { subject: 卢植, prop: captiveOf, ref: 汉灵帝 }
-      - { subject: 董卓, prop: office, value: 中郎将 }
-      - { subject: 刘备, prop: allegiance, op: end }
-      - { subject: 关羽, prop: allegiance, op: end }
-      - { subject: 张飞, prop: allegiance, op: end }
-    quote: 遣中郎将董卓来代将我兵，取我回京问罪
-
-  - id: e22
+    quote: 一齐纵火，嵩与儁各引兵攻击贼寨
+  - id: e17
     type: battle
-    title: 刘备三兄弟冲散张角军，救出董卓
-    participants: [ 刘备, 关羽, 张飞, 董卓, 张角, 黄巾军 ]
-    quote: 三人救了董卓回寨
+    title: 曹操截杀张梁、张宝，斩首万馀级
+    participants: [ 曹操, 张梁, 张宝 ]
+    place: 颍川
+    quote: 曹操拦住，大杀一阵，斩首万馀级
+  - id: e18
+    type: event
+    title: 卢植被槛车征京，董卓代将
+    participants: [ 刘备, 关羽, 张飞, 卢植, 左丰, 董卓 ]
+    quote: 车中之囚，乃卢植也
+  - id: e19
+    type: battle
+    title: 三英败张角，救董卓
+    participants: [ 刘备, 关羽, 张飞, 董卓, 张角 ]
+    quote: 角军大乱，败走五十馀里。三人救了董卓回寨
+  - id: e20
+    type: event
+    title: 董卓轻慢白身刘备，张飞欲杀之
+    participants: [ 刘备, 张飞, 董卓 ]
+    quote: 卓甚轻之，不为礼

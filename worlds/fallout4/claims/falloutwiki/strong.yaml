@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4761713"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Strong
     id: strong
@@ -17,12 +17,7 @@ entities:
     summary: Strong is an Institute super mutant residing in Trinity Tower in the Commonwealth in 2287, thrown in a cell with wasteland poet Rex Goodman because he wants to obtain the power of the "milk of human kindness" from humans. He is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        quests: Curtain Call
-        level: 10→
-        derived: "Hit Points: 245+ ([Player Level - 10] x 5); Carry Weight: 270 .lbs"
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
+        label: FO4
         eye color: Green
         hairstyle: None
         height: "1.00"
@@ -34,7 +29,7 @@ entities:
         infobox: character
 claims:
   - subject: Strong
-    prop: race
+    prop: description
     value: Institute super mutant
     quote: "[[Super mutant (Fallout 4)|Institute super mutant]]"
   - subject: Strong
@@ -71,12 +66,13 @@ claims:
     value: Companion
     quote: Protector<br />Bodyguard<br />[[Fallout 4 companions|Companion]]
   - subject: Strong
-    prop: foundAt
+    prop: location
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
   - subject: Strong
-    prop: foundAt
+    prop: location
     ref: Trinity Tower
     soft: true
     quote: "[[The Commonwealth]]"
+    rank: preferred

@@ -5,24 +5,22 @@ import { join } from "node:path";
 import { KworldError } from "../core/types.ts";
 import { DEFAULT_MODELS, createLlm } from "../llm/index.ts";
 import { startRun, type LogEntry } from "../run/engine.ts";
-import { frameOf, runMap, type Frame } from "../run/view.ts";
+import { frameOf, type Frame } from "../run/view.ts";
 import type { Op } from "./op.ts";
 
 /** One log entry as a line of text. Decision entries are shown only when `trace` is set; otherwise they give "". */
 export function showEntry(e: LogEntry, trace = false): string {
   const head = `[${String(e.step).padStart(3)}] ${e.date}`;
   if (e.kind === "start" || e.kind === "stop") return `${head}  ${e.kind.toUpperCase()}: ${e.message}`;
-  if (e.kind === "event") return `${head}  ${e.title}${e.reason ? `  (${e.reason})` : ""}`;
+  if (e.kind === "event") return `${head}  ${e.title}${e.reason ? `  (${e.reason})` : ""}${e.effects?.length ? `  -> ${e.effects.join("; ")}` : ""}`;
   if (e.kind === "decision") {
     if (!trace || !e.decision) return "";
     const d = e.decision;
+    const used = (x: { answeredBy: string; input: number; output: number; problem?: string }) => `${x.answeredBy}: ${x.input} tokens in, ${x.output} out${x.problem ? `; ${x.problem}` : ""}`;
     return [
-      `${head}  ${e.actorName} decides (${d.by}): ${d.proposal ? `${d.proposal.action} ${JSON.stringify(d.proposal.params ?? {})}` : "nothing"}${d.proposal?.reason ? `  "${d.proposal.reason}"` : ""}`,
-      ...d.notes.map((n) => `        weighed: ${n}`),
-      d.model ? `        model ${d.model.answeredBy}: ${d.model.input} tokens in, ${d.model.output} out${d.model.problem ? `; ${d.model.problem}` : ""}` : "",
-      d.ruling ? `        settled by the referee model ${d.ruling.answeredBy}: ${d.ruling.input} tokens in, ${d.ruling.output} out${d.ruling.problem ? `; ${d.ruling.problem}` : ""}` : "",
-      d.pre && !d.pre.ok ? `        refused: ${d.pre.message}` : "",
-      d.rolls.length ? `        rolls: ${d.rolls.map((r) => `${r.fn}(${r.args}) = ${typeof r.result === "number" ? Number(r.result.toFixed(3)) : r.result}`).join(", ")}` : "",
+      `${head}  ${e.actorName} decides: ${d.proposal ? `${d.proposal.action} ${JSON.stringify(d.proposal.params ?? {})}` : "nothing"}${d.proposal?.reason ? `  "${d.proposal.reason}"` : ""}`,
+      `        character model ${used(d.model)}`,
+      d.ruling ? `        referee model ${used(d.ruling)}; roll ${d.roll?.toFixed(2)}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -33,40 +31,28 @@ export function showEntry(e: LogEntry, trace = false): string {
 export const runOps: Op[] = [
   {
     name: "run",
-    summary: "Let the world run by itself from a start date. Watch only. The log is saved under runs/.",
+    summary: "Let the world run by itself from a start date: its main characters act, each decided by the agent model, and the judge model, as referee, settles what comes of it by what the world learned. Watch only. The log is saved under runs/.",
     args: [
       { name: "steps", summary: "Number of steps (default 12).", type: "number" },
-      { name: "seed", summary: "Random seed (default 1). The same seed gives the same run.", type: "number" },
-      { name: "start", summary: "Start date; defaults to run.start in world.yaml." },
-      { name: "policy", summary: "Agent policy id; defaults to run.policy in world.yaml." },
-      { name: "agents", summary: "scripted or model; defaults to run.agents.provider in world.yaml." },
+      { name: "seed", summary: "Seed of the rolls the referee is given (default 1).", type: "number" },
+      { name: "start", summary: "Start date; defaults to run.start in world.yaml, then to the end of the timeline." },
+      { name: "step", summary: "Days a step takes; defaults to run.step in world.yaml, then to the usual gap between the events the sources tell.", type: "number" },
       { name: "paused", summary: "Start paused (for callers that steer the run step by step).", type: "boolean" },
       { name: "trace", summary: "Print every decision: what each actor saw, weighed and chose.", type: "boolean" },
     ],
-    async run(ctx, { steps, seed, start, policy, agents, paused }) {
+    async run(ctx, { steps, seed, start, step, paused }) {
       const world = await ctx.world();
-      const errors = world.loadDiagnostics.filter((d) => d.severity === "error" && d.code.startsWith("pack."));
-      if (errors.length) throw new KworldError("run.packs_failed", errors[0].message, errors[0].fix);
-      // A world with no scripted policy has its characters decided by a model.
-      const provider = agents || world.config.run?.agents?.provider || (world.registry.policies.size ? "scripted" : "model");
       const frames: Frame[] = [];
-      let map: ReturnType<typeof runMap> | undefined;
       let out = "";
       const handle = startRun(world, {
         steps: steps ? Number(steps) : undefined,
         seed: seed !== undefined && seed !== "" ? Number(seed) : undefined,
         start: start || undefined,
-        policy: policy || undefined,
-        agents: provider,
-        llm: provider === "model" ? (ctx.llm ?? createLlm()) : undefined,
+        step: step !== undefined && step !== "" ? Number(step) : undefined,
+        llm: ctx.llm ?? createLlm(),
         paused: paused === true || paused === "true",
-        onStep(step, state, now) {
-          if (!map) {
-            map = runMap(handle.world, state);
-            writeFileSync(join(out, "map.json"), JSON.stringify(map));
-            ctx.onEvent?.("map", map);
-          }
-          const frame = frameOf(handle.world, map, state, step, now);
+        onStep(step, state, now, actors) {
+          const frame = frameOf(handle.world, state, step, now, actors, frames.at(-1));
           frames.push(frame);
           appendFileSync(join(out, "frames.jsonl"), `${JSON.stringify(frame)}\n`);
           ctx.onEvent?.("frame", frame);
@@ -88,7 +74,7 @@ export const runOps: Op[] = [
       const stepsRun = frames.length ? frames[frames.length - 1]!.step : 0;
       writeFileSync(
         join(out, "run.json"),
-        JSON.stringify({ id: handle.id, world: world.config.id, startedAt, seed: seed ?? 1, steps: stepsRun, start: start || world.config.run?.start, provider, models, model: handle.spend, events, rejected }, null, 2),
+        JSON.stringify({ id: handle.id, world: world.config.id, startedAt, seed: seed ?? 1, steps: stepsRun, start: start || world.config.run?.start, models, model: handle.spend, events, rejected }, null, 2),
       );
       return { id: handle.id, dir: join("runs", handle.id), entries: log.length, events, rejected, model: handle.spend, log, frames: frames.length };
     },
@@ -104,7 +90,7 @@ export const runOps: Op[] = [
       if (id) {
         const at = join(dir, String(id).replace(/[\\/]/g, ""));
         if (!existsSync(join(at, "run.json"))) throw new KworldError("run.not_found", `no saved run "${id}"`, "`kworld runs` lists them.");
-        return { ...JSON.parse(readFileSync(join(at, "run.json"), "utf8")), map: existsSync(join(at, "map.json")) ? JSON.parse(readFileSync(join(at, "map.json"), "utf8")) : null, frames: lines(join(at, "frames.jsonl")), log: lines(join(at, "log.jsonl")) };
+        return { ...JSON.parse(readFileSync(join(at, "run.json"), "utf8")), frames: lines(join(at, "frames.jsonl")), log: lines(join(at, "log.jsonl")) };
       }
       if (!existsSync(dir)) return [];
       return readdirSync(dir)
@@ -114,7 +100,7 @@ export const runOps: Op[] = [
     },
     text: (r) =>
       Array.isArray(r)
-        ? r.map((x: any) => `${x.id}  seed ${x.seed}, ${x.steps} steps, ${x.provider}${x.events !== undefined ? `, ${x.events} events` : ""}`).join("\n") || "No saved runs."
+        ? r.map((x: any) => `${x.id}  seed ${x.seed}, ${x.steps} steps${x.events !== undefined ? `, ${x.events} events` : ""}`).join("\n") || "No saved runs."
         : `${r.id}: ${r.log.length} log entries, ${r.frames.length} frames`,
   },
 ];

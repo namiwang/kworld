@@ -9,7 +9,12 @@ source:
   license: CC BY-SA 3.0
   revision: "4757889"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    fields:
+      location.name:
+        kind: names
 entities:
   - key: The Prydwen
     id: the-prydwen
@@ -19,13 +24,6 @@ entities:
     summary: The Prydwen is an aircraft created and used by the Brotherhood of Steel and a location in the Commonwealth . It also makes an appearance .
     payload:
       falloutwiki:
-        name: The Prydwen
-        type: prydwen
-        creatures: Emmett; Mole rats; Super mutant
-        robots: Brotherhood Mister Gutsy; Synth (broken); P.A.M. (optional)
-        sections: Main Deck; Command Deck; Quarters
-        crafting: Armor workbench; Chemistry station; Cooking station; Power armor station; Weapons workbench
-        quests: A Loose End; A New Dawn; Airship Down; Blood Bank; Duty or Dishonor; Feeding the Troops; From Within; Getting Technical; Leading by Example; Learning Curve; Outside the Wire; Reactor Coolant; Rockets' Red Glare; Shadow of Steel; Show No Mercy; Tour of Duty; Search and Destroy
         categories:
           - Fallout 4 locations
           - The Prydwen
@@ -33,6 +31,10 @@ entities:
           - Fallout TV series vehicles
         infobox: location
 claims:
+  - subject: The Prydwen
+    prop: placeType
+    value: prydwen
+    quote: prydwen
   - subject: The Prydwen
     prop: containedIn
     ref: East Boston
@@ -44,7 +46,7 @@ claims:
     soft: true
     quote: "[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]"
   - subject: The Prydwen
-    prop: resident
+    prop: occupation
     ref: Cade
     soft: true
     quote: "[[Cade|Knight-Captain Cade]]"
@@ -60,12 +62,162 @@ claims:
     soft: true
     quote: "[[Arthur Maxson|Elder Maxson]]<br />[[Kells|Lancer-Captain Kells]]"
   - subject: The Prydwen
-    prop: resident
+    prop: occupation
     ref: Teagan
     soft: true
     quote: "[[Teagan|Proctor Teagan]]"
   - subject: The Prydwen
-    prop: adjacentTo
+    prop: creature
+    ref: Emmett
+    soft: true
+    quote: "[[Emmett]]<br />[[Mole rat (Fallout 4)|Mole rats]]<br />[[Super mutant (Fallout 4)|Super mutant]] {{icon|dead}}"
+  - subject: The Prydwen
+    prop: creature
+    ref: Mole rat (Fallout 4)
+    soft: true
+    quote: "[[Emmett]]<br />[[Mole rat (Fallout 4)|Mole rats]]<br />[[Super mutant (Fallout 4)|Super mutant]] {{icon|dead}}"
+  - subject: The Prydwen
+    prop: creature
+    ref: Super mutant (Fallout 4)
+    soft: true
+    quote: "[[Emmett]]<br />[[Mole rat (Fallout 4)|Mole rats]]<br />[[Super mutant (Fallout 4)|Super mutant]] {{icon|dead}}"
+  - subject: The Prydwen
+    prop: robot
+    ref: Mister Gutsy (Fallout 4)
+    soft: true
+    quote: "[[Mister Gutsy (Fallout 4)#Brotherhood Mister Gutsy|Brotherhood Mister Gutsy]]<br />[[Synth]] (broken)<br />[[Predictive"
+  - subject: The Prydwen
+    prop: robot
+    ref: Synth
+    soft: true
+    qualifiers:
+      note: broken
+    quote: "[[Mister Gutsy (Fallout 4)#Brotherhood Mister Gutsy|Brotherhood Mister Gutsy]]<br />[[Synth]] (broken)<br />[[Predictive"
+  - subject: The Prydwen
+    prop: robot
+    ref: Predictive Analytic Machine
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Mister Gutsy (Fallout 4)#Brotherhood Mister Gutsy|Brotherhood Mister Gutsy]]<br />[[Synth]] (broken)<br />[[Predictive"
+  - subject: The Prydwen
+    prop: connectsTo
     ref: Boston Airport
     soft: true
     quote: "[[Boston Airport]]"
+  - subject: The Prydwen
+    prop: craftingStation
+    ref: Armor workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Prydwen
+    prop: craftingStation
+    ref: Chemistry station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Prydwen
+    prop: craftingStation
+    ref: Cooking station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Prydwen
+    prop: craftingStation
+    ref: Power armor station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Prydwen
+    prop: craftingStation
+    ref: Weapons workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: The Prydwen
+    prop: quest
+    ref: A Loose End
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: A New Dawn
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Airship Down
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Blood Bank
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Duty or Dishonor
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Feeding the Troops
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: From Within
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Getting Technical
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Leading by Example
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Learning Curve
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Outside the Wire
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Reactor Coolant (quest)
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Rockets' Red Glare
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Shadow of Steel
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Show No Mercy
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Tour of Duty
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: quest
+    ref: Search and Destroy (Far Harbor)
+    soft: true
+    quote: "[[A Loose End]]<br />[[A New Dawn]]<br />[[Airship Down]]<br />''[[Blood Bank]]''<br />[[Duty or Dishonor]]<br />[[Feedi"
+  - subject: The Prydwen
+    prop: terminal
+    ref: The Prydwen terminal entries
+    soft: true
+    quote: "[[The Prydwen terminal entries]]"

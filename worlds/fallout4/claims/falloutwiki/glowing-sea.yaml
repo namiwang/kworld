@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4742441"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Glowing Sea
     id: glowing-sea
@@ -17,9 +17,6 @@ entities:
     summary: The Glowing Sea is a region of the Commonwealth . Comprising the southwestern corner of the territory, the Glowing Sea is a near-inhospitable landscape that regularly generates violent radstorms that blanket the region under a deadly radioactive cloud. As a whole, it is the largest known area of land irradiated from a single nuclear detonation in the Fallout series.
     payload:
       falloutwiki:
-        creatures: Bloatflies; Bloodbugs; Deathclaws; Feral ghouls; Mole rats; Radroaches; Radscorpions; Stingwings
-        robots: Protectrons; Synths; Turrets
-        quests: The Glowing Sea; The Molecular Level; Hunter/Hunted; Liberty Reprimed; A Loose End; Virgil's Cure
         categories:
           - Glowing Sea
         infobox: location
@@ -30,14 +27,14 @@ claims:
     soft: true
     quote: "[[The Commonwealth]]"
   - subject: Glowing Sea
-    prop: resident
+    prop: occupation
     ref: Ogden
     soft: true
     qualifiers: &a1
       note: Crater of Atom
     quote: "[[Ogden|Brother Ogden]] ([[Crater of Atom]])"
   - subject: Glowing Sea
-    prop: resident
+    prop: occupation
     ref: Crater of Atom
     soft: true
     qualifiers: *a1
@@ -57,3 +54,88 @@ claims:
     ref: Gunners
     soft: true
     quote: "[[Church of the Children of Atom|Children of Atom]]<br />[[Enclave (Creation Club)|Enclave]] {{Icon|FO4CC}}<br />[[Gunne"
+  - subject: Glowing Sea
+    prop: creature
+    ref: Bloatfly (Fallout 4)
+    soft: true
+    quote: "[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br"
+  - subject: Glowing Sea
+    prop: creature
+    ref: Bloodbug (Fallout 4)
+    soft: true
+    quote: "[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br"
+  - subject: Glowing Sea
+    prop: creature
+    ref: Deathclaw (Fallout 4)
+    soft: true
+    quote: "[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br"
+  - subject: Glowing Sea
+    prop: creature
+    ref: Feral ghoul (Fallout 4)
+    soft: true
+    quote: "[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br"
+  - subject: Glowing Sea
+    prop: creature
+    ref: Mole rat (Fallout 4)
+    soft: true
+    quote: "[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br"
+  - subject: Glowing Sea
+    prop: creature
+    ref: Radroach (Fallout 4)
+    soft: true
+    quote: "[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br"
+  - subject: Glowing Sea
+    prop: creature
+    ref: Radscorpion (Fallout 4)
+    soft: true
+    quote: "[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br"
+  - subject: Glowing Sea
+    prop: creature
+    ref: Stingwing (Fallout 4)
+    soft: true
+    quote: "[[Bloatfly (Fallout 4)|Bloatflies]]<br />[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaws]]<br"
+  - subject: Glowing Sea
+    prop: robot
+    ref: Protectron (Fallout 4)
+    soft: true
+    quote: "[[Protectron (Fallout 4)|Protectrons]]<br />[[Synth]]s<br />[[Automated turret (Fallout 4)|Turrets]]"
+  - subject: Glowing Sea
+    prop: robot
+    ref: Synth
+    soft: true
+    quote: "[[Protectron (Fallout 4)|Protectrons]]<br />[[Synth]]s<br />[[Automated turret (Fallout 4)|Turrets]]"
+  - subject: Glowing Sea
+    prop: robot
+    ref: Automated turret (Fallout 4)
+    soft: true
+    quote: "[[Protectron (Fallout 4)|Protectrons]]<br />[[Synth]]s<br />[[Automated turret (Fallout 4)|Turrets]]"
+  - subject: Glowing Sea
+    prop: quest
+    ref: The Glowing Sea
+    soft: true
+    quote: "'''[[The Glowing Sea]]'''<br />'''[[The Molecular Level]]'''<br />'''[[Hunter Hunted (Fallout 4)|Hunter/Hunted]]'''<br /"
+  - subject: Glowing Sea
+    prop: quest
+    ref: The Molecular Level
+    soft: true
+    quote: "'''[[The Glowing Sea]]'''<br />'''[[The Molecular Level]]'''<br />'''[[Hunter Hunted (Fallout 4)|Hunter/Hunted]]'''<br /"
+  - subject: Glowing Sea
+    prop: quest
+    ref: Hunter Hunted (Fallout 4)
+    soft: true
+    quote: "'''[[The Glowing Sea]]'''<br />'''[[The Molecular Level]]'''<br />'''[[Hunter Hunted (Fallout 4)|Hunter/Hunted]]'''<br /"
+  - subject: Glowing Sea
+    prop: quest
+    ref: Liberty Reprimed
+    soft: true
+    quote: "'''[[The Glowing Sea]]'''<br />'''[[The Molecular Level]]'''<br />'''[[Hunter Hunted (Fallout 4)|Hunter/Hunted]]'''<br /"
+  - subject: Glowing Sea
+    prop: quest
+    ref: A Loose End
+    soft: true
+    quote: "'''[[The Glowing Sea]]'''<br />'''[[The Molecular Level]]'''<br />'''[[Hunter Hunted (Fallout 4)|Hunter/Hunted]]'''<br /"
+  - subject: Glowing Sea
+    prop: quest
+    ref: Virgil's Cure
+    soft: true
+    quote: "'''[[The Glowing Sea]]'''<br />'''[[The Molecular Level]]'''<br />'''[[Hunter Hunted (Fallout 4)|Hunter/Hunted]]'''<br /"

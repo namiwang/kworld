@@ -9,31 +9,82 @@ source:
   license: CC BY-SA 3.0
   revision: "4659974"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: The Institute (location)
     id: the-institute-location
     type: Place
+    names:
+      - The Institute
     summary: The Institute is a location in the Commonwealth in 2287.
     payload:
       falloutwiki:
-        type: institute
-        sections: "See all: Advanced Systems; BioScience; Concourse; FEV lab; Old Robotics; Public works; Reactor; Robotics; Sublevel 21-D; Synth Retention"
-        creatures: Gorillas
-        robots: Synths
-        quests: See related quests
         categories:
           - Institute locations
           - Fallout 4 towns
         infobox: location
 claims:
   - subject: The Institute (location)
+    prop: placeType
+    value: institute
+    quote: institute
+  - subject: The Institute (location)
     prop: containedIn
     ref: Cambridge
     soft: true
     quote: "[[Cambridge]]"
   - subject: The Institute (location)
-    prop: resident
+    prop: hasPart
+    ref: Institute Advanced Systems
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: Institute BioScience
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: Institute concourse
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: FEV lab
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: Old Robotics
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: Public works maintenance area
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: Institute reactor
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: Institute Robotics
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: Institute sublevel 21-D
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: hasPart
+    ref: Institute SRB
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: The Institute (location)
+    prop: occupation
     ref: Dean Volkert
     soft: true
     quote: "[[Dean Volkert]]"
@@ -51,12 +102,12 @@ claims:
     rank: deprecated
     quote: "[[Shaun|Father]]<br />[[Sole Survivor]] (optional)"
   - subject: The Institute (location)
-    prop: resident
+    prop: occupation
     ref: Synth requisition officer
     soft: true
     quote: "[[Synth requisition officer]]<br />[[Synth cafeteria worker]]"
   - subject: The Institute (location)
-    prop: resident
+    prop: occupation
     ref: Synth cafeteria worker
     soft: true
     quote: "[[Synth requisition officer]]<br />[[Synth cafeteria worker]]"
@@ -65,3 +116,18 @@ claims:
     ref: The Institute
     soft: true
     quote: "[[The Institute]]"
+  - subject: The Institute (location)
+    prop: creature
+    ref: Gorilla
+    soft: true
+    quote: "[[Gorilla]]s"
+  - subject: The Institute (location)
+    prop: robot
+    ref: Synth
+    soft: true
+    quote: "[[Synth]]s"
+  - subject: The Institute (location)
+    prop: terminal
+    ref: The Institute terminal entries
+    soft: true
+    quote: "[[The Institute terminal entries]]"

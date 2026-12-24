@@ -9,7 +9,21 @@ source:
   license: CC BY-SA 3.0
   revision: "4759069"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    concurrentWith:
+      on:
+        - Event
+      value: ref:Event
+      many: true
+      summary: Another event happening at the same time as this one.
+  wiki:
+    fields:
+      event.concurrent:
+        prop: concurrentWith
+        kind: refs
+        many: true
 entities:
   - key: Quincy Massacre
     id: quincy-massacre
@@ -18,43 +32,35 @@ entities:
     payload:
       falloutwiki:
         date: c. late 2287
-        leader1: Colonel Ezra Hollis
-        leader2: Clint
-        forces1: Militia soldiers; Preston Garvey; Emma; Josh; Anthony
-        forces2: Gunner mercenaries; Sergeant Baker; Tessa
-        casualties1: Heavy
-        casualties2: Moderate
-        previous: Battle of the Castle
-        concurrent: War of the Commonwealth
         categories:
           - Commonwealth Minutemen conflicts
           - Gunners
         infobox: event
 claims:
   - subject: Quincy Massacre
-    prop: foundAt
+    prop: place
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
   - subject: Quincy Massacre
-    prop: foundAt
+    prop: place
     ref: Quincy ruins
     soft: true
     quote: "[[The Commonwealth]]"
   - subject: Quincy Massacre
-    prop: result
+    prop: description
     value: Decisive Gunner victory
     quote: "* Decisive Gunner victory"
   - subject: Quincy Massacre
-    prop: result
+    prop: description
     value: Majority of Quincy settlers exterminated; group of 20, both settlers and surviving Minutemen, flee northwest led by Preston Garvey
     quote: "* Decisive Gunner victory"
   - subject: Quincy Massacre
-    prop: result
+    prop: description
     value: Minutemen Colonel Ezra Hollis executed
     quote: "* Decisive Gunner victory"
   - subject: Quincy Massacre
-    prop: result
+    prop: description
     value: Quincy taken over as a major Gunners stronghold in the southern Commonwealth
     quote: "* Decisive Gunner victory"
   - subject: Quincy Massacre
@@ -67,8 +73,59 @@ claims:
     ref: Gunners
     soft: true
     quote: "[[File:GunnerSymbol.png|x14px]] [[Gunners]]"
+  - subject: Quincy Massacre
+    prop: leader
+    ref: Ezra Hollis
+    soft: true
+    quote: "[[File:Minutemen smaller logo.png|x14px]] [[Ezra Hollis|Colonel Ezra Hollis]] {{Icon|dead}}"
+    rank: deprecated
+  - subject: Quincy Massacre
+    prop: leader
+    ref: Clint
+    soft: true
+    quote: "[[File:GunnerSymbol.png|x14px]] [[Clint]]"
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Minuteman
+    soft: true
+    quote: "[[Minuteman|Militia soldiers]]"
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Preston Garvey
+    soft: true
+    quote: "[[Minuteman|Militia soldiers]]"
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Emma (Fallout 4)
+    soft: true
+    quote: "[[Minuteman|Militia soldiers]]"
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Josh (Fallout 4)
+    soft: true
+    quote: "[[Minuteman|Militia soldiers]]"
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Anthony (Fallout 4)
+    soft: true
+    quote: "[[Minuteman|Militia soldiers]]"
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Baker
+    soft: true
+    quote: Gunner mercenaries
+  - subject: Quincy Massacre
+    prop: participant
+    ref: Tessa
+    soft: true
+    quote: Gunner mercenaries
+  - subject: Quincy Massacre
+    prop: concurrentWith
+    ref: War of the Commonwealth
+    soft: true
+    quote: "[[War of the Commonwealth]]"
 events:
-  - type: historical
+  - type: event
     title: Quincy Massacre
     time: "2287"
     about: Quincy Massacre

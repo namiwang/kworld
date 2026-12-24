@@ -1,5 +1,5 @@
-// The checker. Schema-level checks come from the declarations in packs; code rules
-// are pack constraints.
+// The checker. Schema-level checks come from the world's vocabulary: what every world starts with and
+// what its sources declared. The few checks that are code come with kworld (packs/common).
 
 import type { CheckContext, ConstraintDef, Finding, PropDef, Trigger } from "./pack.ts";
 import { isRef, type Changeset, type Claim, type Diagnostic, type Severity, type Value, type WorldEvent } from "./types.ts";
@@ -9,8 +9,6 @@ import type { Staged, World } from "./world.ts";
 export const DIAGNOSTIC_DOCS: Record<string, string> = {
   "file.syntax": "The file is not valid YAML. Fix the syntax at the given line.",
   "file.shape": "The file does not follow the format. `kworld schema` prints the format as JSON Schema.",
-  "pack.untrusted": "A local pack is code. It is loaded only when world.yaml lists it under `trust:`.",
-  "pack.load_failed": "The pack's pack.ts could not be imported. The message carries the import error.",
   "source.duplicate": "Two claims files declare the same source id. Each source needs its own id.",
   "merge.ambiguous_name": "A name in a claims file matches several entities of the same type. Add `id:` to the entity in that file.",
   "merge.type_mismatch": "A file declares an entity with a type that differs from the type the entity already has.",
@@ -29,7 +27,7 @@ export const DIAGNOSTIC_DOCS: Record<string, string> = {
   "quote.not_found": "The quoted words do not occur in the source text. Copy them exactly from the source.",
   "time.unparsed": "No calendar of the world could read the date text, so the event was placed by its neighbours. Give a date only when the source states one.",
   "conflict.values": "Sources give different values for a property that holds one value at a time, and nothing has settled which one holds. Ingest settles this when it adds a source; `kworld resolve` does it for sources already in the world.",
-  "rule.failed": "A pack rule threw an error while running.",
+  "rule.failed": "A check threw an error while running.",
 };
 
 const ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 };

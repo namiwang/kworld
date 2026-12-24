@@ -9,7 +9,14 @@ source:
   license: CC BY-SA 3.0
   revision: "4762275"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    fields:
+      character.aliases:
+        kind: names
+      character.head add ons:
+        kind: skip
 entities:
   - key: Danse
     id: danse
@@ -19,12 +26,7 @@ entities:
     summary: Paladin Danse (registration DN-407P) is a member of the East Coast division of the Brotherhood of Steel, serving as the commanding officer of Recon Squad Gladius in the Commonwealth in 2287. He is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        name: Paladin Danse
-        quests: Fire Support; Call to Arms; Semper Invicta; Shadow of Steel / Reveille; Tour of Duty; Show No Mercy; Liberty Reprimed; Blind Betrayal; The Lost Patrol
-        level: 10→ (player level)
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Friends and Allies
+        label: FO4
         hair color: Warm Black
         eye color: Light Brown
         hairstyle: HairMale15
@@ -41,7 +43,11 @@ entities:
         infobox: character
 claims:
   - subject: Danse
-    prop: race
+    prop: description
+    value: Paladin Danse
+    quote: Paladin Danse
+  - subject: Danse
+    prop: description
     value: Synth
     quote: "[[Synth]]"
   - subject: Danse
@@ -79,21 +85,23 @@ claims:
     value: Companion
     quote: Soldier<br>Squad commander<br />[[Fallout 4 companions|Companion]]
   - subject: Danse
-    prop: office
+    prop: description
     value: Paladin
     quote: "[[Brotherhood of Steel ranks#Paladin|Paladin]]"
   - subject: Danse
-    prop: foundAt
+    prop: location
     ref: Cambridge Police Station
     soft: true
     quote: "[[Cambridge Police Station]]<hr />'''''Complete Tour of Duty:'''''<br>[[The Prydwen]]<hr>'''''Start Blind Betrayal:'''''"
+    rank: deprecated
   - subject: Danse
-    prop: foundAt
+    prop: location
     ref: The Prydwen
     soft: true
     quote: "[[Cambridge Police Station]]<hr />'''''Complete Tour of Duty:'''''<br>[[The Prydwen]]<hr>'''''Start Blind Betrayal:'''''"
+    rank: deprecated
   - subject: Danse
-    prop: foundAt
+    prop: location
     ref: Listening Post Bravo
     soft: true
     quote: "[[Cambridge Police Station]]<hr />'''''Complete Tour of Duty:'''''<br>[[The Prydwen]]<hr>'''''Start Blind Betrayal:'''''"

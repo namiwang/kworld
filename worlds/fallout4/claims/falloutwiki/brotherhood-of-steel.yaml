@@ -9,23 +9,101 @@ source:
   license: CC BY-SA 3.0
   revision: "4735218"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  eventTypes:
+    founding:
+      summary: A group or organization comes into being.
+  props:
+    founder:
+      on:
+        - Organization
+      value: ref:Person
+      many: true
+      summary: Who founded it.
+    operatesIn:
+      on:
+        - Organization
+      value: ref:Place
+      many: true
+      summary: A place where the organization is present or active.
+    division:
+      on:
+        - Organization
+      value: ref:Organization
+      many: true
+      summary: A sub-group or branch of this organization.
+  wiki:
+    infoboxes:
+      faction:
+        type: Organization
+    fields:
+      faction.games:
+        kind: skip
+      faction.image:
+        kind: skip
+      faction.image desc:
+        kind: skip
+      faction.image2:
+        kind: skip
+      faction.founded by:
+        prop: founder
+        kind: refs
+      faction.founded:
+        event: founding
+        title: "{name} is founded"
+      faction.type:
+        prop: description
+        kind: text
+      faction.government:
+        prop: description
+        kind: text
+      faction.structure:
+        prop: description
+        kind: text
+      faction.currency:
+        prop: description
+        kind: text
+      faction.ideology:
+        prop: description
+        kind: text
+      faction.demonym:
+        kind: names
+      faction.leader:
+        prop: leader
+        kind: refs
+        many: true
+      faction.headquarters:
+        prop: location
+        kind: refs
+        many: true
+      faction.locations:
+        prop: operatesIn
+        kind: refs
+        many: true
+      faction.members:
+        prop: description
+        kind: text
+        many: true
+      faction.divisions:
+        prop: division
+        kind: refs
+        many: true
+      faction.related:
+        prop: description
+        kind: text
+        many: true
 entities:
   - key: Brotherhood of Steel
     id: brotherhood-of-steel
     type: Organization
+    names:
+      - Brotherhood
+      - Brother of Steel
+      - Sister of Steel
     summary: The Brotherhood of Steel (commonly abbreviated to BoS) is a post-War quasi-religious technocratic paramilitary order, founded in the immediate aftermath of the Great War by members of the United States Armed Forces and the government-sponsored scientific community. Originating in California, the organization has numerous extant chapters throughout the former continental United States, becoming the dominant force in many of these regions by the 2290s.
     payload:
       falloutwiki:
-        type: Post-War techno-religious paramilitary order
-        government: Absolute authority vested in the high elder, elder council and elders of chapters
-        structure: Strict hierarchy and caste division enforced under the Codex. Obedience and conformity mandated by the Chain That Binds doctrine.
-        currency: Bottle cap; (outside trade) (outside trade); Brotherhood scrip; (intermittent use) (intermittent use)
-        ideology: Varies by chapter, axis between traditionalists and reformists
-        demonym: Brotherhood; Brother of Steel; Sister of Steel
-        members: See dedicated article for chapters; Elders; Clerics; Paladins; Knights; Scribes; Initiates
-        divisions: Lost Hills chapter; Brotherhood First Expeditionary Force; Circle of Steel; Appalachia chapter; (formerly) (formerly); Mojave chapter; Capital Wasteland chapter; Brotherhood Outcasts; Commonwealth chapter; Knights of San Fernando; Coronado chapter; Grand Canyon chapter; Yosemite chapter; Montana ...
-        related: United States Army; Taggerdy's Thunder; Steel Plague
         categories:
           - Brotherhood of Steel
         infobox: faction
@@ -35,6 +113,26 @@ claims:
     ref: Roger Maxson
     soft: true
     quote: "[[Roger Maxson]]"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Post-War techno-religious paramilitary order
+    quote: Post-War techno-religious paramilitary order
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Absolute authority vested in the high elder, elder council and elders of chapters
+    quote: Absolute authority vested in the high elder, elder council and elders of chapters
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Strict hierarchy and caste division enforced under the Codex. Obedience and conformity mandated by the Chain That Binds doctrine.
+    quote: "Strict hierarchy and caste division enforced under the [[Codex]]. Obedience and conformity mandated by the [[Chain That "
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Bottle cap
+    quote: "[[Bottle cap]]<br /> (outside trade)<br />[[Brotherhood scrip]]<br /> (intermittent use)"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Varies by chapter, axis between traditionalists and reformists
+    quote: Varies by chapter, axis between traditionalists and reformists
   - subject: Brotherhood of Steel
     prop: leader
     ref: Jacob (Lost Hills)
@@ -112,39 +210,84 @@ claims:
       note: 2283-
     quote: "'''Elder council''':<br />[[Jacob (Lost Hills)|Elder Jacob]], [[Rachael (Fallout)|Elder Rachael]], [[Jonathan (Elder)|El"
   - subject: Brotherhood of Steel
-    prop: headquarters
+    prop: location
     ref: Lost Hills
     soft: true
     qualifiers:
       note: West
     quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
   - subject: Brotherhood of Steel
-    prop: presentIn
+    prop: location
+    ref: The Citadel
+    soft: true
+    qualifiers:
+      note: Eastern
+    quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
+  - subject: Brotherhood of Steel
+    prop: location
+    ref: Boston Airport
+    soft: true
+    qualifiers:
+      note: Commonwealth
+    quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
+    rank: preferred
+  - subject: Brotherhood of Steel
+    prop: location
+    ref: Fort Defiance
+    soft: true
+    quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
+    rank: deprecated
+  - subject: Brotherhood of Steel
+    prop: location
+    ref: Fort Atlas
+    soft: true
+    quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
+  - subject: Brotherhood of Steel
+    prop: location
+    ref: Hidden Valley
+    soft: true
+    qualifiers:
+      note: Mojave
+    quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
+  - subject: Brotherhood of Steel
+    prop: location
+    ref: Brotherhood base
+    soft: true
+    qualifiers:
+      note: San Fernando
+    quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
+  - subject: Brotherhood of Steel
+    prop: location
+    ref: Montana bunker
+    soft: true
+    quote: "[[Lost Hills]] (West)<br />[[The Citadel]] (Eastern)<br />[[Boston Airport]] (Commonwealth)<br />[[Fort Defiance]]<br />"
+  - subject: Brotherhood of Steel
+    prop: operatesIn
     ref: New California
     soft: true
     quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
   - subject: Brotherhood of Steel
-    prop: presentIn
+    prop: operatesIn
     ref: Appalachia
     soft: true
     quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
   - subject: Brotherhood of Steel
-    prop: presentIn
+    prop: operatesIn
     ref: Capital Wasteland
     soft: true
     quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
   - subject: Brotherhood of Steel
-    prop: presentIn
+    prop: operatesIn
     ref: Mojave Wasteland
     soft: true
     quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
   - subject: Brotherhood of Steel
-    prop: presentIn
+    prop: operatesIn
     ref: The Commonwealth
     soft: true
     quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
   - subject: Brotherhood of Steel
-    prop: presentIn
+    prop: operatesIn
     ref: The Island
     soft: true
     qualifiers:
@@ -152,10 +295,130 @@ claims:
     rank: deprecated
     quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
   - subject: Brotherhood of Steel
-    prop: presentIn
+    prop: operatesIn
     ref: Chicago
     soft: true
     quote: "[[New California]]<br />[[Appalachia]]<br />[[Capital Wasteland]]<br />[[Mojave Wasteland]]<br />[[The Commonwealth]]<br"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: See dedicated article for chapters
+    quote: "[[Brotherhood of Steel chapters|See dedicated article for chapters]]<br/>[[Brotherhood of Steel ranks#Elder|Elders]]<br/"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Elders
+    quote: "[[Brotherhood of Steel chapters|See dedicated article for chapters]]<br/>[[Brotherhood of Steel ranks#Elder|Elders]]<br/"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Clerics
+    quote: "[[Brotherhood of Steel chapters|See dedicated article for chapters]]<br/>[[Brotherhood of Steel ranks#Elder|Elders]]<br/"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Paladins
+    quote: "[[Brotherhood of Steel chapters|See dedicated article for chapters]]<br/>[[Brotherhood of Steel ranks#Elder|Elders]]<br/"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Knights
+    quote: "[[Brotherhood of Steel chapters|See dedicated article for chapters]]<br/>[[Brotherhood of Steel ranks#Elder|Elders]]<br/"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Scribes
+    quote: "[[Brotherhood of Steel chapters|See dedicated article for chapters]]<br/>[[Brotherhood of Steel ranks#Elder|Elders]]<br/"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Initiates
+    quote: "[[Brotherhood of Steel chapters|See dedicated article for chapters]]<br/>[[Brotherhood of Steel ranks#Elder|Elders]]<br/"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood of Steel (Lost Hills)
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood First Expeditionary Force
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Circle of Steel
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood of Steel (Fallout 76)
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood of Steel (Mojave chapter)
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood of Steel (Fallout 3)
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood Outcasts
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Commonwealth Brotherhood of Steel
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Knights of San Fernando
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Coronado Brotherhood of Steel
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Grand Canyon Brotherhood of Steel
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Yosemite Brotherhood of Steel
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood of Steel (Montana chapter)
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood of Steel detachment in Chicago
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: Brotherhood of Steel (Fallout Tactics)
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: division
+    ref: "Brotherhood of Steel (Fallout: Brotherhood of Steel)"
+    soft: true
+    quote: "[[Brotherhood of Steel (Lost Hills)|Lost Hills chapter]]<br />{{Dotb}} [[Brotherhood First Expeditionary Force]]<br />{{"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: United States Army
+    quote: "[[United States Army]]<br />[[Taggerdy's Thunder]]<br />[[Steel Plague]]"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Taggerdy's Thunder
+    quote: "[[United States Army]]<br />[[Taggerdy's Thunder]]<br />[[Steel Plague]]"
+  - subject: Brotherhood of Steel
+    prop: description
+    value: Steel Plague
+    quote: "[[United States Army]]<br />[[Taggerdy's Thunder]]<br />[[Steel Plague]]"
 events:
   - type: founding
     title: Brotherhood of Steel is founded

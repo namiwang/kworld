@@ -9,34 +9,27 @@ source:
   license: CC BY-SA 3.0
   revision: "4761117"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Robert MacCready
     id: robert-maccready
     type: Person
     names:
       - RJ
+      - Mayor MacCready
+      - MacCready
+      - Mayor
       - Mayor-Mac
       - Mack Ree Dee
     summary: Robert Joseph "RJ" MacCready is the adolescent mayor of the child-exclusive settlement of Little Lamplight in the Capital Wasteland in 2277.
     payload:
       falloutwiki:
-        name: Robert Joseph MacCready
-        titles: Mayor (former)
-        dob verified: yes
+        label: FO4
         age: 12-13; 22-23
-        age verified: yes
-        quests: Picking Up the Trail; Rescue from Paradise; Fungus Deal; Long Road Ahead; MacCready for Action
-        karma: Good
-        level: "1"
-        aggression: Unaggressive; Aggressive
-        confidence: Cowardly; Brave
-        assistance: Helps allies
         hair color: Coral; Light Brown
         eye color: Blue
         hairstyle: HairChildMBase; Rebel
         height: 0.80; 1.00
-        class: SoldierLeader
         categories:
           - Little Lamplight characters
           - Fallout 3 human characters
@@ -50,7 +43,11 @@ entities:
         infobox: character
 claims:
   - subject: Robert MacCready
-    prop: race
+    prop: description
+    value: Robert Joseph MacCready
+    quote: Robert Joseph MacCready
+  - subject: Robert MacCready
+    prop: description
     value: Human
     quote: "[[Human]]"
   - subject: Robert MacCready
@@ -111,25 +108,26 @@ claims:
     value: Companion
     quote: Mayor (formerly)<br />Farmer (formerly)<br />Caravan guard (formerly)<br/>Mercenary<br />[[Fallout 4 companions|Companio
   - subject: Robert MacCready
-    prop: relative
+    prop: parent
     ref: Duncan (child)
     soft: true
     quote: "[[Duncan (child)|Duncan]] - son<br />[[Lucy (Fallout 4)|Lucy]] - wife {{Icon|dead}}"
   - subject: Robert MacCready
-    prop: relative
+    prop: parent
     ref: Lucy (Fallout 4)
     soft: true
     quote: "[[Duncan (child)|Duncan]] - son<br />[[Lucy (Fallout 4)|Lucy]] - wife {{Icon|dead}}"
   - subject: Robert MacCready
-    prop: foundAt
+    prop: location
     ref: Goodneighbor
     soft: true
     quote: Little Lamplight {{Icon|FO3|link=Fallout 3}}<br />[[Goodneighbor]] {{Icon|FO4|link=Fallout 4}}
   - subject: Robert MacCready
-    prop: foundAt
+    prop: location
     ref: The Third Rail
     soft: true
     quote: Little Lamplight {{Icon|FO3|link=Fallout 3}}<br />[[Goodneighbor]] {{Icon|FO4|link=Fallout 4}}
+    rank: preferred
 events:
   - type: birth
     title: Robert MacCready is born

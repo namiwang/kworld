@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4741815"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Old North Church
     id: old-north-church
@@ -17,10 +17,6 @@ entities:
     summary: The Old North Church is a location in the North End of Boston in 2287.
     payload:
       falloutwiki:
-        type: church
-        creatures: Feral ghouls
-        crafting: Cooking station (outside, northeast)
-        quests: Road to Freedom
         categories:
           - Railroad safehouses
           - North End
@@ -29,15 +25,31 @@ entities:
         infobox: location
 claims:
   - subject: Old North Church
+    prop: placeType
+    value: church
+    quote: church
+  - subject: Old North Church
     prop: containedIn
     ref: North End
     soft: true
     quote: "[[North End]]"
   - subject: Old North Church
-    prop: adjacentTo
+    prop: connectsTo
     ref: Railroad HQ
     soft: true
     quote: "[[Railroad HQ]]"
+  - subject: Old North Church
+    prop: creature
+    ref: Feral ghoul (Fallout 4)
+    soft: true
+    quote: "[[Feral ghoul (Fallout 4)|Feral ghouls]]"
+  - subject: Old North Church
+    prop: craftingStation
+    ref: Cooking station (Fallout 4)
+    soft: true
+    qualifiers:
+      note: outside, northeast
+    quote: "[[Cooking station (Fallout 4)|Cooking station]] (outside, northeast)"
   - subject: Old North Church
     prop: leader
     ref: Desdemona
@@ -63,3 +75,8 @@ claims:
     qualifiers:
       note: pre-War
     quote: "[[National Park Service]] (pre-War)"
+  - subject: Old North Church
+    prop: quest
+    ref: Road to Freedom
+    soft: true
+    quote: "[[Road to Freedom]]"

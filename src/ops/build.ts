@@ -15,14 +15,13 @@ import { findNameCases, findValueCases, resolveSources } from "../ingest/resolve
 import { addSourceText, ingestText } from "../ingest/text.ts";
 import { createLlm, spendText, withBudget, type Spend } from "../llm/index.ts";
 import { showDiagnostic, type Op } from "./op.ts";
+import { wikiLines } from "./world.ts";
 
 const showDecision = (d: Decision) => `  ${d.settled ? "" : "OPEN "}${d.kind} ${d.name}${d.prop ? `.${d.prop}` : ""}: ${d.outcome}${d.reason ? `  (${d.reason})` : ""}  [${d.source}, ${d.by}]`;
 
 const NEW_WORLD = (id: string, name: string) => `kworld: "${FORMAT_VERSION}"
 id: ${id}
 name: ${name}
-packs:
-  - kworld.common
 time:
   calendars: [ce]
   calendarDefs:
@@ -72,7 +71,7 @@ export const buildOps: Op[] = [
       { name: "dir", summary: "Directory to create.", positional: true, required: true },
       { name: "name", summary: "Display name of the world." },
       { name: "blank", summary: "Create no example claims file: start from an empty world.", type: "boolean" },
-      { name: "fork", summary: "Directory of another world. Start as a copy of it: its sources, claims, journal, packs and settings, without its saved runs. The other world is not touched." },
+      { name: "fork", summary: "Directory of another world. Start as a copy of it: its sources, claims, journal and settings, without its saved runs. The other world is not touched." },
     ],
     run(_ctx, { dir, name, blank, fork }) {
       const root = resolve(dir);
@@ -107,62 +106,6 @@ export const buildOps: Op[] = [
     text: (r) => `Created ${r.dir}\n  ${r.files.length > 12 ? `${r.files.length} files` : r.files.join("\n  ")}\nNext: ${r.next}`,
   },
   {
-    name: "adopt",
-    summary:
-      "Take on what another world uses to read its sources, so that its sources can be added to this world too: its own packs (code that world trusts, copied and trusted here), its calendars, its wiki mapping and its naming notes. None of its sources or claims are taken.",
-    args: [{ name: "from", summary: "Directory of the other world.", positional: true, required: true }],
-    async run(ctx, { from }) {
-      const dir = resolve(String(from));
-      const other = await World.load(dir);
-      const doc = parseDocument(readFileSync(join(ctx.worldDir, "world.yaml"), "utf8"));
-      const mine = doc.toJS() ?? {};
-      const taken: string[] = [];
-      // Packs: a copy of each pack that world trusts, unless this world has the very same code already.
-      const codeOf = (worldDir: string, entry: string) => (existsSync(join(worldDir, entry, "pack.ts")) ? readFileSync(join(worldDir, entry, "pack.ts"), "utf8") : null);
-      const packs: string[] = mine.packs ?? [];
-      const have = new Set(packs.map((entry) => codeOf(ctx.worldDir, entry)));
-      for (const entry of other.config.trust ?? []) {
-        if (!other.config.packs.includes(entry) || have.has(codeOf(dir, entry))) continue;
-        // Next to the world file, as in that world: a pack finds kworld by its place on disk.
-        let name = `./pack-${basename(dir)}`;
-        for (let n = 2; existsSync(join(ctx.worldDir, name)); n++) name = `./pack-${basename(dir)}-${n}`;
-        for (const f of listFiles(join(dir, entry), ".ts")) {
-          const to = join(ctx.worldDir, name, relative(join(dir, entry), f));
-          mkdirSync(dirname(to), { recursive: true });
-          writeFileSync(to, readFileSync(f, "utf8"));
-        }
-        packs.push(name);
-        doc.setIn(["packs"], packs);
-        doc.setIn(["trust"], [...((doc.toJS().trust as string[] | undefined) ?? []), name]);
-        taken.push(`pack ${name}`);
-      }
-      // Calendars: that world's are tried after this world's own.
-      const calendars: string[] = mine.time?.calendars ?? [];
-      const more = (other.config.time?.calendars ?? []).filter((id) => !calendars.includes(id));
-      if (more.length) {
-        doc.setIn(["time", "calendars"], [...calendars, ...more]);
-        taken.push(`calendars ${more.join(", ")}`);
-      }
-      if (taken.length) writeFileSync(join(ctx.worldDir, "world.yaml"), doc.toString({ lineWidth: 0 }));
-      // The wiki mapping. A world reads one wiki.
-      const site = (worldDir: string) => (existsSync(join(worldDir, "ingest.yaml")) ? (parseYamlText(readFileSync(join(worldDir, "ingest.yaml"), "utf8"))?.wiki?.site?.id ?? "") : null);
-      if (site(dir) !== null && site(ctx.worldDir) !== site(dir)) {
-        if (site(ctx.worldDir) !== null) throw new KworldError("adopt.other_wiki", `this world already reads the wiki "${site(ctx.worldDir)}", and "${other.config.name}" reads "${site(dir)}"`, "A world has one wiki mapping (ingest.yaml).");
-        writeFileSync(join(ctx.worldDir, "ingest.yaml"), readFileSync(join(dir, "ingest.yaml"), "utf8"));
-        taken.push("ingest.yaml");
-      }
-      // The naming notes go after this world's own.
-      const notes = existsSync(join(dir, "ingest-notes.md")) ? readFileSync(join(dir, "ingest-notes.md"), "utf8").trim() : "";
-      const own = existsSync(join(ctx.worldDir, "ingest-notes.md")) ? readFileSync(join(ctx.worldDir, "ingest-notes.md"), "utf8").trim() : "";
-      if (notes && !own.includes(notes)) {
-        writeFileSync(join(ctx.worldDir, "ingest-notes.md"), `${own ? `${own}\n\n` : ""}${notes}\n`);
-        taken.push("ingest-notes.md");
-      }
-      return { from: other.config.name, taken };
-    },
-    text: (r) => (r.taken.length ? `Taken from ${r.from}: ${r.taken.join("; ")}` : `Nothing to take: this world already reads what ${r.from} reads`),
-  },
-  {
     name: "addsource",
     summary: "Save a text as sources/<work>/<name>.txt, ready for `ingest text <work>/<name>`.",
     args: [
@@ -179,18 +122,19 @@ export const buildOps: Op[] = [
   },
   {
     name: "ingest",
-    summary: "Add sources. `ingest wiki <titles...>` fetches wiki pages and extracts them by code. `ingest text <work>/<name>...` has the ingest model extract sources/<work>/<name>.txt.",
+    summary: "Add sources. `ingest wiki <titles...>` fetches wiki pages and reads them by code; the ingest model is asked only what an infobox kind or field means the first time the world meets it. `ingest text <work>/<name>...` has the ingest model extract sources/<work>/<name>.txt.",
     args: [
       { name: "kind", summary: "wiki or text.", positional: true, required: true },
       { name: "targets", summary: "Page titles (wiki), or <work>/<name> of saved texts (text).", positional: true, rest: true },
       { name: "offline", summary: "Wiki: re-extract from the raw pages already saved under sources/.", type: "boolean" },
+      { name: "from", summary: "Wiki: directory of another world. Take the pages as that world saved them, with what it learned about reading them, instead of fetching." },
       { name: "repairs", summary: "Text: how many times the checker's findings go back to the model for a corrected file (default 2).", type: "number" },
     ],
-    async run(ctx, { kind, targets, offline, repairs }) {
+    async run(ctx, { kind, targets, offline, from, repairs }) {
       const list: string[] = Array.isArray(targets) ? targets : String(targets ?? "").split(";").map((t) => t.trim()).filter(Boolean);
       const llm = ctx.llm ?? createLlm();
       const onStep = (target: string, step: JournalStep) => ctx.onEvent?.("step", { target, ...step });
-      if (kind === "wiki") return ingestWiki(ctx.worldDir, list, llm, { offline: offline === true || offline === "true", onStep });
+      if (kind === "wiki") return ingestWiki(ctx.worldDir, list, llm, { offline: offline === true || offline === "true", ...(from ? { from: resolve(String(from)) } : {}), onStep });
       if (kind !== "text") throw new KworldError("ingest.unknown_kind", `unknown ingest kind "${kind}"`, "Use wiki or text.");
       if (!list.length) throw new KworldError("ingest.no_targets", "give at least one <work>/<name>", "`kworld steps` lists the texts not ingested yet.");
       const pages: any[] = [];
@@ -214,7 +158,7 @@ export const buildOps: Op[] = [
     failed: (r) => !r.ok,
     text: (r) =>
       [
-        ...r.pages.map((p: any) => (p.error ? `FAILED ${p.title}: ${p.error}${p.model ? `  Used: ${spendText(p.model)}` : ""}` : [`${p.title} -> ${p.type}, ${p.claims} claims, ${p.events} events  (${p.files[1]})${p.model ? `  ${p.attempts} attempt(s), ${spendText(p.model)}` : ""}`, ...(p.resolved ?? []).map(showDecision)].join("\n"))),
+        ...r.pages.map((p: any) => (p.error ? `FAILED ${p.title}: ${p.error}${p.model ? `  Used: ${spendText(p.model)}` : ""}` : [`${p.title} -> ${p.type}, ${p.claims} claims, ${p.events} events  (${p.files[1]})${p.model ? `  ${p.attempts ? `${p.attempts} attempt(s), ` : ""}${spendText(p.model)}` : ""}`, ...(p.resolved ?? []).map(showDecision)].join("\n"))),
         ...r.diagnostics.map(showDiagnostic),
         r.notIngested.length ? `Linked but not in the world yet: ${r.notIngested.slice(0, 30).join(", ")}${r.notIngested.length > 30 ? ", ..." : ""}` : "",
       ]
@@ -351,7 +295,7 @@ export const buildOps: Op[] = [
         .map((f) => relative(join(ctx.worldDir, "sources"), f).replace(/\.txt$/, ""))
         .filter((id) => id.split("/").length === 2 && !have.has(join("claims", `${id}.yaml`)))
         .map((id) => ({ id, path: join("sources", `${id}.txt`), chars: statSync(join(ctx.worldDir, "sources", `${id}.txt`)).size, failed: journal.filter((e) => e.op === "ingest" && e.source === id && e.note === "failed").map((e) => e.id) }));
-      // Findings that belong to no step: about world.yaml, a pack, or a file that is not in the build order.
+      // Findings that belong to no step: about world.yaml, or a file that is not in the build order.
       const loose = all.filter((d) => d.severity !== "info" && !(d.file && have.has(d.file)));
       return { steps, pending, loose, totals: { entities: world.entities.size, claims: world.claims.length, events: world.events.length } };
     },
@@ -423,6 +367,8 @@ export const buildOps: Op[] = [
           .map((w) => ({ id: w.id, text: w.text, ...(before.registry.ways.has(w.id) ? { was: before.registry.ways.get(w.id)!.text } : {}) })),
         actions: [...after.registry.actions.values()].filter((a) => a.pack === LEARNED && before.registry.actions.get(a.id)?.how !== a.how).map((a) => ({ id: a.id, summary: a.summary, params: a.params ?? {}, how: a.how, isNew: !before.registry.actions.has(a.id) })),
         processes: [...after.registry.processes.values()].filter((p) => p.pack === LEARNED && before.registry.processes.get(p.id)?.how !== p.how).map((p) => ({ id: p.id, summary: p.summary, every: p.every, how: p.how, isNew: !before.registry.processes.has(p.id) })),
+        // How to read a wiki's infoboxes: the kinds and fields this page was the first to show.
+        wiki: wikiLines(after.registry.wiki).filter((x) => !(x.id in before.registry.wiki.infoboxes) && !(x.id in before.registry.wiki.fields)),
       };
       const journal = readJournal(ctx.worldDir);
       const about = journal.filter((e) => e.file === file || (source && e.source === source.id));
@@ -458,7 +404,7 @@ export const buildOps: Op[] = [
       [
         `Step ${r.n} of ${r.of}: ${r.file}${r.source?.title ? `  (${r.source.title})` : ""}`,
         `World: ${r.before.entities} -> ${r.after.entities} entities, ${r.before.claims} -> ${r.after.claims} claims, ${r.before.events} -> ${r.after.events} events`,
-        `Taught: ${[...r.taught.types, ...r.taught.eventTypes, ...r.taught.props, ...r.taught.calendars].map((x: any) => x.id).join(", ") || "no new words"}; ${r.taught.ways.length} statements of how the world works; ${[...r.taught.actions, ...r.taught.processes].map((x: any) => x.id).join(", ") || "nothing"} for a run`,
+        `Taught: ${[...r.taught.types, ...r.taught.eventTypes, ...r.taught.props, ...r.taught.calendars].map((x: any) => x.id).join(", ") || "no new words"}; ${r.taught.ways.length} statements of how the world works; ${[...r.taught.actions, ...r.taught.processes].map((x: any) => x.id).join(", ") || "nothing"} for a run${r.taught.wiki.length ? `; how to read ${r.taught.wiki.length} infobox kinds and fields` : ""}`,
         ...r.taught.ways.map((w: any) => `  ${w.id}: ${w.text}`),
         `Names: ${r.names.filter((d: any) => d.how === "new entity").length} new, ${r.names.filter((d: any) => d.how === "matched by name").length} matched by name, ${r.names.filter((d: any) => d.how === "explicit id").length} by id, ${r.names.filter((d: any) => d.how === "ambiguous name").length} unclear`,
         ...r.diagnostics.added.map((d: any) => `  new ${d.severity} ${d.code}: ${d.message}`),

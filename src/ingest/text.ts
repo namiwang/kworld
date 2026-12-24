@@ -1,7 +1,7 @@
 // Ingest of plain text (a chapter, a story, any prose) by a language model.
 // The model gets the format and rules an agent gets (skills/ingest-chapter/format.md),
-// plus what the agent would look up with kworld commands: the vocabulary, the world's
-// naming notes, the names already known and what the world has learned about itself.
+// plus what the agent would look up with kworld commands: the vocabulary, the names
+// already known and what the world has learned about itself.
 // Its reply is a claims file, which may teach the world more (its `rules:`). The file is
 // checked like any other; what the checker finds goes back to the model for a
 // corrected file, a limited number of times, and the reply that checked best is
@@ -25,7 +25,7 @@ import FORMAT from "../../skills/ingest-chapter/format.md" with { type: "text" }
 
 /** Warnings the Resolve step settles with the judge model. They are not sent back to the model that extracts. */
 const SETTLED_LATER = new Set(["conflict.values", "merge.ambiguous_name"]);
-const forModel = (found: Diagnostic[]) => found.filter((d) => !SETTLED_LATER.has(d.code));
+export const forModel = (found: Diagnostic[]) => found.filter((d) => !SETTLED_LATER.has(d.code));
 
 export interface TextIngestOptions {
   /** How many times the checker's findings may go back to the model for a corrected file (default 2). */
@@ -145,7 +145,6 @@ export function knownState(world: World, text: string, room = 6000): string[] {
 }
 
 function userPrompt(world: World, at: ReturnType<typeof locateText>, text: string, title?: string, declared?: string): string {
-  const notesPath = join(world.dir, "ingest-notes.md");
   const names = [...world.entities.values()].map((e) => `${e.id === e.names[0] ? "" : `${e.id} | `}${e.type} | ${e.names.join(", ")}`);
   const position = Number.parseInt(at.name, 10);
   const known = knownState(world, text);
@@ -153,7 +152,6 @@ function userPrompt(world: World, at: ReturnType<typeof locateText>, text: strin
     `# World: ${world.config.name}`,
     world.config.summary ?? "",
     "",
-    existsSync(notesPath) ? `## Naming notes for this world\n${readFileSync(notesPath, "utf8").trim()}\n` : "",
     `## Names already in the world (${names.length})`,
     "Each line is: id (only when it differs from the first name) | type | names. Reuse these names for the same people, places and things.",
     names.length ? names.join("\n") : "(none yet: this is the first source)",
@@ -188,7 +186,7 @@ function userPrompt(world: World, at: ReturnType<typeof locateText>, text: strin
     .join("\n");
 }
 
-const yamlOf = (reply: string) => (reply.match(/```ya?ml\s*\n([\s\S]*?)\n```/)?.[1] ?? reply).trim();
+export const yamlOf = (reply: string) => (reply.match(/```ya?ml\s*\n([\s\S]*?)\n```/)?.[1] ?? reply).trim();
 
 export async function ingestText(worldDir: string, target: string, client: LlmClient, opts: TextIngestOptions = {}): Promise<TextIngestResult> {
   const at = locateText(worldDir, target);
@@ -215,9 +213,6 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const declared = isMap(taught) ? new Document({ rules: taught }).toString({ lineWidth: 0 }).trim() : undefined;
   // The names the model is told about are those of the rest of the world, without an older extraction of this same text.
   const before = await World.load(worldDir, { files: listFiles(join(worldDir, "claims"), ".yaml").filter((f) => f !== claimsAbs) });
-  // Without its packs the world has no vocabulary to give the model: stop before spending anything.
-  const broken = before.loadDiagnostics.find((d) => d.severity === "error" && d.code.startsWith("pack."));
-  if (broken) throw new KworldError("ingest.packs_failed", broken.message, broken.fix);
   const model = modelFor(before, "ingest");
   const effort = effortFor(before, "ingest");
   const system = systemPrompt(before);

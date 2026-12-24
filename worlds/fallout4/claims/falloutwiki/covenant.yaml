@@ -9,7 +9,14 @@ source:
   license: CC BY-SA 3.0
   revision: "4738756"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    fields:
+      location.signage:
+        kind: skip
+      location.formid:
+        kind: skip
 entities:
   - key: Covenant
     id: covenant
@@ -17,11 +24,7 @@ entities:
     summary: Covenant is a location and possible settlement in the Commonwealth in 2287.
     payload:
       falloutwiki:
-        type: settlement
-        crafting: Workshop
         population: "10"
-        robots: Deezer
-        quests: Human Error; Ghoul Problem; Raider Troubles
         categories:
           - Covenant
           - Fallout 4 locations
@@ -29,12 +32,21 @@ entities:
         infobox: location
 claims:
   - subject: Covenant
+    prop: placeType
+    value: settlement
+    quote: settlement
+  - subject: Covenant
     prop: containedIn
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
   - subject: Covenant
-    prop: resident
+    prop: craftingStation
+    ref: Workshop (Fallout 4)
+    soft: true
+    quote: "[[Workshop (Fallout 4)|Workshop]]"
+  - subject: Covenant
+    prop: occupation
     ref: Patricia Montgomery
     soft: true
     quote: "[[Patricia Montgomery|Doctor Patricia]]"
@@ -44,14 +56,14 @@ claims:
     soft: true
     quote: "[[Jacob Orden]]"
   - subject: Covenant
-    prop: resident
+    prop: occupation
     ref: Penny Fitzgerald
     soft: true
     qualifiers:
       note: general
     quote: "[[Penny Fitzgerald]] (general)<br />[[Patricia Montgomery|Doctor Patricia]] (medical)"
   - subject: Covenant
-    prop: resident
+    prop: occupation
     ref: Patricia Montgomery
     soft: true
     qualifiers:
@@ -70,3 +82,28 @@ claims:
       note: optional
     rank: deprecated
     quote: "[[Covenant (faction)|Covenant]]<br />[[Commonwealth Minutemen|The Minutemen]] (optional)"
+  - subject: Covenant
+    prop: robot
+    ref: Deezer
+    soft: true
+    quote: "[[Deezer]]"
+  - subject: Covenant
+    prop: quest
+    ref: Human Error
+    soft: true
+    quote: "[[Human Error]]<br />[[Ghoul Problem]]<br />[[Raider Troubles]]"
+  - subject: Covenant
+    prop: quest
+    ref: Ghoul Problem
+    soft: true
+    quote: "[[Human Error]]<br />[[Ghoul Problem]]<br />[[Raider Troubles]]"
+  - subject: Covenant
+    prop: quest
+    ref: Raider Troubles
+    soft: true
+    quote: "[[Human Error]]<br />[[Ghoul Problem]]<br />[[Raider Troubles]]"
+  - subject: Covenant
+    prop: terminal
+    ref: Covenant terminal entries
+    soft: true
+    quote: "[[Covenant terminal entries]]"

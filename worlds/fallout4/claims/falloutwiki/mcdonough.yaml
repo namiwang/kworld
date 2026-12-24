@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4662352"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: McDonough
     id: mcdonough
@@ -23,12 +23,6 @@ entities:
         eye color: Hazel
         hairstyle: Combover
         facial hair: Man's Man
-        quests: Jewel of the Commonwealth; Getting a Clue; In Sheep's Clothing; Political Leanings
-        level: "12"
-        aggression: Unaggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
-        class: Citizen
         categories:
           - Fallout 4 synth characters
           - Diamond City characters
@@ -38,7 +32,7 @@ entities:
         infobox: character
 claims:
   - subject: McDonough
-    prop: race
+    prop: description
     value: Synth
     quote: "[[Synth]]"
   - subject: McDonough
@@ -64,22 +58,22 @@ claims:
     value: Institute agent
     quote: Mayor<br />Institute agent
   - subject: McDonough
-    prop: foundAt
+    prop: location
     ref: Mayor McDonough's office
     soft: true
     quote: Diamond City<br />[[Mayor McDonough's office]]
   - subject: McDonough
-    prop: relative
+    prop: parent
     ref: John Hancock
     soft: true
     quote: "[[John Hancock]] - brother"
   - subject: McDonough
-    prop: relative
+    prop: parent
     ref: Martha McDonough
     soft: true
     quote: "[[John Hancock]] - brother"
   - subject: McDonough
-    prop: relative
+    prop: parent
     ref: Patrick McDonough
     soft: true
     quote: "[[John Hancock]] - brother"

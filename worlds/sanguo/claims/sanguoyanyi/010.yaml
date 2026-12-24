@@ -2,278 +2,213 @@ kworld: "0.1"
 source:
   id: sanguoyanyi/010
   kind: chapter
-  title: 第十回 勤王室马腾举义 报父仇曹操兴师
+  title: 勤王室马腾举义 报父仇曹操兴师
   work: sanguoyanyi
   position: 10
   text: sources/sanguoyanyi/010.txt
-  wasAttributedTo: kimi-for-coding (model), skill ingest-chapter
+  wasAttributedTo: "kimi-for-coding (model), skill ingest-chapter"
+  generatedAt: "2026-12-24"
   wasGeneratedBy: kworld ingest text
-  generatedAt: 2026-12-20
 entities:
-  - { key: 李傕, type: Person, summary: 受封为车骑将军池阳侯，领司隶校尉，与郭汜同秉朝政。 }
-  - { key: 郭汜, type: Person, summary: 受封为后将军，与李傕同秉朝政，残虐百姓。 }
-  - { key: 汉献帝, type: Person, summary: 被李傕、郭汜胁迫，只得按他们所请封授官爵。 }
-  - { key: 张济, type: Person, summary: 受封为骠骑将军平阳侯，领兵屯弘农，后接管樊稠军马。 }
-  - { key: 樊稠, type: Person, summary: 受封为右将军万年侯，因放走韩遂而被李傕设计斩首。 }
-  - { key: 董卓, type: Person, summary: 死后尸骨被李傕迁葬郿坞，遭雷火三次毁葬。 }
-  - { key: 李蒙, type: Person, summary: 李傕部将，与王方迎击西凉军，被马超生擒后斩首。 }
-  - { key: 王方, type: Person, summary: 李傕部将，出战西凉军时被马超刺死。 }
-  - { key: 朱儁, type: Person, summary: 入朝受封太仆，同领朝政，并保举曹操讨伐青州黄巾。 }
-  - { key: 马腾, type: Person, summary: 西凉太守、马超之父，受密诏为征西将军，与韩遂合兵讨贼。 }
-  - { key: 韩遂, type: Person, summary: 并州刺史，受密诏为镇西将军，与马腾合兵讨贼。 }
-  - { key: 马宇, type: Person, summary: 侍中，与马腾、韩遂暗中通谋，事泄后被李傕、郭汜斩杀。 }
-  - { key: 种邵, type: Person, summary: 谏议大夫，参与联络马腾、韩遂，事泄后被斩。 }
-  - { key: 刘范, type: Person, summary: 左中郎将，参与联络马腾、韩遂，事泄后被斩。 }
-  - { key: 贾诩, type: Person, summary: 李傕、郭汜谋士，屡次献策，又建议设宴诛杀樊稠。 }
-  - { key: 马超, type: Person, summary: 马腾之子，字孟起，十七岁即英勇无敌，初阵便斩王方、擒李蒙。 }
-  - { key: 李别, type: Person, summary: 李傕之侄，向李傕告发樊稠放走韩遂。 }
-  - { key: 曹操, type: Person, summary: 受封镇东将军，招降青州黄巾、广收文武，后为父报仇进兵徐州。 }
-  - { key: 鲍信, type: Person, summary: 济北相，与曹操同讨青州黄巾，在寿阳战殁。 }
-  - { key: 荀彧, type: Person, summary: 颍川颍阴人，字文若，荀昆之子，先事袁绍，后投曹操任行军司马。 }
-  - { key: 荀昆, type: Person, summary: 荀彧之父。 }
-  - { key: 荀攸, type: Person, summary: 荀彧之侄，字公达，随叔投曹操，任行军教授。 }
-  - { key: 程昱, type: Person, summary: 东郡东阿人，字仲德，经荀彧推荐后投奔曹操。 }
-  - { key: 郭嘉, type: Person, summary: 字奉孝，经程昱推荐，受曹操征聘共论天下事。 }
-  - { key: 刘晔, type: Person, summary: 淮南成德人，字子阳，受曹操征聘并推荐满宠、吕虔。 }
-  - { key: 满宠, type: Person, summary: 山阳昌邑人，字伯宁，受曹操聘为军中从事。 }
-  - { key: 吕虔, type: Person, summary: 武城人，字子恪，受曹操聘为军中从事。 }
-  - { key: 毛玠, type: Person, summary: 陈留平邱人，字孝先，经满宠、吕虔推荐，受曹操聘为从事。 }
-  - { key: 于禁, type: Person, summary: 泰山钜平人，字文则，率众投奔曹操，任典军司马。 }
-  - { key: 典韦, type: Person, summary: 陈留人，勇力过人，使八十斤铁戟，受曹操任命为帐前都尉。 }
-  - { key: 夏侯惇, type: Person, summary: 曹操部将，推荐典韦，并随军进兵徐州。 }
-  - { key: 应劭, type: Person, summary: 泰山太守，奉命迎接曹嵩，曹嵩遇害后逃往袁绍处。 }
-  - { key: 曹嵩, type: Person, summary: 曹操之父，避难琅琊，应召往兖州途中被张闿杀害。 }
-  - { key: 曹德, type: Person, summary: 曹嵩之弟，随兄往兖州途中被张闿所杀。 }
-  - { key: 陶谦, type: Person, summary: 徐州太守，字恭祖，本欲结交曹操，因其派遣的张闿杀曹嵩而招致兵祸。 }
-  - { key: 张闿, type: Person, summary: 陶谦部都尉，本黄巾余党，护送曹嵩时谋财杀其全家，逃奔淮南。 }
-  - { key: 边让, type: Person, summary: 九江太守，与陶谦交厚，引兵救徐州时被夏侯惇截杀。 }
-  - { key: 陈宫, type: Person, summary: 东郡从事，劝曹操勿屠徐州百姓未果，遂投奔张邈。 }
-  - { key: 曹豹, type: Person, summary: 陶谦部将，愿助陶谦抵御曹操，曾与夏侯惇交战。 }
-  - { key: 张邈, type: Person, summary: 陈留太守，收容纳陈宫。 }
-  - { key: 袁绍, type: Person, summary: 荀彧旧主，应劭在曹嵩遇害后投奔于他。 }
-  - { key: 黄巾军, type: Organization, summary: 青州黄巾再起，聚众数十万，后被曹操招降。 }
-  - { key: 青州兵, type: Organization, summary: 曹操从青州黄巾降兵中挑选精锐组成的军队。 }
-  - { key: 长安, type: Place, summary: 汉献帝所在之都城，李傕、郭汜在此掌权。 }
-  - { key: 弘农, type: Place, summary: 张济领兵屯驻之地。 }
-  - { key: 郿坞, type: Place, summary: 李傕迁葬董卓尸骨之地。 }
-  - { key: 洛阳, type: Place, summary: 朱儁奉召入朝受封之地。 }
-  - { key: 陈仓, type: Place, summary: 樊稠追赶韩遂时放其离去之地。 }
-  - { key: 青州, type: Place, summary: 黄巾军再次聚集起事之地。 }
-  - { key: 寿阳, type: Place, summary: 曹操、鲍信与青州黄巾交战之地。 }
-  - { key: 济北, type: Place, summary: 曹操追击败退黄巾军、收降兵之处。 }
-  - { key: 兖州, type: Place, summary: 曹操招贤纳士、集聚文武之地。 }
-  - { key: 颍阴, type: Place, summary: 荀彧的籍贯。 }
-  - { key: 东阿, type: Place, summary: 程昱的籍贯。 }
-  - { key: 淮南, type: Place, summary: 张闿杀害曹嵩后逃往之地。 }
-  - { key: 成德, type: Place, summary: 刘晔的籍贯。 }
-  - { key: 昌邑, type: Place, summary: 满宠的籍贯。 }
-  - { key: 武城, type: Place, summary: 吕虔的籍贯。 }
-  - { key: 陈留, type: Place, summary: 典韦、毛玠籍贯所在，陈宫后来投奔张邈之处。 }
-  - { key: 平邱, type: Place, summary: 毛玠的籍贯。 }
-  - { key: 钜平, type: Place, summary: 于禁的籍贯。 }
-  - { key: 徐州, type: Place, summary: 陶谦所守之地，遭曹操为父报仇进兵。 }
+  - { key: 李傕, type: Person }
+  - { key: 郭汜, type: Person }
+  - { key: 刘协, type: Person }
+  - { key: 张济, type: Person }
+  - { key: 樊稠, type: Person }
+  - { key: 董卓, type: Person }
+  - { key: 李蒙, type: Person }
+  - { key: 王方, type: Person }
+  - { key: 朱儁, type: Person }
+  - { key: 马腾, type: Person }
+  - { key: 韩遂, type: Person }
+  - { key: 马宇, type: Person, summary: 侍中，马腾内应。 }
+  - { key: 种邵, type: Person, summary: 谏议大夫，马腾内应。 }
+  - { key: 刘范, type: Person, summary: 左中郎将，马腾内应。 }
+  - { key: 马超, type: Person, names: [ 孟起, 马孟起 ], summary: 马腾之子，年十七，英勇无敌。 }
+  - { key: 李别, type: Person, summary: 李傕之侄。 }
+  - { key: 贾诩, type: Person }
+  - { key: 荀彧, type: Person, names: [ 文若, 荀文若 ], summary: 颍川颍阴人，荀昆之子，弃袁绍投曹操，曹操以为行军司马。 }
+  - { key: 荀攸, type: Person, names: [ 公达, 荀公达 ], summary: 荀彧之侄，海内名士，曹操以为行军教授。 }
+  - { key: 程昱, type: Person, names: [ 仲德, 程仲德 ], summary: 东郡东阿人，兖州贤士。 }
+  - { key: 郭嘉, type: Person, names: [ 奉孝, 郭奉孝 ], summary: 荀彧同乡，贤士。 }
+  - { key: 刘晔, type: Person, names: [ 子阳, 刘子阳 ], summary: 光武嫡派子孙，淮南成德人。 }
+  - { key: 满宠, type: Person, names: [ 伯宁, 满伯宁 ], summary: 山阳昌邑人。 }
+  - { key: 吕虔, type: Person, names: [ 子恪, 吕子恪 ], summary: 武城人。 }
+  - { key: 毛玠, type: Person, names: [ 孝先, 毛孝先 ], summary: 陈留平邱人。 }
+  - { key: 于禁, type: Person, names: [ 文则, 于文则 ], summary: 泰山钜平人，弓马熟娴，投曹操为典军司马。 }
+  - { key: 典韦, type: Person, summary: 陈留人，勇力过人，善使两枝八十斤铁戟。 }
+  - { key: 应劭, type: Person, summary: 泰山太守，曹操遣其往琅琊迎曹嵩。 }
+  - { key: 曹嵩, type: Person }
+  - { key: 曹德, type: Person, summary: 曹嵩之弟。 }
+  - { key: 张闿, type: Person, summary: 陶谦部都尉，本黄巾余党，杀曹嵩全家。 }
+  - { key: 陶谦, type: Person, names: [ 恭祖 ], summary: 徐州太守，温厚纯笃。 }
+  - { key: 边让, type: Person, summary: 九江太守，与陶谦交厚。 }
+  - { key: 曹豹, type: Person, summary: 陶谦部将。 }
+  - { key: 陈宫, type: Person }
+  - { key: 张邈, type: Person }
+  - { key: 夏侯惇, type: Person }
+  - { key: 长安, type: Place }
+  - { key: 郿坞, type: Place }
+  - { key: 弘农, type: Place, summary: 郡，张济屯兵于此。 }
+  - { key: 盩厔山, type: Place, summary: 长安西二百里，其路险峻。 }
+  - { key: 陈仓, type: Place }
+  - { key: 寿阳, type: Place }
+  - { key: 济北, type: Place }
+  - { key: 兖州, type: Place }
+  - { key: 琅琊郡, type: Place }
+  - { key: 徐州, type: Place }
+  - { key: 鄄城, type: Place }
+  - { key: 范县, type: Place }
+  - { key: 东阿, type: Place }
+  - { key: 淮南, type: Place }
+  - { key: 青州兵, type: Organization, summary: 曹操择降卒精锐所号之兵。 }
 claims:
-  - { subject: 马超, prop: parent, ref: 马腾, quote: 原来那将即马腾之子马超 }
-  - { subject: 马超, prop: courtesyName, value: 孟起, quote: 字孟起，年方十七岁 }
-  - { subject: 荀彧, prop: courtesyName, value: 文若, quote: 姓荀，名彧，字文若 }
-  - { subject: 荀彧, prop: nativePlace, ref: 颍阴, quote: 乃颖川颖阴人 }
-  - { subject: 荀彧, prop: parent, ref: 荀昆, quote: 荀昆之子也 }
-  - { subject: 荀攸, prop: courtesyName, value: 公达, quote: 其侄荀攸，字公达 }
-  - { subject: 程昱, prop: courtesyName, value: 仲德, quote: 姓程，名昱，字仲德 }
-  - { subject: 程昱, prop: nativePlace, ref: 东阿, quote: 乃东郡东阿人 }
-  - { subject: 郭嘉, prop: courtesyName, value: 奉孝, quote: 姓郭，名嘉，字奉孝 }
-  - { subject: 刘晔, prop: courtesyName, value: 子阳, quote: 姓刘，名晔，字子阳 }
-  - { subject: 刘晔, prop: nativePlace, ref: 成德, quote: 淮南成德人 }
-  - { subject: 满宠, prop: courtesyName, value: 伯宁, quote: 姓满，名宠，字伯宁 }
-  - { subject: 满宠, prop: nativePlace, ref: 昌邑, quote: 一个是山阳昌邑人 }
-  - { subject: 吕虔, prop: courtesyName, value: 子恪, quote: 姓吕，名虔，字子恪 }
-  - { subject: 吕虔, prop: nativePlace, ref: 武城, quote: 一个是武城人 }
-  - { subject: 毛玠, prop: courtesyName, value: 孝先, quote: 姓毛，名玠，字孝先 }
-  - { subject: 毛玠, prop: nativePlace, ref: 平邱, quote: 乃陈留平邱人 }
-  - { subject: 于禁, prop: courtesyName, value: 文则, quote: 姓于，名禁，字文则 }
-  - { subject: 于禁, prop: nativePlace, ref: 钜平, quote: 乃泰山钜平人 }
-  - { subject: 典韦, prop: nativePlace, ref: 陈留, quote: 此乃陈留人 }
-  - { subject: 陶谦, prop: courtesyName, value: 恭祖, quote: 陶谦，字恭祖 }
-  - { subject: 曹嵩, prop: sibling, ref: 曹德, quote: 便与弟曹德 }
+  - { subject: 马超, prop: parent, ref: 马腾, quote: 那将即马腾之子马超 }
+  - { subject: 马超, prop: courtesyName, value: 孟起, quote: 字孟起 }
+  - { subject: 荀彧, prop: occupation, value: 行军司马, quote: 遂以为行军司马 }
+  - { subject: 荀彧, prop: courtesyName, value: 文若, quote: 字文若 }
+  - { subject: 荀攸, prop: occupation, value: 行军教授, quote: 操以为行军教授 }
+  - { subject: 荀攸, prop: courtesyName, value: 公达, quote: 字公达 }
+  - { subject: 程昱, prop: courtesyName, value: 仲德, quote: 字仲德 }
+  - { subject: 郭嘉, prop: courtesyName, value: 奉孝, quote: 字奉孝 }
+  - { subject: 刘晔, prop: courtesyName, value: 子阳, quote: 字子阳 }
+  - { subject: 满宠, prop: courtesyName, value: 伯宁, quote: 字伯宁 }
+  - { subject: 吕虔, prop: courtesyName, value: 子恪, quote: 字子恪 }
+  - { subject: 毛玠, prop: courtesyName, value: 孝先, quote: 字孝先 }
+  - { subject: 于禁, prop: occupation, value: 典军司马, quote: 命为典军司马 }
+  - { subject: 于禁, prop: courtesyName, value: 文则, quote: 字文则 }
+  - { subject: 典韦, prop: occupation, value: 帐前都尉, quote: 遂命为帐前都尉 }
+  - { subject: 陶谦, prop: courtesyName, value: 恭祖, quote: 字恭祖 }
 events:
   - id: e1
-    type: appointment
-    title: 李傕等受封，共掌朝政
-    participants: [ 李傕, 郭汜, 樊稠, 张济, 李蒙, 王方, 汉献帝 ]
+    type: event
+    title: 李傕郭汜奉帝求封爵
+    participants: [ 刘协, 李傕, 郭汜, 张济, 樊稠 ]
     place: 长安
     effects:
-      - { subject: 李傕, prop: office, value: 车骑将军池阳侯，领司隶校尉，假节钺 }
-      - { subject: 郭汜, prop: office, value: 后将军，假节钺 }
-      - { subject: 樊稠, prop: office, value: 右将军万年侯 }
-      - { subject: 张济, prop: office, value: 骠骑将军平阳侯 }
+      - { subject: 李傕, prop: occupation, value: 车骑将军池阳侯，领司隶校尉 }
+      - { subject: 郭汜, prop: occupation, value: 后将军，同秉朝政 }
+      - { subject: 樊稠, prop: occupation, value: 右将军万年侯 }
+      - { subject: 张济, prop: occupation, value: 骠骑将军平阳侯 }
       - { subject: 张济, prop: location, ref: 弘农 }
-      - { subject: 李蒙, prop: office, value: 校尉 }
-      - { subject: 王方, prop: office, value: 校尉 }
-    quote: 帝只得从之，封李傕为车骑将军池阳侯
+    quote: 封李傕为车骑将军池阳侯
   - id: e2
-    type: event
-    title: 李傕迁葬董卓，雷火三次毁葬
-    participants: [ { who: 董卓, role: deceased }, 李傕 ]
+    type: death
+    title: 三次改葬董卓，雷火灭尸
+    participants: [ { who: 董卓, role: deceased }, { who: 李傕, role: buried } ]
     place: 郿坞
-    quote: 三次改葬，皆不能葬
+    quote: 零皮碎骨，悉为雷火消灭
   - id: e3
-    type: appointment
-    title: 朱儁入朝受封太仆
-    participants: [ 朱儁, 汉献帝, 李傕, 郭汜 ]
-    place: 洛阳
+    type: event
+    title: 宣朱儁入朝封太仆
+    participants: [ 李傕, 郭汜, 朱儁 ]
+    place: 长安
     effects:
-      - { subject: 朱儁, prop: office, value: 太仆 }
-      - { subject: 朱儁, prop: location, ref: 洛阳 }
+      - { subject: 朱儁, prop: occupation, value: 太仆 }
+      - { subject: 朱儁, prop: location, ref: 长安 }
     quote: 特宣朱隽入朝，封为太仆
   - id: e4
-    type: campaign
+    type: event
     title: 马腾韩遂奉密诏起兵讨贼
-    participants: [ 马腾, 韩遂, 马宇, 种邵, 刘范, 汉献帝 ]
-    place: 长安
+    participants: [ 马腾, 韩遂, 马宇, 种邵, 刘范, 刘协 ]
     effects:
-      - { subject: 马腾, prop: office, value: 征西将军 }
-      - { subject: 韩遂, prop: office, value: 镇西将军 }
+      - { subject: 马腾, prop: occupation, value: 征西将军 }
+      - { subject: 韩遂, prop: occupation, value: 镇西将军 }
     quote: 封马腾为征西将军、韩遂为镇西将军
   - id: e5
     type: battle
-    title: 马超斩王方、擒李蒙，西凉军大捷
-    participants: [ 马超, 马腾, 韩遂, 王方, 李蒙 ]
-    place: 长安
+    title: 李蒙王方迎战西凉兵败亡
+    participants: [ 马超, 李蒙, 王方, 马腾, 韩遂 ]
+    place: 盩厔山
     effects:
       - { subject: 王方, prop: alive, value: false }
       - { subject: 李蒙, prop: alive, value: false }
     quote: 早被马超一枪刺于马下
   - id: e6
-    type: event
-    title: 内应事发，三家被斩，马腾韩遂退军
-    participants: [ 马宇, 种邵, 刘范, 李傕, 郭汜, 马腾, 韩遂 ]
-    place: 长安
+    type: battle
+    title: 西凉军粮尽退败，马超杀退张济
+    participants: [ 马腾, 韩遂, 马超, 张济, 樊稠, 李傕, 郭汜 ]
     effects:
       - { subject: 马宇, prop: alive, value: false }
-      - { subject: 种邵, prop: alive, value: false }
       - { subject: 刘范, prop: alive, value: false }
+      - { subject: 种邵, prop: alive, value: false }
     quote: 尽收三家少良贱斩于市
   - id: e7
-    type: battle
-    title: 张济樊稠追击西凉军，樊稠放走韩遂
-    participants: [ 张济, 樊稠, 马超, 马腾, 韩遂 ]
-    place: 陈仓
-    quote: 樊稠听罢，拨转马头，收兵回寨
-  - id: e8
-    type: murder
-    title: 李傕设宴斩樊稠，张济接管其军
-    participants: [ 李傕, 贾诩, 李别, 樊稠, 张济 ]
-    place: 长安
+    type: death
+    title: 李傕席间斩樊稠
+    participants: [ 李傕, 樊稠, 张济, 贾诩 ]
+    quote: 早把樊稠斩首于案下
     effects:
       - { subject: 樊稠, prop: alive, value: false }
-      - { subject: 张济, prop: location, ref: 弘农 }
-    quote: 早把樊稠斩首于案下
+  - id: e8
+    type: event
+    title: 朱儁举曹操讨青州黄巾
+    participants: [ 朱儁, 李傕, 郭汜, 曹操 ]
+    place: 长安
+    quote: 要破山东群贼，非曹孟德不可
   - id: e9
-    type: uprising
-    title: 青州黄巾再起
-    participants: [ 黄巾军 ]
-    place: 青州
-    quote: 不想青州黄巾又起，聚众数十万
-  - id: e10
     type: battle
-    title: 曹操鲍信破黄巾，鲍信战殁，曹操收编青州兵
-    participants: [ 曹操, 鲍信, 黄巾军, { who: 青州兵, role: 收编 } ]
+    title: 曹操破青州黄巾于寿阳，收编青州兵
+    participants: [ 曹操, 鲍信 ]
     place: 寿阳
     effects:
       - { subject: 鲍信, prop: alive, value: false }
-      - { subject: 曹操, prop: office, value: 镇东将军 }
+      - { subject: 曹操, prop: occupation, value: 镇东将军 }
       - { subject: 曹操, prop: location, ref: 兖州 }
     quote: 招安到降兵三十馀万、男女百馀万口
+  - id: e10
+    type: event
+    title: 荀彧程昱等贤士武将投曹操
+    participants: [ 曹操, 荀彧, 荀攸, 程昱, 郭嘉, 刘晔, 满宠, 吕虔, 毛玠, 于禁 ]
+    place: 兖州
+    quote: 遂以为行军司马
   - id: e11
-    type: recruit
-    title: 荀彧荀攸弃袁绍投曹操
-    participants: [ 荀彧, 荀攸, 曹操, { who: 袁绍, role: 旧主 } ]
+    type: event
+    title: 典韦演武举旗，操命为帐前都尉
+    participants: [ 典韦, 曹操, 夏侯惇 ]
     place: 兖州
-    effects:
-      - { subject: 荀彧, prop: allegiance, op: end }
-      - { subject: 荀彧, prop: allegiance, ref: 曹操 }
-      - { subject: 荀彧, prop: office, value: 行军司马 }
-      - { subject: 荀彧, prop: location, ref: 兖州 }
-      - { subject: 荀攸, prop: allegiance, ref: 曹操 }
-      - { subject: 荀攸, prop: office, value: 行军教授 }
-      - { subject: 荀攸, prop: location, ref: 兖州 }
-    quote: 旧事袁绍，今弃绍投操
+    quote: 此古之恶来也
   - id: e12
-    type: recruit
-    title: 曹操招纳程昱郭嘉等文武
-    participants: [ 曹操, 荀彧, 程昱, 郭嘉, 刘晔, 满宠, 吕虔, 毛玠, 于禁 ]
-    place: 兖州
-    effects:
-      - { subject: 程昱, prop: allegiance, ref: 曹操 }
-      - { subject: 程昱, prop: location, ref: 兖州 }
-      - { subject: 郭嘉, prop: allegiance, ref: 曹操 }
-      - { subject: 郭嘉, prop: location, ref: 兖州 }
-      - { subject: 刘晔, prop: allegiance, ref: 曹操 }
-      - { subject: 刘晔, prop: location, ref: 兖州 }
-      - { subject: 满宠, prop: allegiance, ref: 曹操 }
-      - { subject: 满宠, prop: office, value: 军中从事 }
-      - { subject: 满宠, prop: location, ref: 兖州 }
-      - { subject: 吕虔, prop: allegiance, ref: 曹操 }
-      - { subject: 吕虔, prop: office, value: 军中从事 }
-      - { subject: 吕虔, prop: location, ref: 兖州 }
-      - { subject: 毛玠, prop: allegiance, ref: 曹操 }
-      - { subject: 毛玠, prop: office, value: 从事 }
-      - { subject: 毛玠, prop: location, ref: 兖州 }
-      - { subject: 于禁, prop: allegiance, ref: 曹操 }
-      - { subject: 于禁, prop: office, value: 典军司马 }
-      - { subject: 于禁, prop: location, ref: 兖州 }
-    quote: 自是曹操部下文有谋臣，武有猛将
-  - id: e13
-    type: recruit
-    title: 夏侯惇荐典韦，典韦归曹操
-    participants: [ 典韦, 夏侯惇, 曹操 ]
-    place: 兖州
-    effects:
-      - { subject: 典韦, prop: allegiance, ref: 曹操 }
-      - { subject: 典韦, prop: office, value: 帐前都尉 }
-      - { subject: 典韦, prop: location, ref: 兖州 }
-      - { subject: 典韦, prop: weapon, value: 铁戟 }
-    quote: 遂命为帐前都尉
-  - id: e14
-    type: murder
-    title: 张闿杀曹嵩全家，携财逃往淮南
-    participants: [ 张闿, 曹嵩, 曹德, 陶谦, 应劭 ]
+    type: event
+    title: 陶谦厚待曹嵩，遣张闿护送
+    participants: [ 陶谦, 曹嵩, 张闿, 应劭 ]
     place: 徐州
+    quote: 特差都尉张闿，将部兵五百护送
+  - id: e13
+    type: death
+    title: 张闿古寺杀曹嵩全家
+    participants: [ 张闿, 曹嵩, 曹德, 应劭 ]
     effects:
       - { subject: 曹嵩, prop: alive, value: false }
       - { subject: 曹德, prop: alive, value: false }
-      - { subject: 应劭, prop: allegiance, ref: 袁绍 }
       - { subject: 张闿, prop: location, ref: 淮南 }
+      - { subject: 应劭, prop: location, ref: 冀州 }
     quote: 张闿杀尽曹嵩全家
-  - id: e15
-    type: campaign
-    title: 曹操为父报仇，起兵进兵徐州
-    participants: [ 曹操, 荀彧, 程昱, 夏侯惇, 于禁, 典韦, 陶谦 ]
-    place: 徐州
+  - id: e14
+    type: event
+    title: 曹操起兵伐徐州誓雪父仇
+    participants: [ 曹操, 荀彧, 程昱, 夏侯惇, 于禁, 典韦 ]
+    place: 兖州
     effects:
       - { subject: 曹操, prop: location, ref: 徐州 }
-    quote: 其馀尽杀奔徐州来
-  - id: e16
-    type: attack
-    title: 边让救徐州，被夏侯惇截杀
-    participants: [ 边让, 夏侯惇, 曹操 ]
-    place: 徐州
+    quote: 洗荡徐州，方雪吾恨
+  - id: e15
+    type: death
+    title: 夏侯惇截杀边让
+    participants: [ 夏侯惇, 边让 ]
+    quote: 使夏侯惇于路截杀之
     effects:
       - { subject: 边让, prop: alive, value: false }
-    quote: 使夏侯惇于路截杀之
-  - id: e17
-    type: speech
-    title: 陈宫劝曹操不果，投奔张邈
+  - id: e16
+    type: event
+    title: 陈宫谏曹操不听，投张邈
     participants: [ 陈宫, 曹操, 张邈 ]
-    place: 徐州
-    effects:
-      - { subject: 陈宫, prop: allegiance, op: end }
-      - { subject: 陈宫, prop: allegiance, ref: 张邈 }
-      - { subject: 陈宫, prop: location, ref: 陈留 }
     quote: 遂驰马投陈留太守张邈去了
-  - id: e18
+    effects:
+      - { subject: 陈宫, prop: location, ref: 陈留 }
+  - id: e17
     type: battle
-    title: 曹操进逼徐州，夏侯惇与曹豹交战
+    title: 曹操攻徐州，曹豹敌夏侯惇，狂风罢兵
     participants: [ 曹操, 陶谦, 夏侯惇, 曹豹 ]
     place: 徐州
-    quote: 两马相交，忽然狂风大作
+    quote: 忽然狂风大作，飞沙走石

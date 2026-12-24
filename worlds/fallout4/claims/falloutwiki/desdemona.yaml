@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4748689"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Desdemona
     id: desdemona
@@ -20,17 +20,10 @@ entities:
     summary: Desdemona, also known by her nickname Dez, is the leader of the secretive underground movement known as the Railroad in the Commonwealth in 2287. Believing synths to be sentient beings who deserve freedom and respect, the Railroad's mission is to help them flee the Institute, as well as protect them from the Brotherhood of Steel.
     payload:
       falloutwiki:
-        quests: Road to Freedom; Tradecraft; The Molecular Level; Boston After Dark; Memory Interrupted; Operation Ticonderoga; Underground Undercover; The Battle of Bunker Hill; Precipice of War; Rockets' Red Glare; The Nuclear Option; Burning Cover; Tactical Thinking; End of the Line; To the Mattresses
+        label: FO4
         hair color: Red
         hairstyle: Evening out
         eye color: Hazel
-        special: →0
-        modspecial: →0
-        level: 8→94
-        aggression: Aggressive
-        confidence: Brave
-        assistance: Helps Friends and Allies
-        class: raiderClass
         categories:
           - Fallout 4 human characters
           - Fallout 4 Railroad characters
@@ -40,7 +33,7 @@ entities:
         infobox: character
 claims:
   - subject: Desdemona
-    prop: race
+    prop: description
     value: Human
     quote: "[[Human]]"
   - subject: Desdemona
@@ -57,7 +50,7 @@ claims:
     value: Leader
     quote: Leader
   - subject: Desdemona
-    prop: foundAt
+    prop: location
     ref: Railroad HQ
     soft: true
     quote: "[[Railroad HQ]]"

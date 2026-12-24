@@ -9,30 +9,109 @@ source:
   license: CC BY-SA 3.0
   revision: "4741705"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    fields:
+      location.subtitle:
+        kind: names
 entities:
   - key: Goodneighbor
     id: goodneighbor
     type: Place
+    names:
+      - Scollay Square
     summary: Goodneighbor, known as Scollay Square before the Great War, is a major settlement in the Financial District of Boston. In 2287, it is led by a mayor, John Hancock, and inhabited by ghouls, criminals, and other people who do not fit in elsewhere in the Commonwealth.
     payload:
       falloutwiki:
-        subtitle: Scollay Square
-        type: Goodneighbor
-        sections: The Dig
-        buildings: Bobbi's place; Daisy's Discounts; Hotel Rexford; Kill or Be Killed; Memory Den; Old State House; The Third Rail; Warehouses; Neon Flats
-        crafting: Armor workbench; Chemistry station; Cooking station; Power armor station; Weapons workbench
-        robots: KL-E-0; Whitechapel Charlie; Drinkin' Buddy (optional)
-        quests: Building a Better Crop; Dangerous Minds; Emergent Behavior; Emogene Takes a Lover; Long Road Ahead; Memory Interrupted; Public Knowledge; The Big Dig; The Marowski Heist; The Memory Den; The Silver Shroud; Trouble Brewin'; Art Appreciation; Familiar Faces; Hazardous Material; MacCready for Action...
         categories:
           - Goodneighbor
         infobox: location
 claims:
   - subject: Goodneighbor
+    prop: placeType
+    value: Goodneighbor
+    quote: Goodneighbor
+  - subject: Goodneighbor
     prop: containedIn
     ref: Financial District
     soft: true
     quote: "[[Financial District]]"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: The Dig
+    soft: true
+    quote: "[[The Dig]]"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: Bobbi's place
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: Daisy's Discounts
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: Hotel Rexford
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: Kill or Be Killed
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: Memory Den
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: Old State House
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: The Third Rail
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: Warehouse (Goodneighbor)
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: hasPart
+    ref: Neon Flats
+    soft: true
+    quote: "[[Bobbi's place]]<br />[[Daisy's Discounts]]<br />[[Hotel Rexford]]<br />[[Kill or Be Killed]]<br />[[Memory Den]]<br />"
+  - subject: Goodneighbor
+    prop: craftingStation
+    ref: Armor workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Goodneighbor
+    prop: craftingStation
+    ref: Chemistry station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Goodneighbor
+    prop: craftingStation
+    ref: Cooking station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Goodneighbor
+    prop: craftingStation
+    ref: Power armor station (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
+  - subject: Goodneighbor
+    prop: craftingStation
+    ref: Weapons workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Chemistry station (Fallout 4)|Chemistry station]]<br />[[Cooking "
   - subject: Goodneighbor
     prop: leader
     ref: Vic (Fallout 4)
@@ -45,27 +124,27 @@ claims:
     soft: true
     quote: "[[Vic (Fallout 4)|Vic]] {{Icon|dead}}<br />[[John Hancock]]"
   - subject: Goodneighbor
-    prop: resident
+    prop: occupation
     ref: Daisy (Fallout 4)
     soft: true
     quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
   - subject: Goodneighbor
-    prop: resident
+    prop: occupation
     ref: Fred Allen
     soft: true
     quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
   - subject: Goodneighbor
-    prop: resident
+    prop: occupation
     ref: KL-E-0
     soft: true
     quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
   - subject: Goodneighbor
-    prop: resident
+    prop: occupation
     ref: Rufus Rubins
     soft: true
     quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
   - subject: Goodneighbor
-    prop: resident
+    prop: occupation
     ref: Whitechapel Charlie
     soft: true
     quote: "[[Daisy (Fallout 4)|Daisy]]<br />[[Fred Allen]]<br />[[KL-E-0]]<br />[[Rufus Rubins]]<br />[[Whitechapel Charlie]]"
@@ -94,3 +173,131 @@ claims:
     ref: Sinjin's gang
     soft: true
     quote: "[[Neighborhood Watch]]<br />[[Triggermen]]<br />[[Gunners]]<br/>[[Bobbi No-Nose|Bobbi's crew]]<br/>[[Sinjin's gang]]"
+  - subject: Goodneighbor
+    prop: robot
+    ref: Drinkin' Buddy
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: KL-E-0<br />Whitechapel Charlie<br />[[Drinkin' Buddy]] (optional)
+  - subject: Goodneighbor
+    prop: quest
+    ref: Building a Better Crop
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Dangerous Minds
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Emergent Behavior
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Emogene Takes a Lover
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Long Road Ahead
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Memory Interrupted
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Public Knowledge
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: The Big Dig
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: The Marowski Heist
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: The Memory Den (quest)
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: The Silver Shroud
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Trouble Brewin'
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Art Appreciation
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Familiar Faces
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Hazardous Material
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Robert MacCready
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Recruiting Hancock
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: The Cleaner
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: quest
+    ref: Neon Winter
+    soft: true
+    quote: "[[Building a Better Crop]]<br />[[Dangerous Minds]]<br />[[Emergent Behavior]]<br />[[Emogene Takes a Lover]]<br />[[Lon"
+  - subject: Goodneighbor
+    prop: terminal
+    ref: Bobbi's place terminal entries
+    soft: true
+    quote: "[[Bobbi's place terminal entries]]<br />[[Hotel Rexford terminal entries]]<br />[[Kill or Be Killed terminal entries]]<b"
+  - subject: Goodneighbor
+    prop: terminal
+    ref: Hotel Rexford terminal entries
+    soft: true
+    quote: "[[Bobbi's place terminal entries]]<br />[[Hotel Rexford terminal entries]]<br />[[Kill or Be Killed terminal entries]]<b"
+  - subject: Goodneighbor
+    prop: terminal
+    ref: Kill or Be Killed terminal entries
+    soft: true
+    quote: "[[Bobbi's place terminal entries]]<br />[[Hotel Rexford terminal entries]]<br />[[Kill or Be Killed terminal entries]]<b"
+  - subject: Goodneighbor
+    prop: terminal
+    ref: Memory Den terminal entries
+    soft: true
+    quote: "[[Bobbi's place terminal entries]]<br />[[Hotel Rexford terminal entries]]<br />[[Kill or Be Killed terminal entries]]<b"
+  - subject: Goodneighbor
+    prop: terminal
+    ref: Old State House terminal entries
+    soft: true
+    quote: "[[Bobbi's place terminal entries]]<br />[[Hotel Rexford terminal entries]]<br />[[Kill or Be Killed terminal entries]]<b"

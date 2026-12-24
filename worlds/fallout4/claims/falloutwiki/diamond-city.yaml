@@ -9,7 +9,7 @@ source:
   license: CC BY-SA 3.0
   revision: "4758135"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
 entities:
   - key: Diamond City
     id: diamond-city
@@ -19,29 +19,34 @@ entities:
     summary: Diamond City, also referred to as the "Great Green Jewel," is a fortified post-War settlement in the Fens neighborhood of Boston in the Commonwealth, built within the structure of Fenway Park, a pre-War baseball stadium.
     payload:
       falloutwiki:
-        type: diamond city
-        buildings: See all
-        crafting: Armor workbench (outside, east)
-        creatures: Brahmin; House cats
-        robots: Eyebots; Mister Handy; Protectrons; Takahashi
-        quests: "Quests: Confidence Man; Diamond City Blues; Getting a Clue; In Sheep's Clothing; Jewel of the Commonwealth; Out in Left Field; Painting the Town; Powering Up; Story of the Century; The Big Dig; The Devil's Due; The Disappearing Act; The Gilded Grasshopper; The Marowski Heist; Unlikely Valentine; ..."
         population: 700-900 (as of 2086)
         categories:
           - Diamond City
         infobox: location
 claims:
   - subject: Diamond City
+    prop: placeType
+    value: diamond city
+    quote: diamond city
+  - subject: Diamond City
     prop: containedIn
     ref: The Fens
     soft: true
     quote: "[[The Fens]]"
   - subject: Diamond City
-    prop: resident
+    prop: craftingStation
+    ref: Armor workbench (Fallout 4)
+    soft: true
+    qualifiers:
+      note: outside, east
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]] (outside, east)"
+  - subject: Diamond City
+    prop: occupation
     ref: Crocker
     soft: true
     quote: "[[Crocker|Doc Crocker]]<br />[[Sun|Doctor Sun]]"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Sun
     soft: true
     quote: "[[Crocker|Doc Crocker]]<br />[[Sun|Doctor Sun]]"
@@ -61,72 +66,72 @@ claims:
     to: "2288"
     quote: "[[Henry Roberts]] (formerly)<br />[[McDonough|Mayor McDonough]] (2282-2288)<br />City council"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Arturo Rodriguez
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Becky Fallon
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Moe Cronin
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Myrna
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Percy (Fallout 4)
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Polly (Fallout 4)
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Scarlett (Fallout 4)
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Sheng Kawolski
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Solomon
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Takahashi
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Vadim Bobrov
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Wellingham
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Henry Cooke
     soft: true
     quote: "[[Arturo Rodriguez]]<br />[[Becky Fallon]]<br />[[Moe Cronin]]<br />[[Myrna]]<br />[[Percy (Fallout 4)|Percy]]<br />[[Po"
   - subject: Diamond City
-    prop: resident
+    prop: occupation
     ref: Paul Pembroke
     soft: true
     qualifiers:
@@ -188,3 +193,158 @@ claims:
       note: optional
     rank: deprecated
     quote: "[[Diamond City security]]<br />''[[Publick Occurrences]]''<br />[[Valentine Detective Agency]]<br/>[[Triggermen]] (optio"
+  - subject: Diamond City
+    prop: creature
+    ref: Brahmin (Fallout 4)
+    soft: true
+    quote: "[[Brahmin (Fallout 4)|Brahmin]]<br />[[House cat]]s"
+  - subject: Diamond City
+    prop: creature
+    ref: House cat
+    soft: true
+    quote: "[[Brahmin (Fallout 4)|Brahmin]]<br />[[House cat]]s"
+  - subject: Diamond City
+    prop: robot
+    ref: Eyebot (Fallout 4)
+    soft: true
+    quote: "[[Eyebot (Fallout 4)|Eyebots]]<br />[[Mister Handy (Fallout 4)|Mister Handy]]<br />[[Protectron (Fallout 4)|Protectrons]"
+  - subject: Diamond City
+    prop: robot
+    ref: Mister Handy (Fallout 4)
+    soft: true
+    quote: "[[Eyebot (Fallout 4)|Eyebots]]<br />[[Mister Handy (Fallout 4)|Mister Handy]]<br />[[Protectron (Fallout 4)|Protectrons]"
+  - subject: Diamond City
+    prop: robot
+    ref: Protectron (Fallout 4)
+    soft: true
+    quote: "[[Eyebot (Fallout 4)|Eyebots]]<br />[[Mister Handy (Fallout 4)|Mister Handy]]<br />[[Protectron (Fallout 4)|Protectrons]"
+  - subject: Diamond City
+    prop: robot
+    ref: Takahashi
+    soft: true
+    quote: "[[Eyebot (Fallout 4)|Eyebots]]<br />[[Mister Handy (Fallout 4)|Mister Handy]]<br />[[Protectron (Fallout 4)|Protectrons]"
+  - subject: Diamond City
+    prop: quest
+    ref: Confidence Man
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Diamond City Blues
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Getting a Clue
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: In Sheep's Clothing
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Jewel of the Commonwealth
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Out in Left Field
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Painting the Town
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Powering Up
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Story of the Century
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: The Big Dig
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: The Devil's Due
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: The Disappearing Act
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: The Gilded Grasshopper
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: The Marowski Heist
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Unlikely Valentine
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Botany Class
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Brother Against Brother
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Detective Case Files (Fallout 4)
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Diamond City's Most Wanted
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Fly Fishing
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Home Plate (quest)
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Nuka Cola Needs
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Pool Cleaning
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: quest
+    ref: Wedding Day
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">Quests:<div class="mw-collapsib
+  - subject: Diamond City
+    prop: terminal
+    ref: Diamond City terminal entries
+    soft: true
+    quote: "[[Diamond City terminal entries]]"

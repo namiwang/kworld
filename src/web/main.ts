@@ -3,22 +3,11 @@
 // visitor adds or changes, and their providers and keys, is saved in this browser (IndexedDB) and
 // nowhere else. Model calls go from the page straight to the provider's address.
 
-// @ts-ignore: made by scripts/build-web.ts: the pack of each published world, keyed by the text of its pack.ts.
-import packs from "kworld:packs";
 import { join } from "node:path";
-import { packCode } from "../core/world.ts";
 import { failure, makeHost } from "../host.ts";
-import { place, readFileSync, watch } from "./files.ts";
+import { place, watch } from "./files.ts";
 
 const ROOT = "/worlds";
-
-// A pack is code. A page runs the packs it was published with and no others: a world's pack runs when its
-// pack.ts is, to the letter, one of those (a world started like an example has a copy).
-packCode.load = async (worldDir, entry) => {
-  const pack = (packs as Map<string, { default: any }>).get(readFileSync(join(worldDir, entry, "pack.ts")));
-  if (!pack) throw new Error("this page runs only the packs of its example worlds; a world with a pack of its own needs kworld on your computer");
-  return pack;
-};
 
 // ---------------------------------------------------------------- what this browser saved
 
@@ -112,7 +101,7 @@ async function start() {
       answer(async () => {
         // An operation on a published world, or one that takes from it, needs that world's files.
         await load(world ?? first);
-        if (name === "adopt") await load(String(input.from));
+        if (input.from) await load(String(input.from));
         if (name === "new" && input.fork) await load(String(input.fork));
         return (await host.op(name, world, input)).result;
       }),
@@ -125,7 +114,9 @@ async function start() {
         on[event]?.(plain(data));
       };
       let running: { stop(): void } | undefined;
-      load(world ?? first).then(() => (running = host.stream(name, world, input, send)));
+      load(world ?? first)
+        .then(() => (input.from ? load(input.from) : undefined))
+        .then(() => (running = host.stream(name, world, input, send)));
       return { close: () => running?.stop() };
     },
     /** Forgets what this browser saved for a world: a published world is as published again, another is gone. */

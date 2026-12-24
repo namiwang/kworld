@@ -25,7 +25,7 @@ Rules:
 
 - Do not delete a claim just to silence a diagnostic. If the source really says it, keep it and fix the cause.
 - Do not switch a rule off in `world.yaml` unless the world owner agrees that the rule does not fit this world.
-- Files under `claims/<wiki site>/` are generated. Fix the mapping in `ingest.yaml` or add a correction under `claims/authored/` instead.
+- Files under `claims/<wiki id>/` are generated. Fix how a field is read under `rules.wiki` in the file of the page that taught it (see ingest-wiki), or add a correction under `claims/authored/` instead.
 
 ## Conflicts and unclear names
 

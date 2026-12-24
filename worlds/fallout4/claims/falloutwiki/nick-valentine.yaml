@@ -9,7 +9,21 @@ source:
   license: CC BY-SA 3.0
   revision: "4761316"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    formerOccupation:
+      on:
+        - Person
+      value: string
+      many: true
+      summary: A job the character had in the past.
+  wiki:
+    fields:
+      character.former occupation:
+        prop: formerOccupation
+        kind: text
+        many: true
 entities:
   - key: Nick Valentine
     id: nick-valentine
@@ -20,15 +34,9 @@ entities:
     summary: Nick Valentine is a synth residing in Diamond City in the Commonwealth in 2287, solving cases as the owner and sole detective of Valentine Detective Agency. He appears as a possible companion of the Sole Survivor and is expanded upon in the Far Harbor add-on.
     payload:
       falloutwiki:
-        former occupation: Handyman
+        label: FO4
         age: 200+ (personality construct); 100+ (synth body)
-        age verified: yes
-        quests: Unlikely Valentine; Getting a Clue; Reunions; Dangerous Minds; Long Time Coming
         height: "1.00"
-        level: 10→99
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
         categories:
           - Fallout 4 synth characters
           - Fallout 4 companions
@@ -41,7 +49,7 @@ entities:
         infobox: character
 claims:
   - subject: Nick Valentine
-    prop: race
+    prop: description
     value: Synth
     qualifiers:
       note: Gen 2 prototype
@@ -50,6 +58,10 @@ claims:
     prop: gender
     value: Male
     quote: Male
+  - subject: Nick Valentine
+    prop: formerOccupation
+    value: Handyman
+    quote: Handyman
   - subject: Nick Valentine
     prop: memberOf
     ref: The Institute
@@ -80,17 +92,18 @@ claims:
     value: Companion
     quote: Detective<br />[[Fallout 4 companions|Companion]]
   - subject: Nick Valentine
-    prop: relative
+    prop: parent
     ref: DiMA
     soft: true
     quote: '[[DiMA]] - "brother"'
   - subject: Nick Valentine
-    prop: foundAt
+    prop: location
     ref: Vault 114
     soft: true
     quote: "[[Vault 114]]<hr />'''''Rescue Nick in Vault 114:'''''<br />[[Diamond City]]"
+    rank: deprecated
   - subject: Nick Valentine
-    prop: foundAt
+    prop: location
     ref: Diamond City
     soft: true
     quote: "[[Vault 114]]<hr />'''''Rescue Nick in Vault 114:'''''<br />[[Diamond City]]"

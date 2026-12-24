@@ -135,26 +135,9 @@ pre { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; overflow
 .dec ul { margin: 2px 0; padding-left: 20px; }
 .log .now { background: var(--bg); }
 #rlog { max-height: 82vh; overflow: auto; }
-.graph svg.runmap { height: 52vh; min-height: 320px; cursor: default; }
-.runmap .rl line { stroke: var(--muted); opacity: 0.5; stroke-width: calc(1.2px * var(--z)); }
-.runmap text { font-size: calc(12px * var(--z)); text-anchor: middle; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: calc(3px * var(--z)); stroke-linejoin: round; }
-.runmap text.owner { font-size: calc(10.5px * var(--z)); fill: var(--muted); }
-.rp circle { stroke: var(--bg); stroke-width: calc(2px * var(--z)); fill: var(--k-other); }
-.rp.free circle { fill: var(--bg); stroke: var(--muted); stroke-dasharray: calc(3px * var(--z)); }
-.rp.changed circle { stroke: var(--text); stroke-width: calc(3px * var(--z)); }
-.rp[data-entity] { cursor: pointer; }
-.runchart { display: block; width: 100%; height: auto; }
-.runchart polyline { fill: none; stroke: var(--k-other); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.runchart .grid { stroke: var(--line); stroke-width: 1; }
-.runchart .cursor { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.runchart .axis { font-size: 10px; fill: var(--muted); }
-.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--k-other); }
-.s0 circle { fill: var(--s0); } .s1 circle { fill: var(--s1); } .s2 circle { fill: var(--s2); } .s3 circle { fill: var(--s3); }
-.s4 circle { fill: var(--s4); } .s5 circle { fill: var(--s5); } .s6 circle { fill: var(--s6); } .s7 circle { fill: var(--s7); }
-polyline.s0 { stroke: var(--s0); } polyline.s1 { stroke: var(--s1); } polyline.s2 { stroke: var(--s2); } polyline.s3 { stroke: var(--s3); }
-polyline.s4 { stroke: var(--s4); } polyline.s5 { stroke: var(--s5); } polyline.s6 { stroke: var(--s6); } polyline.s7 { stroke: var(--s7); }
-.swatch.s0 { background: var(--s0); } .swatch.s1 { background: var(--s1); } .swatch.s2 { background: var(--s2); } .swatch.s3 { background: var(--s3); }
-.swatch.s4 { background: var(--s4); } .swatch.s5 { background: var(--s5); } .swatch.s6 { background: var(--s6); } .swatch.s7 { background: var(--s7); }
+.castm { border-bottom: 1px solid var(--line); padding: 6px 0; line-height: 1.6; }
+.castm.changed { border-left: 3px solid var(--accent); padding-left: 8px; }
+.castm .now { font-weight: 600; }
 
 /* Pages in groups: the groups sit in the header, the pages of the open group in a row below it. */
 #groups button { font-weight: 600; padding: 3px 14px; }

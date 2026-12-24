@@ -9,7 +9,69 @@ source:
   license: CC BY-SA 3.0
   revision: "4763182"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    ability:
+      on:
+        - Person
+      value: ref:Concept
+      many: true
+      summary: A skill or perk the character has.
+  wiki:
+    fields:
+      character.displayname:
+        kind: names
+        many: true
+      character.name:
+        prop: description
+        kind: text
+      character.shortname:
+        kind: names
+        many: true
+      character.race:
+        prop: description
+        kind: text
+        many: true
+      character.gender:
+        prop: gender
+        kind: text
+      character.nicknames:
+        kind: names
+        many: true
+      character.affiliation:
+        prop: memberOf
+        kind: refs
+      character.role:
+        prop: occupation
+        kind: text
+        many: true
+      character.rank:
+        prop: description
+        kind: text
+        many: true
+      character.location:
+        prop: location
+        kind: refs
+        many: true
+      character.family:
+        prop: parent
+        kind: refs
+        many: true
+      character.dob:
+        event: birth
+        title: "{name} is born"
+        effect:
+          prop: alive
+          value: true
+      character.perks:
+        prop: ability
+        kind: refs
+        many: true
+      character.modspecial:
+        kind: skip
+      character.designer:
+        kind: skip
 entities:
   - key: Cait
     id: cait
@@ -19,12 +81,7 @@ entities:
     summary: Cait is a cage fighter working at the Combat Zone in the Commonwealth in 2287. She is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        quests: The Combat Zone; Benign Intervention
-        level: 10→pc-10
-        perks: Locksmith
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
+        label: FO4
         hair color: Deep red
         eye color: Green
         hairstyle: Nuclear breezed
@@ -38,7 +95,7 @@ entities:
         infobox: character
 claims:
   - subject: Cait
-    prop: race
+    prop: description
     value: Human
     quote: "[[Human]]"
   - subject: Cait
@@ -63,7 +120,12 @@ claims:
     value: Companion
     quote: Slave<br />Cage fighter<br />[[Fallout 4 companions|Companion]]
   - subject: Cait
-    prop: foundAt
+    prop: location
     ref: Combat Zone
     soft: true
     quote: "[[Combat Zone]]"
+  - subject: Cait
+    prop: ability
+    ref: Locksmith (Fallout 4)
+    soft: true
+    quote: "[[Locksmith (Fallout 4)|Locksmith]]"

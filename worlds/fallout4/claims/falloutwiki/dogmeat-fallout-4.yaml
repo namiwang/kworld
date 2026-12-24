@@ -9,7 +9,18 @@ source:
   license: CC BY-SA 3.0
   revision: "4744014"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    fields:
+      character.str: {}
+      character.per: {}
+      character.end: {}
+      character.chr: {}
+      character.int: {}
+      character.agi: {}
+      character.lck: {}
+      character.tag skills: {}
 entities:
   - key: Dogmeat (Fallout 4)
     id: dogmeat-fallout-4
@@ -19,9 +30,7 @@ entities:
     summary: Dogmeat, initially named just Dog, is a dog residing around the Red Rocket truck stop in the Commonwealth in 2287. He is a possible companion of the Sole Survivor.
     payload:
       falloutwiki:
-        perks: Attack Dog
-        quests: Getting a Clue; Reunions; <!--
-        special: -->
+        label: FO4
         str: "4"
         per: "14"
         end: "4"
@@ -29,11 +38,7 @@ entities:
         int: "8"
         agi: "14"
         lck: "4"
-        level: 1→100
         tag skills: Immobilize
-        aggression: Aggressive
-        confidence: Foolhardy
-        assistance: Helps Allies
         categories:
           - Dog characters
           - Fallout 4 animal characters
@@ -44,7 +49,7 @@ entities:
         infobox: character
 claims:
   - subject: Dogmeat (Fallout 4)
-    prop: race
+    prop: description
     value: Dog
     qualifiers:
       note: German Shepherd
@@ -89,12 +94,18 @@ claims:
     value: Companion
     quote: Tracker<br />Good boy<br />[[Fallout 4 companions|Companion]]
   - subject: Dogmeat (Fallout 4)
-    prop: foundAt
+    prop: location
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
   - subject: Dogmeat (Fallout 4)
-    prop: foundAt
+    prop: location
     ref: Red Rocket truck stop
     soft: true
     quote: "[[The Commonwealth]]"
+    rank: preferred
+  - subject: Dogmeat (Fallout 4)
+    prop: ability
+    ref: Attack Dog
+    soft: true
+    quote: "[[Attack Dog]]"

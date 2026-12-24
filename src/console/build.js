@@ -34,8 +34,8 @@ function callsOf(steps) {
 
 /** What a repair call was sent on top of the first message: the checker's findings on the previous reply. */
 const sentBack = (prompt) => {
-  const at = prompt.indexOf("## What the validator found in it");
-  return at < 0 ? null : prompt.slice(at).replace(/^## .*\n/, "").replace(/\n+Reply with the complete corrected file[\s\S]*$/, "").trim();
+  const at = prompt.search(/## What (the validator found in it|is wrong with it)/);
+  return at < 0 ? null : prompt.slice(at).replace(/^## .*\n/, "").replace(/\n+Reply with the complete corrected [\s\S]*$/, "").trim();
 };
 
 const VERDICT = { current: ["ok", "current"], former: ["muted", "former"], also: ["", "also holds"], wrong: ["error", "removed"], undecided: ["warning", "undecided"] };
@@ -110,19 +110,19 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
       ${c.check ? `<div class="small"><span class="${c.check.ok ? "ok" : "error"}">${c.check.ok ? "✓" : "✗"}</span> checked: ${esc(c.check.note)}${calls[i + 1] ? (c.check.ok ? " → its warnings were sent back" : " → sent back for a repair") : ""}</div>` : ""}
       ${told(c, i)}</div>`,
   );
-  const who = j?.kind === "wiki" ? "by code, from the page's infobox and links" : j?.kind === "manual" ? `outside kworld, by ${esc(j.by ?? "someone")}` : j?.by ? `by ${esc(j.by)}` : "";
-  // A wiki page is extracted by code: the model calls of its entry are the judge's, shown under Resolve.
-  const usage = j?.model?.calls && j.kind !== "wiki" ? [`${j.model.calls} model call${j.model.calls > 1 ? "s" : ""}`, spendLine(j.model), secs(calls.reduce((t, c) => t + (c.ms ?? 0), 0))].filter(Boolean).join(", ") : "";
-  const extracted = steps.find((st) => st.step === "extract");
+  const who = j?.kind === "wiki" ? `by code, from the page's infobox and links${calls.length ? "; a model said what the fields it had not met mean" : ""}` : j?.kind === "manual" ? `outside kworld, by ${esc(j.by ?? "someone")}` : j?.by ? `by ${esc(j.by)}` : "";
+  // A wiki page is extracted by code: the model calls of its entry are those that taught the world its infobox, and the judge's, shown under Resolve.
+  const usage = j?.model?.calls && (j.kind !== "wiki" || calls.length) ? [`${j.model.calls} model call${j.model.calls > 1 ? "s" : ""}`, spendLine(j.model), secs(calls.reduce((t, c) => t + (c.ms ?? 0), 0))].filter(Boolean).join(", ") : "";
+  const extracted = steps.find((st) => st.step === "extract" || st.step === "code");
   out.push(
     stage(
       2,
       "Extract",
       !j ? "none" : failed && !rejected ? "bad" : calls.length || extracted ? "ok" : live ? "wait" : "none",
-      !j ? "no record" : failed && !rejected ? "failed" : j.kind === "wiki" ? "by code" : j.model?.calls ? plural(j.model.calls, "model call") : j.kind === "manual" ? "outside kworld" : calls.length ? plural(calls.length, "call") : live ? "working…" : "done",
+      !j ? "no record" : failed && !rejected ? "failed" : j.kind === "wiki" ? (calls.length ? `by code, ${plural(calls.length, "model call")}` : "by code") : j.model?.calls ? plural(j.model.calls, "model call") : j.kind === "manual" ? "outside kworld" : calls.length ? plural(calls.length, "call") : live ? "working…" : "done",
       j ? [who, usage].filter(Boolean).join(" · ") || (live ? "waiting for the model…" : "") : `no record${src?.wasAttributedTo ? `; the file says it was made by ${esc(src.wasAttributedTo)}` : ""}`,
       (j
-        ? `${note("prepare") ? `<div class="small muted">Given to the model: the extraction instructions, this world's vocabulary, and ${esc(note("prepare"))}.</div>` : ""}
+        ? `${note("code") ? `<div class="small muted">Read by code: ${esc(note("code"))}.</div>` : ""}${note("prepare") ? `<div class="small muted">Given to the model: the extraction instructions, this world's vocabulary, and ${esc(note("prepare"))}.</div>` : ""}
           ${callRows.join("")}${live && !failed && (!calls.length || (calls.at(-1).check && !calls.at(-1).check.ok)) ? '<div class="call muted">Waiting for the model… a chapter can take minutes.</div>' : ""}
           ${j.raw && !x ? `<div class="row" style="margin:6px 0 0"><button data-exchange="${esc(j.id)}">Show what was sent and answered</button><span class="small muted">kept in ${esc(j.raw)}</span></div>` : ""}
           ${x?.system ? more(`The instructions every call starts with <span class="muted">${x.system.length.toLocaleString("en-US")} characters</span>`, `<pre>${esc(x.system)}</pre>`) : ""}
@@ -211,13 +211,14 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
     const t = s.taught;
     const words = [...t.types.map((x) => ({ ...x, what: `type${x.is ? `, a kind of ${x.is}` : ""}` })), ...t.props.map((x) => ({ ...x, what: `property, ${x.value}${x.many ? ", many" : ""}` })), ...t.eventTypes.map((x) => ({ ...x, what: "event type" }))];
     const moves = [...t.actions.map((x) => ({ ...x, what: `action${x.isNew ? "" : ", reworded"}` })), ...t.processes.map((x) => ({ ...x, what: `happens every ${x.every} days${x.isNew ? "" : ", reworded"}` }))];
-    const learned = words.length + t.calendars.length + t.ways.length + moves.length;
+    const learned = words.length + t.calendars.length + t.ways.length + moves.length + t.wiki.length;
     const rules = learned
       ? `<h3>Rules (${learned}) <span class="small muted">what this source taught the world about itself</span></h3>
          ${words.length ? `<table>${words.map((x) => `<tr><td class="mono">${esc(x.id)}</td><td class="small muted">${esc(x.what)}</td><td class="small">${esc(x.summary ?? "")}</td></tr>`).join("")}</table>` : ""}
          ${t.calendars.map((c) => `<div class="small">Calendar <span class="mono">${esc(c.id)}</span> <span class="muted">${esc(c.kind)}${c.isNew ? "" : ", already known"}</span>${c.eras.length ? `: eras ${esc(c.eras.join(", "))}` : ""}</div>`).join("")}
          ${t.ways.length ? `<ul class="plain">${t.ways.map((w) => `<li>${esc(w.text)}${w.was ? `<div class="small muted">before: ${esc(w.was)}</div>` : ""}</li>`).join("")}</ul>` : ""}
-         ${moves.length ? `<table>${moves.map((x) => `<tr><td class="mono">${esc(x.id)}</td><td class="small muted">${esc(x.what)}</td><td class="small">${esc(x.summary)}<div class="muted">${esc(x.how ?? "")}</div></td></tr>`).join("")}</table>` : ""}`
+         ${moves.length ? `<table>${moves.map((x) => `<tr><td class="mono">${esc(x.id)}</td><td class="small muted">${esc(x.what)}</td><td class="small">${esc(x.summary)}<div class="muted">${esc(x.how ?? "")}</div></td></tr>`).join("")}</table>` : ""}
+         ${t.wiki.length ? more(`How to read ${t.wiki.length} infobox kinds and fields of the wiki`, `<table>${t.wiki.map((x) => `<tr><td class="mono">${esc(x.id)}</td><td class="small">${esc(x.text)}</td></tr>`).join("")}</table>`) : ""}`
       : "";
     out.push(
       stage(
@@ -291,7 +292,7 @@ views.build = async function build(selected, tryId) {
   // With nothing asked for, the last step is opened: the newest state of the build.
   const pick = selected === undefined && !tryId ? b.steps.at(-1) : typeof selected === "number" ? b.steps.find((s) => s.n === selected) : b.steps.find((s) => s.source === selected || String(s.n) === selected);
   const bad = b.steps.filter((s) => s.errors || s.warnings).length;
-  main.innerHTML = h`${b.loose.length ? `<div class="panel" style="margin-bottom:12px"><b class="warning">${plural(b.loose.length, "finding")} that belong to no step</b> <span class="muted small">about the world as a whole, world.yaml or a pack, not about what one source says</span>${b.loose.map(diag).join("")}</div>` : ""}
+  main.innerHTML = h`${b.loose.length ? `<div class="panel" style="margin-bottom:12px"><b class="warning">${plural(b.loose.length, "finding")} that belong to no step</b> <span class="muted small">about the world as a whole or world.yaml, not about what one source says</span>${b.loose.map(diag).join("")}</div>` : ""}
     <div class="cols build">
     <div class="panel side">
       <div class="row between"><h2>Steps <span class="muted small">${b.steps.length}</span></h2><button class="primary" id="add-open">Add a source</button></div>
@@ -326,7 +327,7 @@ views.build = async function build(selected, tryId) {
     drawStats();
   };
   // An ingest is watched live: the same five stages, filled in as the steps come. `kind` is text or wiki.
-  const ingestLive = (kind, targets) => {
+  const ingestLive = (kind, targets, more = {}) => {
     progress.innerHTML = "";
     const live = { target: targets[0], steps: [] };
     const draw = () => {
@@ -335,7 +336,7 @@ views.build = async function build(selected, tryId) {
       detail.innerHTML = `<div class="panel"><div class="small muted">Being added now</div><h2>${esc(live.target)}</h2>${pipelineHtml({ j: { kind, steps: live.steps, ...(kind === "wiki" ? { by: "code" } : {}) }, s: null, kept: false, live: true })}</div>`;
     };
     draw();
-    stream("ingest", { kind, targets: targets.join(";") }, {
+    stream("ingest", { kind, targets: targets.join(";"), ...more }, {
       step: (d) => {
         // The steps of the next source start a new picture.
         if (d.target !== live.target) Object.assign(live, { target: d.target, steps: [] });
@@ -347,12 +348,11 @@ views.build = async function build(selected, tryId) {
     });
   };
   const extract = (targets) => ingestLive("text", targets);
-  /** Adds a source of another world to this one: what reads it comes along, then it is ingested like any other. */
+  /** Adds a source of another world to this one: the text, or the wiki page as that world saved it, is read here like any other. */
   const take = async (from, id, kind, title) => {
     progress.innerHTML = "";
     try {
-      await op("adopt", { from });
-      if (kind === "wiki") return ingestLive("wiki", [title]);
+      if (kind === "wiki") return ingestLive("wiki", [title], { from });
       const [work, name] = id.split("/");
       await op("addsource", { work, name, text: (await backend.op("source", from, { id })).text });
       ingestLive("text", [id]);
@@ -378,7 +378,7 @@ views.build = async function build(selected, tryId) {
     detail.innerHTML = h`<div class="panel"><div class="small muted">It becomes step ${b.steps.length + 1}</div><h2>Add a source</h2>
       <p class="small muted">A source is saved, extracted into a claims file, checked, its open questions are settled, and the world is updated. Each of these is shown as it happens.</p>
       <div class="card" id="take" hidden><b>Take a source from another world</b>
-        <div class="small muted">The chapters and wiki pages another world was built from, ready to add here. Pick one and watch what it does to this world. Sources of different worlds can be mixed: what a world uses to read its sources (its packs, calendars, wiki mapping and naming notes) comes along the first time. A text is read by the ingest model; a wiki page is fetched and read by code.</div>
+        <div class="small muted">The chapters and wiki pages another world was built from, ready to add here. Pick one and watch what it does to this world. Sources of different worlds can be mixed: this world learns from each one what it needs to hold it. A text is read by the ingest model; a wiki page is read by code, with what the other world learned about its infobox.</div>
         <div class="fields"><label>World <select id="take-from"></select></label></div>
         <div id="take-list" class="chips"></div></div>
       <div class="split">
@@ -388,7 +388,7 @@ views.build = async function build(selected, tryId) {
           <textarea id="t-text" rows="12" placeholder="Paste the text here."></textarea>
           <div class="row"><button class="primary" id="t-extract">Save and extract</button><button id="t-save">Save only</button></div></div>
         <div class="card"><b>Add wiki pages</b>
-          <div class="small muted">Pages are read by code, from their infobox and links. A model is asked only when a page leaves a question open.</div>
+          <div class="small muted">Pages of the wiki named in this world's settings are read by code, from their infobox and links. A model is asked what a kind of infobox or a field means the first time one shows up, and when a page leaves a question open.</div>
           <div class="fields"><label class="grow">Page titles, separated by ;<input id="titles" placeholder="e.g. Diamond City; Nick Valentine" /></label></div>
           <div class="row"><button class="primary" id="ingest">Fetch and ingest</button><button id="reextract" title="Reads the pages already saved under sources/ again, without fetching">Re-extract saved pages</button></div>
           <div id="wanted"></div></div>

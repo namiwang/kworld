@@ -4,24 +4,16 @@ name: Fallout 4
 summary: The Commonwealth in 2287, built from pages of the Fallout wiki.
 language: en
 license: CC BY-SA 3.0 (text from the Fallout wiki at fallout.fandom.com, see each source's url)
-packs:
-  - kworld.common
-  - ./pack
-trust:
-  - ./pack
+wikis:
+  falloutwiki:
+    api: https://fallout.fandom.com/api.php
+    page: https://fallout.fandom.com/wiki/
+    license: CC BY-SA 3.0
 time:
   calendars: [ce]
-  display: ce
-sources:
-  ranking: [authored, falloutwiki]
+  calendarDefs:
+    - id: ce
+      kind: gregorian
 models:
   ingest: claude-sonnet-5-5
   agent: claude-haiku-5-5
-run:
-  start: "2287-10-23"
-  step: 7
-  policy: fallout.faction
-  agents:
-    provider: scripted
-  budget:
-    maxSteps: 260

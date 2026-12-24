@@ -1,8 +1,7 @@
-// Packs. A pack adds schema, calendars, constraints, actions, resolvers,
-// processes and agent policies. Packs load in order and a later pack replaces an
-// earlier definition that has the same id.
+// The rules of a world, in layers. kworld starts every world with one layer (packs/common): a few
+// general words, the kinds of calendar and a few common-sense checks. Everything else a world is held
+// to, it learns from its sources: the `rules:` section of each claims file (see Rules, World.learn).
 
-import type { Rng } from "./rng.ts";
 import type { CalendarDef, CalendarKind } from "./time.ts";
 import type { Claim, EffectDraft, Entity, Severity, Value, WorldEvent } from "./types.ts";
 import type { World } from "./world.ts";
@@ -38,6 +37,29 @@ export interface Way {
   text: string;
 }
 
+/** What an infobox field of a wiki means. */
+export interface WikiField {
+  /** Property the field becomes. */
+  prop?: string;
+  /** refs: one claim per link; text: one claim per line; names: each line is another name of the entity; skip: nothing about the world. */
+  kind?: "text" | "refs" | "names" | "skip";
+  many?: boolean;
+  /** Make a timeline event of this type from the first date in the field. */
+  event?: string;
+  /** Title of that event; {name} is the page title. */
+  title?: string;
+  /** What that event changes on the page's entity. */
+  effect?: { prop: string; value: string | number | boolean };
+}
+
+/** How the infoboxes of wiki pages are read: learned from the first page that shows each kind and field. */
+export interface WikiRules {
+  /** Infobox kind -> the type of entity such a page is about. With `event`, the page itself goes on the timeline, dated by the field `date`. */
+  infoboxes?: Record<string, { type: string; event?: string; date?: string }>;
+  /** `<infobox kind>.<field>` -> what the field means. */
+  fields?: Record<string, WikiField>;
+}
+
 /**
  * What one source teaches about the world itself, as the `rules:` section of its claims file: words the world
  * lacked, calendars it could not read, how the world works, and what moves it when it runs. A world's learned
@@ -47,9 +69,10 @@ export interface Rules extends Schema {
   calendars?: CalendarDef[];
   ways?: Way[];
   /** What characters of this world can do, each with how its outcome is decided, in words. */
-  actions?: (Pick<ActionDef, "id" | "summary" | "params"> & { how: string })[];
+  actions?: ActionDef[];
   /** What happens by itself as time passes, each with what it brings about, in words. */
-  processes?: (Pick<ProcessDef, "id" | "summary" | "every"> & { how: string })[];
+  processes?: ProcessDef[];
+  wiki?: WikiRules;
 }
 
 /** Id of the layer that holds what the sources taught. */
@@ -103,8 +126,9 @@ export interface ConstraintDef {
   check(ctx: CheckContext): Finding | Finding[] | null | undefined | void;
 }
 
-// ---- actions, resolvers, processes, policies ----
+// ---- what moves a world when it runs ----
 
+/** What came of an action or a process: one event, with the lasting changes it makes. */
 export interface Outcome {
   type: string;
   title: string;
@@ -114,45 +138,27 @@ export interface Outcome {
   effects?: EffectDraft[];
 }
 
-export interface ActionContext {
-  world: World;
-  state: StateView;
-  actor: string;
-  params: Record<string, Value>;
-  rng: Rng;
-  now: number;
-}
-
+/** Something a character can do. A model, the referee, settles what comes of it by `how`. */
 export interface ActionDef {
   id: string;
   summary: string;
   /** Parameter names and the kind of value each takes. */
   params?: Record<string, ValueKind>;
-  /** Preconditions. Return a finding to refuse the action. */
-  pre?(ctx: Omit<ActionContext, "rng">): Finding | null | undefined | void;
-  /** What happens. A resolver registered for this action replaces it. */
-  resolve?(ctx: ActionContext): Outcome | Outcome[];
-  /** How the outcome is decided, in words. An action without code is settled by a model that follows this. */
-  how?: string;
+  /** How the outcome is decided, in words. */
+  how: string;
 }
 
-export interface ResolverDef {
-  id: string;
-  /** Id of the action whose outcome this resolver computes. */
-  action: string;
-  resolve(ctx: ActionContext): Outcome | Outcome[];
-}
-
+/** Something that happens by itself as time passes. The referee settles what it brings about by `how`. */
 export interface ProcessDef {
   id: string;
   summary: string;
-  /** Run once every this many axis units. */
+  /** Happens once every this many axis units. */
   every: number;
-  run?(ctx: { world: World; state: StateView; rng: Rng; now: number }): Outcome[];
-  /** What it brings about, in words. A process without code is settled by a model that follows this. */
-  how?: string;
+  /** What it brings about, in words. */
+  how: string;
 }
 
+/** What a character chose to do. */
 export interface Proposal {
   action: string;
   params?: Record<string, Value>;
@@ -160,16 +166,7 @@ export interface Proposal {
   reason?: string;
 }
 
-/** A scripted agent: code that decides what each actor does. Stands in for a model. */
-export interface PolicyDef {
-  id: string;
-  summary: string;
-  /** Who acts this step. */
-  actors(ctx: { world: World; state: StateView }): string[];
-  /** `note` records, for the run's decision log, what the policy weighed: call it with a short sentence. */
-  decide(ctx: { world: World; state: StateView; actor: string; rng: Rng; now: number; note(text: string): void }): Proposal | null;
-}
-
+/** One layer of rules: what kworld starts every world with, or what a world's sources taught. */
 export interface Pack {
   id: string;
   summary?: string;
@@ -178,22 +175,12 @@ export interface Pack {
   calendars?: CalendarDef[];
   constraints?: ConstraintDef[];
   actions?: ActionDef[];
-  resolvers?: ResolverDef[];
   processes?: ProcessDef[];
-  policies?: PolicyDef[];
   ways?: Way[];
+  wiki?: WikiRules;
 }
 
-export const definePack = (pack: Pack): Pack => pack;
-export const defineConstraint = (c: ConstraintDef): ConstraintDef => c;
-export const defineAction = (a: ActionDef): ActionDef => a;
-export const defineResolver = (r: ResolverDef): ResolverDef => r;
-export const defineProcess = (p: ProcessDef): ProcessDef => p;
-export const definePolicy = (p: PolicyDef): PolicyDef => p;
-
-export const violation = (message: string, extra: Omit<Finding, "message"> = {}): Finding => ({ message, ...extra });
-
-/** Everything the loaded packs define, with later packs overriding earlier ones by id. */
+/** Everything a world is held to: the layers taken together. */
 export class Registry {
   packs: Pack[] = [];
   types = new Map<string, TypeDef & { pack: string }>();
@@ -203,11 +190,9 @@ export class Registry {
   calendars = new Map<string, CalendarDef>();
   constraints = new Map<string, ConstraintDef & { pack: string }>();
   actions = new Map<string, ActionDef & { pack: string }>();
-  /** Keyed by action id: the last resolver registered for an action wins. */
-  resolvers = new Map<string, ResolverDef & { pack: string }>();
   processes = new Map<string, ProcessDef & { pack: string }>();
-  policies = new Map<string, PolicyDef & { pack: string }>();
   ways = new Map<string, Way & { pack: string }>();
+  wiki: Required<WikiRules> = { infoboxes: {}, fields: {} };
   /** For what the sources taught: the sources that declare it, by "<kind>:<id>" (kind as in a `rules:` section). */
   taughtBy = new Map<string, string[]>();
 
@@ -231,9 +216,9 @@ export class Registry {
     for (const c of pack.calendars ?? []) this.calendars.set(c.id, c);
     for (const c of pack.constraints ?? []) this.constraints.set(c.id, { ...c, ...tag });
     for (const a of pack.actions ?? []) this.actions.set(a.id, { ...a, ...tag });
-    for (const r of pack.resolvers ?? []) this.resolvers.set(r.action, { ...r, ...tag });
     for (const p of pack.processes ?? []) this.processes.set(p.id, { ...p, ...tag });
-    for (const p of pack.policies ?? []) this.policies.set(p.id, { ...p, ...tag });
     for (const w of pack.ways ?? []) this.ways.set(w.id, { ...w, ...tag });
+    Object.assign(this.wiki.infoboxes, pack.wiki?.infoboxes);
+    Object.assign(this.wiki.fields, pack.wiki?.fields);
   }
 }

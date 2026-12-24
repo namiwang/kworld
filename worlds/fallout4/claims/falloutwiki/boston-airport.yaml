@@ -9,7 +9,139 @@ source:
   license: CC BY-SA 3.0
   revision: "4741706"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  props:
+    placeType:
+      on:
+        - Place
+      value: string
+      summary: What kind of place this is (airfield, city, cave, and so on).
+    hasPart:
+      on:
+        - Place
+      value: ref:Place
+      many: true
+      summary: A smaller place that is a section or component of this place.
+    connectsTo:
+      on:
+        - Place
+      value: ref
+      many: true
+      summary: A place or thing directly connected to this place.
+    craftingStation:
+      on:
+        - Place
+      value: ref:Thing
+      many: true
+      summary: A crafting station available at this place.
+    faction:
+      on:
+        - Place
+      value: ref:Organization
+      many: true
+      summary: An organization present or in control at this place.
+    creature:
+      on:
+        - Place
+      value: ref:Creature
+      many: true
+      summary: A kind of creature found at this place.
+    robot:
+      on:
+        - Place
+      value: ref:Creature
+      many: true
+      summary: A robot found at this place.
+    quest:
+      on:
+        - Place
+      value: ref:Concept
+      many: true
+      summary: A quest associated with this place.
+    terminal:
+      on:
+        - Place
+      value: ref:Thing
+      many: true
+      summary: A computer terminal located at this place.
+  wiki:
+    infoboxes:
+      location:
+        type: Place
+    fields:
+      location.games:
+        kind: skip
+      location.type:
+        prop: placeType
+        kind: text
+        many: false
+      location.image:
+        kind: skip
+      location.image desc:
+        kind: skip
+      location.label:
+        kind: skip
+      location.image2:
+        kind: skip
+      location.image desc2:
+        kind: skip
+      location.label2:
+        kind: skip
+      location.image3:
+        kind: skip
+      location.image desc3:
+        kind: skip
+      location.label3:
+        kind: skip
+      location.map marker:
+        kind: names
+      location.map marker image:
+        kind: skip
+      location.part of:
+        prop: containedIn
+        kind: refs
+        many: false
+      location.sections:
+        prop: hasPart
+        kind: refs
+        many: true
+      location.connects to:
+        prop: connectsTo
+        kind: refs
+        many: true
+      location.crafting:
+        prop: craftingStation
+        kind: refs
+        many: true
+      location.leaders:
+        prop: leader
+        kind: refs
+        many: true
+      location.factions:
+        prop: faction
+        kind: refs
+        many: true
+      location.creatures:
+        prop: creature
+        kind: refs
+        many: true
+      location.robots:
+        prop: robot
+        kind: refs
+        many: true
+      location.quests:
+        prop: quest
+        kind: refs
+        many: true
+      location.terminal:
+        prop: terminal
+        kind: refs
+        many: true
+      location.cell name:
+        kind: skip
+      location.refid:
+        kind: skip
 entities:
   - key: Boston Airport
     id: boston-airport
@@ -17,12 +149,6 @@ entities:
     summary: Boston Airport, formally known as Boston International Airport, is a location and potential settlement in the Commonwealth in 2287.
     payload:
       falloutwiki:
-        type: airfield
-        sections: Boston Airport ruins
-        crafting: Armor workbench; Weapons workbench; Workshop
-        creatures: Feral ghouls; Mirelurks
-        robots: Protectrons; Liberty Prime (optional)
-        quests: Airship Down; Duty or Dishonor; Learning Curve; Liberty Reprimed; Rockets' Red Glare; The Molecular Level
         categories:
           - Fallout 4 settlements
           - Brotherhood of Steel locations (Fallout 4)
@@ -31,15 +157,39 @@ entities:
         infobox: location
 claims:
   - subject: Boston Airport
+    prop: placeType
+    value: airfield
+    quote: airfield
+  - subject: Boston Airport
     prop: containedIn
     ref: East Boston
     soft: true
     quote: "[[East Boston]]"
   - subject: Boston Airport
-    prop: adjacentTo
+    prop: hasPart
+    ref: Boston Airport ruins
+    soft: true
+    quote: "[[Boston Airport ruins]]"
+  - subject: Boston Airport
+    prop: connectsTo
     ref: The Prydwen
     soft: true
     quote: "[[The Prydwen|The ''Prydwen'']]"
+  - subject: Boston Airport
+    prop: craftingStation
+    ref: Armor workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Weapons workbench (Fallout 4)|Weapons workbench]]<br />[[Workshop"
+  - subject: Boston Airport
+    prop: craftingStation
+    ref: Weapons workbench (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Weapons workbench (Fallout 4)|Weapons workbench]]<br />[[Workshop"
+  - subject: Boston Airport
+    prop: craftingStation
+    ref: Workshop (Fallout 4)
+    soft: true
+    quote: "[[Armor workbench (Fallout 4)|Armor workbench]]<br />[[Weapons workbench (Fallout 4)|Weapons workbench]]<br />[[Workshop"
   - subject: Boston Airport
     prop: leader
     ref: Arthur Maxson
@@ -61,3 +211,61 @@ claims:
     ref: Brotherhood of Steel (Fallout 4)
     soft: true
     quote: "''After Reunions:''<br/>[[Commonwealth Brotherhood of Steel|Brotherhood of Steel]]"
+  - subject: Boston Airport
+    prop: creature
+    ref: Feral ghoul (Fallout 4)
+    soft: true
+    quote: "[[Feral ghoul (Fallout 4)|Feral ghouls]]<br />[[Mirelurk (Fallout 4)|Mirelurks]]"
+  - subject: Boston Airport
+    prop: creature
+    ref: Mirelurk (Fallout 4)
+    soft: true
+    quote: "[[Feral ghoul (Fallout 4)|Feral ghouls]]<br />[[Mirelurk (Fallout 4)|Mirelurks]]"
+  - subject: Boston Airport
+    prop: robot
+    ref: Protectron (Fallout 4)
+    soft: true
+    quote: "[[Protectron (Fallout 4)|Protectrons]]<br />[[Liberty Prime]] (optional)"
+  - subject: Boston Airport
+    prop: robot
+    ref: Liberty Prime
+    soft: true
+    qualifiers:
+      note: optional
+    rank: deprecated
+    quote: "[[Protectron (Fallout 4)|Protectrons]]<br />[[Liberty Prime]] (optional)"
+  - subject: Boston Airport
+    prop: quest
+    ref: Airship Down
+    soft: true
+    quote: "[[Airship Down]]<br />[[Duty or Dishonor]]<br />[[Learning Curve]]<br />[[Liberty Reprimed]]<br />[[Rockets' Red Glare]]"
+  - subject: Boston Airport
+    prop: quest
+    ref: Duty or Dishonor
+    soft: true
+    quote: "[[Airship Down]]<br />[[Duty or Dishonor]]<br />[[Learning Curve]]<br />[[Liberty Reprimed]]<br />[[Rockets' Red Glare]]"
+  - subject: Boston Airport
+    prop: quest
+    ref: Learning Curve
+    soft: true
+    quote: "[[Airship Down]]<br />[[Duty or Dishonor]]<br />[[Learning Curve]]<br />[[Liberty Reprimed]]<br />[[Rockets' Red Glare]]"
+  - subject: Boston Airport
+    prop: quest
+    ref: Liberty Reprimed
+    soft: true
+    quote: "[[Airship Down]]<br />[[Duty or Dishonor]]<br />[[Learning Curve]]<br />[[Liberty Reprimed]]<br />[[Rockets' Red Glare]]"
+  - subject: Boston Airport
+    prop: quest
+    ref: Rockets' Red Glare
+    soft: true
+    quote: "[[Airship Down]]<br />[[Duty or Dishonor]]<br />[[Learning Curve]]<br />[[Liberty Reprimed]]<br />[[Rockets' Red Glare]]"
+  - subject: Boston Airport
+    prop: quest
+    ref: The Molecular Level
+    soft: true
+    quote: "[[Airship Down]]<br />[[Duty or Dishonor]]<br />[[Learning Curve]]<br />[[Liberty Reprimed]]<br />[[Rockets' Red Glare]]"
+  - subject: Boston Airport
+    prop: terminal
+    ref: Boston Airport terminal entries
+    soft: true
+    quote: "[[Boston Airport terminal entries]]"

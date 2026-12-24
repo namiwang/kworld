@@ -9,7 +9,14 @@ source:
   license: CC BY-SA 3.0
   revision: "4740731"
   wasGeneratedBy: kworld ingest wiki (code extractor)
-  generatedAt: 2026-12-21
+  generatedAt: 2026-12-24
+rules:
+  wiki:
+    fields:
+      location.buildings:
+        prop: hasPart
+        kind: refs
+        many: true
 entities:
   - key: Concord
     id: concord
@@ -17,20 +24,92 @@ entities:
     summary: Concord is a location in the Commonwealth .
     payload:
       falloutwiki:
-        type: ruins
-        sections: Concord Civic Access; Municipal plutonium wells
-        buildings: "See all: Concord Church; Concord Savings and Loan; Concord Speakeasy; Fallon's (Concord); Hardware store; Museum of Freedom; Northwest house; Pinelli's Bakery (Concord); Walden Drugs (Concord); Workhouse; Wright's Inn (Concord)"
-        creatures: Bloodbugs; Deathclaw; Brahmin
-        quests: Out of Time; When Freedom Calls
         categories:
           - Concord
         infobox: location
 claims:
   - subject: Concord
+    prop: placeType
+    value: ruins
+    quote: ruins
+  - subject: Concord
     prop: containedIn
     ref: The Commonwealth
     soft: true
     quote: "[[The Commonwealth]]"
+  - subject: Concord
+    prop: hasPart
+    ref: Concord Civic Access
+    soft: true
+    quote: "''[[Concord Civic Access]]''<br />''[[Municipal plutonium well]]s''"
+  - subject: Concord
+    prop: hasPart
+    ref: Municipal plutonium well
+    soft: true
+    quote: "''[[Concord Civic Access]]''<br />''[[Municipal plutonium well]]s''"
+  - subject: Concord
+    prop: hasPart
+    ref: Concord Church
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Concord Savings and Loan
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Concord Speakeasy
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Fallon's (Concord)
+    soft: true
+    qualifiers:
+      note: Concord
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Hardware store
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Museum of Freedom
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Northwest house
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Pinelli's Bakery (Concord)
+    soft: true
+    qualifiers:
+      note: Concord
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Walden Drugs (Concord)
+    soft: true
+    qualifiers:
+      note: Concord
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Workhouse
+    soft: true
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
+  - subject: Concord
+    prop: hasPart
+    ref: Wright's Inn (Concord)
+    soft: true
+    qualifiers:
+      note: Concord
+    quote: <div class="mw-collapsible mw-collapsed" data-expandtext="show" data-collapsetext="hide">See all:<div class="mw-collapsi
   - subject: Concord
     prop: faction
     ref: Commonwealth Minutemen
@@ -41,6 +120,31 @@ claims:
     ref: Raiders (Fallout 4)
     soft: true
     quote: "[[Commonwealth Minutemen]]<br />[[Raiders (Fallout 4)#Jared's gang|Jared's gang]]"
+  - subject: Concord
+    prop: creature
+    ref: Bloodbug (Fallout 4)
+    soft: true
+    quote: "[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaw]]<br />[[Brahmin (Fallout 4)|Brahmin]] {{Icon|"
+  - subject: Concord
+    prop: creature
+    ref: Deathclaw (Fallout 4)
+    soft: true
+    quote: "[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaw]]<br />[[Brahmin (Fallout 4)|Brahmin]] {{Icon|"
+  - subject: Concord
+    prop: creature
+    ref: Brahmin (Fallout 4)
+    soft: true
+    quote: "[[Bloodbug (Fallout 4)|Bloodbugs]]<br />[[Deathclaw (Fallout 4)|Deathclaw]]<br />[[Brahmin (Fallout 4)|Brahmin]] {{Icon|"
+  - subject: Concord
+    prop: quest
+    ref: Out of Time
+    soft: true
+    quote: "[[Out of Time]]<br />[[When Freedom Calls]]"
+  - subject: Concord
+    prop: quest
+    ref: When Freedom Calls
+    soft: true
+    quote: "[[Out of Time]]<br />[[When Freedom Calls]]"
   - subject: Concord
     prop: leader
     ref: Preston Garvey
