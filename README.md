@@ -38,6 +38,7 @@ bun src/cli.ts serve --world worlds/sanguo      # then open http://127.0.0.1:417
 
 # Start your own world
 bun src/cli.ts new my-world --name "My world"
+bun src/cli.ts new worlds/my3k --like worlds/sanguo   # the setup of an example and none of its facts; its sources wait to be added
 
 # Use a language model (bring your own host and key)
 bun src/cli.ts setprovider mine --protocol openai --url https://example.com/v1 --key -   # reads the key from standard input
@@ -120,6 +121,8 @@ Code finds the questions, so a source that raises none costs no model call. The 
 - **Run**: start, pause, step and stop a run; a map of who holds what, a chart over time, and every actor's decision with what it saw, weighed and rolled.
 - **Settings**: the model of each role, and your providers.
 
+**New world** makes an empty world, or one with the setup of another: its rules, calendars and ingest settings, none of its facts, and its sources ready to pick on the Build page (for the examples: the ten chapters, and the 53 wiki pages). Pick one and watch it go through the stages.
+
 ### In a browser
 
 The same console is published as a page with no server behind it. `bun scripts/build-web.ts` builds it into `dist/` as static files (the console, the engine as one script, the example worlds as data), and every push to `main` puts it on GitHub Pages.
@@ -127,7 +130,7 @@ The same console is published as a page with no server behind it. `bun scripts/b
 - The operations run in the page. A world is the same set of files, kept in memory.
 - The two example worlds come with the page. What you add or change, your own worlds, and your providers and keys are saved in that browser and nowhere else. **Reset** forgets the changes to an example world; **Delete world** removes one of yours.
 - A model call goes from your browser straight to the provider's address, so the host must accept calls from a web page. The APIs of most vendors do; a host that does not shows as unreachable.
-- A pack is code. The page runs the packs of the two example worlds and no others, so a world made there uses the common pack only.
+- A pack is code. The page runs the packs of the two example worlds and no others. A world started with the setup of an example has a copy of its pack, which runs; any other world made there uses the common pack only.
 
 ## Language models
 
@@ -169,7 +172,7 @@ Not there yet:
 - Settling has been tried on a few dozen questions and never scored. How often the judge model is wrong over a long novel is not known, and nothing catches two records of one event, a contradiction across different properties, or a name that matched the wrong entity.
 - The story world covers 10 of 120 chapters, and the novel gives almost no dates after chapter 4, so later events are placed by story order only.
 - A run cannot be continued after the server stops.
-- A world made in the browser version cannot be taken out of that browser yet. A key saved there can be read by any other page served from the same domain.
+- In the browser version a saved key can be read by any other page served from the same domain.
 - Everything in the "Later" part of the roadmap.
 
 ## Licence

@@ -285,7 +285,7 @@ views.build = async function build(selected, tryId) {
       <div class="row between"><h2>Steps <span class="muted small">${b.steps.length}</span></h2><button class="primary" id="add-open">Add a source</button></div>
       <div class="small muted" style="margin-bottom:6px">One step per source, in the order they were added.${bad ? ` <label><input type="checkbox" id="only-bad" /> Only the ${bad} with errors or warnings</label>` : ""}</div>
       <div class="list steps" id="steps"></div>
-      ${b.pending.length ? `<h3>Saved, not in the world yet</h3>${b.pending.map((p) => `<div class="row small" style="margin:4px 0"><span class="mono">${esc(p.id)}</span> <span class="muted">${p.chars} bytes</span> <button data-extract="${esc(p.id)}">Extract</button>${p.failed.length ? `<a class="error" data-failed="${esc(p.failed.at(-1))}">${p.failed.length} failed ${p.failed.length > 1 ? "tries" : "try"}</a>` : ""}</div>`).join("")}` : ""}
+      ${b.pending.length ? `<h3>Saved, not in the world yet</h3><div class="small muted">Extract one and watch each stage.</div>${b.pending.map((p) => `<div class="row small" style="margin:4px 0"><span class="mono">${esc(p.id)}</span> <span class="muted">${p.chars} bytes</span> <button data-extract="${esc(p.id)}">Extract</button>${p.failed.length ? `<a class="error" data-failed="${esc(p.failed.at(-1))}">${p.failed.length} failed ${p.failed.length > 1 ? "tries" : "try"}</a>` : ""}</div>`).join("")}` : ""}
       <div id="progress" class="small"></div>
     </div>
     <div id="detail"></div></div>`;
@@ -376,8 +376,10 @@ views.build = async function build(selected, tryId) {
     byId("ingest").onclick = () => wiki({ kind: "wiki", targets: byId("titles").value.split(";").map((x) => x.trim()).filter(Boolean) });
     byId("reextract").onclick = () => wiki({ kind: "wiki", offline: true });
     try {
-      const wanted = (await op("review")).notIngested;
-      if (wanted.length) byId("wanted").innerHTML = `<div class="small muted" style="margin-top:8px">Linked from this world but not in it yet. Click one to put it on the list:</div><div class="chips">${wanted.slice(0, 40).map((w) => `<a class="tag" data-want="${esc(w.target)}">${w.links}× ${esc(w.target)}</a>`).join("")}</div>`;
+      const all = (await op("review")).notIngested;
+      // Every page the world was set up to begin with, then the most linked of the others.
+      const wanted = [...all.filter((w) => w.start), ...all.filter((w) => !w.start).slice(0, 40)];
+      if (wanted.length) byId("wanted").innerHTML = `<div class="small muted" style="margin-top:8px">${all.some((w) => w.start) ? "Pages this world was set up to begin with, then pages it links to but does not have." : "Linked from this world but not in it yet."} Click one to put it on the list:</div><div class="chips">${wanted.map((w) => `<a class="tag" data-want="${esc(w.target)}">${w.links ? `${w.links}× ` : ""}${esc(w.target)}</a>`).join("")}</div>`;
     } catch {
       /* the list of wanted pages is a convenience; the form works without it */
     }

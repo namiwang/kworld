@@ -53,7 +53,8 @@ export function makeHost(root: string, first: string) {
         // From the console a new world is always created next to the others, under a plain name.
         const made = String(input.dir ?? "").trim();
         if (!made || made !== basename(made) || made.startsWith(".")) throw new KworldError("world.bad_name", `"${made}" cannot be used as a world directory`, "Use a plain name without slashes.");
-        input = { ...input, dir: join(root, made) };
+        // It can start with the setup of one of the others.
+        input = { ...input, dir: join(root, made), ...(input.like ? { like: dirOf(String(input.like)) } : {}) };
         dir = root;
       } else dir = dirOf(world);
       // "-" means "read the key from standard input", which only the command line has.

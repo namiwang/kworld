@@ -1,15 +1,15 @@
 // Operations that build a world: add sources, settle what they leave open, and show how the world was made.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
-import { parse as parseYamlText } from "yaml";
+import { dirname, join, relative, resolve } from "node:path";
+import { parse as parseYamlText, parseDocument } from "yaml";
 import { checkWorld, hasErrors, sourceReport } from "../core/check.ts";
 import { showValue, viewClaim, viewEvent } from "../core/context.ts";
 import { FORMAT_VERSION, listFiles } from "../core/files.ts";
 import { appendJournal, buildOrder, readJournal, type Decision, type JournalStep } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
-import { ingestWiki, slug } from "../ingest/wiki.ts";
+import { ingestWiki, pagesToStart, slug } from "../ingest/wiki.ts";
 import { findNameCases, findValueCases, resolveSources } from "../ingest/resolve.ts";
 import { addSourceText, ingestText } from "../ingest/text.ts";
 import { createLlm, spendText, withBudget, type Spend } from "../llm/index.ts";
@@ -71,18 +71,49 @@ export const buildOps: Op[] = [
       { name: "dir", summary: "Directory to create.", positional: true, required: true },
       { name: "name", summary: "Display name of the world." },
       { name: "blank", summary: "Create no example claims file: start from an empty world.", type: "boolean" },
+      { name: "like", summary: "Directory of another world. Start with its setup (settings, packs, ingest mapping and notes) and with its sources waiting to be added: its texts saved, its wiki pages listed. None of its claims are taken." },
     ],
-    run(_ctx, { dir, name, blank }) {
+    async run(_ctx, { dir, name, blank, like }) {
       const root = resolve(dir);
       if (existsSync(join(root, "world.yaml"))) throw new KworldError("world.exists", `${root} already has a world.yaml`);
       mkdirSync(join(root, "claims", "authored"), { recursive: true });
       mkdirSync(join(root, "sources"), { recursive: true });
       const id = slug(root.split("/").pop() ?? "world") || "world";
-      writeFileSync(join(root, "world.yaml"), NEW_WORLD(id, name ?? id));
-      if (!blank) writeFileSync(join(root, "claims", "authored", "start.yaml"), NEW_CLAIMS);
+      const files = ["world.yaml"];
+      const copy = (from: string, file: string) => {
+        mkdirSync(dirname(join(root, file)), { recursive: true });
+        writeFileSync(join(root, file), readFileSync(join(from, file), "utf8"));
+        files.push(file);
+      };
       writeFileSync(join(root, ".gitignore"), "runs/\njournal/raw/\n");
-      appendJournal(root, { op: "new", by: "user", note: `world "${name ?? id}" created${blank ? ", empty" : " with an example claims file"}` });
-      return { dir: root, id, files: ["world.yaml", ...(blank ? [] : ["claims/authored/start.yaml"])], next: `kworld validate --world ${dir}` };
+      if (like) {
+        const from = resolve(String(like));
+        const other = await World.load(from);
+        const doc = parseDocument(readFileSync(join(from, "world.yaml"), "utf8"));
+        doc.set("id", id);
+        doc.set("name", name ?? id);
+        writeFileSync(join(root, "world.yaml"), doc.toString({ lineWidth: 0 }));
+        // The setup: the code of its own packs, the wiki mapping and the naming notes.
+        for (const pack of other.config.packs) for (const f of listFiles(join(from, pack), ".ts")) copy(from, relative(from, f));
+        for (const f of ["ingest.yaml", "ingest-notes.md"]) if (existsSync(join(from, f))) copy(from, f);
+        appendJournal(root, { op: "new", by: "user", note: `world "${name ?? id}" created with the setup of "${other.config.name}" and none of its claims` });
+        // Its sources wait to be added: the texts are saved, the wiki pages are named in the mapping.
+        for (const f of listFiles(join(from, "sources"), ".txt")) {
+          const [work, file] = relative(join(from, "sources"), f).split("/");
+          if (file) files.push(addSourceText(root, work!, file, readFileSync(f, "utf8")).path);
+        }
+        const pages = [...new Set([...pagesToStart(other), ...[...other.sources.values()].filter((s) => s.kind === "wiki" && s.title).map((s) => s.title!)])];
+        if (pages.length) {
+          const mapping = parseDocument(readFileSync(join(root, "ingest.yaml"), "utf8"));
+          mapping.setIn(["wiki", "start"], pages);
+          writeFileSync(join(root, "ingest.yaml"), mapping.toString({ lineWidth: 0 }));
+        }
+      } else {
+        writeFileSync(join(root, "world.yaml"), NEW_WORLD(id, name ?? id));
+        if (!blank) (writeFileSync(join(root, "claims", "authored", "start.yaml"), NEW_CLAIMS), files.push("claims/authored/start.yaml"));
+        appendJournal(root, { op: "new", by: "user", note: `world "${name ?? id}" created${blank ? ", empty" : " with an example claims file"}` });
+      }
+      return { dir: root, id, files, next: `kworld ${like ? "steps" : "validate"} --world ${dir}` };
     },
     text: (r) => `Created ${r.dir}\n  ${r.files.join("\n  ")}\nNext: ${r.next}`,
   },
@@ -214,13 +245,15 @@ export const buildOps: Op[] = [
     async run(ctx) {
       const world = await ctx.world();
       const diags = checkWorld(world);
-      const wanted = new Map<string, number>();
+      // Wiki pages to add: those the mapping names to begin with (no links yet), then those the world links to.
+      const start = new Set(pagesToStart(world));
+      const wanted = new Map<string, number>([...start].map((title) => [title, 0]));
       for (const d of world.dangling) wanted.set(d.target, (wanted.get(d.target) ?? 0) + 1);
       return {
         decided: readJournal(ctx.worldDir).flatMap((e) => (e.resolved ?? []).map((d) => ({ ...d, at: e.at, entry: e.id }))),
         conflicts: diags.filter((d) => d.code === "conflict.values"),
         names: diags.filter((d) => d.code.startsWith("merge.") || d.code === "ref.ambiguous"),
-        notIngested: [...wanted].sort((a, b) => b[1] - a[1]).map(([target, links]) => ({ target, links })),
+        notIngested: [...wanted].sort((a, b) => Number(start.has(b[0])) - Number(start.has(a[0])) || b[1] - a[1]).map(([target, links]) => ({ target, links, ...(start.has(target) ? { start: true } : {}) })),
       };
     },
     text: (r) =>
@@ -232,7 +265,7 @@ export const buildOps: Op[] = [
         `Unclear names: ${r.names.length}`,
         ...r.names.map(showDiagnostic),
         `Linked but not in the world: ${r.notIngested.length}`,
-        ...r.notIngested.slice(0, 40).map((n: any) => `  ${n.links}x  ${n.target}`),
+        ...r.notIngested.slice(0, 40).map((n: any) => `  ${n.links}x  ${n.target}${n.start ? "  (to begin with)" : ""}`),
       ].join("\n"),
   },
   {

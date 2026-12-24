@@ -36,7 +36,7 @@ const built = await Bun.build({
         build.onResolve({ filter: /^kworld:packs$/ }, () => ({ path: "packs", namespace: "kworld" }));
         build.onLoad({ filter: /.*/, namespace: "kworld" }, () => ({
           loader: "js",
-          contents: `${packs.map(([, path], i) => `import * as p${i} from ${JSON.stringify(path)};`).join("\n")}\nexport default { ${packs.map(([key], i) => `${JSON.stringify(key)}: p${i}`).join(", ")} };`,
+          contents: `${packs.map(([, path], i) => `import * as p${i} from ${JSON.stringify(path)};`).join("\n")}\nexport default new Map([${packs.map(([, path], i) => `[${JSON.stringify(readFileSync(path, "utf8"))}, p${i}]`).join(", ")}]);`,
         }));
       },
     },

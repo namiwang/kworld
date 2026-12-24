@@ -120,7 +120,6 @@ Looked at and not adopted for v1: Markdown files with front matter and `[[links]
 - Ingest quality: thresholds, skill evals scored by code, and order independence (sources fed in any order give a similar world).
 - Settling more kinds of open question: two records of one event, contradictions across properties (found by pack rules), names that matched the wrong entity; reopening a decision when later sources speak against it; a measure of how often the judge model is right.
 - A compiled store (SQLite) and search indexes.
-- The browser version: download a world made there or open one from a folder, and a way to use a pack.
 - Rules judged by a model, and hooks around a commit.
 - Automated tests.
 - Character agents limited to what their character knows.

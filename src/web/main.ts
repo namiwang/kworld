@@ -3,18 +3,19 @@
 // visitor adds or changes, and their providers and keys, is saved in this browser (IndexedDB) and
 // nowhere else. Model calls go from the page straight to the provider's address.
 
-// @ts-ignore: made by scripts/build-web.ts: the pack of each published world, keyed "<world>/<pack>".
+// @ts-ignore: made by scripts/build-web.ts: the pack of each published world, keyed by the text of its pack.ts.
 import packs from "kworld:packs";
-import { basename, join } from "node:path";
+import { join } from "node:path";
 import { packCode } from "../core/world.ts";
 import { failure, makeHost } from "../host.ts";
-import { place, watch } from "./files.ts";
+import { place, readFileSync, watch } from "./files.ts";
 
 const ROOT = "/worlds";
 
-// A pack is code. A page runs the packs it was published with and no others.
+// A pack is code. A page runs the packs it was published with and no others: a world's pack runs when its
+// pack.ts is, to the letter, one of those (a world started like an example has a copy).
 packCode.load = async (worldDir, entry) => {
-  const pack = (packs as Record<string, { default: any }>)[join(basename(worldDir), entry)];
+  const pack = (packs as Map<string, { default: any }>).get(readFileSync(join(worldDir, entry, "pack.ts")));
   if (!pack) throw new Error("this page runs only the packs of its example worlds; a world with a pack of its own needs kworld on your computer");
   return pack;
 };
@@ -72,11 +73,17 @@ async function start() {
   const index = await published("index");
   for (const [name, worldFile] of Object.entries(index)) place(join(ROOT, name, "world.yaml"), worldFile);
   const first = Object.keys(index)[0] ?? "";
-  const picked = new URLSearchParams(location.search).get("world") ?? first;
-  if (index[picked]) for (const [path, text] of Object.entries(await published(picked))) place(join(ROOT, picked, path), text);
-
   const saved = await openSaved();
+  /** Puts a published world in place whole, with what this browser changed in it on top. Once per world. */
+  const whole = new Set<string>();
+  const load = async (name: string) => {
+    if (!index[name] || whole.has(name)) return;
+    whole.add(name);
+    for (const [path, text] of Object.entries(await published(name))) place(join(ROOT, name, path), text);
+    for (const [path, text] of await saved.all()) if (path.startsWith(`${ROOT}/${name}/`)) place(path, text);
+  };
   for (const [path, text] of await saved.all()) place(path, text);
+  await load(new URLSearchParams(location.search).get("world") ?? first);
   watch.changed = saved.put;
 
   const host = makeHost(ROOT, first);
@@ -94,7 +101,12 @@ async function start() {
   };
   return {
     worlds: () => answer(() => ({ ...host.worlds(), published: Object.keys(index) })),
-    op: (name: string, world: string | null, input: Record<string, unknown> = {}) => answer(async () => (await host.op(name, world, input)).result),
+    op: (name: string, world: string | null, input: Record<string, unknown> = {}) =>
+      answer(async () => {
+        // A new world that starts like a published one needs that one's files.
+        if (name === "new" && input.like) await load(String(input.like));
+        return (await host.op(name, world, input)).result;
+      }),
     control: (id: string, action: string) => answer(() => host.control(id, action)),
     stream(name: string, world: string | null, params: Record<string, unknown>, on: Record<string, (data: any) => void>) {
       // Over HTTP the arguments of a stream are text; the operations get the same here.

@@ -34,6 +34,7 @@ const wikiConfigSchema = z.strictObject({
   infoboxes: z.record(z.string(), z.strictObject({ type: z.string(), event: z.string().optional(), date: z.string().optional() })),
   fields: z.record(z.string(), fieldSpec).describe("Keyed by field name, or by `<infobox kind>.<field>` when a field means different things in different infoboxes."),
   ignore: z.array(z.string()).optional(),
+  start: z.array(z.string()).optional().describe("Page titles to begin with. The console offers them until they are in the world."),
 });
 type WikiConfig = z.infer<typeof wikiConfigSchema>;
 
@@ -43,6 +44,13 @@ function loadWikiConfig(worldDir: string): WikiConfig {
   const parsed = wikiConfigSchema.safeParse(parseYamlText(readFileSync(path, "utf8"))?.wiki);
   if (!parsed.success) throw new KworldError("ingest.bad_config", `ingest.yaml: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`);
   return parsed.data;
+}
+
+/** The pages the mapping names to begin with that are not in the world yet. None when the world has no mapping. */
+export function pagesToStart(world: World): string[] {
+  if (!existsSync(join(world.dir, "ingest.yaml"))) return [];
+  const cfg = loadWikiConfig(world.dir);
+  return (cfg.start ?? []).filter((title) => !world.sources.has(`${cfg.site.id}/${slug(title)}`));
 }
 
 interface WikiPage {
