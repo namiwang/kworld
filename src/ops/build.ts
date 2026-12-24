@@ -66,15 +66,34 @@ const keyOf = (d: Diagnostic) => `${d.code}\u0000${d.file ?? ""}\u0000${d.messag
 export const buildOps: Op[] = [
   {
     name: "new",
-    summary: "Create a new world directory with a world.yaml and one example claims file.",
+    summary: "Create a new world directory: with a world.yaml and one example claims file, empty, or as a copy of another world to experiment on.",
     args: [
       { name: "dir", summary: "Directory to create.", positional: true, required: true },
       { name: "name", summary: "Display name of the world." },
       { name: "blank", summary: "Create no example claims file: start from an empty world.", type: "boolean" },
+      { name: "fork", summary: "Directory of another world. Start as a copy of it: its sources, claims, journal, packs and settings, without its saved runs. The other world is not touched." },
     ],
-    run(_ctx, { dir, name, blank }) {
+    run(_ctx, { dir, name, blank, fork }) {
       const root = resolve(dir);
       if (existsSync(join(root, "world.yaml"))) throw new KworldError("world.exists", `${root} already has a world.yaml`);
+      if (fork) {
+        const from = resolve(String(fork));
+        if (!existsSync(join(from, "world.yaml"))) throw new KworldError("world.not_found", `no world.yaml in ${from}`);
+        const files = listFiles(from, "").map((f) => relative(from, f)).filter((f) => !f.startsWith("runs/"));
+        for (const f of files) {
+          mkdirSync(dirname(join(root, f)), { recursive: true });
+          writeFileSync(join(root, f), readFileSync(join(from, f), "utf8"));
+        }
+        // The copy is a world of its own: its own id and name, and the journal says where it came from.
+        const doc = parseDocument(readFileSync(join(root, "world.yaml"), "utf8"));
+        const id = slug(basename(root)) || "world";
+        const origin = String(doc.get("name") ?? basename(from));
+        doc.set("id", id);
+        doc.set("name", name ?? `${origin} (copy)`);
+        writeFileSync(join(root, "world.yaml"), doc.toString({ lineWidth: 0 }));
+        appendJournal(root, { op: "new", by: "user", note: `world "${doc.get("name")}" created as a copy of "${origin}"` });
+        return { dir: root, id, files, next: `kworld steps --world ${dir}` };
+      }
       mkdirSync(join(root, "claims", "authored"), { recursive: true });
       mkdirSync(join(root, "sources"), { recursive: true });
       const id = slug(root.split("/").pop() ?? "world") || "world";
@@ -84,7 +103,7 @@ export const buildOps: Op[] = [
       appendJournal(root, { op: "new", by: "user", note: `world "${name ?? id}" created${blank ? ", empty" : " with an example claims file"}` });
       return { dir: root, id, files: ["world.yaml", ...(blank ? [] : ["claims/authored/start.yaml"])], next: `kworld validate --world ${dir}` };
     },
-    text: (r) => `Created ${r.dir}\n  ${r.files.join("\n  ")}\nNext: ${r.next}`,
+    text: (r) => `Created ${r.dir}\n  ${r.files.length > 12 ? `${r.files.length} files` : r.files.join("\n  ")}\nNext: ${r.next}`,
   },
   {
     name: "adopt",

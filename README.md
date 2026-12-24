@@ -38,6 +38,7 @@ bun src/cli.ts serve --world worlds/sanguo      # then open http://127.0.0.1:417
 
 # Start your own world
 bun src/cli.ts new my-world --name "My world"
+bun src/cli.ts new worlds/lab --fork worlds/sanguo      # a copy of another world, to experiment on
 bun src/cli.ts adopt worlds/sanguo --world my-world    # take on what that world uses to read its sources, so they can be added here too
 
 # Use a language model (bring your own host and key)
@@ -120,6 +121,8 @@ Code finds the questions, so a source that raises none costs no model call. The 
 - **Rules**: what the world is held to, layer by layer: kworld itself, each pack, the world's own `world.yaml`.
 - **Run**: start, pause, step and stop a run; a map of who holds what, a chart over time, and every actor's decision with what it saw, weighed and rolled.
 - **Settings**: the model of each role, and your providers.
+
+**New world** makes an empty world, or a copy of another one to experiment on: the copy has its sources, facts, rules and build history, and the original stays as it is.
 
 On the Build page a source is a text or wiki pages of your own, or one **taken from another world**: the chapters and pages the other worlds were built from are listed ready to pick, and each is watched through its stages as it is added. Sources of different worlds can be mixed in one world; what a world uses to read its sources (its packs, calendars, wiki mapping and naming notes) comes along the first time (`kworld adopt`).
 

@@ -106,6 +106,7 @@ async function start() {
         // An operation on a published world, or one that takes from it, needs that world's files.
         if (world) await load(world);
         if (name === "adopt") await load(String(input.from));
+        if (name === "new" && input.fork) await load(String(input.fork));
         return (await host.op(name, world, input)).result;
       }),
     control: (id: string, action: string) => answer(() => host.control(id, action)),

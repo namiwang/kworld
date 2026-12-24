@@ -137,13 +137,19 @@ document.addEventListener("click", (ev) => {
   } else if (el.dataset.source) show("build", el.dataset.source);
 });
 
-/** The form that creates an empty world. Sources are added on its Build page, its own or those of the other worlds. */
+/** The form that creates a world: empty, or as a copy of another one to experiment on. */
 views.newworld = async function newWorld() {
+  const w = await backend.worlds();
   const field = (label, body, hint) => `<div class="field"><div class="field-name">${label}</div>${body}${hint ? `<div class="small muted">${hint}</div>` : ""}</div>`;
   main.innerHTML = h`<div class="panel form"><h2>New world</h2>
     <p class="small muted">A world starts empty and grows one source at a time: each source is extracted, checked, its open questions are settled, and the world is updated. On the Build page you add a text or wiki pages of your own, or pick from the sources the other worlds were built from, in any mix.</p>
     ${field("Name", '<input id="n-name" placeholder="e.g. My world" />')}
     ${field("Short name", '<input id="n-dir" placeholder="e.g. my-world" />', "Letters, digits and dashes. It names the world's directory and goes into the page address.")}
+    ${field(
+      "Start from",
+      `<select id="n-fork"><option value="">Nothing: an empty world</option>${w.worlds.map((x) => `<option value="${esc(x.dir)}">A copy of ${esc(x.name)}</option>`).join("")}</select>`,
+      "A copy has everything the other world has: its sources, facts, rules and build history. Add sources to it, change it, let it run: the original stays as it is.",
+    )}
     <div class="row"><button class="primary" id="n-create">Create</button><span id="n-out" class="small"></span></div></div>`;
   // The short name follows the name until it is typed by hand.
   byId("n-name").oninput = () => {
@@ -153,7 +159,8 @@ views.newworld = async function newWorld() {
   byId("n-create").onclick = async () => {
     const dir = byId("n-dir").value.trim();
     try {
-      await op("new", { dir, name: byId("n-name").value.trim() || dir, blank: true });
+      const fork = byId("n-fork").value;
+      await op("new", { dir, name: byId("n-name").value.trim() || dir, ...(fork ? { fork } : { blank: true }) });
       location.href = `?world=${encodeURIComponent(dir)}#build`;
     } catch (e) {
       byId("n-out").innerHTML = `<span class="error">${esc(e.message)}</span>${e.hint ? ` <span class="muted">${esc(e.hint)}</span>` : ""}`;
