@@ -16,7 +16,7 @@ One step per source. Each step shows the source, what was extracted from it (eve
 
 ### Build your own
 
-Start an empty world, or a copy of an example. Add a text or wiki pages of your own, or pick from the chapters and pages the examples were built from, in any mix, and watch what each one does to the world.
+Start an empty world, or fork an example. Add a text or wiki pages of your own, or pick from the chapters and pages the examples were built from, in any mix, and watch what each one does to the world.
 
 ![A world that holds a Fallout wiki page, offered the chapters of 三国演义](docs/img/mix.png)
 

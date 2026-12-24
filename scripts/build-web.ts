@@ -5,6 +5,7 @@
 
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { runOp } from "../src/ops/index.ts";
 
 const root = resolve(import.meta.dir, "..");
 const out = resolve(process.argv[2] ?? join(root, "dist"));
@@ -48,12 +49,13 @@ const marker = '<script src="console.js"></script>';
 if (!page.includes(marker)) throw new Error(`src/console/index.html no longer has ${marker}`);
 writeFileSync(join(out, "index.html"), page.replace(marker, `<script src="engine.js"></script>\n    ${marker}`));
 
-// Each world as one file of { path: text }, and an index of every world.yaml so that all of them can be listed.
-const index: Record<string, string> = {};
+// Each world as one file of { path: text }, and an index of every world.yaml with what the world holds, so that
+// all of them can be listed without loading any.
+const index: Record<string, { file: string; info: unknown }> = {};
 for (const name of worlds) {
   const world: Record<string, string> = {};
   for (const file of tracked.filter((f) => f.startsWith(`worlds/${name}/`))) world[file.slice(`worlds/${name}/`.length)] = readFileSync(join(root, file), "utf8");
-  index[name] = world["world.yaml"]!;
+  index[name] = { file: world["world.yaml"]!, info: await runOp("overview", join(root, "worlds", name), {}) };
   writeFileSync(join(out, "worlds", `${name}.json`), JSON.stringify(world));
 }
 writeFileSync(join(out, "worlds", "index.json"), JSON.stringify(index));

@@ -58,9 +58,9 @@ async function openSaved() {
 const published = (name: string) => fetch(`worlds/${name}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`worlds/${name}.json did not load`)))) as Promise<Record<string, string>>;
 
 async function start() {
-  // Every published world is listed (its world.yaml is in the index); only the one being looked at is loaded whole.
-  const index = await published("index");
-  for (const [name, worldFile] of Object.entries(index)) place(join(ROOT, name, "world.yaml"), worldFile);
+  // Every published world is listed (the index has its world.yaml and what it holds); only the one being looked at is loaded whole.
+  const index = (await published("index")) as unknown as Record<string, { file: string; info: unknown }>;
+  for (const [name, world] of Object.entries(index)) place(join(ROOT, name, "world.yaml"), world.file);
   const first = Object.keys(index)[0] ?? "";
   const saved = await openSaved();
   /** Puts a published world in place whole, with what this browser changed in it on top. Once per world. */
@@ -95,7 +95,10 @@ async function start() {
         // Which published worlds this browser holds changes to.
         const paths = (await saved.all()).map(([path]) => path);
         const published = Object.keys(index);
-        return { ...host.worlds(), published, changed: published.filter((name) => paths.some((p) => p.startsWith(`${ROOT}/${name}/`))) };
+        const changed = published.filter((name) => paths.some((p) => p.startsWith(`${ROOT}/${name}/`)));
+        const listed = host.worlds();
+        // A published world this browser has not changed is described by the index; the others are asked when shown.
+        return { ...listed, worlds: listed.worlds.map((w) => (index[w.dir] && !changed.includes(w.dir) ? { ...w, info: index[w.dir]!.info } : w)), published, changed };
       }),
     op: (name: string, world: string | null, input: Record<string, unknown> = {}) =>
       answer(async () => {

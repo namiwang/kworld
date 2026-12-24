@@ -142,9 +142,29 @@ document.addEventListener("click", (ev) => {
   } else if (el.dataset.source) show("build", el.dataset.source);
 });
 
+/** What a world holds, as the rows of its card on the Worlds page. `o` is the result of `overview`. */
+function worldInfoHtml(o) {
+  const n = (count, one, many = `${one}s`) => `${count.toLocaleString("en-US")} ${count === 1 ? one : many}`;
+  const kinds = { chapter: ["text", "texts"], wiki: ["wiki page", "wiki pages"], authored: ["file written by hand", "files written by hand"] };
+  const built = o.built.map((b) => `${n(b.sources, ...(kinds[b.kind] ?? [b.kind]))} <span class="muted">of ${esc(b.work)}</span>`).join(", ");
+  const types = Object.entries(o.entitiesByType).sort((a, b) => b[1] - a[1]).map(([type, count]) => `${count} ${esc(type)}`).join(" · ");
+  const l = o.learned;
+  const learned = [l.words && n(l.words, "word"), l.calendars && n(l.calendars, "calendar"), l.ways && `${n(l.ways, "statement")} of how it works`, l.actions && n(l.actions, "action"), l.processes && n(l.processes, "process", "processes"), l.infoboxes && `how to read ${n(l.infoboxes, "kind")} of infobox`].filter(Boolean).join(", ");
+  const row = (name, html) => (html ? `<tr><th>${name}</th><td>${html}</td></tr>` : "");
+  const foot = [o.language, o.license, o.changedAt ? `changed ${String(o.changedAt).slice(0, 10)}` : ""].filter(Boolean).map(esc).join(" · ");
+  return `<table class="winfo">
+      ${row("Built from", built || '<span class="muted">nothing yet: add a source on its Build page</span>')}
+      ${row("Holds", o.totals.entities ? `${n(o.totals.entities, "entity", "entities")}, ${n(o.totals.claims, "fact")}, ${n(o.totals.events, "event")}<div class="small muted">${types}</div>` : "")}
+      ${row("Timeline", o.timeline ? (o.timeline.from === o.timeline.to ? esc(o.timeline.from) : `${esc(o.timeline.from)} → ${esc(o.timeline.to)}`) : "")}
+      ${row("Learned", learned)}
+      ${row("Runs", o.runs ? `${o.runs} saved` : "")}
+      ${row("Checks", o.totals.sources ? `<span class="${o.counts.error ? "error" : "ok"}">${n(o.counts.error, "error")}</span>, <span class="${o.counts.warning ? "warning" : ""}">${n(o.counts.warning, "warning")}</span>` : "")}
+    </table>${foot ? `<div class="small muted">${foot}</div>` : ""}`;
+}
+
 /**
- * Every world, and the place to make one: empty, or as a copy of another to experiment on. In the published
- * page this is also where a visitor starts, and where what the browser saved is forgotten again.
+ * Every world with what it holds, and the place to make one: empty, or as a fork of another to experiment on.
+ * In the published page this is also where a visitor starts, and where what the browser saved is forgotten again.
  */
 views.worlds = async function worlds() {
   const w = await backend.worlds();
@@ -156,37 +176,45 @@ views.worlds = async function worlds() {
     const mine = inPage && !published.has(x.dir);
     const tags = [inPage ? (mine ? "yours" : "example") : "", changed.has(x.dir) && !mine ? "changed here" : "", x.dir === open ? "open now" : ""].filter(Boolean);
     return `<div class="panel wcard"><div class="row between"><h2><a href="?world=${encodeURIComponent(x.dir)}#world">${esc(x.name)}</a></h2><span>${tags.map((t) => `<span class="tag">${t}</span>`).join("")}</span></div>
-      <div class="small muted grow">${esc(x.summary ?? "")}</div>
-      <div class="row wacts"><a class="button primary" href="?world=${encodeURIComponent(x.dir)}#world">Open</a><button data-copy="${esc(x.dir)}" title="A new world with everything this one has, to experiment on">Make a copy</button>
+      ${x.summary ? `<div>${esc(x.summary)}</div>` : ""}
+      <div class="grow" data-info="${esc(x.dir)}">${x.info ? worldInfoHtml(x.info) : '<span class="small muted">Loading…</span>'}</div>
+      <div class="row wacts"><a class="button primary" href="?world=${encodeURIComponent(x.dir)}#world">Open</a><button data-fork="${esc(x.dir)}" title="A new world that starts with everything this one has, to experiment on. This one stays as it is.">Fork</button>
         ${mine ? `<a class="quiet" data-forget="${esc(x.dir)}" data-mine="1">Delete</a>` : changed.has(x.dir) ? `<a class="quiet" data-forget="${esc(x.dir)}" title="Forget what this browser changed in this world: back to the published example">Reset</a>` : ""}</div></div>`;
   };
   main.innerHTML = h`<div class="home">
     <h1>Worlds</h1>
     <p class="lead">kworld builds a world out of sources, such as the chapters of a story or the pages of a wiki. Every fact is kept with where it came from and when it held, so the world can be looked at at any moment of its timeline, checked against its rules, and left to run by itself.</p>
     ${inPage ? '<p class="small muted">This page has no server behind it: everything runs in your browser, and what you add or change is kept in this browser only. The code, a command line and the docs are on <a href="https://github.com/namiwang/kworld">GitHub</a>.</p>' : ""}
-    <div class="wgrid">${w.worlds.map(card)}</div>
-    <div class="panel form" id="new"><h2>New world</h2>
-      <p class="small muted">A world grows one source at a time. On its Build page you add a text or wiki pages of your own, or pick from the sources the other worlds were built from, in any mix.</p>
-      ${field("Start from", `<select id="n-fork"><option value="">Nothing: an empty world</option>${w.worlds.map((x) => `<option value="${esc(x.dir)}">A copy of ${esc(x.name)}</option>`).join("")}</select>`, "A copy has everything the other world has: its sources, facts, rules and build history. The original stays as it is.")}
-      ${field("Name", '<input id="n-name" placeholder="e.g. My world" />')}
-      ${field("Short name", '<input id="n-dir" placeholder="e.g. my-world" />', "Letters, digits and dashes. It names the world's directory and goes into the page address.")}
-      <div class="row"><button class="primary" id="n-create">Create</button><span id="n-out" class="small"></span></div></div></div>`;
+    <div class="hcols">
+      <div class="wgrid">${w.worlds.map(card)}</div>
+      <div class="panel form" id="new"><h2>New world</h2>
+        <p class="small muted">A world grows one source at a time. On its Build page you add a text or wiki pages of your own, or pick from the sources the other worlds were built from, in any mix.</p>
+        ${field("Start from", `<select id="n-fork"><option value="">Nothing: an empty world</option>${w.worlds.map((x) => `<option value="${esc(x.dir)}">A fork of ${esc(x.name)}</option>`).join("")}</select>`, "A fork starts with everything the other world has: its sources, facts, rules and build history. The original stays as it is.")}
+        ${field("Name", '<input id="n-name" placeholder="e.g. My world" />')}
+        ${field("Short name", '<input id="n-dir" placeholder="e.g. my-world" />', "Letters, digits and dashes. It names the world's directory and goes into the page address.")}
+        <div class="row"><button class="primary" id="n-create">Create</button><span id="n-out" class="small"></span></div></div>
+    </div></div>`;
+  // What a world holds is asked for when the list did not come with it; each card fills in when its answer is there.
+  for (const x of w.worlds.filter((x) => !x.info)) {
+    const fill = (html) => document.querySelectorAll("[data-info]").forEach((el) => el.dataset.info === x.dir && (el.innerHTML = html));
+    backend.op("overview", x.dir, {}).then((o) => fill(worldInfoHtml(o)), (e) => fill(`<span class="small error">${esc(e.message ?? e)}</span>`));
+  }
   setAddress("worlds");
   document.title = "Worlds · kworld";
 
-  // A short name that is free: from the name once it is the user's own, for a copy else from the world copied.
+  // A short name that is free: from the name once it is the user's own, for a fork else from the world forked.
   const taken = new Set(w.worlds.map((x) => x.dir));
   const free = (base) => {
     const plain = base.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "world";
     for (let n = 1; ; n++) if (!taken.has(n === 1 ? plain : `${plain}-${n}`)) return n === 1 ? plain : `${plain}-${n}`;
   };
-  const copyName = (dir) => `${w.worlds.find((x) => x.dir === dir)?.name} (copy)`;
+  const forkName = (dir) => `${w.worlds.find((x) => x.dir === dir)?.name} (fork)`;
   const suggest = () => {
     if (byId("n-dir").dataset.typed) return;
     const fork = byId("n-fork").value;
     const name = byId("n-name").value.trim();
-    const own = /[a-z0-9]/i.test(name) && name !== copyName(fork);
-    byId("n-dir").value = own || (name && !fork) ? free(name) : fork ? free(`${fork}-copy`) : "";
+    const own = /[a-z0-9]/i.test(name) && name !== forkName(fork);
+    byId("n-dir").value = own || (name && !fork) ? free(name) : fork ? free(`${fork}-fork`) : "";
   };
   byId("n-name").oninput = suggest;
   byId("n-fork").onchange = suggest;
@@ -203,12 +231,12 @@ views.worlds = async function worlds() {
     }
   };
   main.onclick = async (ev) => {
-    const el = ev.target.closest("[data-copy],[data-forget]");
+    const el = ev.target.closest("[data-fork],[data-forget]");
     if (!el) return;
-    if (el.dataset.copy) {
-      // The form below, filled in for a copy of this world: one more press creates it.
-      byId("n-fork").value = el.dataset.copy;
-      byId("n-name").value = copyName(el.dataset.copy);
+    if (el.dataset.fork) {
+      // The form, filled in for a fork of this world: one more press creates it.
+      byId("n-fork").value = el.dataset.fork;
+      byId("n-name").value = forkName(el.dataset.fork);
       delete byId("n-dir").dataset.typed;
       suggest();
       byId("new").scrollIntoView({ block: "center", behavior: "smooth" });

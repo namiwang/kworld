@@ -1,10 +1,13 @@
 // Operations that look at a world: what it holds, what it is held to, and its state at any moment.
 
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { DIAGNOSTIC_DOCS, checkWorld, hasErrors, ruleSetting } from "../core/check.ts";
 import { contextText, entityCard, viewEvent } from "../core/context.ts";
 import { relationGraph } from "../core/graph.ts";
 import { LEARNED, type PropDef, type WikiField, type WikiRules } from "../core/pack.ts";
 import { jsonSchemas } from "../core/files.ts";
+import { readJournal } from "../core/journal.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import { showDiagnostic, type Op } from "./op.ts";
@@ -130,6 +133,15 @@ export const worldOps: Op[] = [
       for (const e of world.entities.values()) byType[e.type] = (byType[e.type] ?? 0) + 1;
       const first = world.events[0];
       const last = world.events[world.events.length - 1];
+      // What it was built from: how many sources of each kind each work gave.
+      const built = new Map<string, { work: string; kind: string; sources: number }>();
+      for (const s of world.sources.values()) {
+        const key = `${s.work ?? s.id.split("/")[0]}\u0000${s.kind}`;
+        const have = built.get(key) ?? { work: s.work ?? s.id.split("/")[0]!, kind: s.kind, sources: 0 };
+        built.set(key, { ...have, sources: have.sources + 1 });
+      }
+      const learned = world.registry.packs.find((p) => p.id === LEARNED);
+      const runs = join(ctx.worldDir, "runs");
       return {
         id: world.config.id,
         name: world.config.name,
@@ -142,6 +154,17 @@ export const worldOps: Op[] = [
         counts: count(checkWorld(world)),
         calendars: [...world.calendars.keys()],
         run: world.config.run ?? {},
+        built: [...built.values()],
+        learned: {
+          words: Object.keys(learned?.schema?.types ?? {}).length + Object.keys(learned?.schema?.eventTypes ?? {}).length + Object.keys(learned?.schema?.props ?? {}).length,
+          calendars: learned?.calendars?.length ?? 0,
+          ways: learned?.ways?.length ?? 0,
+          actions: learned?.actions?.length ?? 0,
+          processes: learned?.processes?.length ?? 0,
+          infoboxes: Object.keys(learned?.wiki?.infoboxes ?? {}).length,
+        },
+        runs: existsSync(runs) ? readdirSync(runs).filter((name) => existsSync(join(runs, name, "run.json"))).length : 0,
+        changedAt: readJournal(ctx.worldDir).at(-1)?.at ?? null,
       };
     },
     text: (r) =>
@@ -153,6 +176,9 @@ export const worldOps: Op[] = [
         r.timeline ? `Timeline: ${r.timeline.from} to ${r.timeline.to}` : "Timeline: empty",
         `Checks: ${r.counts.error} errors, ${r.counts.warning} warnings, ${r.counts.info} notes`,
         `Calendars: ${r.calendars.join(", ")}`,
+        `Built from: ${r.built.map((b: any) => `${b.work} (${b.sources} of kind ${b.kind})`).join(", ") || "nothing yet"}`,
+        `Learned: ${r.learned.words} words, ${r.learned.calendars} calendars, ${r.learned.ways} statements of how it works, ${r.learned.actions} actions, ${r.learned.processes} processes, ${r.learned.infoboxes} kinds of infobox`,
+        `Saved runs: ${r.runs}`,
       ]
         .filter(Boolean)
         .join("\n"),
