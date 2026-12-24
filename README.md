@@ -4,13 +4,7 @@ A toolkit for AI agents working with open worlds. It builds a world out of sourc
 
 ## Try it: <https://nami.land/kworld/>
 
-Nothing to install. The whole thing runs in your browser.
-
-[![The list of worlds](docs/img/worlds.png)](https://nami.land/kworld/)
-
-### Look at a world
-
-Two example worlds come with the page: 三国演义 (the first ten chapters of the novel) and Fallout 4 (53 pages of the Fallout wiki). The time bar moves the graph and every entity page to any moment of the timeline.
+Nothing to install: the whole thing runs in your browser. Two example worlds come with the page, 三国演义 (the first ten chapters of the novel) and Fallout 4 (53 pages of the Fallout wiki). The time bar moves the graph and every entity page to any moment of the timeline.
 
 [![The world as a graph, with its timeline](docs/img/world.png)](https://nami.land/kworld/?world=sanguo#world)
 
@@ -24,7 +18,7 @@ One step per source. Each step shows the source, what was extracted from it (eve
 
 Start an empty world, or a copy of an example. Add a text or wiki pages of your own, or pick from the chapters and pages the examples were built from, in any mix, and watch what each one does to the world.
 
-![Taking a source from another world](docs/img/mix.png)
+![A world that holds a Fallout wiki page, offered the chapters of 三国演义](docs/img/mix.png)
 
 Reading a text needs a language model: enter your own host and key under Settings. Wiki pages are read by code and need none.
 
