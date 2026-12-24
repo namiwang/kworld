@@ -74,6 +74,7 @@ const sourceMeta = z.strictObject({
   generatedAt: z.string().optional(),
 });
 
+const valueKind = z.string().regex(/^(string|number|boolean|ref(:.+)?)$/).describe("string, number, boolean, ref, or ref:<Type>.");
 // A word may be declared with nothing after it (`duel:`).
 const word = z.strictObject({ summary: z.string().optional() }).nullable();
 const rulesDraft = z
@@ -88,7 +89,7 @@ const rulesDraft = z
         z.string(),
         z.strictObject({
           on: z.union([z.array(z.string()), z.literal("*")]).default("*").describe("Entity types the property is for; left out for any."),
-          value: z.string().regex(/^(string|number|boolean|ref(:.+)?)$/).describe("string, number, boolean, ref, or ref:<Type>."),
+          value: valueKind,
           many: z.boolean().optional().describe("True when an entity can have several values at the same time."),
           summary: z.string().optional(),
         }),
@@ -97,6 +98,14 @@ const rulesDraft = z
       .describe("Properties the world lacked."),
     calendars: z.array(z.looseObject({ id: z.string(), kind: z.string() })).optional().describe("Calendars the source dates things by: { id, kind, ...what the kind needs }."),
     ways: z.array(z.strictObject({ id: z.string(), text: z.string() })).optional().describe("How this world works, one statement each. A later source replaces a statement by reusing its id."),
+    actions: z
+      .array(z.strictObject({ id: z.string(), summary: z.string(), params: z.record(z.string(), valueKind).optional().describe("Parameter names and the kind of value each takes."), how: z.string().describe("How the outcome is decided.") }))
+      .optional()
+      .describe("What characters of this world can do. A later source replaces an action by reusing its id."),
+    processes: z
+      .array(z.strictObject({ id: z.string(), summary: z.string(), every: z.number().positive().describe("Happens once every this many days."), how: z.string().describe("What it brings about.") }))
+      .optional()
+      .describe("What happens in this world by itself as time passes."),
   })
   .describe("What this source teaches about the world itself.");
 
@@ -158,6 +167,7 @@ export const worldFileSchema = z.strictObject({
       start: z.string().optional(),
       step: z.number().optional(),
       policy: z.string().optional(),
+      actors: z.number().optional().describe("How many characters act in a run that has no scripted policy: the living ones that took part in the most events (default 5)."),
       agents: z.strictObject({ provider: z.string().describe("scripted (pack code decides) or model (a language model decides).") }).optional(),
       budget: z
         .strictObject({ maxSteps: z.number().optional(), maxModelCalls: z.number().optional().describe("Most model calls in one run (default 200).") })

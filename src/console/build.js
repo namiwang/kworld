@@ -210,12 +210,14 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
     // What the world learned about itself: words, calendars, and how it works.
     const t = s.taught;
     const words = [...t.types.map((x) => ({ ...x, what: `type${x.is ? `, a kind of ${x.is}` : ""}` })), ...t.props.map((x) => ({ ...x, what: `property, ${x.value}${x.many ? ", many" : ""}` })), ...t.eventTypes.map((x) => ({ ...x, what: "event type" }))];
-    const learned = words.length + t.calendars.length + t.ways.length;
+    const moves = [...t.actions.map((x) => ({ ...x, what: `action${x.isNew ? "" : ", reworded"}` })), ...t.processes.map((x) => ({ ...x, what: `happens every ${x.every} days${x.isNew ? "" : ", reworded"}` }))];
+    const learned = words.length + t.calendars.length + t.ways.length + moves.length;
     const rules = learned
       ? `<h3>Rules (${learned}) <span class="small muted">what this source taught the world about itself</span></h3>
          ${words.length ? `<table>${words.map((x) => `<tr><td class="mono">${esc(x.id)}</td><td class="small muted">${esc(x.what)}</td><td class="small">${esc(x.summary ?? "")}</td></tr>`).join("")}</table>` : ""}
          ${t.calendars.map((c) => `<div class="small">Calendar <span class="mono">${esc(c.id)}</span> <span class="muted">${esc(c.kind)}${c.isNew ? "" : ", already known"}</span>${c.eras.length ? `: eras ${esc(c.eras.join(", "))}` : ""}</div>`).join("")}
-         ${t.ways.length ? `<ul class="plain">${t.ways.map((w) => `<li>${esc(w.text)}${w.was ? `<div class="small muted">before: ${esc(w.was)}</div>` : ""}</li>`).join("")}</ul>` : ""}`
+         ${t.ways.length ? `<ul class="plain">${t.ways.map((w) => `<li>${esc(w.text)}${w.was ? `<div class="small muted">before: ${esc(w.was)}</div>` : ""}</li>`).join("")}</ul>` : ""}
+         ${moves.length ? `<table>${moves.map((x) => `<tr><td class="mono">${esc(x.id)}</td><td class="small muted">${esc(x.what)}</td><td class="small">${esc(x.summary)}<div class="muted">${esc(x.how ?? "")}</div></td></tr>`).join("")}</table>` : ""}`
       : "";
     out.push(
       stage(

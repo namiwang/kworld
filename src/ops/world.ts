@@ -46,7 +46,8 @@ const CORE_PRINCIPLES = [
   "When a source is added, the judge model settles what it leaves open: a new name close to a known one, and a property that holds one value but has several stated. The answer is written to the files at once.",
   "Among several stated values the preferred one wins, then the source that ranks higher in this world.",
   "Events are ordered by their dates; inside one work the order of telling wins over loose dates.",
-  "A source can teach the world about itself: words its vocabulary lacks, a calendar, how the world works. A word belongs to the first source that declares it; a statement of how the world works is replaced by a later one with the same id.",
+  "A source can teach the world about itself: words its vocabulary lacks, a calendar, how the world works, what its characters do and what happens by itself. A word belongs to the first source that declares it; a statement, an action or a process is replaced by a later one with the same id.",
+  "In a run, code settles what has code. An action or a process that a source taught has only words: a model, the referee, settles it by them, and its outcome is checked like any other change.",
   "Code of a pack runs only when world.yaml lists the pack under trust. Ingest never writes code.",
 ];
 
@@ -80,9 +81,9 @@ function ruleLayers(world: World) {
       calendars: tag("calendar", (p.calendars ?? []).map((c) => ({ id: c.id, kindOf: c.kind })), "calendars"),
       ways: tag("way", p.ways ?? [], "ways"),
       constraints: tag("rule", (p.constraints ?? []).map((c) => ({ id: c.id, summary: c.summary, on: c.on, ...ruleSetting(world, c) }))),
-      actions: tag("action", (p.actions ?? []).map((a) => ({ id: a.id, summary: a.summary, params: a.params ?? {} }))),
+      actions: tag("action", (p.actions ?? []).map((a) => ({ id: a.id, summary: a.summary, params: a.params ?? {}, ...(a.how ? { how: a.how } : {}), code: !!a.resolve })), "actions"),
       resolvers: tag("resolver", (p.resolvers ?? []).map((x) => ({ id: x.action, name: x.id }))),
-      processes: tag("process", (p.processes ?? []).map((x) => ({ id: x.id, summary: x.summary, every: x.every }))),
+      processes: tag("process", (p.processes ?? []).map((x) => ({ id: x.id, summary: x.summary, every: x.every, ...(x.how ? { how: x.how } : {}) })), "processes"),
       policies: tag("policy", (p.policies ?? []).map((x) => ({ id: x.id, summary: x.summary }))),
     };
   });
@@ -236,9 +237,9 @@ export const worldOps: Op[] = [
         "Rules:",
         ...live("constraints").map((c: any) => `  ${c.enabled ? "on " : "off"} ${c.severity.padEnd(7)} ${c.id}: ${c.summary}`),
         "Actions:",
-        ...live("actions").map((a: any) => `  ${a.id}(${Object.keys(a.params).join(", ")}): ${a.summary}${outcome.has(a.id) ? `  outcome by ${outcome.get(a.id)}` : ""}`),
+        ...live("actions").map((a: any) => `  ${a.id}(${Object.keys(a.params).join(", ")}): ${a.summary}${outcome.has(a.id) ? `  outcome by ${outcome.get(a.id)}` : a.code ? "" : `  outcome by the referee model: ${a.how ?? ""}`}`),
         "Processes:",
-        ...live("processes").map((x: any) => `  ${x.id} every ${x.every}: ${x.summary}`),
+        ...live("processes").map((x: any) => `  ${x.id} every ${x.every}: ${x.summary}${x.how ? `  by the referee model: ${x.how}` : ""}`),
         "Policies:",
         ...live("policies").map((x: any) => `  ${x.id}: ${x.summary}`),
       ].join("\n");

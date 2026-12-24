@@ -230,6 +230,14 @@ const attack = defineAction({
   },
 });
 
+/** For anything no other action covers. It has no code: a run with a model has the referee settle it. */
+const act = defineAction({
+  id: "act",
+  summary: "Do something no other action covers, said in your own words.",
+  params: { what: "string" },
+  how: "From how this world works and the state it is in: whether it can be done at all, how well it goes, and what it changes.",
+});
+
 export const common = definePack({
   id: "kworld.common",
   summary: "Shared vocabulary, calendar kinds, common-sense rules and generic actions.",
@@ -284,5 +292,5 @@ export const common = definePack({
     },
   },
   constraints: [noActionAfterDeath, containmentAcyclic, noSelfReference],
-  actions: [move, claim, recruit, attack],
+  actions: [move, claim, recruit, attack, act],
 });

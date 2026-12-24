@@ -40,12 +40,16 @@ export interface Way {
 
 /**
  * What one source teaches about the world itself, as the `rules:` section of its claims file: words the world
- * lacked, calendars it could not read, and how the world works. A world's learned rules are these sections of
- * all its sources taken together (World.learn).
+ * lacked, calendars it could not read, how the world works, and what moves it when it runs. A world's learned
+ * rules are these sections of all its sources taken together (World.learn).
  */
 export interface Rules extends Schema {
   calendars?: CalendarDef[];
   ways?: Way[];
+  /** What characters of this world can do, each with how its outcome is decided, in words. */
+  actions?: (Pick<ActionDef, "id" | "summary" | "params"> & { how: string })[];
+  /** What happens by itself as time passes, each with what it brings about, in words. */
+  processes?: (Pick<ProcessDef, "id" | "summary" | "every"> & { how: string })[];
 }
 
 /** Id of the layer that holds what the sources taught. */
@@ -128,6 +132,8 @@ export interface ActionDef {
   pre?(ctx: Omit<ActionContext, "rng">): Finding | null | undefined | void;
   /** What happens. A resolver registered for this action replaces it. */
   resolve?(ctx: ActionContext): Outcome | Outcome[];
+  /** How the outcome is decided, in words. An action without code is settled by a model that follows this. */
+  how?: string;
 }
 
 export interface ResolverDef {
@@ -142,7 +148,9 @@ export interface ProcessDef {
   summary: string;
   /** Run once every this many axis units. */
   every: number;
-  run(ctx: { world: World; state: StateView; rng: Rng; now: number }): Outcome[];
+  run?(ctx: { world: World; state: StateView; rng: Rng; now: number }): Outcome[];
+  /** What it brings about, in words. A process without code is settled by a model that follows this. */
+  how?: string;
 }
 
 export interface Proposal {

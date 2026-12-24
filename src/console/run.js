@@ -106,7 +106,8 @@ function decisionHtml(e) {
         <details><summary>What it was told</summary><pre>${esc(d.model.prompt)}</pre></details><details open><summary>What it answered</summary><pre>${esc(d.model.reply)}</pre></details></div>` : ""}
       ${d.pre ? `<div><b>Allowed?</b> ${d.pre.ok ? "yes" : `<span class="error">no: ${esc(d.pre.message)}</span>`}</div>` : ""}
       ${d.rolls.length ? `<div><b>Dice</b> ${d.rolls.map((r) => `<span class="mono">${esc(r.fn)}(${esc(r.args)}) = ${esc(typeof r.result === "number" ? Number(r.result.toFixed(3)) : r.result)}</span>`).join(", ")}</div>` : ""}
-      ${d.resolver ? `<div><b>Settled by</b> <span class="mono">${esc(d.resolver)}</span></div>` : ""}
+      ${d.resolver ? `<div><b>Settled by</b> <span class="mono">${esc(d.resolver)}</span>${d.ruling ? ` ${esc(d.ruling.answeredBy)}: ${spendLine(d.ruling)}, ${(d.ruling.ms / 1000).toFixed(1)}s${d.ruling.problem ? ` <span class="error">${esc(d.ruling.problem)}</span>` : ""}
+        <details><summary>What the referee was told</summary><pre>${esc(d.ruling.prompt)}</pre></details><details><summary>What it answered</summary><pre>${esc(d.ruling.reply)}</pre></details>` : ""}</div>` : ""}
       ${d.outcomes.map((o) => `<div><b>${o.ok ? "Result" : "Rejected"}</b> ${esc(o.title)}${o.effects.length ? ` <span class="muted">→ ${esc(o.effects.join("; "))}</span>` : ""}${o.diagnostics.map((x) => ` <span class="error">${esc(x.message)}</span>`).join("")}</div>`).join("")}
     </div></details>`;
 }
@@ -153,16 +154,19 @@ function drawRun() {
 }
 
 views.run = async function runView(savedId) {
-  const [o, saved, models] = await Promise.all([op("overview"), op("runs"), op("models")]);
+  const [o, saved, models, rules] = await Promise.all([op("overview"), op("runs"), op("models"), op("rules")]);
+  // A world with no scripted policy has its characters decided by a model.
+  const scripted = rules.layers.some((l) => l.kind === "pack" && l.policies.some((p) => !p.replacedBy));
+  const ref = (role) => models.roles.find((r) => r.role === role).ref;
   main.innerHTML = h`<div class="panel"><h2>Run the world <span class="muted small">watch only: the loaded world is not changed</span></h2>
       <div class="row">Steps <input id="steps" type="number" value="36" style="width:70px" />
         Seed <input id="seed" type="number" value="1" style="width:70px" />
         Start <input id="start" value="${esc(o.run.start ?? "")}" style="width:150px" />
-        Characters decided by <select id="agents"><option value="scripted">scripts (${esc(o.run.policy ?? "first policy")})</option><option value="model"${models.agents === "model" ? " selected" : ""}>model (${esc(models.roles.find((r) => r.role === "agent").ref)})</option></select>
+        Characters decided by <select id="agents">${scripted ? `<option value="scripted">scripts (${esc(o.run.policy ?? "first policy")})</option>` : ""}<option value="model"${models.agents === "model" ? " selected" : ""}>model (${esc(ref("agent"))})</option></select>
         <button class="primary" id="r-go">Run</button><button id="r-step" title="Run one step, then wait">Step</button><button id="r-pause" hidden>Pause</button><button id="r-resume" hidden>Resume</button><button id="r-stop" hidden>Stop</button>
         <span id="status" class="muted small"></span></div>
       <div class="row small">Saved runs <select id="saved"><option value="">(pick one to look at it again)</option>${saved.map((r) => `<option value="${esc(r.id)}">${esc(r.id)} · seed ${r.seed}, ${r.steps} steps, ${esc(r.provider)}</option>`)}</select>
-        <span class="muted">With model characters each actor costs one model call per step, up to ${models.budget.maxModelCalls ?? 200} calls a run. What a run plays by is under <a data-tab="rules">Rules</a>.</span></div>
+        <span class="muted">With model characters each actor costs one model call per step, and one more to the referee (${esc(ref("judge"))}) for an action that has no code; up to ${models.budget.maxModelCalls ?? 200} calls a run. What a run plays by is under <a data-tab="rules">Rules</a>.</span></div>
       <div id="rerror"></div>
       <div class="split">
         <div><h3>Who holds what <span id="rwhen" class="small"></span></h3>

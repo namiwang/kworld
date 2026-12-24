@@ -23,7 +23,7 @@ events:      # what happens, in the order the chapter tells it
 
 ### Rules
 
-A world starts with a small vocabulary and learns the rest from its sources. `rules` holds what this text adds: words the vocabulary lacks, a calendar the world cannot read yet, and how the world works. Leave out what the world already has.
+A world starts with a small vocabulary and learns the rest from its sources. `rules` holds what this text adds: words the vocabulary lacks, a calendar the world cannot read yet, how the world works, and what moves it: the things its characters do and the things that happen by themselves. Leave out what the world already has.
 
 ```yaml
 rules:
@@ -38,6 +38,13 @@ rules:
     - { id: han, kind: regnal, eras: [{ name: 中平, start: 184 }] }
   ways:
     - { id: single-combat, text: 两军对阵，常由主将出马单挑；主将阵亡，其军多溃。 }
+  actions:
+    - id: duel
+      summary: 向敌将挑战，阵前单挑。
+      params: { opponent: "ref:Person" }
+      how: 武艺高者多胜，数合至数十合分出胜负；败者或被斩，或负伤败走。败者一方士气大挫。
+  processes:
+    - { id: harvest, summary: 秋收。, every: 365, how: 据有城池者得粮；遇兵祸或灾异之地歉收，百姓流离。 }
 ```
 
 - Use a word of the vocabulary when one fits. Declare a new one when the text states a kind of fact, thing or happening that no word covers and that is likely to come up again. Every type, property and event type your file uses must be in the vocabulary or declared here.
@@ -46,6 +53,9 @@ rules:
 - Write new words the way the vocabulary writes its own: types `LikeThis`, properties and event types `likeThis`, in English. The term in the text's own language goes into `summary`.
 - `calendars`: when the text dates things in a calendar that is not among the calendars of this world, declare it. `kind: regnal` is for years counted from named eras (年号): list each era the text uses with the year of the common era in which its first year falls. This is the one place where you may use what you know from outside the text. `kind: declared` is for an invented calendar: `months: [{ name, days }]` and, when years are counted from eras, `eras: [{ name, start }]`. To add eras to a calendar the world has, declare it again with the same `id` and only the new eras.
 - `ways`: statements about how this world works that the text shows and that hold beyond this text: what is possible and what is not, what decides who wins, how rank, power, magic, technology or money work, what custom demands. They are not a summary of the plot. One or two sentences each, in the language of the text, at most five per file. To sharpen a statement the world already has, give the new wording with the same `id`.
+- `actions`: kinds of things the characters of this world do that change its state, and that a character could choose to do again: at most three per file, and only kinds the world's actions do not cover. `params` names what the one who acts must choose, with the kind of value each takes. `how` says how the outcome is decided, as the text shows it: what makes it succeed, what it costs, what it changes. When this world runs by itself, its characters pick from these actions and a referee settles each one by its `how`.
+- `processes`: things that happen in this world by themselves as time passes (a harvest, a tax, a plague, a tide of the market). `every` is the number of days between two occurrences; `how` says what it brings about. Declare one only when the text shows it recurring.
+- An action or a process that the world already has is sharpened like a statement: the new wording with the same `id`.
 
 ### Entities
 

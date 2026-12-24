@@ -67,6 +67,7 @@ export class World {
   private byProp = new Map<string, Claim[]>();
   private eventIndex = new Map<string, WorldEvent>();
   private textCache = new Map<string, string | null>();
+  private usual?: string;
   /** Claims file of the source that first declared a calendar. */
   private calendarFile = new Map<string, string>();
 
@@ -104,12 +105,12 @@ export class World {
    * more layer, loaded after the packs. Sources are read in their order in the world. A word belongs to
    * the first that declares it: a pack's definition stands, and a later source that declares the word again
    * only widens the types a property is for. A calendar's eras add up over sources. A statement of how the
-   * world works is replaced by a later one with the same id: that is how the world's picture of itself gets
-   * sharper.
+   * world works, an action or a process is replaced by a later one with the same id: that is how the world's
+   * picture of itself gets sharper.
    */
   private learn(sets: Changeset[]) {
     const r = this.registry;
-    const learned = { id: LEARNED, summary: "What the sources of this world have taught about it.", schema: { types: {}, eventTypes: {}, props: {} }, calendars: [], ways: [] } as Required<Pick<Pack, "id" | "summary" | "calendars" | "ways">> & { schema: Required<NonNullable<Pack["schema"]>> };
+    const learned = { id: LEARNED, summary: "What the sources of this world have taught about it.", schema: { types: {}, eventTypes: {}, props: {} }, calendars: [], ways: [], actions: [], processes: [] } as Required<Pick<Pack, "id" | "summary" | "calendars" | "ways" | "actions" | "processes">> & { schema: Required<NonNullable<Pack["schema"]>> };
     const by = (kind: string, id: string, source: string) => r.taughtBy.set(`${kind}:${id}`, [...(r.taughtBy.get(`${kind}:${id}`) ?? []), source]);
     for (const cs of [...sets].sort((a, b) => this.bySource(a.source, b.source) || a.source.id.localeCompare(b.source.id))) {
       const rules = cs.rules;
@@ -141,12 +142,16 @@ export class World {
         }
         by("calendars", def.id, src);
       }
-      for (const way of rules.ways ?? []) {
-        if (r.ways.has(way.id)) continue;
-        const at = learned.ways.findIndex((w) => w.id === way.id);
-        if (at < 0) learned.ways.push({ ...way });
-        else learned.ways[at] = { ...way };
-        by("ways", way.id, src);
+      // Statements, actions and processes: the later wording takes the place of the earlier one.
+      for (const kind of ["ways", "actions", "processes"] as const) {
+        const list = learned[kind] as { id: string }[];
+        for (const def of rules[kind] ?? []) {
+          if (r[kind].has(def.id)) continue;
+          const at = list.findIndex((x) => x.id === def.id);
+          if (at < 0) list.push({ ...def });
+          else list[at] = { ...def };
+          by(kind, def.id, src);
+        }
       }
     }
     if (r.taughtBy.size) r.add(learned);
@@ -628,9 +633,19 @@ export class World {
 
   formatTime(span: Span | undefined, calendarId?: string): string {
     if (!span) return "";
-    const id = calendarId ?? this.config.time?.display ?? this.config.time?.calendars?.[0] ?? [...this.calendars.keys()][0];
+    const id = calendarId ?? this.config.time?.display ?? this.usualCalendar() ?? this.config.time?.calendars?.[0] ?? [...this.calendars.keys()][0];
     const cal = id ? this.calendars.get(id) : undefined;
     return cal ? cal.format(span) : `${span.from}..${span.to}`;
+  }
+
+  /** The calendar most of the sources' dates are written in: the one a reader of this world expects to see. */
+  private usualCalendar(): string | undefined {
+    if (this.usual === undefined) {
+      const count = new Map<string, number>();
+      for (const e of this.events) if (e.status !== "generated" && e.time.calendar && !e.time.inferred) count.set(e.time.calendar, (count.get(e.time.calendar) ?? 0) + 1);
+      this.usual = [...count].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+    }
+    return this.usual || undefined;
   }
 
   /** Number of events that happened at or before this point of the time axis. */
@@ -691,6 +706,7 @@ export class World {
     w.config = this.config;
     w.registry = this.registry;
     w.calendars = this.calendars;
+    w.usual = this.usualCalendar() ?? "";
     w.sources = new Map(this.sources);
     w.entities = new Map([...this.entities].map(([id, e]) => [id, { ...e, names: [...e.names] }]));
     w.alias = new Map([...this.alias].map(([k, v]) => [k, new Set(v)]));

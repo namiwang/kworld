@@ -340,7 +340,7 @@ export const buildOps: Op[] = [
           claims: report.counts.claims,
           events: report.counts.events,
           // A word counts for the source that declared it first; a calendar or a statement for every source that added to it.
-          taught: [...world.registry.taughtBy].filter(([key, from]) => !!source && (/^(calendars|ways):/.test(key) ? from.includes(source.id) : from[0] === source.id)).length,
+          taught: [...world.registry.taughtBy].filter(([key, from]) => !!source && (/^(calendars|ways|actions|processes):/.test(key) ? from.includes(source.id) : from[0] === source.id)).length,
           errors: report.errors,
           warnings: report.warnings,
         };
@@ -421,6 +421,8 @@ export const buildOps: Op[] = [
         ways: [...after.registry.ways.values()]
           .filter((w) => w.pack === LEARNED && before.registry.ways.get(w.id)?.text !== w.text)
           .map((w) => ({ id: w.id, text: w.text, ...(before.registry.ways.has(w.id) ? { was: before.registry.ways.get(w.id)!.text } : {}) })),
+        actions: [...after.registry.actions.values()].filter((a) => a.pack === LEARNED && before.registry.actions.get(a.id)?.how !== a.how).map((a) => ({ id: a.id, summary: a.summary, params: a.params ?? {}, how: a.how, isNew: !before.registry.actions.has(a.id) })),
+        processes: [...after.registry.processes.values()].filter((p) => p.pack === LEARNED && before.registry.processes.get(p.id)?.how !== p.how).map((p) => ({ id: p.id, summary: p.summary, every: p.every, how: p.how, isNew: !before.registry.processes.has(p.id) })),
       };
       const journal = readJournal(ctx.worldDir);
       const about = journal.filter((e) => e.file === file || (source && e.source === source.id));
@@ -456,7 +458,7 @@ export const buildOps: Op[] = [
       [
         `Step ${r.n} of ${r.of}: ${r.file}${r.source?.title ? `  (${r.source.title})` : ""}`,
         `World: ${r.before.entities} -> ${r.after.entities} entities, ${r.before.claims} -> ${r.after.claims} claims, ${r.before.events} -> ${r.after.events} events`,
-        `Taught: ${[...r.taught.types, ...r.taught.eventTypes, ...r.taught.props, ...r.taught.calendars].map((x: any) => x.id).join(", ") || "no new words"}; ${r.taught.ways.length} statements of how the world works`,
+        `Taught: ${[...r.taught.types, ...r.taught.eventTypes, ...r.taught.props, ...r.taught.calendars].map((x: any) => x.id).join(", ") || "no new words"}; ${r.taught.ways.length} statements of how the world works; ${[...r.taught.actions, ...r.taught.processes].map((x: any) => x.id).join(", ") || "nothing"} for a run`,
         ...r.taught.ways.map((w: any) => `  ${w.id}: ${w.text}`),
         `Names: ${r.names.filter((d: any) => d.how === "new entity").length} new, ${r.names.filter((d: any) => d.how === "matched by name").length} matched by name, ${r.names.filter((d: any) => d.how === "explicit id").length} by id, ${r.names.filter((d: any) => d.how === "ambiguous name").length} unclear`,
         ...r.diagnostics.added.map((d: any) => `  new ${d.severity} ${d.code}: ${d.message}`),

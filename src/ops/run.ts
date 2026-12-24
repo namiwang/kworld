@@ -20,6 +20,7 @@ export function showEntry(e: LogEntry, trace = false): string {
       `${head}  ${e.actorName} decides (${d.by}): ${d.proposal ? `${d.proposal.action} ${JSON.stringify(d.proposal.params ?? {})}` : "nothing"}${d.proposal?.reason ? `  "${d.proposal.reason}"` : ""}`,
       ...d.notes.map((n) => `        weighed: ${n}`),
       d.model ? `        model ${d.model.answeredBy}: ${d.model.input} tokens in, ${d.model.output} out${d.model.problem ? `; ${d.model.problem}` : ""}` : "",
+      d.ruling ? `        settled by the referee model ${d.ruling.answeredBy}: ${d.ruling.input} tokens in, ${d.ruling.output} out${d.ruling.problem ? `; ${d.ruling.problem}` : ""}` : "",
       d.pre && !d.pre.ok ? `        refused: ${d.pre.message}` : "",
       d.rolls.length ? `        rolls: ${d.rolls.map((r) => `${r.fn}(${r.args}) = ${typeof r.result === "number" ? Number(r.result.toFixed(3)) : r.result}`).join(", ")}` : "",
     ]
@@ -46,7 +47,8 @@ export const runOps: Op[] = [
       const world = await ctx.world();
       const errors = world.loadDiagnostics.filter((d) => d.severity === "error" && d.code.startsWith("pack."));
       if (errors.length) throw new KworldError("run.packs_failed", errors[0].message, errors[0].fix);
-      const provider = agents || world.config.run?.agents?.provider || "scripted";
+      // A world with no scripted policy has its characters decided by a model.
+      const provider = agents || world.config.run?.agents?.provider || (world.registry.policies.size ? "scripted" : "model");
       const frames: Frame[] = [];
       let map: ReturnType<typeof runMap> | undefined;
       let out = "";

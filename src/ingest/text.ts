@@ -92,6 +92,12 @@ function systemPrompt(world: World): string {
     "## How this world works, as its sources have shown so far",
     ...(reg.ways.size ? [...reg.ways.values()].map((w) => line(w.id, w.text)) : ["(nothing yet)"]),
     "",
+    "## What moves this world when it runs",
+    "Actions its characters can take:",
+    ...(reg.actions.size ? [...reg.actions.values()].map((a) => line(`${a.id}(${Object.keys(a.params ?? {}).join(", ")})`, a.summary)) : ["(none yet)"]),
+    "What happens by itself:",
+    ...(reg.processes.size ? [...reg.processes.values()].map((p) => line(`${p.id}, every ${p.every} days`, p.summary)) : ["(nothing yet)"]),
+    "",
     "## Your reply",
     "Reply with the complete claims file in one ```yaml block and nothing else. You cannot run the validator; it is run on your reply, and you will be shown its findings if it has any.",
   ].join("\n");
