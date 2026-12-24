@@ -10,8 +10,8 @@ const h = (strings, ...values) => strings.reduce((out, s, i) => out + s + (i < v
 // "2 errors, 0 warnings, 5 notes": a count is coloured only when there is something to look at.
 const tally = (c) => `<span class="${c.error ? "error" : "ok"}">${c.error} errors</span>, <span class="${c.warning ? "warning" : "muted"}">${c.warning} warnings</span>, ${c.info} notes`;
 
-// The world is picked in the page address (?world=name).
-const WORLD = new URLSearchParams(location.search).get("world");
+// The world is picked in the page address (?world=name). Without one the published page picks an example (boot).
+let WORLD = new URLSearchParams(location.search).get("world");
 
 // Behind `kworld serve` the operations run in that program. The page is served with a token; every call sends it back.
 function server() {
@@ -44,8 +44,6 @@ function server() {
 // The published page has no server: it carries the operations itself (engine.js sets window.kworld) and runs them here.
 const inPage = !!window.kworld;
 const backend = window.kworld ?? server();
-// The published page opens with no world picked: it starts on the list of worlds.
-const NO_WORLD = inPage && !WORLD;
 const op = (name, input = {}) => backend.op(name, WORLD, input);
 /** Runs an operation that reports progress as it goes. `on` maps event names to handlers. */
 const stream = (name, params, on) => backend.stream(name, WORLD, params, on);
@@ -94,15 +92,14 @@ const GROUPS = [
 ];
 
 function drawNav(tab) {
-  // The Worlds page is about no world in particular: no group is lit. With no world open there is nothing to go to.
+  // The Worlds page is about no world in particular: no group is lit.
   const group = tab === "worlds" ? null : (GROUPS.find((g) => g.pages.some(([id]) => id === tab)) ?? GROUPS[0]);
-  document.getElementById("groups").innerHTML = NO_WORLD ? "" : GROUPS.map((g) => `<button data-tab="${g.pages[0][0]}" title="${esc(g.hint)}" class="${g === group ? "on" : ""}">${g.name}</button>`).join("");
+  document.getElementById("groups").innerHTML = GROUPS.map((g) => `<button data-tab="${g.pages[0][0]}" title="${esc(g.hint)}" class="${g === group ? "on" : ""}">${g.name}</button>`).join("");
   document.getElementById("tabs").innerHTML = group && group.pages.length > 1 ? group.pages.map(([id, name]) => `<button data-tab="${id}" class="${id === tab ? "on" : ""}">${name}</button>`).join("") : "";
 }
 
 /** The world's counts, in the header of every page. Each one leads to the page that lists it. */
 async function drawStats() {
-  if (NO_WORLD) return;
   try {
     const o = await op("overview");
     const n = (x) => Number(x).toLocaleString("en-US");
@@ -114,7 +111,6 @@ async function drawStats() {
 }
 
 async function show(tab, arg, more) {
-  if (NO_WORLD) tab = "worlds";
   if (!views[tab]) tab = "world";
   setAddress(tab, arg, more);
   drawNav(tab);
@@ -168,7 +164,7 @@ function worldInfoHtml(o) {
  */
 views.worlds = async function worlds() {
   const w = await backend.worlds();
-  const open = NO_WORLD ? null : (WORLD ?? w.default);
+  const open = WORLD ?? w.default;
   const published = new Set(w.published ?? []);
   const changed = new Set(w.changed ?? []);
   const field = (label, body, hint) => `<div class="field"><div class="field-name">${label}</div>${body}${hint ? `<div class="small muted">${hint}</div>` : ""}</div>`;
@@ -247,7 +243,7 @@ views.worlds = async function worlds() {
     if (!confirm(el.dataset.mine ? `Delete the world "${dir}" from this browser? It is saved nowhere else.` : `Forget every change this browser made to "${dir}"?`)) return;
     await backend.forget(dir);
     // The world that is open may be the one that went.
-    if (el.dataset.mine && dir === open) location.href = location.pathname;
+    if (el.dataset.mine && dir === open) location.href = `${location.pathname}#worlds`;
     else location.reload();
   };
 };
@@ -257,11 +253,11 @@ async function initWorlds() {
   const select = byId("world");
   try {
     const w = await backend.worlds();
-    const open = NO_WORLD ? null : (WORLD ?? w.default);
-    select.innerHTML = `${open ? "" : '<option value="" selected disabled>Open a world…</option>'}${w.worlds.map((x) => `<option value="${esc(x.dir)}"${x.dir === open ? " selected" : ""}>${esc(x.name)}</option>`).join("")}<option disabled value="">──────────</option><option value="*">All worlds, new world…</option>`;
+    const open = WORLD ?? w.default;
+    select.innerHTML = `${w.worlds.map((x) => `<option value="${esc(x.dir)}"${x.dir === open ? " selected" : ""}>${esc(x.name)}</option>`).join("")}<option disabled value="">──────────</option><option value="*">All worlds, new world…</option>`;
     select.onchange = () => {
       if (select.value !== "*") return (location.href = `?world=${encodeURIComponent(select.value)}`);
-      select.value = open ?? "";
+      select.value = open;
       show("worlds");
     };
   } catch (e) {
@@ -270,7 +266,13 @@ async function initWorlds() {
 }
 
 /** Opens the page the address names. Called once every script has loaded. */
-function boot() {
+async function boot() {
+  // The published page opens on one of its example worlds, another one each visit.
+  if (inPage && !WORLD) {
+    const { published } = await backend.worlds().catch(() => ({ published: [] }));
+    WORLD = published[Math.floor(Math.random() * published.length)] ?? null;
+    if (WORLD) history.replaceState(null, "", `?world=${encodeURIComponent(WORLD)}${location.hash}`);
+  }
   initWorlds();
   const [tab, arg, third] = location.hash.slice(1).split("/").map(decodeURIComponent);
   if (["wiki", "graph", "data"].includes(third)) ui.view = third;
