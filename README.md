@@ -10,6 +10,8 @@ A toolkit for AI agents working with open worlds. It gives you:
 
 kworld is meant as a base for other projects (games, simulations, teaching tools). It is not tied to games. This is a first working version; the plan is in [docs/roadmap.md](docs/roadmap.md).
 
+**Try it without installing anything: <https://namiwang.github.io/kworld/>.** The console runs there in your browser: look at the two example worlds, or start a world of your own and add texts with your own model host and key. See [In a browser](#in-a-browser).
+
 ## Quick start
 
 Needs [Bun](https://bun.sh).
@@ -118,6 +120,15 @@ Code finds the questions, so a source that raises none costs no model call. The 
 - **Run**: start, pause, step and stop a run; a map of who holds what, a chart over time, and every actor's decision with what it saw, weighed and rolled.
 - **Settings**: the model of each role, and your providers.
 
+### In a browser
+
+The same console is published as a page with no server behind it. `bun scripts/build-web.ts` builds it into `dist/` as static files (the console, the engine as one script, the example worlds as data), and every push to `main` puts it on GitHub Pages.
+
+- The operations run in the page. A world is the same set of files, kept in memory.
+- The two example worlds come with the page. What you add or change, your own worlds, and your providers and keys are saved in that browser and nowhere else. **Reset** forgets the changes to an example world; **Delete world** removes one of yours.
+- A model call goes from your browser straight to the provider's address, so the host must accept calls from a web page. The APIs of most vendors do; a host that does not shows as unreachable.
+- A pack is code. The page runs the packs of the two example worlds and no others, so a world made there uses the common pack only.
+
 ## Language models
 
 kworld calls a model for three roles: `ingest` reads a text into claims, `judge` settles the questions a new source raises, and `agent` decides for a character in a run. Each role has its own model, set under `models:` in `world.yaml`.
@@ -158,6 +169,7 @@ Not there yet:
 - Settling has been tried on a few dozen questions and never scored. How often the judge model is wrong over a long novel is not known, and nothing catches two records of one event, a contradiction across different properties, or a name that matched the wrong entity.
 - The story world covers 10 of 120 chapters, and the novel gives almost no dates after chapter 4, so later events are placed by story order only.
 - A run cannot be continued after the server stops.
+- A world made in the browser version cannot be taken out of that browser yet. A key saved there can be read by any page at the same address, which on GitHub Pages means every project site of the same account.
 - Everything in the "Later" part of the roadmap.
 
 ## Licence

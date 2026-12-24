@@ -180,7 +180,7 @@ views.run = async function runView(savedId) {
     // a late answer must not overwrite "paused" or "done".
     if (action === "resume" || action === "step") run.state = "running";
     drawRun();
-    return api("/api/run/control", { id: run.id, action })
+    return backend.control(run.id, action)
       .then((r) => {
         if (run.live && (action === "pause" || action === "stop")) run.state = r.state;
         drawRun();

@@ -6,7 +6,7 @@
     <title>kworld console</title>
     <meta name="kworld-token" content="__KWORLD_TOKEN__" />
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="/console.css" />
+    <link rel="stylesheet" href="console.css" />
     <script>
       // A script that fails to load or to start must not leave the page on "Loading…" with no word of why.
       window.addEventListener(
@@ -15,7 +15,7 @@
           const main = document.getElementById("main");
           if (!main || main.textContent.trim() !== "Loading…") return;
           const what = e.message || `${e.target?.src ?? "a file"} did not load`;
-          main.textContent = `The console could not start: ${what}. Stop "kworld serve", start it again and reload this page.`;
+          main.textContent = `The console could not start: ${what}. Reload this page; behind "kworld serve", stop and start that first.`;
         },
         true,
       );
@@ -26,17 +26,19 @@
       <strong id="world-name">kworld</strong>
       <select id="world" title="World"></select>
       <button id="new-world" title="Create an empty world next to this one">New world</button>
+      <button id="forget-world" hidden>Reset</button>
+      <a id="about" class="small" hidden href="https://github.com/namiwang/kworld" title="kworld runs in this page: nothing is sent to a server, and what you add is kept in this browser only. The code, the CLI and the docs are on GitHub.">About</a>
       <nav id="groups"></nav>
       <span id="world-stats" class="small muted"></span>
     </header>
     <nav id="tabs" class="subnav"></nav>
     <main id="main">Loading…</main>
-    <script src="/console.js"></script>
-    <script src="/world.js"></script>
-    <script src="/build.js"></script>
-    <script src="/rules.js"></script>
-    <script src="/run.js"></script>
-    <script src="/settings.js"></script>
+    <script src="console.js"></script>
+    <script src="world.js"></script>
+    <script src="build.js"></script>
+    <script src="rules.js"></script>
+    <script src="run.js"></script>
+    <script src="settings.js"></script>
     <script>
       boot();
     </script>

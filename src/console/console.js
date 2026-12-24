@@ -10,33 +10,43 @@ const h = (strings, ...values) => strings.reduce((out, s, i) => out + s + (i < v
 // "2 errors, 0 warnings, 5 notes": a count is coloured only when there is something to look at.
 const tally = (c) => `<span class="${c.error ? "error" : "ok"}">${c.error} errors</span>, <span class="${c.warning ? "warning" : "muted"}">${c.warning} warnings</span>, ${c.info} notes`;
 
-// The page is served with a token; every API call sends it back. The world is picked in the page address (?world=name).
-const TOKEN = document.querySelector('meta[name="kworld-token"]').content;
+// The world is picked in the page address (?world=name).
 const WORLD = new URLSearchParams(location.search).get("world");
-const apiUrl = (path, params = {}) => {
-  const q = new URLSearchParams(params);
-  if (WORLD) q.set("world", WORLD);
-  return `${path}${[...q].length ? `?${q}` : ""}`;
-};
 
-async function api(path, body) {
-  const res = await fetch(apiUrl(path), { method: body === undefined ? "GET" : "POST", headers: { "content-type": "application/json", "x-kworld-token": TOKEN }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
-  const out = await res.json();
-  if (out.error) throw Object.assign(new Error(out.error.message), out.error);
-  return out.result;
+// Behind `kworld serve` the operations run in that program. The page is served with a token; every call sends it back.
+function server() {
+  const token = document.querySelector('meta[name="kworld-token"]').content;
+  const url = (path, world, params = {}) => {
+    const q = new URLSearchParams(params);
+    if (world) q.set("world", world);
+    return `${path}${[...q].length ? `?${q}` : ""}`;
+  };
+  const call = async (path, world, body) => {
+    const res = await fetch(url(path, world), { method: body === undefined ? "GET" : "POST", headers: { "content-type": "application/json", "x-kworld-token": token }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+    const out = await res.json();
+    if (out.error) throw Object.assign(new Error(out.error.message), out.error);
+    return out.result;
+  };
+  return {
+    worlds: () => call("/api/worlds"),
+    op: (name, world, input) => call(`/api/op/${name}`, world, input),
+    control: (id, action) => call("/api/run/control", null, { id, action }),
+    stream(name, world, params, on) {
+      const source = new EventSource(url(`/api/stream/${name}`, world, { ...params, token }));
+      for (const [event, handler] of Object.entries(on)) source.addEventListener(event, (ev) => handler(JSON.parse(ev.data)));
+      const end = () => source.close();
+      source.addEventListener("done", end);
+      source.addEventListener("failed", end);
+      source.onerror = end;
+    },
+  };
 }
-const op = (name, input = {}) => api(`/api/op/${name}`, input);
-
-/** Runs an operation that reports progress as it goes. `on` maps event names to handlers; returns the event source. */
-function stream(name, params, on) {
-  const source = new EventSource(apiUrl(`/api/stream/${name}`, { ...params, token: TOKEN }));
-  for (const [event, handler] of Object.entries(on)) source.addEventListener(event, (ev) => handler(JSON.parse(ev.data)));
-  const end = () => source.close();
-  source.addEventListener("done", end);
-  source.addEventListener("failed", end);
-  source.onerror = end;
-  return source;
-}
+// The published page has no server: it carries the operations itself (engine.js sets window.kworld) and runs them here.
+const inPage = !!window.kworld;
+const backend = window.kworld ?? server();
+const op = (name, input = {}) => backend.op(name, WORLD, input);
+/** Runs an operation that reports progress as it goes. `on` maps event names to handlers. */
+const stream = (name, params, on) => backend.stream(name, WORLD, params, on);
 
 const showError = (e) => h`<div class="panel error"><b>${esc(e.code ?? "error")}</b>: ${esc(e.message)}${e.hint ? `<div class="muted">${esc(e.hint)}</div>` : ""}</div>`;
 const diag = (d) => h`<div class="diag"><span class="${d.severity}">${d.severity}</span> <span class="mono">${esc(d.code)}</span>
@@ -130,11 +140,11 @@ document.addEventListener("click", (ev) => {
 async function initWorlds() {
   const select = byId("world");
   try {
-    const w = await api("/api/worlds");
+    const w = await backend.worlds();
     select.innerHTML = w.worlds.map((x) => `<option value="${esc(x.dir)}"${x.dir === (WORLD ?? w.default) ? " selected" : ""}>${esc(x.name)}</option>`).join("");
     select.onchange = () => (location.href = `?world=${encodeURIComponent(select.value)}`);
     byId("new-world").onclick = async () => {
-      const dir = prompt("Directory name for the new world (letters, digits, dashes):");
+      const dir = prompt("Short name for the new world (letters, digits, dashes):");
       if (!dir) return;
       try {
         await op("new", { dir: dir.trim(), name: prompt("Its display name:", dir.trim()) || dir.trim(), blank: true });
@@ -143,6 +153,21 @@ async function initWorlds() {
         main.innerHTML = showError(e);
       }
     };
+    if (inPage) {
+      // What a visitor adds or changes is kept in this browser only. Forgetting it is the way back.
+      const dir = WORLD ?? w.default;
+      const mine = !w.published.includes(dir);
+      const forget = byId("forget-world");
+      byId("about").hidden = forget.hidden = false;
+      forget.textContent = mine ? "Delete world" : "Reset";
+      forget.title = mine ? "Delete this world from this browser" : "Forget what this browser changed in this world: back to the published example";
+      forget.onclick = async () => {
+        if (!confirm(mine ? `Delete the world "${dir}" from this browser? It is saved nowhere else.` : `Forget every change this browser made to "${dir}"?`)) return;
+        await backend.forget(dir);
+        if (mine) location.href = location.pathname;
+        else location.reload();
+      };
+    }
   } catch (e) {
     select.innerHTML = "";
   }
