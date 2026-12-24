@@ -19,12 +19,12 @@ import { KworldError, isRef, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import { effortFor, modelFor, spendText, withBudget, type LlmClient, type LlmReply, type Spend } from "../llm/index.ts";
 import { resolveSources } from "./resolve.ts";
+// The format and the rules, as the agent skill has them. They are part of the program, so the text travels with it.
+import FORMAT from "../../skills/ingest-chapter/format.md" with { type: "text" };
 
 /** Warnings the Resolve step settles with the judge model. They are not sent back to the model that extracts. */
 const SETTLED_LATER = new Set(["conflict.values", "merge.ambiguous_name"]);
 const forModel = (found: Diagnostic[]) => found.filter((d) => !SETTLED_LATER.has(d.code));
-
-const FORMAT = join(import.meta.dir, "..", "..", "skills", "ingest-chapter", "format.md");
 
 export interface TextIngestOptions {
   /** How many times the checker's findings may go back to the model for a corrected file (default 2). */
@@ -64,7 +64,7 @@ function systemPrompt(world: World): string {
     "You turn one piece of prose into one kworld claims file: the people, places and things it mentions, the facts it states and the events it tells, in a fixed YAML format.",
     "The file goes into a world that is built from many such sources, so names must match what the world already uses and every recorded fact must be something this text says.",
     "",
-    readFileSync(FORMAT, "utf8").trim(),
+    FORMAT.trim(),
     "",
     "## Vocabulary of this world",
     "",

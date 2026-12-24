@@ -53,8 +53,9 @@ interface WikiPage {
 }
 
 async function fetchWikiPage(cfg: WikiConfig, title: string): Promise<WikiPage> {
-  const url = `${cfg.site.api}?action=query&prop=revisions&rvprop=content%7Cids&rvslots=main&redirects=1&format=json&formatversion=2&titles=${encodeURIComponent(title)}`;
-  const res = await fetch(url, { headers: { "User-Agent": "kworld/0.1" } });
+  // `origin=*` makes the wiki answer a web page too. A page cannot name itself, so only a program sends User-Agent.
+  const url = `${cfg.site.api}?action=query&prop=revisions&rvprop=content%7Cids&rvslots=main&redirects=1&format=json&formatversion=2&origin=*&titles=${encodeURIComponent(title)}`;
+  const res = await fetch(url, typeof document === "undefined" ? { headers: { "User-Agent": "kworld/0.1" } } : {});
   if (!res.ok) throw new KworldError("ingest.fetch_failed", `${cfg.site.api} answered ${res.status} for "${title}"`);
   const json = (await res.json()) as { query?: { pages?: { title: string; missing?: boolean; revisions?: { revid: number; slots: { main: { content: string } } }[] }[]; redirects?: { from: string; to: string }[] } };
   const page = json.query?.pages?.[0];

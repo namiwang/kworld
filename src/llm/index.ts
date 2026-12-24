@@ -87,7 +87,9 @@ function modelForProvider(req: LlmRequest, ref: ModelRef, p: Provider): { model:
     // The system text is the same for every chapter of an ingest, so it is worth caching; the prompt after it varies.
     const system: Message[] = req.system ? [{ role: "system", content: [{ type: "text", text: req.system, providerMetadata: { messages: { cacheControl: { type: "ephemeral" } } } }] }] : [];
     // The base URL is the server's root, as with Anthropic's own tools; the API lives under /v1.
-    return { model: messages({ model: ref.model, baseURL: `${trimSlash(p.baseUrl).replace(/\/v1$/, "")}/v1/`, apiKey: p.apiKey }), options: { ...options, input: [...system, user] } };
+    // Anthropic answers a call that comes straight from a web page only when this header is sent; elsewhere it changes nothing.
+    const headers = { "anthropic-dangerous-direct-browser-access": "true", ...p.headers };
+    return { model: messages({ model: ref.model, baseURL: `${trimSlash(p.baseUrl).replace(/\/v1$/, "")}/v1/`, apiKey: p.apiKey }), options: { ...options, headers, input: [...system, user] } };
   }
   return { model: chat({ model: ref.model, baseURL: p.baseUrl, apiKey: p.apiKey }), options: { ...options, input: [...(req.system ? [{ role: "system", content: req.system } as Message] : []), user] } };
 }
@@ -171,7 +173,7 @@ async function ask(req: LlmRequest, ref: ModelRef, p: Provider, retries: number)
       if (attempt >= retries || !RETRYABLE(e)) throw asKworldError(e, p);
       // The server's own waiting time when it names one, else 1s, 2s, 4s...
       const wait = e instanceof HttpError ? e.headers.get("retry-after") : null;
-      await Bun.sleep(wait !== null && Number.isFinite(Number(wait)) ? Math.min(Number(wait), 60) * 1000 : 1000 * 2 ** attempt);
+      await new Promise((done) => setTimeout(done, wait !== null && Number.isFinite(Number(wait)) ? Math.min(Number(wait), 60) * 1000 : 1000 * 2 ** attempt));
     }
   }
 }

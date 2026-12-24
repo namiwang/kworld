@@ -26,6 +26,8 @@ import {
 } from "./types.ts";
 
 const BUILT_IN: Record<string, Pack> = { "kworld.common": common };
+/** Where the code of a world's own pack comes from: its file. A page that carries its packs with it (src/web) replaces this. */
+export const packCode = { load: (worldDir: string, entry: string): Promise<{ default: Pack }> => import(join(worldDir, entry, "pack.ts")) };
 const norm = (s: string) => s.trim().toLowerCase();
 const sameValue = (a: Value | undefined, b: Value | undefined) => (isRef(a) && isRef(b) ? a.ref === b.ref : a === b);
 
@@ -112,8 +114,7 @@ export class World {
         continue;
       }
       try {
-        const mod = await import(join(this.dir, entry, "pack.ts"));
-        this.registry.add(mod.default as Pack);
+        this.registry.add((await packCode.load(this.dir, entry)).default);
       } catch (e) {
         this.loadDiagnostics.push({
           code: "pack.load_failed",
