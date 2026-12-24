@@ -207,14 +207,24 @@ function pipelineHtml({ j, s, kept, x, live, t, open: wanted }) {
       <td class="small muted">${c.byEvent ? `by event: ${esc(c.byEvent)}` : esc(c.quote ?? "")}</td></tr>`;
     const group = (effect, title, open) => (by(effect).length ? more(`${by(effect).length} ${title}`, `<table>${by(effect).map(claimRow).join("")}</table>`, open) : "");
     const nameRow = (d) => `<tr><td>${esc(d.key)}</td><td>${entityLink(d.entity)}</td><td class="small ${d.how === "ambiguous name" ? "warning" : "muted"}">${esc(d.how)}${d.detail ? `: ${esc(d.detail)}` : ""}</td></tr>`;
+    // What the world learned about itself: words, calendars, and how it works.
+    const t = s.taught;
+    const words = [...t.types.map((x) => ({ ...x, what: `type${x.is ? `, a kind of ${x.is}` : ""}` })), ...t.props.map((x) => ({ ...x, what: `property, ${x.value}${x.many ? ", many" : ""}` })), ...t.eventTypes.map((x) => ({ ...x, what: "event type" }))];
+    const learned = words.length + t.calendars.length + t.ways.length;
+    const rules = learned
+      ? `<h3>Rules (${learned}) <span class="small muted">what this source taught the world about itself</span></h3>
+         ${words.length ? `<table>${words.map((x) => `<tr><td class="mono">${esc(x.id)}</td><td class="small muted">${esc(x.what)}</td><td class="small">${esc(x.summary ?? "")}</td></tr>`).join("")}</table>` : ""}
+         ${t.calendars.map((c) => `<div class="small">Calendar <span class="mono">${esc(c.id)}</span> <span class="muted">${esc(c.kind)}${c.isNew ? "" : ", already known"}</span>${c.eras.length ? `: eras ${esc(c.eras.join(", "))}` : ""}</div>`).join("")}
+         ${t.ways.length ? `<ul class="plain">${t.ways.map((w) => `<li>${esc(w.text)}${w.was ? `<div class="small muted">before: ${esc(w.was)}</div>` : ""}</li>`).join("")}</ul>` : ""}`
+      : "";
     out.push(
       stage(
         5,
         "Update",
         "ok",
-        `${signed(s.after.entities - s.before.entities)} entities, ${signed(s.after.claims - s.before.claims)} claims`,
+        `${signed(s.after.entities - s.before.entities)} entities, ${signed(s.after.claims - s.before.claims)} claims${learned ? `, ${learned} rules` : ""}`,
         `${delta("entities")}, ${delta("claims")}, ${delta("events")}`,
-        `<h3>Names (${s.names.length})</h3>
+        `${rules}<h3>Names (${s.names.length})</h3>
          <div>${count("new entity")} became new entities, ${count("matched by name")} matched an entity already in the world by name, ${count("explicit id")} by explicit id${count("ambiguous name") ? `, <span class="warning">${count("ambiguous name")} unclear</span>` : ""}</div>
          ${s.newEntities.length ? more(`${s.newEntities.length} new entities`, `<div class="small">${s.newEntities.map((e) => `${entityLink(e.id, e.name)} <span class="muted">${esc(e.type)}</span>`).join(" · ")}</div>`) : ""}
          ${s.names.length ? more("How each name was matched", `<table>${[...s.names].sort((a, b) => Number(b.how === "ambiguous name") - Number(a.how === "ambiguous name")).map(nameRow).join("")}</table>`, count("ambiguous name") > 0) : ""}
@@ -297,7 +307,7 @@ views.build = async function build(selected, tryId) {
       shown
         .map(
           (s) => `<div data-step="${s.n}" class="${list.picked === s.n ? "on" : ""}"><span class="muted">${s.n}.</span> ${esc(s.title)}
-          <div class="small muted">+${s.newEntities} entities, ${s.claims} claims, ${s.events} events${s.errors ? ` <span class="error">${plural(s.errors, "error")}</span>` : ""}${s.warnings ? ` <span class="warning">${plural(s.warnings, "warning")}</span>` : ""}${s.attempts > 1 ? ` · ${s.attempts} tries${s.failedAttempts ? `, <span class="error">${s.failedAttempts} failed</span>` : ""}` : ""}${s.journalled ? "" : ' <span class="tag" title="Made outside kworld: the journal has no entry for it">no record</span>'}</div></div>`,
+          <div class="small muted">+${s.newEntities} entities, ${s.claims} claims, ${s.events} events${s.taught ? `, ${s.taught} rules` : ""}${s.errors ? ` <span class="error">${plural(s.errors, "error")}</span>` : ""}${s.warnings ? ` <span class="warning">${plural(s.warnings, "warning")}</span>` : ""}${s.attempts > 1 ? ` · ${s.attempts} tries${s.failedAttempts ? `, <span class="error">${s.failedAttempts} failed</span>` : ""}` : ""}${s.journalled ? "" : ' <span class="tag" title="Made outside kworld: the journal has no entry for it">no record</span>'}</div></div>`,
         )
         .join("") || '<div class="muted">Nothing yet. Add a first source.</div>';
   };

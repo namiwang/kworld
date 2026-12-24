@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { LineCounter, isMap, isSeq, parseDocument } from "yaml";
 import { z } from "zod";
+import type { Rules } from "./pack.ts";
 import type { Changeset, Diagnostic } from "./types.ts";
 
 export const FORMAT_VERSION = "0.1";
@@ -73,9 +74,36 @@ const sourceMeta = z.strictObject({
   generatedAt: z.string().optional(),
 });
 
+// A word may be declared with nothing after it (`duel:`).
+const word = z.strictObject({ summary: z.string().optional() }).nullable();
+const rulesDraft = z
+  .strictObject({
+    types: z
+      .record(z.string(), z.strictObject({ summary: z.string().optional(), is: z.string().optional().describe("The type this one is a kind of.") }).nullable())
+      .optional()
+      .describe("Entity types the world lacked."),
+    eventTypes: z.record(z.string(), word).optional().describe("Event types the world lacked."),
+    props: z
+      .record(
+        z.string(),
+        z.strictObject({
+          on: z.union([z.array(z.string()), z.literal("*")]).default("*").describe("Entity types the property is for; left out for any."),
+          value: z.string().regex(/^(string|number|boolean|ref(:.+)?)$/).describe("string, number, boolean, ref, or ref:<Type>."),
+          many: z.boolean().optional().describe("True when an entity can have several values at the same time."),
+          summary: z.string().optional(),
+        }),
+      )
+      .optional()
+      .describe("Properties the world lacked."),
+    calendars: z.array(z.looseObject({ id: z.string(), kind: z.string() })).optional().describe("Calendars the source dates things by: { id, kind, ...what the kind needs }."),
+    ways: z.array(z.strictObject({ id: z.string(), text: z.string() })).optional().describe("How this world works, one statement each. A later source replaces a statement by reusing its id."),
+  })
+  .describe("What this source teaches about the world itself.");
+
 export const claimsFileSchema = z.strictObject({
   kworld: z.string(),
   source: sourceMeta,
+  rules: rulesDraft.optional(),
   entities: z.array(entityDraft).optional(),
   claims: z.array(claimDraft).optional(),
   events: z.array(eventDraft).optional(),
@@ -240,6 +268,7 @@ export function readClaimsFile(worldDir: string, path: string): { changeset?: Ch
       entities: withLines(d.entities, "entities"),
       claims: withLines(d.claims, "claims"),
       events: withLines(d.events, "events"),
+      ...(d.rules ? { rules: d.rules as Rules } : {}),
     },
   };
 }

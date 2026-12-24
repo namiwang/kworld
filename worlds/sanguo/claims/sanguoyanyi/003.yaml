@@ -9,6 +9,9 @@ source:
   wasAttributedTo: "kimi-for-coding (model), skill ingest-chapter"
   generatedAt: "2026-12-20"
   wasGeneratedBy: kworld ingest text
+rules:
+  eventTypes:
+    rescue: { summary: Someone is saved from danger or capture. }
 entities:
   - { key: 曹操, type: Person, names: [ 孟德 ], summary: 劝阻何进召集外兵进京的官员。 }
   - { key: 何进, type: Person, summary: 执掌朝政的大将军，不听谏阻，被张让等诛杀于宫中。 }

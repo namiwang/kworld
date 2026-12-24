@@ -18,9 +18,11 @@ export const DIAGNOSTIC_DOCS: Record<string, string> = {
   "ref.ambiguous": "A name matches several entities. Use the id.",
   "ref.dangling": "A soft claim points at something that is not in the world yet. Ingesting that page or chapter resolves it.",
   "claim.no_value": "A claim needs `value:` or `ref:`.",
-  "schema.unknown_type": "The entity type is not declared by any loaded pack. Use a declared type or add it to a pack schema.",
-  "schema.unknown_prop": "The property is not declared by any loaded pack. Use a declared one (`kworld schema`) or add it to a pack schema.",
-  "schema.unknown_event_type": "The event type is not declared by any loaded pack.",
+  "schema.unknown_type": "The entity type is not a word of this world. Use one that is (`kworld schema`), or declare it under `rules.types` in the claims file that needs it.",
+  "schema.unknown_prop": "The property is not a word of this world. Use one that is (`kworld schema`), or declare it under `rules.props` in the claims file that needs it.",
+  "schema.unknown_event_type": "The event type is not a word of this world. Use one that is (`kworld schema`), or declare it under `rules.eventTypes` in the claims file that needs it.",
+  "calendar.unknown_kind": "A calendar is declared with a kind kworld has no code for.",
+  "calendar.invalid": "A calendar's declaration lacks what its kind needs. The message says what.",
   "schema.prop_domain": "The property is declared for other entity types than the one it is used on.",
   "schema.value_type": "The value has the wrong kind for the property (string, number, boolean or ref).",
   "schema.ref_type": "The property expects a reference to another type of entity.",
@@ -61,11 +63,11 @@ function checkClaimSchema(world: World, c: Claim, out: Diagnostic[]) {
   const at = { file: c.file, line: c.line, subject: c.subject, evidence: [c.id] };
   const def: (PropDef & { pack: string }) | undefined = world.registry.props.get(c.prop);
   if (!def) {
-    out.push({ code: "schema.unknown_prop", severity: "warning", message: `unknown property "${c.prop}"`, ...at, fix: "Use a declared property (`kworld schema`) or add this one to a pack schema." });
+    out.push({ code: "schema.unknown_prop", severity: "warning", message: `unknown property "${c.prop}"`, ...at, fix: "Use a property of the world's vocabulary, or declare this one under `rules.props` in this file." });
     return;
   }
   const subject = world.entities.get(c.subject);
-  if (subject && def.on !== "*" && !def.on.includes(subject.type)) {
+  if (subject && def.on !== "*" && !def.on.some((t) => world.registry.isA(subject.type, t))) {
     out.push({ code: "schema.prop_domain", severity: "warning", message: `"${c.prop}" is for ${def.on.join(", ")}, but ${c.subject} is a ${subject.type}`, ...at });
   }
   const want = def.value.startsWith("ref") ? "ref" : def.value;
@@ -77,7 +79,7 @@ function checkClaimSchema(world: World, c: Claim, out: Diagnostic[]) {
   } else if (isRef(c.value) && def.value.includes(":")) {
     const wantType = def.value.split(":")[1];
     const target = world.entities.get(c.value.ref);
-    if (target && target.type !== wantType) {
+    if (target && !world.registry.isA(target.type, wantType)) {
       out.push({ code: "schema.ref_type", severity: "warning", message: `"${c.prop}" points at a ${wantType}, but ${target.id} is a ${target.type}`, ...at });
     }
   }
@@ -100,7 +102,7 @@ function checkQuote(world: World, item: { quote?: string; source: string; file?:
 
 function checkEventSchema(world: World, e: WorldEvent, out: Diagnostic[]) {
   if (!world.registry.eventTypes.has(e.type)) {
-    out.push({ code: "schema.unknown_event_type", severity: "info", message: `unknown event type "${e.type}"`, file: e.file, line: e.line, evidence: [e.id] });
+    out.push({ code: "schema.unknown_event_type", severity: "warning", message: `unknown event type "${e.type}"`, file: e.file, line: e.line, evidence: [e.id], fix: "Use an event type of the world's vocabulary, or declare this one under `rules.eventTypes` in this file." });
   }
   if (e.time.text && (!e.time.span || e.time.inferred)) {
     out.push({ code: "time.unparsed", severity: "info", message: `no calendar could read the date "${e.time.text}"`, file: e.file, line: e.line, evidence: [e.id] });
@@ -228,7 +230,7 @@ export function checkWorld(world: World): Diagnostic[] {
   for (const e of world.entities.values()) {
     if (!world.registry.types.has(e.type)) {
       const src = world.sources.get(e.sources[0]);
-      out.push({ code: "schema.unknown_type", severity: "error", message: `${e.id} has unknown type "${e.type}"`, subject: e.id, file: src?.file, fix: "Use a declared type (`kworld schema`) or add this one to a pack schema." });
+      out.push({ code: "schema.unknown_type", severity: "error", message: `${e.id} has unknown type "${e.type}"`, subject: e.id, file: src?.file, fix: "Use a type of the world's vocabulary, or declare this one under `rules.types` in this file." });
     }
   }
   for (const c of world.claims) {

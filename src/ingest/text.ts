@@ -1,7 +1,8 @@
 // Ingest of plain text (a chapter, a story, any prose) by a language model.
 // The model gets the format and rules an agent gets (skills/ingest-chapter/format.md),
 // plus what the agent would look up with kworld commands: the vocabulary, the world's
-// naming notes and the names already known. Its reply is a claims file. The file is
+// naming notes, the names already known and what the world has learned about itself.
+// Its reply is a claims file, which may teach the world more (its `rules:`). The file is
 // checked like any other; what the checker finds goes back to the model for a
 // corrected file, a limited number of times, and the reply that checked best is
 // kept. If that one still has errors, the try fails and the world stays as it was.
@@ -10,7 +11,7 @@
 
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { isMap, parseDocument } from "yaml";
+import { Document, isMap, parseDocument } from "yaml";
 import { sourceReport, type SourceReport } from "../core/check.ts";
 import { FORMAT_VERSION, listFiles } from "../core/files.ts";
 import { appendJournal, type Decision, type JournalStep, type ModelCall } from "../core/journal.ts";
@@ -57,6 +58,13 @@ export function locateText(worldDir: string, target: string): { id: string; work
   return { id: `${work}/${name}`, work, name, textPath, claimsPath: join("claims", work, `${name}.yaml`) };
 }
 
+/** The eras a calendar counts its years from, when it has any: a text names its dates by them. */
+function eraNames(world: World, id: string): string | undefined {
+  const def = world.registry.calendars.get(id) ?? (world.config.time?.calendarDefs ?? []).find((d) => d.id === id);
+  const eras = Array.isArray(def?.eras) ? (def.eras as { name?: string }[]).map((e) => e?.name).filter(Boolean) : [];
+  return eras.length ? `eras ${eras.join(", ")}` : undefined;
+}
+
 function systemPrompt(world: World): string {
   const reg = world.registry;
   const line = (name: string, summary?: string) => `- ${name}${summary ? `: ${summary}` : ""}`;
@@ -69,13 +77,20 @@ function systemPrompt(world: World): string {
     "## Vocabulary of this world",
     "",
     "Entity types:",
-    ...[...reg.types].map(([k, v]) => line(k, v.summary)),
+    ...[...reg.types].map(([k, v]) => line(v.is ? `${k} (a kind of ${v.is})` : k, v.summary)),
     "",
     "Event types:",
     ...[...reg.eventTypes].map(([k, v]) => line(k, v.summary)),
     "",
     "Properties (on which types; what value; `many` when several values can hold at once):",
     ...[...reg.props].map(([k, v]) => `- ${k} (${v.on === "*" ? "any type" : v.on.join(", ")}; ${v.value}${v.many ? "; many" : ""})${v.summary ? `: ${v.summary}` : ""}`),
+    "",
+    "## Calendars of this world",
+    "Dates written in these are read. A date in any other calendar is not, until a source declares that calendar.",
+    ...(world.calendars.size ? [...world.calendars.values()].map((c) => line(`${c.id} (${c.kind})`, eraNames(world, c.id))) : ["(none yet)"]),
+    "",
+    "## How this world works, as its sources have shown so far",
+    ...(reg.ways.size ? [...reg.ways.values()].map((w) => line(w.id, w.text)) : ["(nothing yet)"]),
     "",
     "## Your reply",
     "Reply with the complete claims file in one ```yaml block and nothing else. You cannot run the validator; it is run on your reply, and you will be shown its findings if it has any.",
@@ -123,7 +138,7 @@ export function knownState(world: World, text: string, room = 6000): string[] {
   return lines;
 }
 
-function userPrompt(world: World, at: ReturnType<typeof locateText>, text: string, title?: string): string {
+function userPrompt(world: World, at: ReturnType<typeof locateText>, text: string, title?: string, declared?: string): string {
   const notesPath = join(world.dir, "ingest-notes.md");
   const names = [...world.entities.values()].map((e) => `${e.id === e.names[0] ? "" : `${e.id} | `}${e.type} | ${e.names.join(", ")}`);
   const position = Number.parseInt(at.name, 10);
@@ -144,6 +159,9 @@ function userPrompt(world: World, at: ReturnType<typeof locateText>, text: strin
           ...known,
           "",
         ]
+      : []),
+    ...(declared
+      ? ["## What the earlier extraction of this text declared", "The world no longer has these, since your file takes that one's place. Declare again each one that still fits, in the same words, so that other sources which use them still read.", "```yaml", declared, "```", ""]
       : []),
     "## The source header to use",
     "```yaml",
@@ -187,6 +205,8 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   // A source that is extracted again keeps the title it has: the text may not carry one, and a model makes one up.
   const kept = previous === null ? undefined : parseDocument(previous).getIn(["source", "title"]);
   const title = typeof kept === "string" && kept.trim() ? kept : undefined;
+  const taught = previous === null ? undefined : parseDocument(previous).get("rules");
+  const declared = isMap(taught) ? new Document({ rules: taught }).toString({ lineWidth: 0 }).trim() : undefined;
   // The names the model is told about are those of the rest of the world, without an older extraction of this same text.
   const before = await World.load(worldDir, { files: listFiles(join(worldDir, "claims"), ".yaml").filter((f) => f !== claimsAbs) });
   // Without its packs the world has no vocabulary to give the model: stop before spending anything.
@@ -195,7 +215,7 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const model = modelFor(before, "ingest");
   const effort = effortFor(before, "ingest");
   const system = systemPrompt(before);
-  const first = userPrompt(before, at, text, title);
+  const first = userPrompt(before, at, text, title, declared);
   say("prepare", true, `${before.entities.size} names already known, with the current state of those the text names; model ${model}${effort ? `, ${effort} effort` : ""}`);
   const raw = { system, effort: effort ?? null, exchanges };
   let answeredBy = model;

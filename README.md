@@ -20,6 +20,8 @@ Start an empty world, or a copy of an example. Add a text or wiki pages of your 
 
 ![A world that holds a Fallout wiki page, offered the chapters of 三国演义](docs/img/mix.png)
 
+A new world knows only a few general words. It learns the rest from what it reads: new kinds of things and facts, its calendar, and how it works. The Rules page shows what each source taught it.
+
 Reading a text needs a language model: enter your own host and key under Settings. Wiki pages are read by code and need none.
 
 ### Let it run

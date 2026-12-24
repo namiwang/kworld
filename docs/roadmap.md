@@ -58,6 +58,8 @@ Looked at and not adopted for v1: Markdown files with front matter and `[[links]
 ### Checker
 
 - Every change is a changeset: a claims file, or an outcome of a run. What kworld itself produces from a model or a run (a text ingest, an outcome of a run) is checked, then committed or rejected with diagnostics.
+- A world's rules are not written before its sources are read: they are learned from them. A claims file can carry `rules:`, what its source teaches about the world itself: words the vocabulary lacked (entity types, properties, event types), a calendar, and how the world works, in words. The world's rules are these sections of all its sources taken together, compiled like its state, and each definition names the sources it came from.
+- Still to do in v1: actions and processes learned the same way, each with a text that says how its outcome is decided, and a run that has a model settle outcomes by that text. Then everything written by hand for the two example worlds goes: their packs, the wiki field mapping, the authored setup data, the naming notes, the lines of the extraction format that only fit 三国演义, and the conquest actions in `kworld.common`. Local code packs and `trust` go with them.
 - Rules are declarative (schema level) or TypeScript code.
 - Packs add schema, calendars, constraints, actions, resolvers, processes and agent policies. A later pack overrides an earlier one by id.
 - `kworld.common` holds common-sense rules. Each rule can be switched off or tuned per world.
@@ -95,7 +97,7 @@ Looked at and not adopted for v1: Markdown files with front matter and `[[links]
 - HTTP API for queries, operations and an event stream.
 - A web console, plain in looks, that is a lab for the whole toolkit and not only a viewer. Everything it does is an operation that the CLI and the API also have:
   - the first page is the world itself, drawn as a graph, with a time bar that moves it to any moment of the timeline; the pages are grouped as World, Build, Rules, Run and Settings;
-  - the rules of a world are shown in layers: kworld itself, each pack, the world's own settings;
+  - the rules of a world are shown in layers: kworld itself, each pack, what the sources taught, the world's own settings;
   - start from an empty world and add sources one at a time; each source is shown as five stages (source, extract, check, resolve, update) with every model call, every try, every question that was settled, and what the source changed in the world;
   - a journal in the world records these steps; full model input and output stay out of git;
   - bring your own model host and key: any number of providers (name, protocol, base URL, key, headers) live outside worlds; models and thinking effort are chosen per role;
@@ -120,6 +122,7 @@ Looked at and not adopted for v1: Markdown files with front matter and `[[links]
 - Ingest quality: thresholds, skill evals scored by code, and order independence (sources fed in any order give a similar world).
 - Settling more kinds of open question: two records of one event, contradictions across properties (found by pack rules), names that matched the wrong entity; reopening a decision when later sources speak against it; a measure of how often the judge model is right.
 - A compiled store (SQLite) and search indexes.
+- Learned rules as code: a model turns the text of a rule into code, which runs in a sandbox. Until then no code that a model wrote is run.
 - Rules judged by a model, and hooks around a commit.
 - Automated tests.
 - Character agents limited to what their character knows.

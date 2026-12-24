@@ -7,6 +7,7 @@ import { checkWorld, hasErrors, sourceReport } from "../core/check.ts";
 import { showValue, viewClaim, viewEvent } from "../core/context.ts";
 import { FORMAT_VERSION, listFiles } from "../core/files.ts";
 import { appendJournal, buildOrder, readJournal, type Decision, type JournalStep } from "../core/journal.ts";
+import { LEARNED } from "../core/pack.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import { ingestWiki, slug } from "../ingest/wiki.ts";
@@ -338,6 +339,8 @@ export const buildOps: Op[] = [
           newEntities: world.decisions.filter((d) => d.source === source?.id && d.how === "new entity").length,
           claims: report.counts.claims,
           events: report.counts.events,
+          // A word counts for the source that declared it first; a calendar or a statement for every source that added to it.
+          taught: [...world.registry.taughtBy].filter(([key, from]) => !!source && (/^(calendars|ways):/.test(key) ? from.includes(source.id) : from[0] === source.id)).length,
           errors: report.errors,
           warnings: report.warnings,
         };
@@ -354,7 +357,7 @@ export const buildOps: Op[] = [
     },
     text: (r) =>
       [
-        ...r.steps.map((s: any) => `${String(s.n).padStart(3)}  ${s.file}  +${s.newEntities} entities (${s.names} names), ${s.claims} claims, ${s.events} events${s.errors ? `, ${s.errors} errors` : ""}${s.by ? `  [${s.by}]` : ""}`),
+        ...r.steps.map((s: any) => `${String(s.n).padStart(3)}  ${s.file}  +${s.newEntities} entities (${s.names} names), ${s.claims} claims, ${s.events} events${s.taught ? `, ${s.taught} rules` : ""}${s.errors ? `, ${s.errors} errors` : ""}${s.by ? `  [${s.by}]` : ""}`),
         r.pending.length ? `Not ingested yet: ${r.pending.map((p: any) => p.id).join(", ")}` : "",
       ]
         .filter(Boolean)
@@ -404,6 +407,21 @@ export const buildOps: Op[] = [
       const ended = after.claims
         .filter((c) => c.endedBy && myEvents.has(c.endedBy) && !mine.some((m) => m.startedBy === c.endedBy && m.subject === c.subject && m.prop === c.prop))
         .map((c) => ({ subject: c.subject, subjectName: after.entities.get(c.subject)?.names[0] ?? c.subject, prop: c.prop, text: showValue(after, c.value), source: c.source, byEvent: eventTitle(c.endedBy) }));
+      // What the world learned about itself in this step: words and calendars it did not have, and statements of
+      // how it works that are new or reworded.
+      const fresh = <T extends { pack: string }>(now: Map<string, T>, was: Map<string, unknown>) => [...now].filter(([id, v]) => v.pack === LEARNED && !was.has(id)).map(([id, v]) => ({ ...v, id }));
+      const eras = (w: World, id: string) => ((w.registry.calendars.get(id)?.eras as { name: string }[] | undefined) ?? []).map((e) => e.name);
+      const taught = {
+        types: fresh(after.registry.types, before.registry.types),
+        eventTypes: fresh(after.registry.eventTypes, before.registry.eventTypes),
+        props: fresh(after.registry.props, before.registry.props),
+        calendars: [...after.registry.calendars.values()]
+          .map((c) => ({ id: c.id, kind: c.kind, isNew: !before.registry.calendars.has(c.id), eras: eras(after, c.id).filter((name) => !eras(before, c.id).includes(name)) }))
+          .filter((c) => c.isNew || c.eras.length),
+        ways: [...after.registry.ways.values()]
+          .filter((w) => w.pack === LEARNED && before.registry.ways.get(w.id)?.text !== w.text)
+          .map((w) => ({ id: w.id, text: w.text, ...(before.registry.ways.has(w.id) ? { was: before.registry.ways.get(w.id)!.text } : {}) })),
+      };
       const journal = readJournal(ctx.worldDir);
       const about = journal.filter((e) => e.file === file || (source && e.source === source.id));
       // Decisions made when this source was added (by the try that is in the world) and by a later `resolve`,
@@ -425,6 +443,7 @@ export const buildOps: Op[] = [
         events: source ? after.events.filter((e) => e.source === source.id).map((e) => viewEvent(after, e)) : [],
         claims: mine.length,
         update: { claims, ended },
+        taught,
         diagnostics: {
           // Everything the checker says about this step's own file.
           own: [...now.values()].filter((d) => d.file === file && serious(d)),
@@ -437,6 +456,8 @@ export const buildOps: Op[] = [
       [
         `Step ${r.n} of ${r.of}: ${r.file}${r.source?.title ? `  (${r.source.title})` : ""}`,
         `World: ${r.before.entities} -> ${r.after.entities} entities, ${r.before.claims} -> ${r.after.claims} claims, ${r.before.events} -> ${r.after.events} events`,
+        `Taught: ${[...r.taught.types, ...r.taught.eventTypes, ...r.taught.props, ...r.taught.calendars].map((x: any) => x.id).join(", ") || "no new words"}; ${r.taught.ways.length} statements of how the world works`,
+        ...r.taught.ways.map((w: any) => `  ${w.id}: ${w.text}`),
         `Names: ${r.names.filter((d: any) => d.how === "new entity").length} new, ${r.names.filter((d: any) => d.how === "matched by name").length} matched by name, ${r.names.filter((d: any) => d.how === "explicit id").length} by id, ${r.names.filter((d: any) => d.how === "ambiguous name").length} unclear`,
         ...r.diagnostics.added.map((d: any) => `  new ${d.severity} ${d.code}: ${d.message}`),
         ...r.diagnostics.gone.map((d: any) => `  gone ${d.severity} ${d.code}: ${d.message}`),

@@ -193,6 +193,8 @@ export interface Changeset {
   entities: EntityDraft[];
   claims: ClaimDraft[];
   events: EventDraft[];
+  /** What the source teaches about the world itself. Read when a world is loaded; a run's changes carry none. */
+  rules?: import("./pack.ts").Rules;
 }
 
 /** A record of how one mention in a source was matched to an entity. */

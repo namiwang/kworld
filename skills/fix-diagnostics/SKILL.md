@@ -16,7 +16,7 @@ Run kworld as `bun <repo>/src/cli.ts <command> --world <world dir>` (shortened t
 | `ref.unresolved` | Declare the entity under `entities:` in the same file, or correct the spelling. |
 | `ref.ambiguous`, `merge.ambiguous_name` | Add `id:` to the entity, taken from `kworld list --q <name>`. |
 | `quote.not_found` | Copy the quote again, exactly, from the source text. |
-| `schema.unknown_prop`, `schema.unknown_type` | Use a declared one (`kworld schema`). Add to a pack only if the world owner asks. |
+| `schema.unknown_prop`, `schema.unknown_type` | Use a word the world has (`kworld schema`), or declare the new one under `rules:` in the claims file that needs it. |
 | `schema.value_type` | Use `ref:` for an entity and `value:` for text, numbers, true/false. |
 | `common.no_action_after_death` | Check who is meant. If the person is only talked about, give the participant `role: mentioned`. |
 | `conflict.values` | Run `kworld resolve` (below). |

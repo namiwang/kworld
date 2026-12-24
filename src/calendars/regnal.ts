@@ -60,7 +60,10 @@ function lunarWindow(year: number, first: number, last: number): Span {
 
 export const regnal: CalendarKind = (def: CalendarDef): Calendar => {
   const eras = [...((def.eras as Era[]) ?? [])].sort((a, b) => a.start - b.start);
-  const names = eras.map((e) => e.name).sort((a, b) => b.length - a.length);
+  if (!eras.length || eras.some((e) => typeof e?.name !== "string" || !e.name || typeof e.start !== "number")) {
+    throw new Error(`calendar ${def.id}: a regnal calendar needs \`eras\`, each with a name and the year it starts in: [{ name: 建安, start: 196 }]`);
+  }
+  const names = eras.map((e) => e.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length);
   const pattern = new RegExp(
     `^(${names.join("|")})(元|[〇一二三四五六七八九十百]+|\\d+)年(?:(春|夏|秋|冬))?(?:闰?(正|[一二三四五六七八九十]+|\\d+)月)?`,
   );

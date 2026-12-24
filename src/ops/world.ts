@@ -3,6 +3,7 @@
 import { DIAGNOSTIC_DOCS, checkWorld, hasErrors, ruleSetting } from "../core/check.ts";
 import { contextText, entityCard, viewEvent } from "../core/context.ts";
 import { relationGraph } from "../core/graph.ts";
+import { LEARNED } from "../core/pack.ts";
 import { jsonSchemas } from "../core/files.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
@@ -45,6 +46,7 @@ const CORE_PRINCIPLES = [
   "When a source is added, the judge model settles what it leaves open: a new name close to a known one, and a property that holds one value but has several stated. The answer is written to the files at once.",
   "Among several stated values the preferred one wins, then the source that ranks higher in this world.",
   "Events are ordered by their dates; inside one work the order of telling wins over loose dates.",
+  "A source can teach the world about itself: words its vocabulary lacks, a calendar, how the world works. A word belongs to the first source that declares it; a statement of how the world works is replaced by a later one with the same id.",
   "Code of a pack runs only when world.yaml lists the pack under trust. Ingest never writes code.",
 ];
 
@@ -56,23 +58,27 @@ function ruleLayers(world: World) {
   const r = world.registry;
   const last = new Map<string, string>();
   const packLayers = r.packs.map((p) => {
-    const tag = <T extends { id: string }>(kind: string, items: T[]) =>
+    // `taught` is the name of the kind in a `rules:` section: for what the sources taught, the sources that declare it.
+    const tag = <T extends { id: string }>(kind: string, items: T[], taught?: string) =>
       items.map((x) => {
         const replaces = last.get(`${kind}:${x.id}`);
         last.set(`${kind}:${x.id}`, p.id);
-        return { ...x, kind, ...(replaces ? { replaces } : {}) } as T & { kind: string; replaces?: string; replacedBy?: string };
+        const from = p.id === LEARNED && taught ? r.taughtBy.get(`${taught}:${x.id}`) : undefined;
+        return { ...x, kind, ...(replaces ? { replaces } : {}), ...(from ? { from } : {}) } as T & { kind: string; replaces?: string; replacedBy?: string; from?: string[] };
       });
     const named = (o: Record<string, object> | undefined) => Object.entries(o ?? {}).map(([id, v]) => ({ id, ...v }));
     return {
       id: p.id,
       kind: "pack" as const,
       builtIn: p.id.startsWith("kworld."),
+      learned: p.id === LEARNED,
       summary: p.summary ?? "",
-      types: tag("type", named(p.schema?.types)),
-      eventTypes: tag("eventType", named(p.schema?.eventTypes)),
-      props: tag("prop", named(p.schema?.props)),
+      types: tag("type", named(p.schema?.types), "types"),
+      eventTypes: tag("eventType", named(p.schema?.eventTypes), "eventTypes"),
+      props: tag("prop", named(p.schema?.props), "props"),
       calendarKinds: Object.keys(p.calendarKinds ?? {}),
-      calendars: tag("calendar", (p.calendars ?? []).map((c) => ({ id: c.id, kindOf: c.kind }))),
+      calendars: tag("calendar", (p.calendars ?? []).map((c) => ({ id: c.id, kindOf: c.kind })), "calendars"),
+      ways: tag("way", p.ways ?? [], "ways"),
       constraints: tag("rule", (p.constraints ?? []).map((c) => ({ id: c.id, summary: c.summary, on: c.on, ...ruleSetting(world, c) }))),
       actions: tag("action", (p.actions ?? []).map((a) => ({ id: a.id, summary: a.summary, params: a.params ?? {} }))),
       resolvers: tag("resolver", (p.resolvers ?? []).map((x) => ({ id: x.action, name: x.id }))),
@@ -81,7 +87,7 @@ function ruleLayers(world: World) {
     };
   });
   for (const layer of packLayers) {
-    for (const list of [layer.types, layer.eventTypes, layer.props, layer.calendars, layer.constraints, layer.actions, layer.resolvers, layer.processes, layer.policies]) {
+    for (const list of [layer.types, layer.eventTypes, layer.props, layer.calendars, layer.ways, layer.constraints, layer.actions, layer.resolvers, layer.processes, layer.policies]) {
       for (const x of list) if (last.get(`${x.kind}:${x.id}`) !== layer.id) x.replacedBy = last.get(`${x.kind}:${x.id}`);
     }
   }
@@ -136,7 +142,7 @@ export const worldOps: Op[] = [
         entitiesByType: byType,
         timeline: first ? { from: world.formatTime(first.time.span), to: world.formatTime(last.time.span) } : null,
         counts: count(checkWorld(world)),
-        packs: world.registry.packs.map((p) => p.id),
+        packs: world.registry.packs.map((p) => p.id).filter((id) => id !== LEARNED),
         calendars: [...world.calendars.keys()],
         run: world.config.run ?? {},
       };
@@ -210,7 +216,7 @@ export const worldOps: Op[] = [
   },
   {
     name: "rules",
-    summary: "Show what the world is held to, layer by layer: what kworld always does, what each pack adds (vocabulary, rules, actions, processes, policies), and what world.yaml sets.",
+    summary: "Show what the world is held to, layer by layer: what kworld always does, what each pack adds (vocabulary, rules, actions, processes, policies), what the sources taught, and what world.yaml sets.",
     args: [],
     async run(ctx) {
       return { layers: ruleLayers(await ctx.world()) };
@@ -220,8 +226,13 @@ export const worldOps: Op[] = [
       // What holds once every pack is loaded: a definition that a later pack replaced is left out.
       const live = (key: string) => packs.flatMap((l: any) => l[key].filter((x: any) => !x.replacedBy));
       const outcome = new Map<string, string>(live("resolvers").map((x: any) => [x.id, x.name]));
+      const learned = packs.find((l: any) => l.learned);
+      const words = learned ? [...learned.types, ...learned.eventTypes, ...learned.props, ...learned.calendars] : [];
       return [
-        `Packs: ${packs.map((p: any) => p.id).join(", ")}`,
+        `Packs: ${packs.filter((p: any) => !p.learned).map((p: any) => p.id).join(", ")}`,
+        `Learned from sources: ${words.length} words${words.length ? ` (${words.map((x: any) => x.id).join(", ")})` : ""}`,
+        "How this world works:",
+        ...live("ways").map((w: any) => `  ${w.id}: ${w.text}${w.from ? `  [${w.from.join(", ")}]` : ""}`),
         "Rules:",
         ...live("constraints").map((c: any) => `  ${c.enabled ? "on " : "off"} ${c.severity.padEnd(7)} ${c.id}: ${c.summary}`),
         "Actions:",
@@ -259,7 +270,7 @@ export const worldOps: Op[] = [
       const world = await ctx.world();
       const needle = q ? String(q).toLowerCase() : undefined;
       return [...world.entities.values()]
-        .filter((e) => (!type || e.type === type) && (!needle || e.names.some((n) => n.toLowerCase().includes(needle)) || e.id.includes(needle)))
+        .filter((e) => (!type || world.registry.isA(e.type, type)) && (!needle || e.names.some((n) => n.toLowerCase().includes(needle)) || e.id.includes(needle)))
         .map((e) => ({ id: e.id, type: e.type, names: e.names, sources: e.sources.length, summary: e.summary }));
     },
     text: (r) => r.map((e: any) => `${e.id}  ${e.type}  ${e.names.join(" / ")}`).join("\n"),

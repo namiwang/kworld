@@ -12,7 +12,7 @@ Run kworld as `bun <repo>/src/cli.ts <command> --world <world dir>` (shortened t
 ## Steps
 
 1. Read the world's `ingest-notes.md` if it exists. It holds naming rules for this world.
-2. Run `kworld schema` to see the world's vocabulary: the entity types, event types and properties you may use.
+2. Run `kworld schema` to see the world's vocabulary: the entity types, event types and properties it has so far. `kworld rules` shows what its sources have taught about how it works. What the chapter needs and the world lacks, your file declares under `rules:`.
 3. Read the chapter text under `sources/<work>/`. Read all of it.
 4. Run `kworld list` to see the names already in the world, so you reuse them. `kworld show <name>` gives the current state of anyone the chapter names, including what they hold.
 5. Write `claims/<work>/<NNN>.yaml` as `format.md` (next to this file) describes. A finished example is `worlds/sanguo/claims/sanguoyanyi/001.yaml`.

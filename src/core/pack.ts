@@ -20,11 +20,36 @@ export interface PropDef {
   summary?: string;
 }
 
+export interface TypeDef {
+  summary?: string;
+  /** The type this one is a kind of: what holds for that type holds for this one. */
+  is?: string;
+}
+
 export interface Schema {
-  types?: Record<string, { summary?: string }>;
+  types?: Record<string, TypeDef>;
   eventTypes?: Record<string, { summary?: string }>;
   props?: Record<string, PropDef>;
 }
+
+/** One statement, in words, of how a world works. The models that extract, judge and run are given these. */
+export interface Way {
+  id: string;
+  text: string;
+}
+
+/**
+ * What one source teaches about the world itself, as the `rules:` section of its claims file: words the world
+ * lacked, calendars it could not read, and how the world works. A world's learned rules are these sections of
+ * all its sources taken together (World.learn).
+ */
+export interface Rules extends Schema {
+  calendars?: CalendarDef[];
+  ways?: Way[];
+}
+
+/** Id of the layer that holds what the sources taught. */
+export const LEARNED = "learned";
 
 // ---- views handed to pack code ----
 
@@ -148,6 +173,7 @@ export interface Pack {
   resolvers?: ResolverDef[];
   processes?: ProcessDef[];
   policies?: PolicyDef[];
+  ways?: Way[];
 }
 
 export const definePack = (pack: Pack): Pack => pack;
@@ -162,7 +188,7 @@ export const violation = (message: string, extra: Omit<Finding, "message"> = {})
 /** Everything the loaded packs define, with later packs overriding earlier ones by id. */
 export class Registry {
   packs: Pack[] = [];
-  types = new Map<string, { summary?: string; pack: string }>();
+  types = new Map<string, TypeDef & { pack: string }>();
   eventTypes = new Map<string, { summary?: string; pack: string }>();
   props = new Map<string, PropDef & { pack: string }>();
   calendarKinds = new Map<string, CalendarKind>();
@@ -173,6 +199,19 @@ export class Registry {
   resolvers = new Map<string, ResolverDef & { pack: string }>();
   processes = new Map<string, ProcessDef & { pack: string }>();
   policies = new Map<string, PolicyDef & { pack: string }>();
+  ways = new Map<string, Way & { pack: string }>();
+  /** For what the sources taught: the sources that declare it, by "<kind>:<id>" (kind as in a `rules:` section). */
+  taughtBy = new Map<string, string[]>();
+
+  /** True when `type` is `wanted` or a kind of it. */
+  isA(type: string, wanted: string): boolean {
+    const seen = new Set<string>();
+    for (let t: string | undefined = type; t && !seen.has(t); t = this.types.get(t)?.is) {
+      if (t === wanted) return true;
+      seen.add(t);
+    }
+    return false;
+  }
 
   add(pack: Pack) {
     this.packs.push(pack);
@@ -187,5 +226,6 @@ export class Registry {
     for (const r of pack.resolvers ?? []) this.resolvers.set(r.action, { ...r, ...tag });
     for (const p of pack.processes ?? []) this.processes.set(p.id, { ...p, ...tag });
     for (const p of pack.policies ?? []) this.policies.set(p.id, { ...p, ...tag });
+    for (const w of pack.ways ?? []) this.ways.set(w.id, { ...w, ...tag });
   }
 }

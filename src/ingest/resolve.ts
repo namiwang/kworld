@@ -124,7 +124,7 @@ export function findNameCases(world: World, sourceId: string, fresh = false): Na
     if (how === "ambiguous name") ids = (decisions[i]!.detail ?? "").split(", ").filter(Boolean);
     else {
       ids = [...world.entities.values()]
-        .filter((e) => e.id !== own && e.type === d.type)
+        .filter((e) => e.id !== own && world.kin(e.type, d.type))
         // Of two close names in one file, only the later one is asked about, so the two cannot be pointed at each other.
         .filter((e) => (e.sources[0] === sourceId ? (declaredAt.get(e.id) ?? i) < i : fresh || loaded.indexOf(e.sources[0] ?? "") < here))
         .filter((e) => e.names.some((n) => names.some((m) => closeNames(n, m))))
@@ -362,7 +362,9 @@ export async function resolveSources(worldDir: string, sources: string[] | null,
   /** Asks the model about one batch of questions and applies what it answers. False when the model could not be reached. */
   const ask = async (world: World, cases: Case[]): Promise<boolean> => {
     const model = modelFor(world, "judge");
-    const first = [`# World: ${world.config.name}`, world.config.summary ?? "", "", ...cases.map((q) => `${questionText(world, q)}\n`)].join("\n");
+    // What the sources have shown of how the world works is part of the evidence: it says what can hold together.
+    const ways = [...world.registry.ways.values()].map((w) => `- ${w.text}`);
+    const first = [`# World: ${world.config.name}`, world.config.summary ?? "", "", ...(ways.length ? ["## How this world works", ...ways, ""] : []), ...cases.map((q) => `${questionText(world, q)}\n`)].join("\n");
     let prompt = first;
     let answers: Answer[] | null = null;
     let by = model;

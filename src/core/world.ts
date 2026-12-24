@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { common } from "../packs/common/index.ts";
 import { FORMAT_VERSION, listFiles, parseYaml, readClaimsFile, worldFileSchema, type WorldConfig } from "./files.ts";
-import { Registry, type Pack, type StateView } from "./pack.ts";
+import { LEARNED, Registry, type Pack, type StateView } from "./pack.ts";
 import type { Calendar, CalendarDef } from "./time.ts";
 import {
   KworldError,
@@ -67,6 +67,8 @@ export class World {
   private byProp = new Map<string, Claim[]>();
   private eventIndex = new Map<string, WorldEvent>();
   private textCache = new Map<string, string | null>();
+  /** Claims file of the source that first declared a calendar. */
+  private calendarFile = new Map<string, string>();
 
   constructor(public dir: string) {}
 
@@ -84,7 +86,6 @@ export class World {
     if (!parsed.data) return world;
     world.config = parsed.data;
     await world.loadPacks();
-    world.buildCalendars();
 
     const sets: Changeset[] = [];
     for (const file of opts.files ?? listFiles(join(world.dir, "claims"), ".yaml")) {
@@ -92,8 +93,63 @@ export class World {
       world.loadDiagnostics.push(...r.diagnostics);
       if (r.changeset) sets.push(r.changeset);
     }
+    world.learn(sets);
+    world.buildCalendars();
     world.ingestAll(sets);
     return world;
+  }
+
+  /**
+   * Gathers what the sources teach about the world itself (the `rules:` section of each claims file) into one
+   * more layer, loaded after the packs. Sources are read in their order in the world. A word belongs to
+   * the first that declares it: a pack's definition stands, and a later source that declares the word again
+   * only widens the types a property is for. A calendar's eras add up over sources. A statement of how the
+   * world works is replaced by a later one with the same id: that is how the world's picture of itself gets
+   * sharper.
+   */
+  private learn(sets: Changeset[]) {
+    const r = this.registry;
+    const learned = { id: LEARNED, summary: "What the sources of this world have taught about it.", schema: { types: {}, eventTypes: {}, props: {} }, calendars: [], ways: [] } as Required<Pick<Pack, "id" | "summary" | "calendars" | "ways">> & { schema: Required<NonNullable<Pack["schema"]>> };
+    const by = (kind: string, id: string, source: string) => r.taughtBy.set(`${kind}:${id}`, [...(r.taughtBy.get(`${kind}:${id}`) ?? []), source]);
+    for (const cs of [...sets].sort((a, b) => this.bySource(a.source, b.source) || a.source.id.localeCompare(b.source.id))) {
+      const rules = cs.rules;
+      if (!rules) continue;
+      const src = cs.source.id;
+      for (const kind of ["types", "eventTypes"] as const) {
+        for (const [id, def] of Object.entries(rules[kind] ?? {})) {
+          if (r[kind].has(id)) continue;
+          learned.schema[kind][id] ??= def ?? {};
+          by(kind, id, src);
+        }
+      }
+      for (const [id, def] of Object.entries(rules.props ?? {})) {
+        if (r.props.has(id)) continue;
+        const have = learned.schema.props[id];
+        if (!have) learned.schema.props[id] = { ...def };
+        else if (have.on !== "*") have.on = def.on === "*" ? "*" : [...new Set([...have.on, ...def.on])];
+        by("props", id, src);
+      }
+      for (const def of rules.calendars ?? []) {
+        if (r.calendars.has(def.id)) continue;
+        const have = learned.calendars.find((c) => c.id === def.id);
+        if (!have) {
+          learned.calendars.push({ ...def });
+          this.calendarFile.set(def.id, cs.source.file ?? "");
+        } else if (Array.isArray(have.eras) && Array.isArray(def.eras)) {
+          const more: { name?: string }[] = def.eras;
+          have.eras = [...have.eras.filter((e: { name?: string }) => !more.some((d) => d?.name === e?.name)), ...more];
+        }
+        by("calendars", def.id, src);
+      }
+      for (const way of rules.ways ?? []) {
+        if (r.ways.has(way.id)) continue;
+        const at = learned.ways.findIndex((w) => w.id === way.id);
+        if (at < 0) learned.ways.push({ ...way });
+        else learned.ways[at] = { ...way };
+        by("ways", way.id, src);
+      }
+    }
+    if (r.taughtBy.size) r.add(learned);
   }
 
   private async loadPacks() {
@@ -129,15 +185,17 @@ export class World {
   private buildCalendars() {
     const defs = [...this.registry.calendars.values(), ...((this.config.time?.calendarDefs ?? []) as CalendarDef[])];
     for (const def of defs) {
+      // A calendar a source declared is that source's to get right: the finding is reported in its file.
+      const file = this.calendarFile.get(def.id) ?? "world.yaml";
       const kind = this.registry.calendarKinds.get(def.kind);
       if (!kind) {
-        this.loadDiagnostics.push({ code: "calendar.unknown_kind", severity: "error", message: `calendar "${def.id}" has unknown kind "${def.kind}"`, file: "world.yaml" });
+        this.loadDiagnostics.push({ code: "calendar.unknown_kind", severity: "error", message: `calendar "${def.id}" has unknown kind "${def.kind}"`, file, fix: `Use one of: ${[...this.registry.calendarKinds.keys()].join(", ")}.` });
         continue;
       }
       try {
         this.calendars.set(def.id, kind(def, (id) => this.calendar(id)));
       } catch (e) {
-        this.loadDiagnostics.push({ code: "calendar.invalid", severity: "error", message: (e as Error).message, file: "world.yaml" });
+        this.loadDiagnostics.push({ code: "calendar.invalid", severity: "error", message: (e as Error).message, file });
       }
     }
   }
@@ -202,7 +260,7 @@ export class World {
     if (d.id) {
       entity = this.entities.get(d.id);
       how = "explicit id";
-      if (entity && entity.type !== d.type) {
+      if (entity && !this.kin(entity.type, d.type)) {
         sink.push({
           code: "merge.type_mismatch",
           severity: "warning",
@@ -217,7 +275,7 @@ export class World {
       let matchedName = "";
       for (const n of names) {
         for (const id of this.alias.get(norm(n)) ?? []) {
-          if (this.entities.get(id)!.type === d.type) {
+          if (this.kin(this.entities.get(id)!.type, d.type)) {
             candidates.add(id);
             matchedName ||= n;
           }
@@ -254,6 +312,8 @@ export class World {
       entity = { id: d.id ?? this.newId(d.key, d.type), type: d.type, names: [], payload: {}, sources: [] };
       this.entities.set(entity.id, entity);
     }
+    // A source that knows more exactly what the entity is says so: a Sect that was an Organization so far.
+    if (entity.type !== d.type && this.registry.isA(d.type, entity.type)) entity.type = d.type;
     for (const n of names) {
       if (!entity.names.includes(n)) entity.names.push(n);
       const key = norm(n);
@@ -265,6 +325,11 @@ export class World {
     if (!entity.sources.includes(src.id)) entity.sources.push(src.id);
     this.decisions.push({ source: src.id, key: d.key, entity: entity.id, how, detail });
     return entity.id;
+  }
+
+  /** Two types that can name one and the same entity: the same type, or one a kind of the other. */
+  kin(a: string, b: string): boolean {
+    return this.registry.isA(a, b) || this.registry.isA(b, a);
   }
 
   private newId(key: string, type: string): string {
@@ -336,7 +401,8 @@ export class World {
     if (draft === undefined) return undefined;
     const text = typeof draft === "string" ? draft : draft.text;
     const named = typeof draft === "string" ? undefined : draft.calendar;
-    const tryIds = named ? [named] : (this.config.time?.calendars ?? [...this.calendars.keys()]);
+    // The calendars the world lists go first, in its order; then any other it has, such as one a source declared.
+    const tryIds = named ? [named] : [...new Set([...(this.config.time?.calendars ?? []), ...this.calendars.keys()])];
     for (const id of tryIds) {
       const span = this.calendars.get(id)?.parse(text);
       if (span) return { text, calendar: id, span };
@@ -614,7 +680,7 @@ export class World {
         ...new Set((this.byProp.get(prop) ?? []).filter((c) => isRef(c.value) && c.value.ref === target && valid(c)).map((c) => c.subject)),
       ],
       entity: (id) => this.entities.get(id),
-      entities: (type) => [...this.entities.values()].filter((e) => !type || e.type === type),
+      entities: (type) => [...this.entities.values()].filter((e) => !type || this.registry.isA(e.type, type)),
     };
   }
 

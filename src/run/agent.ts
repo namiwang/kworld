@@ -23,6 +23,7 @@ export async function modelDecide(llm: LlmClient, world: World, state: StateView
   const prompt = [
     contextText(world, actor, 3000, state),
     "",
+    ...(world.registry.ways.size ? ["## How this world works", ...[...world.registry.ways.values()].map((w) => `- ${w.text}`), ""] : []),
     "## Actions you can take",
     JSON.stringify(actions, null, 2),
     "",

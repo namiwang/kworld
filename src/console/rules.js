@@ -7,8 +7,8 @@ views.rules = async function (pick) {
   const core = layers.find((l) => l.kind === "core");
   const world = layers.find((l) => l.kind === "world");
   const title = (l) => (l.kind === "world" ? (l.name ?? l.id) : l.id);
-  const kind = (l) => (l.kind === "core" ? "built in" : l.kind === "world" ? "world.yaml" : l.builtIn ? "pack, ships with kworld" : "pack of this world");
-  const size = (l) => (l.kind === "core" ? `${l.principles.length} fixed behaviours, ${l.checks.length} checks` : l.kind === "world" ? `${l.settings.length} rule changes, ${l.ranking.length} ranked sources` : `${l.types.length + l.eventTypes.length + l.props.length} words, ${l.constraints.length} rules, ${l.actions.length + l.processes.length + l.policies.length + l.resolvers.length} for a run`);
+  const kind = (l) => (l.kind === "core" ? "built in" : l.kind === "world" ? "world.yaml" : l.learned ? "learned from sources" : l.builtIn ? "pack, ships with kworld" : "pack of this world");
+  const size = (l) => (l.kind === "core" ? `${l.principles.length} fixed behaviours, ${l.checks.length} checks` : l.kind === "world" ? `${l.settings.length} rule changes, ${l.ranking.length} ranked sources` : l.learned ? `${l.types.length + l.eventTypes.length + l.props.length} words, ${plural(l.calendars.length, "calendar")}, ${plural(l.ways.length, "statement")} of how the world works` : `${l.types.length + l.eventTypes.length + l.props.length} words, ${l.constraints.length} rules, ${l.actions.length + l.processes.length + l.policies.length + l.resolvers.length} for a run`);
   main.innerHTML = h`<div class="cols">
     <div class="panel side"><h2>Layers</h2>
       <p class="small muted">The rules of this world come in layers. Each one adds to those before it, and a later layer replaces an earlier definition that has the same id.</p>
@@ -24,7 +24,9 @@ views.rules = async function (pick) {
     for (const d of document.querySelectorAll("#layers [data-layer]")) d.classList.toggle("on", d.dataset.layer === sel);
     // The definitions of one kind: those of the picked layer, or the ones that hold once every layer is loaded.
     const from = (key) => (layer ? (layer[key] ?? []).map((x) => ({ ...x, layer: layer.id })) : packs.flatMap((l) => l[key].filter((x) => !x.replacedBy).map((x) => ({ ...x, layer: l.id }))));
-    const where = (x) => (layer ? `${x.replaces ? `<span class="tag">replaces the one from ${esc(x.replaces)}</span>` : ""}${x.replacedBy ? `<span class="tag warning">replaced by ${esc(x.replacedBy)}</span>` : ""}` : `<span class="tag">${esc(x.layer)}</span>`);
+    // For what the sources taught: the sources that declare it. The first one is where the world learned it.
+    const taught = (x) => (x.from ? `<span class="small muted" title="${esc(x.from.join(", "))}">from ${esc(x.from[0])}${x.from.length > 1 ? ` and ${x.from.length - 1} more` : ""}</span> ` : "");
+    const where = (x) => taught(x) + (layer ? `${x.replaces ? `<span class="tag">replaces the one from ${esc(x.replaces)}</span>` : ""}${x.replacedBy ? `<span class="tag warning">replaced by ${esc(x.replacedBy)}</span>` : ""}` : x.from ? "" : `<span class="tag">${esc(x.layer)}</span>`);
     const gone = (x) => (x.replacedBy ? ' class="gone"' : "");
     const table = (rows) => (rows.length ? `<table>${rows.join("")}</table>` : "");
     const part = (name, hint, html) => (html ? `<h3>${name}${hint ? ` <span class="small">${hint}</span>` : ""}</h3>${html}` : "");
@@ -40,12 +42,15 @@ views.rules = async function (pick) {
     const settledBy = new Map(packs.flatMap((l) => l.resolvers.filter((x) => !x.replacedBy).map((x) => [x.id, `${x.name} (${l.id})`])));
     const calendars = layer ? from("calendars") : world.calendars;
 
-    const vocabulary = group("Vocabulary", "the words a source may be written in. The ingest model is given them; anything else is an error.", [
-      part("Entity types", "", table(types.map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small muted">${esc(x.summary)}</td><td>${where(x)}</td></tr>`))),
+    const vocabulary = group("Vocabulary", "the words sources are written in. The ingest model is given them, and declares a new one when a text needs it.", [
+      part("Entity types", "", table(types.map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small muted">${x.is ? `a kind of ${esc(x.is)}. ` : ""}${esc(x.summary)}</td><td>${where(x)}</td></tr>`))),
       part("Properties", "", props.length ? `<table><tr><th>Name</th><th>Value</th><th>On</th><th></th><th></th></tr>${props.map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td class="small">${esc(x.value)}${x.many ? ", many" : ""}</td><td class="small">${esc(x.on === "*" ? "any" : x.on.join(", "))}</td><td class="small muted">${esc(x.summary)}</td><td>${where(x)}</td></tr>`).join("")}</table>` : ""),
       part("Event types", "", groupBy(eventTypes, (x) => x.layer).map(([id, xs]) => `<div class="chips">${layer ? "" : `<span class="small muted">${esc(id)}</span> `}${xs.map((x) => `<span class="tag${x.replacedBy ? " gone" : ""}" title="${esc(x.summary ?? "")}">${esc(x.id)}</span>`).join("")}</div>`).join("")),
       part("Calendars", layer ? "" : `tried in this order when a date names none: ${esc(world.calendarOrder.join(", ") || "any")}${world.display ? `; dates are shown in ${esc(world.display)}` : ""}`, calendars.length ? `<div class="chips">${calendars.map((c) => `<span class="tag">${esc(c.id)}: ${esc(c.kindOf)}</span>`).join("")}</div>` : ""),
       part("Kinds of calendar", "code that reads and writes dates", layer?.calendarKinds?.length ? `<div class="chips">${layer.calendarKinds.map((k) => `<span class="tag">${esc(k)}</span>`).join("")}</div>` : ""),
+    ]);
+    const ways = group("How this world works", "what the sources have shown, in words. The models that extract, judge and run are given these; a later source can sharpen one.", [
+      table(from("ways").map((x) => `<tr${gone(x)}><td class="mono">${esc(x.id)}</td><td>${esc(x.text)}</td><td class="nowrap">${where(x)}</td></tr>`)),
     ]);
     const builtIn = `<table>${core.checks.map((c) => `<tr><td class="mono">${esc(c.id)}</td><td class="small">${esc(c.summary)}</td></tr>`).join("")}</table>`;
     const checks = group("Checks", "run on every source that is added and on every outcome of a run.", [
@@ -71,12 +76,12 @@ views.rules = async function (pick) {
       ? `<h2>${esc(title(layer))} <span class="tag">${esc(kind(layer))}</span></h2><p class="muted">${esc(layer.summary)}</p>`
       : `<h2>In effect <span class="muted small">every layer loaded, with the layer each definition comes from</span></h2>`;
     const body = !layer
-      ? `<section class="rgroup"><h2>Always <span class="muted small">how kworld builds any world</span></h2><details><summary>${core.principles.length} fixed behaviours</summary>${fixed}</details></section>${vocabulary}${checks}${run}<section class="rgroup"><h2>This world's settings <span class="muted small">world.yaml</span></h2>${own}</section>`
+      ? `<section class="rgroup"><h2>Always <span class="muted small">how kworld builds any world</span></h2><details><summary>${core.principles.length} fixed behaviours</summary>${fixed}</details></section>${vocabulary}${ways}${checks}${run}<section class="rgroup"><h2>This world's settings <span class="muted small">world.yaml</span></h2>${own}</section>`
       : layer.kind === "core"
         ? `<section class="rgroup"><h2>How every world is built <span class="muted small">fixed behaviour</span></h2>${fixed}</section><section class="rgroup"><h2>Always checked <span class="muted small">${core.checks.length} checks no world can switch off</span></h2>${builtIn}</section>`
         : layer.kind === "world"
           ? `<section class="rgroup">${own}</section>`
-          : `${vocabulary}${checks}${run}` || '<p class="muted">This pack defines nothing.</p>';
+          : `${vocabulary}${ways}${checks}${run}` || '<p class="muted">This pack defines nothing.</p>';
     document.getElementById("rules").innerHTML = head + body;
   };
   main.onclick = (ev) => {
