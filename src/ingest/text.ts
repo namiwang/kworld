@@ -18,7 +18,7 @@ import { appendJournal, type Decision, type JournalStep, type ModelCall } from "
 import { showValue } from "../core/context.ts";
 import { KworldError, isRef, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
-import { effortFor, modelFor, spendText, withBudget, type LlmClient, type LlmReply, type Spend } from "../llm/index.ts";
+import { connectionFor, spendText, withBudget, type LlmClient, type LlmReply, type Spend } from "../llm/index.ts";
 import { resolveSources } from "./resolve.ts";
 // The format and the rules, as the agent skill has them. They are part of the program, so the text travels with it.
 import FORMAT from "../../skills/ingest-chapter/format.md" with { type: "text" };
@@ -213,13 +213,12 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   const declared = isMap(taught) ? new Document({ rules: taught }).toString({ lineWidth: 0 }).trim() : undefined;
   // The names the model is told about are those of the rest of the world, without an older extraction of this same text.
   const before = await World.load(worldDir, { files: listFiles(join(worldDir, "claims"), ".yaml").filter((f) => f !== claimsAbs) });
-  const model = modelFor(before, "ingest");
-  const effort = effortFor(before, "ingest");
+  const connection = connectionFor(before, "ingest");
   const system = systemPrompt(before);
   const first = userPrompt(before, at, text, title, declared);
-  say("prepare", true, `${before.entities.size} names already known, with the current state of those the text names; model ${model}${effort ? `, ${effort} effort` : ""}`);
-  const raw = { system, effort: effort ?? null, exchanges };
-  let answeredBy = model;
+  say("prepare", true, `${before.entities.size} names already known, with the current state of those the text names; model ${connection}`);
+  const raw = { system, exchanges };
+  let answeredBy = connection;
   /** Journals a try that put nothing into the world. */
   const failed = () => appendJournal(worldDir, { op: "ingest", kind: "text", source: at.id, file: at.claimsPath, by: answeredBy, steps, model: { ...llm.spend }, note: "failed" }, raw);
 
@@ -235,12 +234,12 @@ export async function ingestText(worldDir: string, target: string, client: LlmCl
   let onDisk = "";
   let prompt = first;
   for (let round = 0; ; round++) {
-    const call: ModelCall = { step: round ? "repair" : "extract", model, prompt };
+    const call: ModelCall = { step: round ? "repair" : "extract", model: connection, prompt };
     exchanges.push(call);
     const started = Date.now();
     let reply: LlmReply;
     try {
-      reply = await llm.complete({ role: "ingest", model, effort, system, prompt });
+      reply = await llm.complete({ role: "ingest", connection, system, prompt });
     } catch (e) {
       call.error = e instanceof KworldError ? `${e.code}: ${e.message}` : String(e);
       // A repair that cannot be had leaves the replies there are. Without any reply the world stays as it was.

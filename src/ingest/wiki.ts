@@ -13,7 +13,7 @@ import { appendJournal, type Decision, type JournalStep, type ModelCall } from "
 import { LEARNED, type Registry, type Rules, type WikiRules } from "../core/pack.ts";
 import { KworldError, type Diagnostic } from "../core/types.ts";
 import { World } from "../core/world.ts";
-import { effortFor, modelFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
+import { connectionFor, spendText, withBudget, type LlmClient, type Spend } from "../llm/index.ts";
 import { resolveSources, type ResolveResult } from "./resolve.ts";
 import { forModel, yamlOf } from "./text.ts";
 
@@ -501,8 +501,7 @@ async function readPage(worldDir: string, site: WikiSite, page: WikiPage, carrie
     return { title: page.title, source, type, files, steps, calls, by: "code" };
   }
 
-  const model = modelFor(before, "ingest");
-  const effort = effortFor(before, "ingest");
+  const connection = connectionFor(before, "ingest");
   const system = LEARN_SYSTEM(before, own);
   const have = Object.entries(known.fields).filter(([k, v]) => k.startsWith(`${box.kind}.`) && (v.prop || v.event || v.kind === "names"));
   const short = (raw: string) => (raw.length > 240 ? `${raw.slice(0, 240)}…` : raw).replace(/\n/g, " ");
@@ -518,18 +517,18 @@ async function readPage(worldDir: string, site: WikiSite, page: WikiPage, carrie
     `## Fields to explain (${unseen.length}), each with its raw value on this page`,
     ...unseen.map((f) => `- ${box.kind}.${f} = ${short(box.fields.get(f)!)}`),
   ].join("\n");
-  let by = model;
+  let by = connection;
   let prompt = first;
   let report: SourceReport | undefined;
   let kept: Rules = own;
   let soFar: Rules = {};
   for (let round = 0; round <= 2; round++) {
-    const call: ModelCall = { step: round ? "repair" : "extract", model, prompt };
+    const call: ModelCall = { step: round ? "repair" : "extract", model: connection, prompt };
     calls.push(call);
     const started = Date.now();
     let text: string;
     try {
-      const reply = await llm.complete({ role: "ingest", model, effort, system, prompt });
+      const reply = await llm.complete({ role: "ingest", connection, system, prompt });
       by = reply.model;
       text = reply.text;
       Object.assign(call, { model: reply.model, reply: reply.text, usage: reply.usage, ms: Date.now() - started });
@@ -539,7 +538,7 @@ async function readPage(worldDir: string, site: WikiSite, page: WikiPage, carrie
       note(call.step, false, call.error);
       if (report && !report.errors) break;
       undo();
-      appendJournal(worldDir, { op: "ingest", kind: "wiki", source, file: files[1], by, steps, note: "failed" }, { system, effort: effort ?? null, exchanges: calls });
+      appendJournal(worldDir, { op: "ingest", kind: "wiki", source, file: files[1], by, steps, note: "failed" }, { system, exchanges: calls });
       throw e;
     }
     let problems: string[];
@@ -572,7 +571,7 @@ async function readPage(worldDir: string, site: WikiSite, page: WikiPage, carrie
   if (!report || report.errors) {
     undo();
     note("reject", false, "no reply gave a file without errors: nothing was added to the world");
-    appendJournal(worldDir, { op: "ingest", kind: "wiki", source, file: files[1], by, steps, note: "failed" }, { system, effort: effort ?? null, exchanges: calls });
+    appendJournal(worldDir, { op: "ingest", kind: "wiki", source, file: files[1], by, steps, note: "failed" }, { system, exchanges: calls });
     throw new KworldError("ingest.invalid", `${by} could not say how to read the infobox of "${page.title}"`, "Nothing was added to the world. The replies are in the journal; try again, or with another model.");
   }
   return { title: page.title, source, type, files, steps, calls, system, by };

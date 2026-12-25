@@ -5,7 +5,7 @@ import { contextText } from "../core/context.ts";
 import type { Outcome, Proposal, StateView } from "../core/pack.ts";
 import { KworldError, isRef, type Value } from "../core/types.ts";
 import type { World } from "../core/world.ts";
-import { effortFor, modelFor, type LlmClient, type LlmReply, type Spent } from "../llm/index.ts";
+import { connectionFor, type LlmClient, type LlmReply, type Spent } from "../llm/index.ts";
 
 export interface ModelDecision {
   proposal: Proposal | null;
@@ -33,7 +33,7 @@ export async function modelDecide(llm: LlmClient, world: World, state: StateView
   ].join("\n");
   let reply: LlmReply;
   try {
-    reply = await llm.complete({ role: "agent", model: modelFor(world, "agent"), effort: effortFor(world, "agent"), system: AGENT_SYSTEM, prompt });
+    reply = await llm.complete({ role: "agent", connection: connectionFor(world, "agent"), system: AGENT_SYSTEM, prompt });
   } catch (e) {
     // A declined or cut-off reply is this one actor's problem: it does nothing this step and the run goes on.
     // Anything else (no key, a used-up budget, an unreachable server) would fail the next actor the same way.
@@ -129,7 +129,7 @@ export async function modelRule(llm: LlmClient, world: World, state: StateView, 
     .join("\n");
   let reply: LlmReply;
   try {
-    reply = await llm.complete({ role: "judge", model: modelFor(world, "judge"), effort: effortFor(world, "judge"), system: REFEREE_SYSTEM, prompt, maxTokens: 4000 });
+    reply = await llm.complete({ role: "judge", connection: connectionFor(world, "judge"), system: REFEREE_SYSTEM, prompt, maxTokens: 4000 });
   } catch (e) {
     // As for a character's turn: a declined or cut-off reply settles nothing and the run goes on; anything else ends it.
     const spent = (e as { spent?: Spent }).spent;

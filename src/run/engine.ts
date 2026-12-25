@@ -7,7 +7,7 @@
 import { applyChangeset } from "../core/check.ts";
 import { entityCard } from "../core/context.ts";
 import type { Outcome, Proposal, StateView } from "../core/pack.ts";
-import { modelFor, spendText, withBudget, type LlmClient, type LlmReply, type Spend } from "../llm/index.ts";
+import { connectionFor, spendText, withBudget, type LlmClient, type LlmReply, type Spend } from "../llm/index.ts";
 import { cast, modelDecide, modelRule, type Matter, type Ruling } from "./agent.ts";
 import { makeRng } from "../core/rng.ts";
 import { KworldError, type Changeset, type Diagnostic, type Source, type Value } from "../core/types.ts";
@@ -117,7 +117,7 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
     now = base.events.length ? base.events[base.events.length - 1].key : 0;
   }
   const world = base.snapshotAt(now);
-  if (!opts.llm) throw new KworldError("llm.not_configured", "a run needs a model: its characters and its referee are models", "Set up a provider and a key: `kworld models`.");
+  if (!opts.llm) throw new KworldError("llm.not_configured", "a run needs a model: its characters and its referee are models", "Add a connection: `kworld connect <provider> <model> --key -`.");
   const llm = withBudget(opts.llm, cfg.budget?.maxModelCalls ?? 200);
 
   const id = `run-s${seed}-${new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14)}`;
@@ -163,7 +163,7 @@ export function startRun(base: World, opts: RunOptions = {}): RunHandle {
     };
     return applyChangeset(world, cs, now);
   };
-  const exchange = (r: { prompt: string; reply: LlmReply; problem?: string }, role: "agent" | "judge"): Exchange => ({ ref: modelFor(world, role), answeredBy: r.reply.model, prompt: r.prompt, reply: r.reply.text, input: r.reply.usage.input, output: r.reply.usage.output, cached: r.reply.usage.cached, reasoning: r.reply.usage.reasoning, ms: r.reply.ms, problem: r.problem });
+  const exchange = (r: { prompt: string; reply: LlmReply; problem?: string }, role: "agent" | "judge"): Exchange => ({ ref: connectionFor(world, role), answeredBy: r.reply.model, prompt: r.prompt, reply: r.reply.text, input: r.reply.usage.input, output: r.reply.usage.output, cached: r.reply.usage.cached, reasoning: r.reply.usage.reasoning, ms: r.reply.ms, problem: r.problem });
 
   async function* entries(): AsyncGenerator<LogEntry> {
     const entry = (step: number, e: Omit<LogEntry, "n" | "step" | "now" | "date">): LogEntry => ({ n: ++n, step, now, date: date(), ...e });

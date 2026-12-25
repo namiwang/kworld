@@ -1,6 +1,6 @@
 // The page-only build of kworld: the console and the engine in one page, with no server behind it.
 // Worlds are files in memory (files.ts). The published example worlds come with the page; whatever the
-// visitor adds or changes, and their providers and keys, is saved in this browser (IndexedDB) and
+// visitor adds or changes, and their connections and keys, is saved in this browser (IndexedDB) and
 // nowhere else. Model calls go from the page straight to the provider's address.
 
 import { join } from "node:path";

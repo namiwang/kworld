@@ -25,7 +25,7 @@ import { showValue } from "../core/context.ts";
 import type { Decision, JournalStep, ModelCall, Verdict } from "../core/journal.ts";
 import { KworldError, type Claim, type Value } from "../core/types.ts";
 import { World } from "../core/world.ts";
-import { effortFor, modelFor, spendText, type LlmClient } from "../llm/index.ts";
+import { connectionFor, spendText, type LlmClient } from "../llm/index.ts";
 
 export interface NameCase {
   kind: "name";
@@ -361,9 +361,9 @@ export async function resolveSources(worldDir: string, sources: string[] | null,
 
   /** Asks the model about one batch of questions and applies what it answers. False when the model could not be reached. */
   const ask = async (world: World, cases: Case[]): Promise<boolean> => {
-    let model: string;
+    let connection: string;
     try {
-      model = modelFor(world, "judge");
+      connection = connectionFor(world, "judge");
     } catch (e) {
       say("resolve", false, `${cases.length} question(s) stay open, the model could not be asked: ${(e as Error).message}`);
       return false;
@@ -373,13 +373,13 @@ export async function resolveSources(worldDir: string, sources: string[] | null,
     const first = [`# World: ${world.config.name}`, world.config.summary ?? "", "", ...(ways.length ? ["## How this world works", ...ways, ""] : []), ...cases.map((q) => `${questionText(world, q)}\n`)].join("\n");
     let prompt = first;
     let answers: Answer[] | null = null;
-    let by = model;
+    let by = connection;
     for (let attempt = 0; attempt < 2 && !answers; attempt++) {
-      const call: ModelCall = { step: "resolve", model, prompt, system: SYSTEM };
+      const call: ModelCall = { step: "resolve", model: connection, prompt, system: SYSTEM };
       out.calls.push(call);
       const started = Date.now();
       try {
-        const reply = await llm.complete({ role: "judge", model, effort: effortFor(world, "judge"), system: SYSTEM, prompt, maxTokens: 8000 });
+        const reply = await llm.complete({ role: "judge", connection, system: SYSTEM, prompt, maxTokens: 8000 });
         by = reply.model;
         Object.assign(call, { model: reply.model, reply: reply.text, usage: reply.usage, ms: Date.now() - started });
         answers = parseAnswers(reply.text);

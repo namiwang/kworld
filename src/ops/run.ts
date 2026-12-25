@@ -3,7 +3,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { KworldError } from "../core/types.ts";
-import { createLlm, modelFor } from "../llm/index.ts";
+import { connectionFor, createLlm } from "../llm/index.ts";
 import { startRun, type LogEntry } from "../run/engine.ts";
 import { frameOf, type Frame } from "../run/view.ts";
 import type { Op } from "./op.ts";
@@ -42,8 +42,8 @@ export const runOps: Op[] = [
     ],
     async run(ctx, { steps, seed, start, step, paused }) {
       const world = await ctx.world();
-      // Without a model for both jobs there is nothing to run: say so before anything starts.
-      const models = { agent: modelFor(world, "agent"), judge: modelFor(world, "judge") };
+      // Without a connection to a model there is nothing to run: say so before anything starts.
+      const models = { agent: connectionFor(world, "agent"), judge: connectionFor(world, "judge") };
       const frames: Frame[] = [];
       let out = "";
       const handle = startRun(world, {

@@ -5,7 +5,7 @@ import { KworldError } from "../core/types.ts";
 import { World } from "../core/world.ts";
 import type { LogEntry } from "../run/engine.ts";
 import { buildOps } from "./build.ts";
-import { modelOps } from "./models.ts";
+import { connectionOps } from "./connections.ts";
 import type { Op, OpContext } from "./op.ts";
 import { runOps } from "./run.ts";
 import { worldOps } from "./world.ts";
@@ -13,7 +13,7 @@ import { worldOps } from "./world.ts";
 export type { Op, OpArg, OpContext } from "./op.ts";
 export { showEntry } from "./run.ts";
 
-export const ops: Op[] = [...worldOps, ...buildOps, ...runOps, ...modelOps];
+export const ops: Op[] = [...worldOps, ...buildOps, ...runOps, ...connectionOps];
 
 export const findOp = (name: string) => ops.find((o) => o.name === name);
 

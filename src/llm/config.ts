@@ -1,15 +1,14 @@
-// Model providers and model choices: which servers kworld can send model requests to,
-// with what key, and which model does each job. Everyone brings their own. A provider is
-// a name, a wire protocol, a base URL, a key and optional extra headers, so any host
-// works: a vendor's API, a company gateway, a logging proxy, a local server.
+// Connections: what kworld needs to call one model. Everyone brings their own.
 //
-// The hosts in `KNOWN` need only a key. Any other host can be added under a name of the
-// user's choice.
+// A provider is somebody else's service (Anthropic, DeepSeek, a gateway of your company, a
+// server on this computer). A connection is what a user saves to use one: the provider,
+// their key for it, and one of its models. Its name says what it is, "<provider>/<model>".
+// The providers in `KNOWN` need only a key; any other host gives a protocol and a base URL.
 //
-// A program that uses kworld as a library passes its providers to `createLlm`. The CLI and
-// the console read providers and the user's own model choices from a per-user file (mode
-// 0600). A world may choose its own model for a job (world.yaml, `models`); it names a
-// provider and never holds a key or a host: worlds are shared and committed.
+// A program that uses kworld as a library passes its connections to `createLlm`. The CLI
+// and the console keep them in a per-user file (mode 0600), with which one is the default.
+// A world may say which connection a job uses (world.yaml, `connections`) by name; it
+// never holds a key or a host: worlds are shared and committed.
 
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -28,31 +27,40 @@ export const ROLES: Role[] = ["ingest", "agent", "judge"];
 export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 export const EFFORTS: Effort[] = ["low", "medium", "high", "xhigh", "max"];
 
-/** A provider as the user writes it down. */
-export interface ProviderConfig {
-  /** Needed for a host of your own; a known host has its own. */
+/** A connection as it is saved. */
+export interface ConnectionConfig {
+  /** A provider kworld knows by name. Absent for a host of your own, which gives `protocol` and `baseUrl`. */
+  provider?: string;
   protocol?: Protocol;
   /** Anthropic protocol: the server's root (requests go to <baseUrl>/v1/messages). OpenAI protocol: the address that ends before /chat/completions. */
   baseUrl?: string;
+  /** The model's id at that provider. */
+  model: string;
   apiKey?: string;
   /** Sent with every request, after kworld's own: gateway tokens, routing or tracing headers. Values are treated as secrets. */
   headers?: Record<string, string>;
+  /** Thinking effort. Without it: low for agent and judge calls, the model's own default for ingest. */
+  effort?: Effort;
 }
 
-export type ProviderMap = Record<string, ProviderConfig>;
+export type ConnectionMap = Record<string, ConnectionConfig>;
 
-/** A provider ready to use. */
-export interface Provider {
-  id: string;
+/** A connection ready to use. */
+export interface Connection {
+  name: string;
+  /** The provider as messages name it: a known provider's id, or the host of the base URL. */
+  provider: string;
   protocol: Protocol;
   baseUrl: string;
+  model: string;
   apiKey?: string;
   headers: Record<string, string>;
+  effort?: Effort;
   /** Where the key was found. */
   keyFrom: "config" | "environment" | null;
 }
 
-/** A host kworld knows by name: picking it and giving a key is all the setup there is. */
+/** A provider kworld knows by name: picking it and giving a key is all the setup there is. */
 export interface KnownProvider {
   name: string;
   protocol: Protocol;
@@ -86,13 +94,10 @@ export const KNOWN: Record<string, KnownProvider> = {
   lmstudio: { name: "LM Studio, on this computer", protocol: "openai", baseUrl: "http://localhost:1234/v1", web: "Turn on CORS in LM Studio's server settings so that it answers a web page." },
 };
 
-/** A provider name is part of a model reference ("<provider>/<model>"), so it is one plain word. */
-export const PROVIDER_ID = /^[a-z][a-z0-9_-]*$/;
-
 export interface UserConfig {
-  providers?: ProviderMap;
-  /** The user's model for each job as "<provider>/<model>", and how much each thinks. A world can choose its own. */
-  models?: Partial<Record<Role, string>> & { effort?: Partial<Record<Role, Effort>> };
+  connections?: ConnectionMap;
+  /** The connection every job uses unless a world says otherwise. Without one, the first. */
+  default?: string;
 }
 
 export const configPath = () => join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "kworld", "config.json");
@@ -114,49 +119,31 @@ export function writeUserConfig(config: UserConfig) {
   chmodSync(path, 0o600);
 }
 
-/** Where providers come from when a caller does not pass its own: the user's file. */
-export const userProviders = (): ProviderMap => readUserConfig().providers ?? {};
+const hostOf = (url = "") => url.replace(/^[a-z]+:\/\//i, "").replace(/\/.*$/, "");
 
-/** The providers that are set up: those saved, and the known ones whose key is in the environment. */
-export const providerIds = (map: ProviderMap): string[] => [...new Set([...Object.keys(map), ...Object.entries(KNOWN).filter(([, k]) => k.keyEnv && process.env[k.keyEnv]).map(([id]) => id)])];
+/** A connection's name says what it is, so the same provider, model and effort is the same connection. */
+export const connectionName = (c: ConnectionConfig) => `${c.provider ?? hostOf(c.baseUrl)}/${c.model}${c.effort ? ` (${c.effort})` : ""}`;
 
-const unknownProvider = (id: string, message: string, map: ProviderMap) =>
-  new KworldError("llm.unknown_provider", message, `Set up: ${providerIds(map).join(", ") || "none"}. Known by name: ${Object.keys(KNOWN).join(", ")}. Add one in the console (Settings, Providers) or with \`kworld setprovider ${id} --protocol openai --url <base url> --key -\`.`);
+/** The connection used when nothing else is said: the one marked as default, else the first. */
+export const defaultConnection = (config: UserConfig): string | undefined => (config.default && config.connections?.[config.default] ? config.default : Object.keys(config.connections ?? {})[0]);
 
-/** One provider with its defaults filled in. A saved value wins over the environment, so what the console shows is what is used. */
-export function resolveProvider(id: string, map: ProviderMap): Provider {
-  const saved = map[id];
-  const known = KNOWN[id];
-  if (!saved && !known) throw unknownProvider(id, `no provider "${id}" is set up`, map);
-  const protocol = saved?.protocol ?? known?.protocol;
-  if (protocol !== "anthropic" && protocol !== "openai") throw new KworldError("llm.bad_provider", `provider "${id}" has no protocol`, "Set it to anthropic (Messages API) or openai (chat completions).");
-  const baseUrl = saved?.baseUrl || known?.baseUrl;
-  if (!baseUrl) throw new KworldError("llm.bad_provider", `provider "${id}" has no base URL`, `Set one: \`kworld setprovider ${id} --url <base url>\`.`);
+/** One connection with its provider's values filled in. A saved key wins over the environment, so what the console shows is what is used. */
+export function resolveConnection(name: string, map: ConnectionMap): Connection {
+  const saved = map[name];
+  if (!saved) throw new KworldError("llm.no_connection", `there is no connection "${name}"`, `Saved: ${Object.keys(map).join(", ") || "none"}. Add one in the console (Settings) or with \`kworld connect <provider> <model> --key -\`.`);
+  const known = saved.provider ? KNOWN[saved.provider] : undefined;
+  const protocol = saved.protocol ?? known?.protocol;
+  const baseUrl = saved.baseUrl || known?.baseUrl;
+  if ((protocol !== "anthropic" && protocol !== "openai") || !baseUrl) throw new KworldError("llm.bad_connection", `the connection "${name}" names ${saved.provider ? `the provider "${saved.provider}", which kworld does not know` : "no provider"}, and has no protocol and base URL of its own`, "Remove it and add it again.");
   const envKey = (known?.keyEnv && process.env[known.keyEnv]) || undefined;
-  return { id, protocol, baseUrl, apiKey: saved?.apiKey || envKey, headers: saved?.headers ?? {}, keyFrom: saved?.apiKey ? "config" : envKey ? "environment" : null };
+  return { name, provider: saved.provider ?? hostOf(baseUrl), protocol, baseUrl, model: saved.model, apiKey: saved.apiKey || envKey, headers: saved.headers ?? {}, effort: saved.effort, keyFrom: saved.apiKey ? "config" : envKey ? "environment" : null };
 }
 
-/** Can a request be sent at all? A known host at its own address needs a key; another host may not (a local server, a gateway that holds the key). */
-export function providerReady(p: Provider): boolean {
-  if (p.apiKey) return true;
-  const names = Object.keys(p.headers).map((h) => h.toLowerCase());
-  if (names.includes("authorization") || names.includes("x-api-key")) return true;
-  const known = KNOWN[p.id];
-  return !(known?.keyEnv && p.baseUrl.replace(/\/+$/, "") === known.baseUrl);
-}
-
-export interface ModelRef {
-  provider: string;
-  model: string;
-}
-
-/** A model is written "<provider>/<model>". The model id may itself hold slashes ("gateway/vendor/model"): only the first part is the provider. */
-export function parseModelRef(ref: string, map: ProviderMap): ModelRef {
-  const cut = ref.indexOf("/");
-  if (cut <= 0 || cut === ref.length - 1) throw new KworldError("llm.bad_model", `"${ref}" does not say which provider the model is at`, "Write a model as <provider>/<model>.");
-  const head = ref.slice(0, cut);
-  if (!map[head] && !KNOWN[head]) throw unknownProvider(head, `"${ref}" names the provider "${head}", which is not set up`, map);
-  return { provider: head, model: ref.slice(cut + 1) };
+/** Can a request be sent at all? A known provider that issues keys needs one; another host may not (a local server, a gateway that holds the key). */
+export function connectionReady(c: Connection): boolean {
+  if (c.apiKey) return true;
+  const names = Object.keys(c.headers).map((h) => h.toLowerCase());
+  return names.includes("authorization") || names.includes("x-api-key") || !KNOWN[c.provider]?.keyEnv;
 }
 
 export interface Usage {

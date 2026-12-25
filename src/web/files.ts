@@ -73,5 +73,5 @@ export function rmSync(path: string, options: { force?: boolean; recursive?: boo
   }
 }
 
-/** Where the user's own settings are kept (the providers and their keys): a path like any other here. */
+/** Where the user's own settings are kept (their connections, with the keys): a path like any other here. */
 export const homedir = () => "/home";

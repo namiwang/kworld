@@ -139,7 +139,6 @@ export const claimsFileSchema = z.strictObject({
   events: z.array(eventDraft).optional(),
 });
 
-const effortLevel = z.enum(["low", "medium", "high", "xhigh", "max"]);
 const ruleSetting = z.union([
   z.boolean(),
   z.strictObject({
@@ -175,18 +174,10 @@ export const worldFileSchema = z.strictObject({
     })
     .optional(),
   rules: z.record(z.string(), ruleSetting).optional(),
-  models: z
-    .strictObject({
-      ingest: z.string().optional(),
-      agent: z.string().optional(),
-      judge: z.string().optional(),
-      effort: z
-        .strictObject({ ingest: effortLevel.optional(), agent: effortLevel.optional(), judge: effortLevel.optional() })
-        .optional()
-        .describe("Thinking effort per role. Without it: low for agent and judge, the model's own default for ingest. More effort reads a text more closely and writes many more tokens."),
-    })
+  connections: z
+    .strictObject({ ingest: z.string().optional(), agent: z.string().optional(), judge: z.string().optional() })
     .optional()
-    .describe('The world\'s own model for a job (ingest, agent, judge), as "<provider>/<model>". A job without one uses the model of whoever opens the world. Keys and hosts are never written here.'),
+    .describe("Which connection a job (ingest, agent, judge) uses in this world, by the connection's name. A job without one, or one that names a connection the person who opens the world does not have, uses that person's default. Keys and hosts are never written here."),
   run: z
     .strictObject({
       start: z.string().optional(),
